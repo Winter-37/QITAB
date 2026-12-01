@@ -13,7 +13,19 @@ order: 30
 date: 2026-11-08
 ---
 
-Notation: as in [[dmet-embedding-hamiltonian]]. The solver of fragment $I$ returns spin-summed RDMs $r_{1,pq} = \langle\hat E_{pq}\rangle$ and $r_{2,pqrt} = \langle a^\dagger_p a^\dagger_r a_t a_q\rangle$ (spin-summed, PySCF index order), so that $\langle\hat H\rangle = \sum h_{pq}r_{1,pq} + \tfrac12\sum(pq|rt)r_{2,pqrt}$.
+## Introduction
+
+Each fragment's solver returns density matrices in its own embedding space, and these spaces overlap. Turning them into one total energy for the molecule needs a rule for sharing terms between fragments, and a condition that fixes the total electron count.
+
+**The familiar picture.** For non-overlapping pieces the total energy is a sum of fragment energies. Here the bath of one fragment covers the impurities of others, so a plain sum counts the same regions several times.
+
+**The result.** **Democratic partitioning** gives each fragment the fraction of every one- and two-body term whose indices lie on its impurity. Two functionals use these weights: in one the environment acts through the Hartree–Fock density, in the other (Li et al. 2023) through a correlated density assembled from all fragments. Both are exact for a Hartree–Fock solver, and for an exact solver when each embedding space is the whole molecule. Neither is an expectation value, so the DMET energy is **not variational** and its error can have either sign. One global **chemical potential** $\mu$ is fitted so that the impurity electron counts add up to $N$.
+
+**How this note gets there.** It defines the weights and both functionals, states their properties, treats the fit of $\mu$ and its effect on derivatives, and tests everything against FCI on the H₆ ring.
+
+## Notation
+
+As in [[dmet-embedding-hamiltonian]]. The solver of fragment $I$ returns spin-summed RDMs $r_{1,pq} = \langle\hat E_{pq}\rangle$ and $r_{2,pqrt} = \langle a^\dagger_p a^\dagger_r a_t a_q\rangle$ (spin-summed, PySCF index order), so that $\langle\hat H\rangle = \sum h_{pq}r_{1,pq} + \tfrac12\sum(pq|rt)r_{2,pqrt}$.
 
 ## Democratic weights
 

@@ -13,6 +13,16 @@ order: 90
 date: 2026-11-04
 ---
 
+## Introduction
+
+The Z-vector method has a more general form. Any energy whose parameters are fixed by conditions other than its own stationarity can be turned into a function that *is* stationary, by adding those conditions with Lagrange multipliers. Derivatives then become as simple as for a variational method.
+
+**The familiar picture.** In constrained optimization, Lagrange multipliers turn a constrained problem into an unconstrained one: the Lagrangian is stationary where the constrained function is extremal under its constraints.
+
+**The result.** For an energy $E(\alpha, \lambda)$ whose parameters satisfy conditions $f(\alpha, \lambda) = 0$, the Lagrangian $L = E + \bar\lambda\cdot f$ is made stationary in both $\lambda$ and the multipliers $\bar\lambda$. Stationarity in $\lambda$ fixes the multipliers by one linear equation that does not depend on the perturbation. Stationarity in $\bar\lambda$ restores the original conditions. The derivative is then $\mathrm dE/\mathrm d\alpha = \partial E/\partial\alpha + \bar\lambda\cdot\partial f/\partial\alpha$, with no wave-function response at all. The Z-vector is exactly such a multiplier.
+
+**How this note gets there.** It states the problem, builds the Lagrangian, and demonstrates it on the orbital-relaxed CISD dipole of water.
+
 ## The problem
 
 **Setup.** Let the energy $E(\alpha,\boldsymbol\lambda)$ depend on a perturbation strength $\alpha$ (a field, a geometry) and on wave-function parameters $\boldsymbol\lambda$ (orbitals, CI or cluster amplitudes). At each $\alpha$ the parameters are fixed by some equations:
@@ -38,7 +48,7 @@ $$
 L(\alpha,\boldsymbol\lambda,\bar{\boldsymbol\lambda}) = E(\alpha,\boldsymbol\lambda) + \bar{\boldsymbol\lambda}\cdot\mathbf f(\alpha,\boldsymbol\lambda).
 $$
 
-**Stationarity conditions (HJO Eqs. 4.2.85-4.2.86).**
+**Stationarity conditions.**
 
 $$
 \frac{\partial L}{\partial\boldsymbol\lambda} = \frac{\partial E}{\partial\boldsymbol\lambda} + \bar{\boldsymbol\lambda}^{\mathsf T}\frac{\partial\mathbf f}{\partial\boldsymbol\lambda} = \mathbf 0,\qquad
@@ -48,7 +58,7 @@ $$
 - **Conditions on $\boldsymbol\lambda$** determine the multipliers. This is one linear system, solved once at $\alpha = 0$ for all perturbations: the "Z-vector" idea.
 - **Conditions on $\bar{\boldsymbol\lambda}$** reproduce the original equations, and at the stationary point $L = E$.
 
-**Result (HJO Eq. 4.2.87).**
+**Result.**
 
 $$
 \frac{\mathrm dE}{\mathrm d\alpha} = \frac{\partial L}{\partial\alpha}\Big|_* = \frac{\partial E}{\partial\alpha}\Big|_* + \bar{\boldsymbol\lambda}^*\cdot\frac{\partial\mathbf f}{\partial\alpha}\Big|_* .
@@ -60,7 +70,7 @@ No wave-function response appears.
 
 - **Saddle point.** $L$ is linear in $\bar{\boldsymbol\lambda}$, so its stationary points are saddle points, never minima, even for ground states.
 - **Errors.** The error in $L$ is quadratic in the errors in $\boldsymbol\lambda$ and $\bar{\boldsymbol\lambda}$.
-- **Later uses in HJO.** The variational formulation of coupled cluster (Sec. 13.5), perturbation theory (Secs. 14.1, 14.3) and time-dependent properties.
+- **Later uses.** The variational formulation of coupled cluster (Sec. 13.5), perturbation theory (Secs. 14.1, 14.3) and time-dependent properties.
 - **Cost.** It pays when obtaining the multipliers is cheaper than computing the perturbed wave functions. That is the usual case when there are many perturbations, e.g. $3N$ nuclear displacements.
 
 ## Example: orbital-relaxed CISD dipole
@@ -75,7 +85,7 @@ No wave-function response appears.
 
 **Relaxed derivative.** The unrelaxed expectation value plus $\bar{\mathbf z}\cdot\partial\mathbf F/\partial\alpha$. The second term is the orbital-relaxation correction to the "relaxed density" ([[molecular-properties-and-response]]).
 
-!!! example "Water, STO-3G, Szabo's geometry, field along the $C_2$ axis (computed for this note)"
+!!! example "Water, STO-3G, standard geometry, field along the $C_2$ axis (computed for this note)"
     10 occupied-virtual rotation parameters. Derivatives by central differences (step $10^{-4}$); CISD with PySCF.
 
     | Quantity | Value (a.u.) |
@@ -93,3 +103,7 @@ No wave-function response appears.
 ## Source
 
 Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, Chichester, 2000), Sec. 4.2.8, pp. 123-125, Eqs. (4.2.75)-(4.2.87); Sec. 4.2.9, pp. 125-126. Equations read from the page image. The CISD dipole example is my own, computed with PySCF 2.14; the term "Z-vector" is general knowledge.
+
+Book items referred to in the text (HJO): Eqs. 4.2.85-4.2.86 (The Lagrangian); Eq. 4.2.87 (The Lagrangian).
+
+The later uses are those of Helgaker, Jørgensen and Olsen; the water geometry is Szabo and Ostlund's Table 3.10.

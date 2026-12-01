@@ -1,7 +1,7 @@
 ---
 id: scf-convergence-diis-and-newton
 title: Converging Hartree-Fock - Roothaan-Hall iterations, DIIS, integral-direct SCF, Newton trust-region steps, and the SCF method as an approximate Newton method
-summary: The Roothaan-Hall equations in the AO basis and why plain fixed-point SCF iterations converge only linearly or not at all. DIIS extrapolation of Fock matrices, integral-direct Fock builds with Coulomb/exchange separation, and Newton's method with a trust region. HJO's analysis treats SCF as Newton's method with the Jacobian approximated by orbital-energy differences, giving a local error-reduction matrix −MW⁻¹. Reproduced: HJO Table 10.4 for water/cc-pVQZ (SCF column to 4×10⁻⁵ E_h, exposing two misprints), the SCF rate 0.43 and the 2R_ref oscillation predicted from the eigenvalues of −MW⁻¹ (−0.654 and −1.553), and Exercise 10.4 on HeH⁺ to every printed digit.
+summary: The Roothaan-Hall equations in the AO basis and why plain fixed-point SCF iterations converge only linearly or not at all. DIIS extrapolation of Fock matrices, integral-direct Fock builds with Coulomb/exchange separation, and Newton's method with a trust region. SCF can be analysed as Newton's method with the Jacobian approximated by orbital-energy differences, giving a local error-reduction matrix −MW⁻¹. Reproduced: a published table for water/cc-pVQZ (SCF column to 4×10⁻⁵ E_h, exposing two misprints), the SCF rate 0.43 and the 2R_ref oscillation predicted from the eigenvalues of −MW⁻¹ (−0.654 and −1.553), and a published HeH⁺ exercise to every printed digit.
 status: in-progress
 kind: algorithm
 level: advanced
@@ -13,9 +13,19 @@ order: 50
 date: 2026-11-04
 ---
 
+## Introduction
+
+In practice, getting an SCF calculation to converge is often the hardest part of running it. Plain Roothaan iterations converge slowly, oscillate or diverge, especially for stretched bonds and transition metals. Every program therefore accelerates or replaces them.
+
+**The familiar picture.** A fixed-point iteration $x \leftarrow g(x)$ converges if each step shrinks the error. If the error is multiplied by a factor larger than 1 in magnitude, the iteration oscillates or runs away.
+
+**The result.** The Roothaan iteration can be read as an approximate Newton method whose Hessian is replaced by orbital-energy differences. The resulting error-reduction matrix predicts the convergence rate, and when one of its eigenvalues has magnitude above 1, the oscillation. **DIIS** extrapolates the Fock matrix as the combination of previous ones that minimizes an error vector, the commutator $\mathbf{FDS} - \mathbf{SDF}$; it is the standard accelerator. **Integral-direct** methods recompute integrals at each iteration instead of storing them, and treat Coulomb and exchange separately. **Newton's method** with a trust region converges quadratically and reliably at a higher cost per step.
+
+**How this note gets there.** It writes the equations in the AO basis, develops DIIS, direct Fock builds and trust-region Newton, analyses SCF as approximate Newton, and checks the predictions on water and HeH⁺.
+
 ## Roothaan-Hall in the AO basis
 
-**Equations (HJO Sec. 10.6.1).** Expand the MOs as $\phi_p = \sum_\mu\chi_\mu C_{\mu p}$ and minimize the closed-shell energy under orthonormality using a symmetric multiplier matrix. After an occupied-occupied rotation that makes the multipliers diagonal, this gives
+**Equations.** Expand the MOs as $\phi_p = \sum_\mu\chi_\mu C_{\mu p}$ and minimize the closed-shell energy under orthonormality using a symmetric multiplier matrix. After an occupied-occupied rotation that makes the multipliers diagonal, this gives
 
 $$
 \mathbf f^{\text{AO}}\mathbf C = \mathbf S\mathbf C\boldsymbol\varepsilon,\qquad
@@ -23,7 +33,7 @@ f^{\text{AO}}_{\mu\nu} = h_{\mu\nu} + \sum_{\rho\sigma}D^{\text{AO}}_{\rho\sigma
 D^{\text{AO}}_{\rho\sigma} = 2\sum_iC_{\rho i}C_{\sigma i}.
 $$
 
-No MO integrals are needed ([[scf-procedure]] works this through for Szabo's HeH⁺).
+No MO integrals are needed ([[scf-procedure]] works this through for HeH⁺).
 
 **The naive SCF iteration.**
 
@@ -35,7 +45,7 @@ This is a fixed-point iteration $x_{n+1} = f(x_n)$, with no guarantee of converg
 
 ## DIIS
 
-**Idea (Pulay; HJO Sec. 10.6.2).** Keep the Fock matrices $\mathbf f_i$ and error vectors $\mathbf e_i$ (occupied-virtual MO Fock elements, or equivalently $\mathbf{fDS} - \mathbf{SDf}$) from recent iterations. Diagonalize the combination $\bar{\mathbf f} = \sum_iw_i\mathbf f_i$ instead of the last $\mathbf f$.
+**Idea (Pulay).** Keep the Fock matrices $\mathbf f_i$ and error vectors $\mathbf e_i$ (occupied-virtual MO Fock elements, or equivalently $\mathbf{fDS} - \mathbf{SDf}$) from recent iterations. Diagonalize the combination $\bar{\mathbf f} = \sum_iw_i\mathbf f_i$ instead of the last $\mathbf f$.
 
 **Weights.** They minimize $\lVert\sum_iw_i\mathbf e_i\rVert^2$ subject to $\sum_iw_i = 1$ (so the one-electron part is kept exactly):
 
@@ -52,7 +62,7 @@ DIIS as a general accelerator (CC amplitudes, linear response, the role of the c
 
 ## Integral-direct SCF and the Coulomb/exchange split
 
-**Direct SCF (HJO Sec. 10.6.3).** For more than a few hundred basis functions, the AO integrals are recomputed every iteration instead of being stored. This pays off because each integral batch can be screened before it is computed, using the Schwarz bound together with the density elements it will multiply ([[multipole-methods-and-integral-screening]]).
+**Direct SCF.** For more than a few hundred basis functions, the AO integrals are recomputed every iteration instead of being stored. This pays off because each integral batch can be screened before it is computed, using the Schwarz bound together with the density elements it will multiply ([[multipole-methods-and-integral-screening]]).
 
 **Splitting the Fock build.** Writing $\mathbf f = \mathbf h + \mathbf J - \tfrac12\mathbf K$ separates two kinds of term:
 
@@ -63,7 +73,7 @@ Together these allow linear scaling, but only if diagonalization is also avoided
 
 ## Newton's method with a trust region
 
-**Newton step (HJO Sec. 10.8.1).** Solve $\mathbf E^{(2)}\Delta\boldsymbol\kappa = -\mathbf E^{(1)}$. Close to the minimum this converges quadratically.
+**Newton step.** Solve $\mathbf E^{(2)}\Delta\boldsymbol\kappa = -\mathbf E^{(1)}$. Close to the minimum this converges quadratically.
 
 **Trust region.** If the step is longer than the trust radius $h$, solve the level-shifted equations $(\mathbf E^{(2)} - \mu\mathbf 1)\Delta\boldsymbol\kappa = -\mathbf E^{(1)}$ with $\mu$ chosen so that $\lVert\Delta\boldsymbol\kappa\rVert = h$. The radius $h$ is updated by comparing predicted and actual energy changes (details in HJO Sec. 12.3).
 
@@ -71,7 +81,7 @@ Together these allow linear scaling, but only if diagonalization is also avoided
 
 ## SCF as an approximate Newton method
 
-**The GBT vector (HJO Sec. 10.9).** Define $\mathbf W(\boldsymbol\kappa)$, whose zero-order term is the gradient and whose first-order term is the Jacobian. At a stationary point the Jacobian equals the Hessian.
+**The GBT vector.** Define $\mathbf W(\boldsymbol\kappa)$, whose zero-order term is the gradient and whose first-order term is the Jacobian. At a stationary point the Jacobian equals the Hessian.
 
 **The Fock operator as a model Hamiltonian.** Replacing $\hat H$ by $\hat f$ in $\mathbf W$ and requiring the exact gradient fixes the elements of $\mathbf f$ linking orbitals of different occupation:
 
@@ -90,7 +100,7 @@ $$
 
 So the method converges linearly, and diverges if an eigenvalue of $-\mathbf M\mathbf W^{-1}$ has modulus above 1. Because the energy error is quadratic in the gradient, it shrinks by the square of that eigenvalue's modulus.
 
-**Trade-offs (HJO Sec. 10.9.6).**
+**Trade-offs.**
 
 | | SCF (diagonalize $\mathbf f$) | Newton |
 |---|---|---|
@@ -100,11 +110,11 @@ So the method converges linearly, and diverges if an eigenvalue of $-\mathbf M\m
 | Open-shell CSFs | not always possible | always possible |
 | Cost per iteration | one Fock build | 3-6 Fock-like builds |
 
-**HJO's advice.** Start with DIIS and switch to trust-region Newton if DIIS struggles.
+**Practical advice.** Start with DIIS and switch to trust-region Newton if DIIS struggles.
 
 ## Checks
 
-!!! example "HeH⁺, STO-3G, HJO Exercise 10.4 (computed for this note from HJO's AO integrals)"
+!!! example "HeH⁺, STO-3G (computed for this note from published AO integrals)"
     **Setup.** Start from the He 1s function, $R$ = 1.463796 bohr.
 
     | $n$ | $E_n$ | $E^{(1)}_n$ | $\lvert E^{(1)}_n/E^{(1)}_{n-1}\rvert$ |
@@ -116,14 +126,14 @@ So the method converges linearly, and diverges if an eigenvalue of $-\mathbf M\m
     | 5 | −2.84189822 | −0.00059792 | 0.1537 |
     | 8 | −2.84189825 | −0.00000216 | 0.1535 |
 
-    - **Agreement.** Every energy and gradient equals HJO Table 10E.4.4.
+    - **Agreement.** Every energy and gradient equals the published solution.
     - **Converged result.** The MO is $0.87664739\,s_{\text{He}} + 0.2024759\,s_{\text{H}}$, with $\varepsilon$ = −1.63255844 and −0.17271555 $E_h$.
-    - **Predicted rate.** From HJO's MO integrals, $W = 4(\varepsilon_2 - \varepsilon_1) = 5.839372$ and $M = 4(3g_{2121} - g_{2211}) = -0.896157$. So $\lvert M/W\rvert = 0.1535$, exactly the observed asymptotic ratio. The Hessian is $W + M = 4.943215$.
+    - **Predicted rate.** From the published MO integrals, $W = 4(\varepsilon_2 - \varepsilon_1) = 5.839372$ and $M = 4(3g_{2121} - g_{2211}) = -0.896157$. So $\lvert M/W\rvert = 0.1535$, exactly the observed asymptotic ratio. The Hessian is $W + M = 4.943215$.
 
-!!! example "Water, cc-pVQZ, from the core-Hamiltonian guess: HJO Table 10.4 recomputed (energy error in $E_h$)"
-    **SCF column.** It is reproduced only if the occupations are fixed by symmetry ($3a_1$, $1b_1$, $1b_2$ doubly occupied) instead of by aufbau. With aufbau the second iteration already differs (9.99945 instead of 9.58984), so HJO evidently used symmetry-fixed occupations.
+!!! example "Water, cc-pVQZ, from the core-Hamiltonian guess (energy error in $E_h$)"
+    **SCF column.** It is reproduced only if the occupations are fixed by symmetry ($3a_1$, $1b_1$, $1b_2$ doubly occupied) instead of by aufbau. With aufbau the second iteration already differs (9.99945 instead of 9.58984), so the published table evidently used symmetry-fixed occupations.
 
-    | $n$ | SCF, $R_{\text{ref}}$ (mine) | HJO | SCF, $2R_{\text{ref}}$ (mine) | HJO |
+    | $n$ | SCF, $R_{\text{ref}}$ (here) | Published | SCF, $2R_{\text{ref}}$ (here) | Published |
     |---:|---:|---:|---:|---:|
     | 1 | 16.00647 | 16.00647 | 16.49323 | 16.49326 |
     | 2 | 9.58984 | 9.58984 | 12.73428 | 12.73424 |
@@ -133,12 +143,12 @@ So the method converges linearly, and diverges if an eigenvalue of $-\mathbf M\m
     | 16 | 0.00185 | 0.00185 | 12.28261 | 12.28264 |
     | 23 | 0.00000 | 0.00000 | (oscillates) | (oscillates) |
 
-    - **Two misprints.** All other entries agree to $4\times10^{-5}$. I take HJO's 4.61743 (iteration 3) and 6.34555 (iteration 9 at $2R_{\text{ref}}$) to be misprints: the neighbouring entries match, and at $2R_{\text{ref}}$ the iterations settle into a two-cycle (6.39552 ↔ 12.28261) that 6.34555 breaks.
-    - **DIIS** ($\mathbf{fDS} - \mathbf{SDf}$ error vectors, 8 kept) reaches $10^{-5}$ $E_h$ after 8 iterations at $R_{\text{ref}}$ and 15 at $2R_{\text{ref}}$, the same counts as HJO. The intermediate values differ, since DIIS details are not specified.
-    - **Newton.** My trust-region Newton (exact Hessian, initial radius 0.5, ratio-based updates) converges in 6 and 7 iterations (HJO 8 and 12), with the quadratic final steps HJO describe.
+    - **Two misprints.** All other entries agree to $4\times10^{-5}$. The published 4.61743 (iteration 3) and 6.34555 (iteration 9 at $2R_{\text{ref}}$) are probably misprints: the neighbouring entries match, and at $2R_{\text{ref}}$ the iterations settle into a two-cycle (6.39552 ↔ 12.28261) that 6.34555 breaks.
+    - **DIIS** ($\mathbf{fDS} - \mathbf{SDf}$ error vectors, 8 kept) reaches $10^{-5}$ $E_h$ after 8 iterations at $R_{\text{ref}}$ and 15 at $2R_{\text{ref}}$, the same counts as published. The intermediate values differ, since DIIS details are not specified.
+    - **Newton.** The trust-region Newton here (exact Hessian, initial radius 0.5, ratio-based updates) converges in 6 and 7 iterations (published 8 and 12), with the expected quadratic final steps.
 
 !!! example "Predicting the SCF behaviour from the Hessian (computed for this note)"
-    I computed the eigenvalue of $-\mathbf M\mathbf W^{-1}$ with the largest modulus at the converged RHF solutions (water, cc-pVQZ, 550 occupied-virtual rotations):
+    The eigenvalue of $-\mathbf M\mathbf W^{-1}$ with the largest modulus was computed at the converged RHF solutions (water, cc-pVQZ, 550 occupied-virtual rotations):
 
     | Geometry | Eigenvalue | Predicted energy-error ratio | Observed |
     |---|---:|---:|---|
@@ -147,15 +157,21 @@ So the method converges linearly, and diverges if an eigenvalue of $-\mathbf M\m
 
     The negative sign means the error changes sign each iteration. With a modulus above 1 the iteration cannot settle on the stationary point, and the nonlinear terms lock it into the two-cycle seen in Table 10.4.
 
-**Implementation notes.** My own code (`hjo/c10/conv.py`, `conv_sym.py`, `rate.py`) uses PySCF only for AO integrals and $\mathbf J$/$\mathbf K$ builds. The closed-shell Hessian-vector product is
+**Implementation notes.** The code uses PySCF only for AO integrals and $\mathbf J$/$\mathbf K$ builds. The closed-shell Hessian-vector product is
 
 $$
 \sigma_{ai} = 4\big[(\mathbf f_{vv}\boldsymbol\kappa - \boldsymbol\kappa\mathbf f_{oo})_{ai} + \big(\mathbf C_v^{\mathsf T}(2\mathbf J[\mathbf D_\kappa] - \mathbf K[\mathbf D_\kappa])\mathbf C_o\big)_{ai}\big],\qquad
 \mathbf D_\kappa = \mathbf C_v\boldsymbol\kappa\mathbf C_o^{\mathsf T} + (\cdot)^{\mathsf T}.
 $$
 
-It matches finite differences of the energy to $8\times10^{-5}$, the finite-difference noise. With orbitals updated as $\mathbf C\exp(-\mathbf K)$ and $K_{ai} = \kappa_{ai}$, the gradient is $\partial E/\partial\kappa_{ai} = -4f_{ai}$. HJO's $+4f_{ai}$ corresponds to the opposite sign convention for $\boldsymbol\kappa$.
+It matches finite differences of the energy to $8\times10^{-5}$, the finite-difference noise. With orbitals updated as $\mathbf C\exp(-\mathbf K)$ and $K_{ai} = \kappa_{ai}$, the gradient is $\partial E/\partial\kappa_{ai} = -4f_{ai}$. The $+4f_{ai}$ often printed corresponds to the opposite sign convention for $\boldsymbol\kappa$.
 
 ## Source
 
 Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, Chichester, 2000), Secs. 10.6, 10.8.1 and 10.9, pp. 458-465, 478-480 and 490-496, Eqs. (10.6.1)-(10.6.31), (10.8.1)-(10.8.8), (10.9.1)-(10.9.35), Table 10.4, Exercise 10.4. All calculations were done for this note (PySCF 2.14 for integrals and $\mathbf J$/$\mathbf K$; the SCF, DIIS, Newton and rate analysis are my own code).
+
+Book items referred to in the text (HJO): Sec. 10.6.1 (Roothaan-Hall in the AO basis); Sec. 10.6.3 (Integral-direct SCF and the Coulomb/exchange split); Sec. 10.8.1 (Newton's method with a trust region); Sec. 10.9 (SCF as an approximate Newton method); Sec. 10.9.6 (SCF as an approximate Newton method).
+
+The SCF-as-Newton analysis, the advice and the DIIS presentation follow Helgaker, Jørgensen and Olsen, Secs. 10.6-10.8; DIIS is their Sec. 10.6.2. "Published" values are their Table 10.4 (water/cc-pVQZ, with the two probable misprints 4.61743 and 6.34555) and their Exercise 10.4 with solution Table 10E.4.4 (HeH⁺), whose AO and MO integrals were used. Their gradient carries $+4f_{ai}$ with the opposite sign convention for $\boldsymbol\kappa$.
+
+Code: `hjo/c10/conv.py`, `conv_sym.py` and `rate.py`.

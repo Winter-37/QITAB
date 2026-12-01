@@ -1,7 +1,7 @@
 ---
 id: mcscf-second-order-optimization
 title: Second-order MCSCF optimization - exponential parametrization, generalized Brillouin theorem and Newton methods
-summary: Jørgensen and Simons parametrize an MCSCF state as exp(iλ)exp(iS)|0⟩, with orbital rotations λ and state rotations S between the reference and its orthogonal complement. Expanding the energy to second order gives the gradient (generalized Brillouin theorem) and the Hessian as double commutators. One-step and two-step Newton-Raphson schemes, mode damping, redundant parameters and the linearly convergent super-CI method. A computed CAS(2,2) example for H2 shows why plain Newton fails from a Hartree-Fock start and how a level-shifted step converges quadratically.
+summary: An MCSCF state is parametrized as exp(iλ)exp(iS)|0⟩, with orbital rotations λ and state rotations S between the reference and its orthogonal complement. Expanding the energy to second order gives the gradient (generalized Brillouin theorem) and the Hessian as double commutators. One-step and two-step Newton-Raphson schemes, mode damping, redundant parameters and the linearly convergent super-CI method. A computed CAS(2,2) example for H2 shows why plain Newton fails from a Hartree-Fock start and how a level-shifted step converges quadratically.
 status: in-progress
 kind: algorithm
 level: advanced
@@ -12,7 +12,17 @@ order: 20
 date: 2026-11-03
 ---
 
-## Stationary points and excited states (J-S Sec. 2A)
+## Introduction
+
+An MCSCF calculation optimizes orbitals and configuration coefficients together, and they are strongly coupled. Simple alternating schemes converge slowly or not at all. Second-order methods, which use the full Hessian, converge quadratically but need care to stay on the right state.
+
+**The familiar picture.** Hartree–Fock is solved by Roothaan iteration or by Newton's method in the orbital rotations. MCSCF adds the configuration coefficients as a second set of variables.
+
+**The result.** The MCSCF state is parametrized by orbital rotations and **state rotations** between the reference and its orthogonal complement. Expanding the energy to second order gives the gradient, whose vanishing is the generalized Brillouin theorem, and the Hessian as double commutators. **One-step** Newton–Raphson optimizes both sets of parameters together, and **two-step** schemes alternate. Redundant parameters must be removed, and steps must be damped or level-shifted when the Hessian has the wrong structure. The linearly convergent **super-CI** method is a cheaper alternative. A CAS(2,2) example for H₂ shows why plain Newton fails from a Hartree–Fock start and how a level-shifted step converges.
+
+**How this note gets there.** It covers stationary points and excited states, the parameters, the second-order energy, Newton schemes, redundancy and super-CI, and ends with the H₂ example.
+
+## Stationary points and excited states
 
 **The problem.** An approximate energy $E(C_1,\ldots,C_j)$ depends on variational parameters: linear CI coefficients, orbital parameters, or both. We look for **stationary points**, $\partial E/\partial C_i = 0$. The second derivatives classify each one as a local minimum, a saddle point or a maximum.
 
@@ -41,7 +51,7 @@ $$
 
 (The sign in front of the sum depends on the sign convention for $P$.)
 
-**Full parametrization.** $|\tilde0\rangle = e^{i\hat\lambda}e^{i\hat S}|0\rangle$, with $e^{i\hat\lambda}$ the orbital rotation of [[orbital-rotations]]. In this order the orbital rotation simply transforms all creation operators in $|0\rangle$ and in $\hat S$; the opposite order would require overlaps between states in different orbital sets, so J-S use this one.
+**Full parametrization.** $|\tilde0\rangle = e^{i\hat\lambda}e^{i\hat S}|0\rangle$, with $e^{i\hat\lambda}$ the orbital rotation of [[orbital-rotations]]. In this order the orbital rotation simply transforms all creation operators in $|0\rangle$ and in $\hat S$; the opposite order would require overlaps between states in different orbital sets, so this one is used.
 
 ## Energy to second order
 
@@ -70,7 +80,7 @@ where the symmetrized double commutator is $[\hat X, \hat H, \hat Y] = \tfrac12\
 
 **Hessian.** $\mathbf A - \mathbf B$ is the electronic Hessian. Its eigenvalues classify the stationary point: all positive for a minimum, one negative for the first excited state of the symmetry, and so on.
 
-**What is needed.** $\mathbf W$, $\mathbf A_{11}$ and $\mathbf B_{11}$ require only one- and two-electron integrals and the one- and two-particle density matrices of $|0\rangle$; the mixed blocks need transition density matrices $\langle n|\ldots|0\rangle$. For example, $(\mathbf A_{22})_{mn} = \langle m|\hat H|n\rangle - \delta_{mn}\langle0|\hat H|0\rangle$ and $V_n = \langle n|\hat H|0\rangle$ (J-S Eqs. 2.38-2.44). The excitation operators are taken as singlet tensor operators so that spin symmetry is preserved ([[spin-tensor-operators]]).
+**What is needed.** $\mathbf W$, $\mathbf A_{11}$ and $\mathbf B_{11}$ require only one- and two-electron integrals and the one- and two-particle density matrices of $|0\rangle$; the mixed blocks need transition density matrices $\langle n|\ldots|0\rangle$. For example, $(\mathbf A_{22})_{mn} = \langle m|\hat H|n\rangle - \delta_{mn}\langle0|\hat H|0\rangle$ and $V_n = \langle n|\hat H|0\rangle$. The excitation operators are taken as singlet tensor operators so that spin symmetry is preserved ([[spin-tensor-operators]]).
 
 ## Newton-Raphson schemes
 
@@ -92,11 +102,11 @@ New orbitals, new CI, repeat. Many programs drop the coupling term; convergence 
 
 **GBT view.** Requiring that the GBT error at iteration $n+1$ be the square of that at iteration $n$ gives the same linear equations: the Newton scheme is also "the one that makes the GBT hold to second order".
 
-**Mode damping.** Far from convergence the Hessian may have the wrong number of negative eigenvalues, and a Newton step then heads for a saddle point or overshoots. J-S transform to the Hessian eigenvectors (normal modes) and restrict or reverse the step along each mode so that the walk goes downhill in all modes for a ground state (and uphill along exactly one mode for the first excited state). In the two-step scheme damping is only possible in the orbital-dominated space. (The augmented-Hessian or level-shifted Newton step used below is a common modern realization of the same idea; general knowledge, not from J-S.)
+**Mode damping.** Far from convergence the Hessian may have the wrong number of negative eigenvalues, and a Newton step then heads for a saddle point or overshoots. One transforms to the Hessian eigenvectors (normal modes) and restrict or reverse the step along each mode so that the walk goes downhill in all modes for a ground state (and uphill along exactly one mode for the first excited state). In the two-step scheme damping is only possible in the orbital-dominated space. (The augmented-Hessian or level-shifted Newton step used below is a common modern realization of the same idea.)
 
 ## Redundant parameters
 
-**Test.** An orbital excitation $a_r^\dagger a_s$ is redundant if its effect can be reproduced by state rotations, that is, if $a_r^\dagger a_s|l\rangle$ lies in the configuration space for every state $|l\rangle$. J-S's criterion: $\sum_m|\langle m|a_r^\dagger a_s|l\rangle|^2 = \langle l|a_s^\dagger a_r a_r^\dagger a_s|l\rangle$.
+**Test.** An orbital excitation $a_r^\dagger a_s$ is redundant if its effect can be reproduced by state rotations, that is, if $a_r^\dagger a_s|l\rangle$ lies in the configuration space for every state $|l\rangle$. The criterion: $\sum_m|\langle m|a_r^\dagger a_s|l\rangle|^2 = \langle l|a_s^\dagger a_r a_r^\dagger a_s|l\rangle$.
 
 **Factorization.** The redundant generators form a subgroup, so $e^{i\hat\lambda} = e^{i\hat\lambda'}e^{i\hat\lambda''}$ with $\hat\lambda''$ redundant. The $e^{i\hat\lambda''}$ factor only rotates within the configuration space, which $e^{i\hat S}$ already covers. Redundant rotations can be dropped.
 
@@ -147,10 +157,10 @@ def energy(x, C, cbasis):              # x = (kappa for active-virtual pairs, P 
 # C <- C expm(K(x)) ;  cbasis <- cbasis expm(S(x))   (rotate reference and complement together)
 ```
 
-!!! example "HeH⁺ two-configuration MCSCF: J-S Problem 2.6 recomputed"
+!!! example "HeH⁺ two-configuration MCSCF (computed for this note)"
     Configurations $1\sigma^2$ and $2\sigma^2$, with one orbital parameter and one state parameter, start from the SCF orbitals and the CI states.
 
-    - **First iteration.** Gradient $\partial E/\partial\kappa = 0.0447$ (J-S $2|W| = 0.0448$). Hessian $(\mathbf A - \mathbf B)$: 2.4009 (orbital), 0.4215 in magnitude (coupling), 2.2714 (state); J-S give 2.4006, 0.4218 and 2.2711.
+    - **First iteration.** Gradient $\partial E/\partial\kappa = 0.0447$ (published $2|W| = 0.0448$). Hessian $(\mathbf A - \mathbf B)$: 2.4009 (orbital), 0.4215 in magnitude (coupling), 2.2714 (state); published 2.4006, 0.4218 and 2.2711.
     - **Step.** $|\kappa| = 0.0096$, $|P| = 0.0018$.
     - **Convergence.** The energy goes from −2.85055810 to −2.85077291 in one step and stays there.
     - **Result.** This equals the three-configuration full CI: the $1\sigma2\sigma$ configuration is generated by the orbital rotation.
@@ -160,3 +170,9 @@ def energy(x, C, cbasis):              # x = (kappa for active-virtual pairs, P 
 ## Source
 
 Jørgensen and Simons, *Second Quantization-Based Methods in Quantum Chemistry* (Academic Press, New York, 1981), Ch. 2, Secs. A-B, pp. 18-35, Eqs. (2.1)-(2.79): unitary parametrization (2.6)-(2.23), energy expansion and GBT (2.24)-(2.32), one-step (2.33)-(2.34) and two-step (2.35)-(2.37) procedures, matrix elements (2.38)-(2.44), mode damping (2.45)-(2.52), redundancy (2.53)-(2.62), GBT-based and super-CI procedures (2.63)-(2.79); Problem 2.6, p. 53, and Solution pp. 62-64. The CASSCF redundancy list and the augmented-Hessian remark are general knowledge. Example computed for this note with PySCF 2.14 integrals and CI routines.
+
+Book items referred to in the text (J-S): Sec. 2A (Stationary points and excited states); Eqs. 2.38-2.44 (Energy to second order).
+
+The parametrization, mode damping and the HeH⁺ problem follow Jørgensen and Simons, Ch. 2; the remark on the augmented-Hessian step is general knowledge, not from that book.
+
+The redundancy criterion and the HeH⁺ example (Problem 2.6, with their values) are Jørgensen and Simons'.

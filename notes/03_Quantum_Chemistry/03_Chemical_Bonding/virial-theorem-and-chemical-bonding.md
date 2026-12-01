@@ -12,6 +12,18 @@ order: 20
 date: 2026-11-18
 ---
 
+## Introduction
+
+What actually lowers the energy when two atoms form a bond? The total energy falls, but it is the sum of a kinetic and a potential part, and the two behave very differently along the way. The **virial theorem** turns this question into something that can be read off the potential energy curve alone.
+
+**The familiar picture.** The usual story is that the bonding electrons move into the region between the nuclei, where they are attracted by both, so the potential energy drops. This is not wrong at the equilibrium distance, but it leaves out the kinetic energy, and it gets the early stage of bond formation backwards.
+
+**The result.** For the exact wave function, the kinetic energy $\langle T\rangle$ and potential energy $\langle V\rangle$ at each distance follow from the curve $U(R)$ and its slope. At the equilibrium bond length the molecule has *more* kinetic energy than the separated atoms, by exactly $D_e$, and less potential energy, by $2D_e$. As the atoms first approach, however, the order reverses: $\langle T\rangle$ falls (the electrons spread over two atoms and become less confined) and $\langle V\rangle$ rises. Only closer in does the density contract around the nuclei, raising $\langle T\rangle$ and lowering $\langle V\rangle$.
+
+**How this note gets there.** It derives $\langle T\rangle(R)$ and $\langle V\rangle(R)$ from the molecular virial theorem, explains the physical picture for H₂⁺, and computes both curves for H₂ and for simple LCAO functions.
+
+## Units and notation
+
 Atomic units. $U(R)$ is the Born–Oppenheimer potential energy (electronic energy plus $1/R$), $\langle T\rangle$ the electronic kinetic energy and $\langle V\rangle$ the total potential energy including nuclear repulsion.
 
 ## Kinetic and potential energy along the curve
@@ -47,7 +59,7 @@ As the atoms approach, the potential energy **rises** and the kinetic energy **f
 
 **At small R.** United-atom perturbation theory gives $U \approx 1/R + E_{\text{UA}} + aR^2$, so $\langle T\rangle \approx -E_{\text{UA}} - 3aR^2$ and $\langle V\rangle \approx 1/R + 2E_{\text{UA}} + 4aR^2$.
 
-## The physical picture (Levine)
+## The physical picture
 
 Take H₂⁺.
 
@@ -78,9 +90,11 @@ Take H₂⁺.
     | $\zeta$ optimized | 2.003 | 1.2380 | −0.58651 | 0.58651 | 1.00000 |
 
     - **Fixed exponent.** The function cannot contract, so it lowers the kinetic energy at its minimum, and the virial theorem fails badly.
-    - **Optimized exponent.** Scaling $\zeta$ is equivalent to scaling all coordinates, so the optimized function satisfies $\langle T\rangle = -E$ to $5\times10^{-8}$. Its kinetic energy exceeds the atom's, as for the exact wave function. (Levine's Finkelstein–Horowitz values are $\zeta = 1.24$ and $R_e = 2.00$ bohr.)
+    - **Optimized exponent.** Scaling $\zeta$ is equivalent to scaling all coordinates, so the optimized function satisfies $\langle T\rangle = -E$ to $5\times10^{-8}$. Its kinetic energy exceeds the atom's, as for the exact wave function. (Finkelstein and Horowitz found $\zeta = 1.24$ and $R_e = 2.00$ bohr.)
     - **Reconciling the two pictures.** The energy decomposition of [[h2-minimal-basis-correlation-analysis]], with exponent 1, likewise finds a lowered kinetic energy. Whether "the bond lowers the kinetic energy" depends on whether the orbitals are allowed to contract.
 
 ## Source
 
 Levine, *Quantum Chemistry* (7th ed., Pearson, 2014), Sec. 14.5, pp. 422-426: Eqs. (14.94)-(14.108), the changes in ⟨T⟩ and ⟨V⟩ between $R_e$ and $\infty$, the large-$R$ and small-$R$ behaviour, Fig. 14.1, and the H₂⁺ explanation (Figs. 14.2-14.3). The Finkelstein–Horowitz exponent is from Sec. 13.5. Calculations in `part3_batchC.py`, section G (spline of the FCI/cc-pVQZ curve from `part3_batchA.py`; PySCF).
+
+The physical picture follows Levine's explanation in Sec. 14.5.

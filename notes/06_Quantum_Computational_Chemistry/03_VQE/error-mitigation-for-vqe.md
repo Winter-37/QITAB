@@ -12,11 +12,18 @@ order: 50
 date: 2026-11-17
 ---
 
-## Overview
+## Introduction
 
-Without error correction, every gate on today's hardware has an error rate of roughly $10^{-3}$–$10^{-2}$ per two-qubit gate, and readout misreports bits at a similar rate. In VQE these errors bias the estimated energy far more than chemical accuracy allows, even for the smallest molecule. **Error mitigation** does not correct the state. It post-processes many noisy measurements into a less biased estimate of an expectation value, paying in extra shots. This note simulates the effect of noise on a real circuit and tests three standard techniques on it.
+Without error correction, each two-qubit gate on today's hardware fails with a probability of roughly $10^{-3}$–$10^{-2}$, and readout misreports bits at a similar rate. In VQE these errors bias the energy far more than chemical accuracy allows, even for the smallest molecule.
 
-**Model.**
+**The familiar picture.** Error correction protects the state itself with redundancy. It needs many physical qubits per logical qubit, which current devices do not have.
+
+**The result.** **Error mitigation** does not correct the state. It post-processes many noisy measurements into a less biased estimate of an expectation value, paying in extra shots. A density-matrix simulation of a 48-CNOT H₂ circuit tests three techniques. **Symmetry verification** discards results with the wrong spin parities and cuts the error about fivefold. **Zero-noise extrapolation** measures at amplified noise and extrapolates to zero; it removes the bias almost completely when the fitted model matches the noise. **Readout correction** removes the readout bias exactly. Mitigated energies are no longer variational, and extrapolation multiplies the shot noise.
+
+**How this note gets there.** It sets up the noisy circuit, measures the raw error, applies each technique, and shows where the variational bound is lost.
+
+## Model
+
 - Minimal-basis H₂ at 0.735 Å, 4 qubits, Jordan–Wigner, start $|1100\rangle$.
 - One-parameter UCCD $e^{\theta\hat A}$ with $\hat A=\hat\tau-\hat\tau^\dagger$ and $\hat\tau=a_2^\dagger a_3^\dagger a_1a_0$. $\hat A$ is a sum of **8 mutually commuting Pauli strings**, each with coefficient $\pm i/8$, so $e^{\theta\hat A}$ is exactly a product of 8 Pauli exponentials.
 - Each exponential $e^{-i\phi P}$ is a basis change ($H$ for $X$, $HS^\dagger$ for $Y$), a CNOT ladder over the 4 qubits, $R_z$, and the inverse. That makes 6 CNOTs per string, **48 CNOTs** in total.

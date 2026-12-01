@@ -1,4 +1,4 @@
-Nuclear motion on a potential energy surface: how a computed electronic curve becomes vibrational and rotational levels, spectra and dissociation energies. The chapter starts with the diatomic molecule, where the nuclear problem reduces to one radial equation that can be solved essentially exactly, and the polyatomic harmonic analysis is in Part 4, Chapter 16.
+Nuclear motion on a potential energy surface: how a computed electronic curve becomes vibrational and rotational levels, spectra and dissociation energies. The chapter starts with the diatomic molecule, where the nuclear problem reduces to one radial equation that can be solved essentially exactly, and the polyatomic harmonic analysis is in Part 4, Chapter 17.
 
 ## What this chapter is about
 
@@ -18,6 +18,6 @@ A geometry optimization gives $R_e$ and a Hessian; experiment measures band orig
 
 **Needs.** Part 2: the harmonic oscillator (Ch. 2), angular momentum and central potentials (Ch. 4), two-particle systems (Ch. 5). Part 4, Ch. 1 (Born–Oppenheimer).
 
-**Leads to.** [[harmonic-vibrational-analysis]] and [[zero-point-energy-and-thermochemistry]] (Part 4, Ch. 16) for polyatomic molecules; Chapter 9 (potential energy surfaces).
+**Leads to.** [[harmonic-vibrational-analysis]] and [[zero-point-energy-and-thermochemistry]] (Part 4, Ch. 17) for polyatomic molecules; Chapter 9 (potential energy surfaces).
 
 **Planned sections:** Normal coordinates and polyatomic vibration–rotation (Wilson–Decius–Cross level); Vibrational perturbation theory.

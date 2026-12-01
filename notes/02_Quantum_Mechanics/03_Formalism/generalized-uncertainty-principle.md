@@ -12,6 +12,16 @@ order: 50
 date: 2026-11-04
 ---
 
+## Introduction
+
+Heisenberg's $\sigma_x\sigma_p\ge\hbar/2$ ([[de-broglie-and-heisenberg-uncertainty]]) was motivated by waves. Is it special to position and momentum, or does every pair of observables have such a limit?
+
+**The familiar picture.** Measuring the length of a table and then its width gives two sharp answers, in either order, because the two measurements do not interfere. In operator language, two such observables are represented by operators that **commute**: applying them in either order gives the same result.
+
+**The result.** For any two observables, $\sigma_A\sigma_B\ge\tfrac12|\langle[\hat A,\hat B]\rangle|$: the product of the spreads is limited by how far the operators fail to commute. Observables with commuting operators (*compatible* ones) can be sharp together; others cannot. Heisenberg's relation is the case $[\hat x,\hat p]=i\hbar$, and the states that reach its lower limit are exactly the Gaussians.
+
+**How this note gets there.** It proves the inequality from the Schwarz inequality in a few lines, discusses compatible and incompatible observables, gives a stronger version of the bound, finds the minimum-uncertainty states, and collects commutator identities used throughout the book.
+
 ## Proof
 
 **Setup.** For observables $A$ and $B$ in state $\Psi$, define
@@ -46,13 +56,13 @@ $$
 
 ## Compatible and incompatible observables
 
-**Incompatible** observables have non-commuting operators, and the principle applies to every such pair. They cannot share a complete set of eigenfunctions (Problem 3.16): a complete common set would give $[\hat A,\hat B]f=0$ for every $f$ in the space.
+**Incompatible** observables have non-commuting operators, and the principle applies to every such pair. They cannot share a complete set of eigenfunctions: a complete common set would give $[\hat A,\hat B]f=0$ for every $f$ in the space.
 
 **Compatible** observables commute and do admit a complete set of simultaneous eigenfunctions. Examples are $\hat H$, $\hat L^2$ and $\hat L_z$ for hydrogen. The matrix analogue is that commuting Hermitian matrices are simultaneously diagonalizable.
 
-**How the laboratory enforces it.** A sharp position measurement collapses $\Psi$ to a spike, which contains a broad range of momenta. A subsequent momentum measurement then collapses it to a long sinusoid, erasing the position information. Only a common eigenstate would survive both collapses unchanged. Griffiths (footnote 21) notes that Bohr and Heisenberg's disturbance accounts have been questioned in recent work.
+**How the laboratory enforces it.** A sharp position measurement collapses $\Psi$ to a spike, which contains a broad range of momenta. A subsequent momentum measurement then collapses it to a long sinusoid, erasing the position information. Only a common eigenstate would survive both collapses unchanged. Bohr and Heisenberg's disturbance accounts have been questioned in recent work (not checked here).
 
-## The stronger Schrödinger–Robertson form (Griffiths Problem 3.43)
+## The stronger Schrödinger–Robertson form
 
 Step 2 discarded $(\mathrm{Re}\,z)^2$. Keeping it, and defining
 
@@ -89,7 +99,7 @@ $$
 \left(-i\hbar\frac{d}{dx} - \langle p\rangle\right)\Psi = ia\left(x-\langle x\rangle\right)\Psi,
 $$
 
-whose solution (Problem 3.17) is
+whose solution is
 
 $$
 \Psi(x) = A\,e^{-a(x-\langle x\rangle)^2/2\hbar}\,e^{i\langle p\rangle x/\hbar}.
@@ -99,7 +109,7 @@ $$
 
 **Grid check** ($\hbar=1$): three Gaussians with different $(a,\langle x\rangle,\langle p\rangle)$ give $\sigma_x\sigma_p = 0.49999$, $0.49999$ and $0.49993$.
 
-## Useful commutator identities (Griffiths Problems 3.14, 3.29)
+## Useful commutator identities
 
 $$
 [\hat A+\hat B,\hat C] = [\hat A,\hat C]+[\hat B,\hat C],\qquad
@@ -131,3 +141,7 @@ The bound is empty for stationary states, where $\langle p\rangle = 0$. For a di
 Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Secs. 3.5.1-3.5.2, Eqs. (3.59)-(3.70), (3.115); Problems 3.14-3.17, 3.29, 3.43; footnotes 19-22. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The random-matrix and grid checks are computations for this note, in `griffiths/ch03_formalism.py` (sections C and E).
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Sec. 5.1, pp. 90-94 (simultaneous specification of several properties), and Sec. 7.4, pp. 167-170 (eigenfunctions of commuting operators).
+
+The remark on disturbance accounts is Griffiths's footnote 21.
+
+Book items referred to in the text (Griffiths): Problem 3.43 (The stronger Schrödinger–Robertson form); Problems 3.14, 3.29 (Useful commutator identities); Problem 3.16 (Compatible and incompatible observables); Problem 3.17 (Minimum-uncertainty states).

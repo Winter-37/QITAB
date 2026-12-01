@@ -12,11 +12,19 @@ order: 20
 date: 2026-11-17
 ---
 
-## Overview
+## Introduction
 
-Jordan–Wigner stores each occupation number $n_j$ in its own qubit ([[jordan-wigner-mapping]]). Occupations are then local, but the fermionic sign $(-1)^{\sum_{k<j}n_k}$ needs a string of $Z$s on every lower qubit, so an operator on orbital $j$ acts on up to $M$ qubits. The opposite extreme stores parities, so the sign is local but changing one occupation must update many qubits. The Bravyi–Kitaev encoding stores partial sums arranged so that both costs are $O(\log M)$. This note treats all three as one construction and measures what changes for molecular Hamiltonians.
+Jordan–Wigner keeps occupations local, but the fermionic sign needs a string of $Z$s on every lower qubit, so an operator on orbital $j$ acts on up to $M$ qubits. Other encodings move that cost elsewhere.
 
-**Conventions.** $M$ spin orbitals, interleaved $(0\alpha,0\beta,1\alpha,\dots)$ as in [[molecular-hamiltonian-in-the-mo-basis]]. Occupation vector $\mathbf n\in\{0,1\}^M$. All arithmetic on bit vectors is mod 2. Qubit indices start at 0.
+**The familiar picture.** Jordan–Wigner stores each occupation $n_j$ in its own qubit ([[jordan-wigner-mapping]]).
+
+**The result.** Any encoding stores $B\mathbf n$ (mod 2) for an invertible binary matrix $B$. The **parity** encoding stores prefix sums, which makes the sign local but the update long. The **Bravyi–Kitaev** encoding stores partial sums on a Fenwick tree, so both costs are $O(\log M)$. Every such encoding is a CNOT circuit applied to Jordan–Wigner, that is, a Clifford rotation. The number of Pauli terms, the 1-norm $\lambda$ and the spectrum are therefore unchanged; only the Pauli weights change. The ladder operators follow from update, parity and remainder sets read off $B$. For small molecules in STO-3G, Bravyi–Kitaev lowers the maximum weight from $M$ to 7–13 and the mean weight by up to 19%.
+
+**How this note gets there.** It treats the three encodings as binary matrices, derives and verifies the ladder operators, compares molecular Hamiltonians from H₂ to N₂, and discusses which encoding to use.
+
+## Notation
+
+$M$ spin orbitals, interleaved $(0\alpha,0\beta,1\alpha,\dots)$ as in [[molecular-hamiltonian-in-the-mo-basis]]. Occupation vector $\mathbf n\in\{0,1\}^M$. All arithmetic on bit vectors is mod 2. Qubit indices start at 0.
 
 ## Encodings as binary matrices
 

@@ -12,6 +12,14 @@ order: 30
 date: 2026-11-03
 ---
 
+## Introduction
+
+The same vector has different components in different coordinate systems: rotate the axes, and the numbers describing an arrow change while the arrow does not. In quantum chemistry the axes are basis functions, and switching between bases happens all the time: from atomic orbitals to molecular orbitals, from canonical to localized orbitals.
+
+**The result.** For two orthonormal bases, the components are related by a matrix whose elements are the overlaps between old and new basis vectors. Because both bases are orthonormal, this matrix is **unitary**: like a rotation, it preserves lengths and angles. The matrix of an operator changes as $\boldsymbol\Omega=\mathbf U^\dagger\mathbf O\mathbf U$. Some numbers do not change at all: the trace and the determinant are the same in every basis, which is why they can carry physical meaning.
+
+**How this note gets there.** It sets up two bases, shows that the transformation between them is unitary, derives how operator matrices transform, and proves the invariance of trace and determinant.
+
 ## Setting
 
 Take two complete orthonormal bases of the same $N$-dimensional space. Latin labels denote the first, Greek labels the second:

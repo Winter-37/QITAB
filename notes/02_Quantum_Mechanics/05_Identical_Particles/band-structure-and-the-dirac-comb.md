@@ -12,6 +12,16 @@ order: 70
 date: 2026-11-05
 ---
 
+## Introduction
+
+The free-electron model ([[free-electron-gas]]) makes every solid a conductor. Yet diamond and quartz are insulators, silicon is a semiconductor and copper is a metal. What the model leaves out is the regular array of nuclei, which makes the potential felt by an electron **periodic**.
+
+**The idea.** A periodic potential looks the same after a shift by one lattice spacing. That symmetry forces the wave functions into a simple form, **Bloch's theorem**: shifting by one cell changes $\psi$ only by a phase.
+
+**The result.** For a simple one-dimensional model, a row of evenly spaced delta-function spikes (the **Dirac comb**), the allowed energies can be found exactly. They come in **bands**, each holding as many states as there are cells, separated by **gaps** where no state exists. Whether a solid conducts then depends on how the bands are filled. A partly filled band lets electrons move into nearby empty states: a metal. A completely filled band followed by a large gap does not: an insulator. A small gap gives a semiconductor.
+
+**How this note gets there.** It states and justifies Bloch's theorem, solves the Dirac comb, finds band edges and checks them by diagonalizing a finite comb, and explains conductors, insulators and semiconductors.
+
 ## Bloch's theorem
 
 **Statement.** For a periodic potential $V(x+a) = V(x)$, the solutions of the Schrödinger equation can be chosen to satisfy
@@ -20,7 +30,7 @@ $$
 \psi(x+a) = e^{iqa}\,\psi(x)
 $$
 
-for a constant $q$. Reason: the translation by $a$ commutes with $\hat H$, so $\hat H$ and the translation operator have simultaneous eigenstates, and the eigenvalue has modulus 1. The proof is in Griffiths Ch. 6 ([[translation-operator-and-translational-symmetry]]).
+for a constant $q$. Reason: the translation by $a$ commutes with $\hat H$, so $\hat H$ and the translation operator have simultaneous eigenstates, and the eigenvalue has modulus 1. The proof is in [[translation-operator-and-translational-symmetry]].
 
 **Consequence.** $|\psi|^2$ is periodic even though $\psi$ is not. Only one cell needs to be solved: the Bloch condition generates the solution everywhere.
 
@@ -62,7 +72,7 @@ $$
     | 3 | 8.06714 | 9.42478 ($3\pi$) |
     | 4 | 10.90871 | $4\pi$ |
 
-    **Bottom of the first band** (Problem 5.25). $f(z)=1$ at $z = 2.627675$. With $\alpha/a = 1$ eV and $\beta = 10$, $\hbar^2/ma^2 = 0.1$ eV, so
+    **Bottom of the first band**. $f(z)=1$ at $z = 2.627675$. With $\alpha/a = 1$ eV and $\beta = 10$, $\hbar^2/ma^2 = 0.1$ eV, so
 
     $$
     E = \frac{z^2}{2}\cdot0.1\ \text{eV} = 0.345\ \text{eV}.
@@ -78,7 +88,7 @@ $$
 
     Exactly $N$ states per band, with edges matching the analytic ones to grid accuracy.
 
-!!! example "Degeneracy (Problem 5.27) and wells (Problem 5.26)"
+!!! example "Degeneracy and wells"
     **Degeneracy.** $q$ and $-q$ give the same $\cos(qa)$, so most levels are doubly degenerate. The exceptions are $\cos(qa) = \pm1$: $n=0$ always, and $n=N/2$ when $N$ is even. For $N = 1, 2, 3, 4$ the distinct values of $\cos(qa)$ are $\{1\}$, $\{\pm1\}$, $\{1, -\tfrac12\}$ and $\{1, 0, -1\}$.
 
     **Wells** ($\beta = -1.5$). For $E<0$ write $\kappa a = z$, giving $\cos(qa) = \cosh z - 1.5\,\sinh z/z$. The first band starts in negative energy: it covers $E\in[-1.961, 0)$ (units $\hbar^2/ma^2$) and continues into $E>0$ up to $z=\pi$.
@@ -98,8 +108,12 @@ $$
 
 The transfer-matrix language of [[one-dimensional-scattering-and-transfer-matrix]] gives the same condition. Let $\mathsf T$ be the $2\times2$ matrix that carries $(\psi,\psi')$ across one period; it has $\det\mathsf T = 1$. Bloch's theorem then reads $\cos(qa) = \tfrac12\mathrm{Tr}\,\mathsf T$.
 
-For the comb, $\mathsf T$ is free propagation over length $a$, $\begin{pmatrix}\cos ka & \sin ka/k\\ -k\sin ka & \cos ka\end{pmatrix}$, followed by the spike jump $\begin{pmatrix}1&0\\ 2m\alpha/\hbar^2&1\end{pmatrix}$. The half-trace reproduces $\cos ka + (m\alpha/\hbar^2k)\sin ka$. This identity is standard and added here; it is not in Griffiths.
+For the comb, $\mathsf T$ is free propagation over length $a$, $\begin{pmatrix}\cos ka & \sin ka/k\\ -k\sin ka & \cos ka\end{pmatrix}$, followed by the spike jump $\begin{pmatrix}1&0\\ 2m\alpha/\hbar^2&1\end{pmatrix}$. The half-trace reproduces $\cos ka + (m\alpha/\hbar^2k)\sin ka$.
 
 ## Source
 
 Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 5.3.2, Eqs. (5.58)-(5.73), Figs. 5.4-5.6 (described); Problems 5.24-5.28. Page numbers are not given because the PDF used is an e-book rendering without print pagination. Band edges, the finite-comb diagonalization and the wells analysis are computed in `griffiths/ch05_identical.py` (section G). The tight-binding and transfer-matrix remarks are additions.
+
+The transfer-matrix identity for the comb is standard but is not in Griffiths.
+
+Book items referred to in the text (Griffiths): Problem 5.25 (β = 10: band edges (units …)); Problem 5.27 (Degeneracy and wells); Problem 5.26 (Degeneracy and wells).

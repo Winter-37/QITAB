@@ -12,7 +12,19 @@ order: 10
 date: 2026-11-08
 ---
 
-Notation: fragment $I$ with $n_I$ impurity orbitals and $n_{\rm bath}\le n_I$ bath orbitals ([[schmidt-decomposition-and-dmet-bath]]); qubits per fragment $2(n_I+n_{\rm bath})$ under Jordan-Wigner, less if an active space is taken inside the embedding space.
+## Introduction
+
+Current quantum devices handle active spaces of a few tens of orbitals, far fewer than a whole molecule needs. DMET replaces one large correlated problem by several fragment-plus-bath problems of twice the fragment size, which is what makes VQE or SQD solvers fit on the hardware.
+
+**The familiar picture.** One-shot DMET with a classical solver: embed each fragment, solve it, and fit a global chemical potential ([[dmet-energy-functionals-and-chemical-potential]]).
+
+**The result.** With an SQD solver, each fragment is sampled once and the chemical potential is fitted classically on the stored samples (Shajan et al. 2025). For an H₁₈ ring and cyclohexane conformers, DMET-SQD stays within about 1 kcal/mol (per atom, for the ring) of the classical references, and embedding problems are sampled more efficiently than the whole molecule. For geometries two questions remain open: smoothness, since a sampled determinant list changes with geometry, and the gradient, since the DMET energy is not variational and Hellmann–Feynman is not exact. Hao et al. (2026) co-optimize geometry and VQE parameters with a Hellmann–Feynman gradient; the Lagrangian of Li et al. (2023) gives the exact derivative.
+
+**How this note gets there.** It explains why embedding suits near-term solvers, summarizes DMET-SQD and its results, and compares two routes to geometry optimization.
+
+## Notation
+
+Fragment $I$ with $n_I$ impurity orbitals and $n_{\rm bath}\le n_I$ bath orbitals ([[schmidt-decomposition-and-dmet-bath]]); qubits per fragment $2(n_I+n_{\rm bath})$ under Jordan-Wigner, less if an active space is taken inside the embedding space.
 
 ## Why embedding suits near-term quantum solvers
 
@@ -47,7 +59,7 @@ $$
 
 - **Their gradient.** The nuclear gradient is taken from the Hellmann-Feynman theorem as $\langle\psi|\partial\hat H_{\rm emb}/\partial\vec x|\psi\rangle$ (their Eq. 23); the circuit gradient from the parameter-shift rule.
 - **Tests.** H$_4$ (8 → 4 qubits), H$_2$O$_2$ (24 → 16), and glycolic acid (58 → 20), simulated in MindSpore Quantum. For glycolic acid only two rigid-rotation angles of the OH group were optimized, against a CCSD scan.
-- **What is missing (my assessment).** The DMET energy is not an expectation value, and the bath, the Löwdin orbitals and the global HF density all depend on $\vec x$ ([[dmet-analytic-nuclear-gradient]]). A Hellmann-Feynman gradient therefore omits the solver, bath and orbital response terms. Near-zero forces at their converged geometries test stationarity of that approximate force, not of the DMET energy. The paper does not quantify the omitted terms.
+- **What is missing (an assessment made here).** The DMET energy is not an expectation value, and the bath, the Löwdin orbitals and the global HF density all depend on $\vec x$ ([[dmet-analytic-nuclear-gradient]]). A Hellmann-Feynman gradient therefore omits the solver, bath and orbital response terms. Near-zero forces at their converged geometries test stationarity of that approximate force, not of the DMET energy. The paper does not quantify the omitted terms.
 
 ## Source
 

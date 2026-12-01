@@ -13,6 +13,16 @@ order: 30
 date: 2026-11-03
 ---
 
+## Introduction
+
+If electrons did not repel each other, the wave function of a many-electron atom or molecule would simply be built from one-electron orbitals. With the antisymmetry principle imposed, the natural form of such a wave function is a determinant. The **Slater determinant** is the single most important object in electronic structure theory: Hartree–Fock is the best single determinant, and correlated methods expand in determinants.
+
+**The familiar picture.** Configurations such as 1s²2s¹ or $(\sigma_g)^2$ list which orbitals are occupied. Each electron is assigned to an orbital, and the energy is roughly a sum of orbital energies.
+
+**The result.** A simple product of spin orbitals, a **Hartree product**, solves a problem of independent electrons but labels which electron is in which orbital, which is unphysical. Antisymmetrizing it gives a determinant whose rows are electrons and columns are spin orbitals. It changes sign when two electrons are exchanged and vanishes if two columns are equal, which is the Pauli principle. Antisymmetry also builds in some correlation for free. Two electrons of the *same* spin avoid each other (the **Fermi hole**), but electrons of opposite spin remain uncorrelated in one determinant.
+
+**How this note gets there.** It starts from Hartree products, builds two-electron and $N$-electron determinants, works out their normalization and overlap, and examines the correlation they contain.
+
 ## Hartree products
 
 Suppose the Hamiltonian is a sum of one-electron operators,
@@ -33,7 +43,7 @@ $$
 E = \varepsilon_p + \varepsilon_q + \cdots + \varepsilon_r .
 $$
 
-The proof (Szabo Ex. 2.2): $h(1)$ acts only on $\chi_p(\mathbf x_1)$ and returns $\varepsilon_p$ times the same product, and similarly for every term in the sum.
+The proof: $h(1)$ acts only on $\chi_p(\mathbf x_1)$ and returns $\varepsilon_p$ times the same product, and similarly for every term in the sum.
 
 **It is uncorrelated.** $|\Psi^{\text{HP}}|^2\,\mathrm d\mathbf x_1\cdots\mathrm d\mathbf x_N$ factorizes into $|\chi_p(\mathbf x_1)|^2\mathrm d\mathbf x_1\cdots|\chi_r(\mathbf x_N)|^2\mathrm d\mathbf x_N$. The probability of finding electron 1 somewhere does not depend on where electron 2 is.
 
@@ -52,8 +62,8 @@ Its properties:
 
 - It satisfies $\Psi(\mathbf x_1,\mathbf x_2) = -\Psi(\mathbf x_2,\mathbf x_1)$.
 - It vanishes if $p=q$: no two electrons in one spin orbital.
-- **Normalization (Szabo Ex. 2.3).** Expanding $\langle\Psi|\Psi\rangle$ gives $\tfrac12[\langle\chi_p|\chi_p\rangle\langle\chi_q|\chi_q\rangle - 2\,\mathrm{Re}\,\langle\chi_p|\chi_q\rangle\langle\chi_q|\chi_p\rangle + \langle\chi_q|\chi_q\rangle\langle\chi_p|\chi_p\rangle] = \tfrac12[1 - 0 + 1] = 1$ for orthonormal $\chi_p\ne\chi_q$.
-- **Still an eigenfunction (Szabo Ex. 2.4).** For $\hat{\mathcal H} = h(1) + h(2)$, each of the two Hartree products has eigenvalue $\varepsilon_p+\varepsilon_q$, so their difference has the same eigenvalue.
+- **Normalization.** Expanding $\langle\Psi|\Psi\rangle$ gives $\tfrac12[\langle\chi_p|\chi_p\rangle\langle\chi_q|\chi_q\rangle - 2\,\mathrm{Re}\,\langle\chi_p|\chi_q\rangle\langle\chi_q|\chi_p\rangle + \langle\chi_q|\chi_q\rangle\langle\chi_p|\chi_p\rangle] = \tfrac12[1 - 0 + 1] = 1$ for orthonormal $\chi_p\ne\chi_q$.
+- **Still an eigenfunction.** For $\hat{\mathcal H} = h(1) + h(2)$, each of the two Hartree products has eigenvalue $\varepsilon_p+\varepsilon_q$, so their difference has the same eigenvalue.
 
 ## N-electron Slater determinant
 
@@ -87,7 +97,7 @@ $$
 
 Up to sign, a determinant is fixed by **which** spin orbitals are occupied. Determinants built from orthonormal spin orbitals are normalized, and two determinants that differ in at least one occupied spin orbital are orthogonal.
 
-!!! example "Overlap of two determinants (Szabo Ex. 2.5)"
+!!! example "Overlap of two determinants"
     Let $|K\rangle = |\chi_p\chi_q\rangle$ and $|L\rangle = |\chi_r\chi_s\rangle$ with all orbitals from one orthonormal set. Expanding both,
     $$
     \langle K|L\rangle = \tfrac12\big[2\,\delta_{pr}\delta_{qs} - 2\,\delta_{ps}\delta_{qr}\big] = \delta_{pr}\delta_{qs} - \delta_{ps}\delta_{qr}.
@@ -124,3 +134,5 @@ The simplest antisymmetric trial function for an $N$-electron ground state is on
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 2.2.2-2.2.4, pp. 47-55, Eqs. (2.28)-(2.53), Ex. 2.2-2.5.
+
+Book items referred to in the text (Szabo): Ex. 2.2 (Hartree products); Ex. 2.3 (Two-electron determinant); Ex. 2.4 (Two-electron determinant); Ex. 2.5 (Overlap of two determinants).

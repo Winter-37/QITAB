@@ -12,6 +12,16 @@ order: 20
 date: 2026-11-04
 ---
 
+## Introduction
+
+In atomic physics the potential usually depends only on the distance from a centre, $V(r)$; the attraction of an electron to a nucleus is the main example. Such a **central potential** looks the same in every direction. Cartesian coordinates hide that symmetry, while spherical coordinates (a radius and two angles) expose it.
+
+**The familiar picture.** A planet moves around the Sun under a central force. Its motion splits into an angular part, fixed by the conserved angular momentum, and a radial part governed by an effective potential that includes a centrifugal barrier.
+
+**The result.** The quantum problem splits the same way. The wave function is a product $R(r)\,Y_\ell^m(\theta,\phi)$. The angular factor does not depend on $V$ at all: it is always a **spherical harmonic**, labelled by integers $\ell$ and $m$, and these are the angular shapes of the s, p, d and f orbitals of chemistry. Only the radial factor depends on the potential, through a one-dimensional equation with an extra centrifugal term $\hbar^2\ell(\ell+1)/2mr^2$.
+
+**How this note gets there.** It separates the equation in spherical coordinates, solves the angular equation to obtain the spherical harmonics, sets up the radial equation, and solves the infinite and finite spherical wells.
+
 ## Separation
 
 **Laplacian.** In spherical coordinates $(r,\theta,\phi)$ ($\theta$ polar, $\phi$ azimuthal):
@@ -40,7 +50,7 @@ $$
 m = 0,\pm1,\pm2,\ldots
 $$
 
-**Polar part.** $\sin\theta\,(\sin\theta\,\Theta')' + [\ell(\ell+1)\sin^2\theta - m^2]\Theta = 0$. Its regular solution is the associated Legendre function $\Theta = P_\ell^m(\cos\theta)$, with (Griffiths's definitions, $m\ge0$)
+**Polar part.** $\sin\theta\,(\sin\theta\,\Theta')' + [\ell(\ell+1)\sin^2\theta - m^2]\Theta = 0$. Its regular solution is the associated Legendre function $\Theta = P_\ell^m(\cos\theta)$, with ($m\ge0$)
 
 $$
 P_\ell(x) = \frac{1}{2^\ell\ell!}\left(\frac{d}{dx}\right)^\ell(x^2-1)^\ell,
@@ -54,9 +64,9 @@ $$
 \ell = 0,1,2,\ldots,\qquad m = -\ell,\ldots,\ell\quad(2\ell+1\text{ values}).
 $$
 
-The second solution of the $\theta$ equation blows up at $\theta = 0$ or $\pi$. For example $\ln\tan(\theta/2)$ for $\ell=m=0$ (Problem 4.5).
+The second solution of the $\theta$ equation blows up at $\theta = 0$ or $\pi$. For example $\ln\tan(\theta/2)$ for $\ell=m=0$.
 
-**Legendre orthogonality** (Problem 4.8):
+**Legendre orthogonality**:
 
 $$
 \int_{-1}^1P_\ell P_{\ell'}\,dx = \frac{2}{2\ell+1}\delta_{\ell\ell'}.
@@ -80,7 +90,7 @@ $$
 Y_0^0 = \frac{1}{\sqrt{4\pi}},\quad Y_1^0 = \sqrt{\frac{3}{4\pi}}\cos\theta,\quad Y_1^{\pm1} = \mp\sqrt{\frac{3}{8\pi}}\sin\theta\,e^{\pm i\phi},\quad Y_2^{\pm1} = \mp\sqrt{\frac{15}{8\pi}}\sin\theta\cos\theta\,e^{\pm i\phi}.
 $$
 
-**Phase convention.** In Griffiths the $(-1)^m$ sits inside $P_\ell^m$. The resulting $Y_\ell^m$ coincide with the Condon–Shortley spherical harmonics of SymPy (`Ynm`) and SciPy (`sph_harm_y`): the maximum difference is $3\times10^{-16}$ for $\ell\le4$ at test points. Numerical orthonormality of the 16 functions with $\ell\le3$ holds to $2\times10^{-14}$. Other books move the sign into $Y$ or drop it, so check before mixing formulas.
+**Phase convention.** Here the $(-1)^m$ sits inside $P_\ell^m$. The resulting $Y_\ell^m$ coincide with the Condon–Shortley spherical harmonics of SymPy (`Ynm`) and SciPy (`sph_harm_y`): the maximum difference is $3\times10^{-16}$ for $\ell\le4$ at test points. Numerical orthonormality of the 16 functions with $\ell\le3$ holds to $2\times10^{-14}$. Other books move the sign into $Y$ or drop it, so check before mixing formulas.
 
 ## The radial equation
 
@@ -91,11 +101,11 @@ $$
 \qquad\int_0^\infty|u|^2dr = 1,\qquad u(0)=0 .
 $$
 
-This is a 1D problem on the half-line, with an **effective potential** that includes the repulsive centrifugal term. The energy depends on $\ell$ but not on $m$. Every central potential therefore has at least $(2\ell+1)$-fold degeneracy. More than that is "accidental" (hydrogen, 3D oscillator) and signals a hidden symmetry (Griffiths Ch. 6).
+This is a 1D problem on the half-line, with an **effective potential** that includes the repulsive centrifugal term. The energy depends on $\ell$ but not on $m$. Every central potential therefore has at least $(2\ell+1)$-fold degeneracy. More than that is "accidental" (hydrogen, 3D oscillator) and signals a hidden symmetry.
 
 **Behaviour at the origin.** As $r\to0$ the centrifugal term dominates (if $V$ is less singular than $1/r^2$), so $u\sim r^{\ell+1}$ and $R\sim r^\ell$.
 
-## Infinite spherical well (Griffiths Example 4.1, Problem 4.10)
+## Infinite spherical well
 
 **Radial solutions.** With $V = 0$ for $r<a$ and $k = \sqrt{2mE}/\hbar$, the regular solution is $R = j_\ell(kr)$, a spherical Bessel function:
 
@@ -122,9 +132,9 @@ For $\ell=0$, $\beta = N\pi$, exactly the 1D well.
 
     The levels interleave in $\ell$, unlike hydrogen, where all $\ell<n$ share one energy. This ordering ($1s, 1p, 1d, 2s, 1f, 2p, \ldots$) is the starting point of the nuclear shell model.
 
-    **Large $N$** (Problem 4.10). For $\ell=1$, $\beta_{N1}\to(N+\tfrac12)\pi$. The values $\beta^2$ are 20.19, 296.55 and 4145.70 for $N = 1, 5, 20$, against $(N+\tfrac12)^2\pi^2$ = 22.21, 298.56 and 4147.70. The difference tends to 2.
+    **Large $N$**. For $\ell=1$, $\beta_{N1}\to(N+\tfrac12)\pi$. The values $\beta^2$ are 20.19, 296.55 and 4145.70 for $N = 1, 5, 20$, against $(N+\tfrac12)^2\pi^2$ = 22.21, 298.56 and 4147.70. The difference tends to 2.
 
-## Finite spherical well (Problem 4.11)
+## Finite spherical well
 
 **Mapping to 1D.** For $\ell = 0$, $u$ obeys the 1D equation on $r>0$ with $u(0) = 0$. These are exactly the *odd* states of a 1D finite well of half-width $a$ ([[finite-square-well]]).
 
@@ -138,7 +148,7 @@ Unlike 1D, a weak enough 3D well has *no* bound state.
 
 **Numbers** ($\hbar=m=a=1$, threshold 1.2337): no bound state at $V_0 = 1.2$; $E = -0.00212$ at $V_0 = 1.3$; $E = -6.7791$ at $V_0 = 10$.
 
-## Reading V from ψ (Problem 4.3)
+## Reading V from ψ
 
 With $\hbar = m = 1$, require $V\to0$ at infinity (first case) or $V(0) = 0$ (second case).
 
@@ -154,3 +164,7 @@ The second is the 3D oscillator ground state, $E = \tfrac32\hbar\omega$ with $\o
 Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Secs. 4.1.1-4.1.3, Eqs. (4.13)-(4.51), Tables 4.1-4.4, Example 4.1, Figs. 4.2-4.3 (described); Problems 4.3-4.11. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The phase-convention comparison, the level table, the threshold numbers and the shell-model remark are additions computed in `griffiths/ch04_3d.py` (section B).
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Sec. 5.3, pp. 99-110 (angular momentum of a one-particle system, spherical harmonics), and Sec. 6.1, pp. 118-120 (the one-particle central-force problem).
+
+The definitions of $P_\ell^m$ and the placement of the $(-1)^m$ phase follow Griffiths.
+
+Book items referred to in the text (Griffiths): Ch. 6 (The radial equation); Example 4.1, Problem 4.10 (Infinite spherical well); Problem 4.5 (The angular equation); Problem 4.8 (The angular equation); Problem 4.10 (Level ordering (energies in …)); Problem 4.11 (Finite spherical well); Problem 4.3 (Reading V from ψ).

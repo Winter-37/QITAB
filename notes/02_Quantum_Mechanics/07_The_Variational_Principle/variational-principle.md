@@ -12,6 +12,18 @@ order: 10
 date: 2026-10-31
 ---
 
+## Introduction
+
+Only a handful of problems can be solved exactly: the particle in a box, the oscillator, the hydrogen atom. Helium, with one more electron, already cannot, and neither can any molecule. Quantum chemistry therefore lives on approximations, and the most important tool for building them is the variational principle.
+
+**The idea in words.** Guess a wave function, any reasonable one, and compute the average energy it gives. That number can never be lower than the true ground-state energy. So among several guesses the one with the lowest energy is the best, and a guess can be improved simply by changing it so as to lower its energy.
+
+**The familiar picture.** Looking for the lowest point of a valley in fog: you cannot see the bottom, but every spot you stand on is at least as high as the bottom, so walking downhill can only bring you closer to it.
+
+**The result.** For any normalized trial state $\tilde\Phi$, $\langle\tilde\Phi|\hat H|\tilde\Phi\rangle\ge E_0$, with equality only for the exact ground state. Hartree–Fock theory, configuration interaction and many other methods of quantum chemistry are applications of this one inequality.
+
+**How this note gets there.** It states the principle and proves it by expanding the trial state in the exact eigenstates, explains why it is so useful, writes it in matrix form, and checks it on the delta potential, the hydrogen atom and a $2\times2$ matrix.
+
 ## Statement
 
 Let $\hat H$ be a time-independent Hamiltonian with exact eigenstates

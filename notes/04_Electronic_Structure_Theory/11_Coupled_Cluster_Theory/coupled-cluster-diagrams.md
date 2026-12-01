@@ -1,7 +1,7 @@
 ---
 id: coupled-cluster-diagrams
 title: Coupled-cluster diagrams - operator vertices, interpretation rules (labels, ½ per equivalent line pair, 1/n! per equivalent vertex set, P(pq) per inequivalent external pair), the Kucharski-Bartlett sign sequence, topology names, linked versus unlinked, and cost from line counts
-summary: CC diagrams turn each term of ⟨Φ₀|, ⟨Φ_i^a| or ⟨Φ_ij^ab| (Ĥ_N e^T)_c|Φ₀⟩ into a picture. F_N and V_N are dashed interaction lines and T_n are solid ones. Upward lines are particles, downward lines are holes, and the picture is read bottom to top for right to left in the matrix element. The algebra follows from a short rule list: label lines; sum over internal lines; read integrals as ⟨left-out right-out||left-in right-in⟩ and amplitudes as t_in^out; the sign is (−1)^{h+l}; ½ for each pair of equivalent lines; 1/n! for n equivalent T vertices; P(pq) for each pair of inequivalent external lines. The Kucharski-Bartlett sign sequence enumerates the distinct connections without double counting. For ½V_N T₁² T₂ in the doubles equation it gives five diagrams, which I confirmed by brute-force enumeration. The rules reproduce the three CCSD energy terms with their ¼ and ½ factors. The cost of a term is o^{n_h} v^{n_p}, with n_h and n_p the distinct hole and particle labels on the diagram, so the particle-particle ladder is o²v⁴. Unlinked diagrams appear in CI, from the E_corr·c terms, but never in CC, which is the diagrammatic statement of CC size-extensivity.
+summary: CC diagrams turn each term of ⟨Φ₀|, ⟨Φ_i^a| or ⟨Φ_ij^ab| (Ĥ_N e^T)_c|Φ₀⟩ into a picture. F_N and V_N are dashed interaction lines and T_n are solid ones. Upward lines are particles, downward lines are holes, and the picture is read bottom to top for right to left in the matrix element. The algebra follows from a short rule list: label lines; sum over internal lines; read integrals as ⟨left-out right-out||left-in right-in⟩ and amplitudes as t_in^out; the sign is (−1)^{h+l}; ½ for each pair of equivalent lines; 1/n! for n equivalent T vertices; P(pq) for each pair of inequivalent external lines. The Kucharski-Bartlett sign sequence enumerates the distinct connections without double counting. For ½V_N T₁² T₂ in the doubles equation it gives five diagrams, confirmed by brute-force enumeration. The rules reproduce the three CCSD energy terms with their ¼ and ½ factors. The cost of a term is o^{n_h} v^{n_p}, with n_h and n_p the distinct hole and particle labels on the diagram, so the particle-particle ladder is o²v⁴. Unlinked diagrams appear in CI, from the E_corr·c terms, but never in CC, which is the diagrammatic statement of CC size-extensivity.
 status: in-progress
 kind: reference
 level: advanced
@@ -12,6 +12,16 @@ conventions: [ia-letters, antisymmetrized-integrals]
 order: 70
 date: 2026-11-07
 ---
+
+## Introduction
+
+The algebra of coupled-cluster equations quickly becomes long, and terms are easy to miss or to get with the wrong sign. **Diagrams** represent each term as a picture, with simple rules to read off its algebraic value, and they make it easy to enumerate every term systematically.
+
+**The familiar picture.** In perturbation theory, Goldstone and Hugenholtz diagrams turn energy terms into pictures and make the linked-cluster theorem visible. Coupled cluster uses the same language.
+
+**The result.** Each term of the energy, singles or doubles equations is a diagram built from interaction vertices (dashed lines for the Fock and two-electron parts) and amplitude vertices (solid lines for $\hat T_n$). Lines going up are particles and lines going down are holes. A short list of rules gives the algebra: which integral and amplitude each vertex stands for, the sign $(-1)^{h+l}$ from the numbers of hole lines and loops, factors of ½ for equivalent lines, and permutation operators for inequivalent external lines. Only **connected** diagrams appear, which is why coupled cluster is size-extensive.
+
+**How this note gets there.** It explains what a diagram represents, states the interpretation rules, shows how to enumerate all distinct diagrams, names the common topologies, and connects the result to size-extensivity.
 
 ## What a diagram represents
 
@@ -45,7 +55,7 @@ where the subscript $c$ means connected. The generalized Wick theorem ([[normal-
 
 **Rules 4-7: sign and weight factors.**
 
-4. **Sign** $(-1)^{h+l}$, with $h$ the number of internal hole lines and $l$ the number of closed loops. Loops are counted on a Goldstone (non-antisymmetrized) representative of the Hugenholtz diagram. For *open* diagrams the external lines must be paired into quasi-loops before counting. The convention for that is in Shavitt-Bartlett (chapter to add). Here I check signs against the algebraic equations of [[ccsd-spin-orbital-equations]] instead of relying on it.
+4. **Sign** $(-1)^{h+l}$, with $h$ the number of internal hole lines and $l$ the number of closed loops. Loops are counted on a Goldstone (non-antisymmetrized) representative of the Hugenholtz diagram. For *open* diagrams the external lines must be paired into quasi-loops before counting. The convention for that is in Shavitt-Bartlett (chapter to add). Here the signs are checked against the algebraic equations of [[ccsd-spin-orbital-equations]] instead of relying on it.
 5. **Equivalent lines.** Two lines that leave the same interaction line and end together on another, in the same direction, contribute a factor $\tfrac12$.
 6. **Equivalent vertices.** $n$ identical $\hat T$ operators that connect to $\hat H_N$ in exactly the same way contribute $1/n!$. This absorbs the $1/n!$ of $e^{\hat T}$.
 7. **Permutations.** Each pair of external lines of the same kind (two holes or two particles) that end on *different* interaction lines introduces $P(pq)$, with $P(pq)X_{pq}=X_{pq}-X_{qp}$. This restores the antisymmetry of $t_{ij}^{ab}$.

@@ -13,6 +13,16 @@ order: 20
 date: 2026-11-04
 ---
 
+## Introduction
+
+The Hamiltonian contains only one- and two-electron operators, so the energy of any state depends on its wave function only through two small objects: the one- and two-electron density matrices. Their properties underlie natural orbitals, orbital optimization, analytic gradients and embedding.
+
+**The familiar picture.** The one-electron density says where electrons are. The pair density says where *pairs* of electrons are, and it is what electron repulsion depends on: correlation shows up as a reduced probability of finding two electrons close together.
+
+**The result.** Every expectation value needs only $D_{PQ} = \langle a_P^\dagger a_Q\rangle$ and $d_{PQRS} = \langle a_P^\dagger a_R^\dagger a_S a_Q\rangle$. Both are Hermitian and positive semidefinite. Their diagonal elements are **occupation numbers** between 0 and 1 summing to $N$ and **pair occupations** summing to $N(N-1)/2$. For a single determinant the two-electron matrix factorizes into products of one-electron matrices, and the deviation from this factorization measures correlation. **Spin-free** densities over spatial orbitals have occupations between 0 and 2, and the **spin-density matrix** describes unpaired spin.
+
+**How this note gets there.** It shows that densities determine all expectation values, derives the properties of the one- and two-electron matrices, defines spin-free and spin densities and the coordinate densities, and checks every property on full-CI water and H₂O⁺.
+
 ## Densities determine all expectation values
 
 For a Hermitian operator with one- and two-electron parts, $\hat\Omega = \sum_{PQ}\Omega_{PQ}a_P^\dagger a_Q + \tfrac12\sum_{PQRS}\Omega_{PQRS}a_P^\dagger a_R^\dagger a_Sa_Q + \Omega_0$, and a normalized state $|0\rangle = \sum_{\mathbf k}C_{\mathbf k}|\mathbf k\rangle$:
@@ -118,7 +128,7 @@ $$
 
 the spin-integrated diagonals of $\gamma_1$ and $\gamma_2$.
 
-!!! example "Full CI water, STO-3G, Szabo's geometry (computed for this note)"
+!!! example "Full CI water, STO-3G, standard geometry (computed for this note)"
     14 spin orbitals, 10 electrons, $E = -75.01242581$ hartree.
 
     | Property | Value | Requirement |
@@ -140,3 +150,5 @@ the spin-integrated diagonals of $\gamma_1$ and $\gamma_2$.
 ## Source
 
 Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, Chichester, 2000), Sec. 1.7, pp. 19-25, Eqs. (1.7.1)-(1.7.45); Sec. 2.7, pp. 61-65, Eqs. (2.7.1)-(2.7.35). The explicit HF factorization of $\bar d$ and the cumulant remark are general knowledge. Calculations with PySCF 2.14.
+
+The water geometry is Szabo and Ostlund's (Table 3.10).

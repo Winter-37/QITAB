@@ -45,6 +45,6 @@ Gauss's and Stokes's theorems convert these local quantities into fluxes and cir
 - Electromagnetism (Part 1, Chapter 2).
 - Separation of variables and the special functions (Chapter 6).
 - The hydrogen atom and angular momentum (Part 2).
-- Current densities and magnetic properties (Part 4, Chapter 16).
+- Current densities and magnetic properties (Part 4, Chapter 17).
 
 **Planned sections:** Tensor analysis and general curvilinear coordinates; Differential forms.

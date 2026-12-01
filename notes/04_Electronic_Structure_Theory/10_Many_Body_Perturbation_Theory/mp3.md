@@ -1,7 +1,7 @@
 ---
 id: mp3
 title: Third-order Møller-Plesset energy (MP3) and the convergence of the MP series
-summary: The third-order energy has three terms (particle-particle ladder, hole-hole ladder and ring) built entirely from first-order doubles amplitudes. The H2 minimal-basis result K12²(J11+J22−4J12+2K12)/4(ε1−ε2)², an order-by-order check against an exact RS recursion for water through seventh order, the identity between MP2+MP3 and the second iteration of linear coupled cluster, and Szabo's large-basis water results.
+summary: The third-order energy has three terms (particle-particle ladder, hole-hole ladder and ring) built entirely from first-order doubles amplitudes. The H2 minimal-basis result K12²(J11+J22−4J12+2K12)/4(ε1−ε2)², an order-by-order check against an exact RS recursion for water through seventh order, the identity between MP2+MP3 and the second iteration of linear coupled cluster, and literature large-basis water results.
 status: in-progress
 kind: derivation
 level: intermediate
@@ -12,6 +12,16 @@ conventions: [ia-letters, antisymmetrized-integrals]
 order: 20
 date: 2026-11-03
 ---
+
+## Introduction
+
+MP2 gives the leading correlation energy. The next order, **MP3**, shows how perturbation theory continues: its terms describe how the double excitations of MP2 interact with each other, and they connect perturbation theory to coupled cluster.
+
+**The familiar picture.** In second order each pair of electrons is excited independently. In reality an excited pair still feels the other electrons and can scatter again.
+
+**The result.** The third-order energy has three terms, all built from the first-order doubles amplitudes: a **particle–particle ladder** (the excited pair scatters among virtuals), a **hole–hole ladder** (among occupied orbitals) and a **ring** term (coupling of the pair to the rest). For minimal-basis H₂ the formula collapses to one closed expression. MP2 plus MP3 equals exactly the second iteration of linearized coupled-cluster doubles. An exact order-by-order calculation for water near equilibrium shows a monotonic, roughly geometric convergence; harder cases can oscillate or diverge.
+
+**How this note gets there.** It writes the three terms, evaluates minimal-basis H₂, checks the series order by order for water through seventh order, and connects MP3 to linear coupled cluster.
 
 ## The formula
 
@@ -43,7 +53,7 @@ e3 = (0.125 * np.einsum("ijab,abcd,ijcd", t1, A[v, v, v, v], t1)
 
 ## Minimal-basis H₂
 
-**Expansion of the exact result.** Expanding $E_{\text{corr}} = \Delta - (\Delta^2 + K_{12}^2)^{1/2}$ in powers of the two-electron integrals (Szabo Ex. 6.9), with $2\Delta = 2(\varepsilon_2 - \varepsilon_1) + J_{11} + J_{22} - 4J_{12} + 2K_{12}$ and orbital energies regarded as zeroth order:
+**Expansion of the exact result.** Expanding $E_{\text{corr}} = \Delta - (\Delta^2 + K_{12}^2)^{1/2}$ in powers of the two-electron integrals, with $2\Delta = 2(\varepsilon_2 - \varepsilon_1) + J_{11} + J_{22} - 4J_{12} + 2K_{12}$ and orbital energies regarded as zeroth order:
 
 $$
 E_0^{(2)} = \frac{K_{12}^2}{2(\varepsilon_1 - \varepsilon_2)},
@@ -51,7 +61,7 @@ E_0^{(2)} = \frac{K_{12}^2}{2(\varepsilon_1 - \varepsilon_2)},
 E_0^{(3)} = \frac{K_{12}^2\,(J_{11} + J_{22} - 4J_{12} + 2K_{12})}{4(\varepsilon_1 - \varepsilon_2)^2}.
 $$
 
-The general formula above reduces to the same result (Szabo shows this with Goldstone diagrams in Sec. 6.7.2).
+The general formula above reduces to the same result.
 
 **Numbers (STO-3G, R = 1.4 bohr, computed for this note).** $E^{(2)} = -0.013158$, $E^{(3)} = -0.004846$, sum $-0.018004$ hartree, against exact $-0.020562$. Third order is still large (37% of second order) in this basis.
 
@@ -81,8 +91,12 @@ The spin-orbital formula was checked against an exact RS recursion in the full d
 
 **Consequence.** L-CCD (D-MBPT(∞)), CEPA and CCD are all exact through third order ([[coupled-pair-approximations]]). They first differ from full MBPT at fourth order, where singles, triples and quadruples enter.
 
-**Szabo's large-basis water (39-STO basis; literature values, Table 6.8, checked against the page image).** $E^{(2)} = -0.2818$, $E^{(2)} + E^{(3)} = -0.2850$, $E^{(2)} + E^{(3)} + E^{(4)} = -0.2960$ against the estimated full CI $-0.296\pm0.001$ hartree. Third order adds only 1% here; fourth order (with singles, triples and quadruples) adds another 3.7%. For the geometry the series oscillates (see [[mp2]]).
+**Large-basis water (39-STO basis; literature values).** $E^{(2)} = -0.2818$, $E^{(2)} + E^{(3)} = -0.2850$, $E^{(2)} + E^{(3)} + E^{(4)} = -0.2960$ against the estimated full CI $-0.296\pm0.001$ hartree. Third order adds only 1% here; fourth order (with singles, triples and quadruples) adds another 3.7%. For the geometry the series oscillates (see [[mp2]]).
 
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 6.5, pp. 353-354, Eqs. (6.75)-(6.78), Ex. 6.9; Sec. 6.7.2 (Goldstone evaluation of $E^{(3)}$), pp. 362-368; Table 6.8, p. 373. Water numbers computed for this note with PySCF 2.14 integrals and a determinant-space recursion.
+
+Book items referred to in the text (Szabo): Ex. 6.9 (Minimal-basis H₂).
+
+The Goldstone-diagram derivation is Szabo and Ostlund's Sec. 6.7.2; the large-basis water values are their Table 6.8, checked against the page image.

@@ -12,6 +12,14 @@ order: 70
 date: 2026-11-04
 ---
 
+## Introduction
+
+The stationary states of the oscillator ([[harmonic-oscillator-ladder-operators]]) look nothing like a swinging pendulum: their probability densities do not move at all. Yet a pendulum, or the electromagnetic field in a laser, is an oscillator obeying quantum mechanics. Which quantum states behave like a classical oscillating mass?
+
+**The answer.** Certain superpositions of the stationary states, the **coherent states**. Their wave packet keeps its shape and swings back and forth along the classical trajectory, with the smallest uncertainty allowed, $\sigma_x\sigma_p=\hbar/2$, at all times. They are the eigenstates of the lowering operator $\hat a_-$. The probabilities of the energy levels in a coherent state follow a Poisson distribution, which is the photon statistics of an ideal laser.
+
+**How this note gets there.** It defines the states, computes their moments, expands them in the energy eigenstates, shows that they stay coherent as time passes, proves that $\langle x\rangle$ oscillates at the classical frequency for any oscillator state, and works two examples.
+
 ## Motivation
 
 Among the oscillator eigenstates only $\psi_0$ reaches $\sigma_x\sigma_p = \hbar/2$; the others give $(n+\tfrac12)\hbar$ ([[harmonic-oscillator-ladder-operators]]). Certain superpositions, called **coherent states**, also saturate the bound, keep doing so for all time, and move like a classical particle. They are the eigenstates of the lowering operator:
@@ -20,7 +28,7 @@ $$
 \hat a_-|\alpha\rangle = \alpha|\alpha\rangle,\qquad \alpha\in\mathbb C .
 $$
 
-The raising operator has no normalizable eigenstates (Griffiths footnote 42).
+The raising operator has no normalizable eigenstates.
 
 ## Moments
 
@@ -66,7 +74,7 @@ $$
 P(n) = e^{-|\alpha|^2}\frac{|\alpha|^{2n}}{n!},
 $$
 
-a Poisson distribution with $\langle n\rangle = \mathrm{var}(n) = |\alpha|^2$. This is the photon-number statistics of an ideal laser mode, since a field mode is an oscillator. Griffiths does not make this remark; it is standard.
+a Poisson distribution with $\langle n\rangle = \mathrm{var}(n) = |\alpha|^2$. This is the photon-number statistics of an ideal laser mode, since a field mode is an oscillator.
 
 ## Time evolution: coherent states stay coherent
 
@@ -92,7 +100,7 @@ The packet oscillates rigidly along the classical trajectory with amplitude $C$,
 
 **Ground state.** $|0\rangle$ is itself coherent, with $\alpha = 0$.
 
-## Any oscillator state: ⟨x⟩ oscillates at ω (Griffiths Problem 3.40)
+## Any oscillator state: ⟨x⟩ oscillates at ω
 
 For a general $\Psi = \sum c_n\psi_ne^{-iE_nt/\hbar}$, $x$ connects only $n$ and $n\pm1$, through $\langle n|x|n'\rangle = \sqrt{\hbar/2m\omega}\,(\sqrt{n'}\,\delta_{n,n'-1}+\sqrt n\,\delta_{n',n-1})$. Hence
 
@@ -117,7 +125,7 @@ Only adjacent-level interference contributes, and adjacent levels differ by exac
 
     After evolving each $c_n$ by $e^{-i(n+1/2)t}$, the state remains an eigenvector of $\hat a_-$ with eigenvalue $\alpha e^{-it}$ (residual $2\times10^{-16}$). $\langle x\rangle$ equals $\sqrt2|\alpha|\cos(t-\arg\alpha)$: 1.563092 at $t=1$ and $-0.548641$ at $t=2.5$.
 
-!!! example "Largest ⟨p⟩ from E = ½ħω or 3/2ħω with equal probability (Griffiths Problem 3.41)"
+!!! example "Largest ⟨p⟩ from E = ½ħω or 3/2ħω with equal probability"
     **Momentum of the superposition.** For $\Psi = (\psi_0 + e^{i\theta}\psi_1)/\sqrt2$,
 
     $$
@@ -135,3 +143,7 @@ Only adjacent-level interference contributes, and adjacent levels differ by exac
 ## Source
 
 Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Further Problems on Ch. 3: Problems 3.39 (Eq. 3.114), 3.40, 3.41, 3.42; footnote 42. Page numbers are not given because the PDF used is an e-book rendering without print pagination. All results are worked solutions to these problems (Griffiths gives only $c_0 = e^{-|\alpha|^2/2}$ and $\alpha(t) = \alpha e^{-i\omega t}$ as stated answers). The Poisson/laser remark is an addition. Numbers from `griffiths/ch03_formalism.py` (section F).
+
+The laser-statistics remark is standard but is not in Griffiths.
+
+Book items referred to in the text (Griffiths): footnote 42 (Motivation); Problem 3.40 (Any oscillator state: ⟨x⟩ oscillates at ω); Problem 3.41 (Largest ⟨p⟩ from E = ½ħω or 3/2ħω with equal probability).

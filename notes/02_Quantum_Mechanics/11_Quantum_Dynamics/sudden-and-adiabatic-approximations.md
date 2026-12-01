@@ -12,6 +12,16 @@ order: 60
 date: 2026-11-15
 ---
 
+## Introduction
+
+How a system responds when its Hamiltonian changes depends on how fast the change is. Pull a tablecloth away quickly and the dishes stay put; pull it slowly and they travel with it.
+
+**The two limits.** If the Hamiltonian changes much faster than the system's own time scale, $\hbar/\Delta E$, the wave function has no time to adjust: it stays as it was and must be expanded in the new eigenstates (the **sudden approximation**). If it changes much more slowly, a system that starts in the $n$th eigenstate stays in the $n$th eigenstate of the Hamiltonian at every moment, deforming along with it (the **adiabatic theorem**).
+
+**Why it matters.** The adiabatic theorem is why the Born–Oppenheimer approximation works: the electrons follow the slowly moving nuclei, staying in their instantaneous ground state. The sudden approximation describes ionization and nuclear decay, where the charge seen by the electrons changes almost at once.
+
+**How this note gets there.** It compares the two time scales, derives both approximations and the condition for adiabatic following, works examples including an expanding well and the beta decay of tritium, and checks the theorem against two exactly solvable cases.
+
 ## Two time scales
 
 Let the Hamiltonian change from $H_i$ to $H_f$ over a time $T$. The system has its own internal times, $\hbar/|E_n - E_m|$, set by the level spacings. Everything depends on the comparison:

@@ -13,6 +13,16 @@ order: 10
 date: 2026-11-03
 ---
 
+## Introduction
+
+When a single determinant is qualitatively wrong, as for a breaking bond, the reference must contain several configurations. **Multiconfigurational SCF** (MCSCF) optimizes both the configuration coefficients and the orbitals of a short expansion, and for H₂ it turns out to be identical to a valence-bond wave function.
+
+**The familiar picture.** RHF dissociates H₂ wrongly because its single determinant is half ionic. Adding the doubly excited configuration $\sigma_u^2$ lets the wave function become purely covalent at large distance.
+
+**The result.** In MCSCF, a CI over a few configurations is combined with orbital optimization, so the orbitals adapt to the multiconfigurational wave function. For H₂, the two-configuration MCSCF of $\sigma_g^2$ and $\sigma_u^2$ is identical to the **generalized valence bond** (GVB) wave function: a self-consistent Heitler–London function with two nonorthogonal orbitals, one leaning toward each atom. Both dissociate correctly to two hydrogen atoms.
+
+**How this note gets there.** It defines MCSCF, works out two-configuration MCSCF for H₂, defines GVB, proves the equivalence, and computes H₂ in 6-31G**.
+
 ## MCSCF
 
 **Ansatz.** A short CI expansion
@@ -25,7 +35,7 @@ in which **both** the coefficients $c_I$ and the orthonormal orbitals in the con
 
 **Why it helps.** Canonical Hartree-Fock orbitals are not the best orbitals for a short CI. MCSCF finds the optimal ones variationally, without first computing a large CI as in the natural-orbital route ([[natural-orbitals]]).
 
-**Cost.** The stationarity conditions are much more involved than the Roothaan equations, because orbitals and coefficients are coupled. Szabo only refers to reviews for the general theory.
+**Cost.** The stationarity conditions are much more involved than the Roothaan equations, because orbitals and coefficients are coupled. The general theory is in the reviews cited below.
 
 ## Two-configuration MCSCF for H₂
 
@@ -51,7 +61,7 @@ $$
 
 **GVB** (Goddard and co-workers) keeps this form but replaces $\phi_1$, $\phi_2$ by nonorthogonal orbitals $u$, $v$ ($\langle u|v\rangle = S$), expanded in a basis and optimized variationally. It is the self-consistent version of valence bond theory and dissociates correctly to open-shell fragments.
 
-## Equivalence of GVB and two-configuration MCSCF (Szabo Ex. 4.9)
+## Equivalence of GVB and two-configuration MCSCF
 
 Set
 
@@ -108,10 +118,14 @@ $$
     | 3.0 | −0.0614 | −0.0640 | 96% |
     | 5.0 | −0.1559 | −0.1560 | 100% |
 
-    At equilibrium this reproduces Szabo's quoted GVB result ($-0.0183$ vs full CI $-0.0339$, 54%). The two-configuration wave function captures the **static** correlation that grows on dissociation. Beyond about 3 bohr it is essentially full CI. Near equilibrium most of the correlation is **dynamic** and is missed ([[electron-correlation]]).
+    At equilibrium this reproduces the published GVB result ($-0.0183$ vs full CI $-0.0339$, 54%). The two-configuration wave function captures the **static** correlation that grows on dissociation. Beyond about 3 bohr it is essentially full CI. Near equilibrium most of the correlation is **dynamic** and is missed ([[electron-correlation]]).
 
-    Szabo contrasts this with second-order perturbation theory from a UHF reference: better near equilibrium, but deteriorating towards the UHF curve at large $R$.
+    Compare second-order perturbation theory from a UHF reference: better near equilibrium, but deteriorating towards the UHF curve at large $R$.
 
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 4.5, pp. 258-261, Eqs. (4.47)-(4.52), Fig. 4.4, Ex. 4.9. Numbers computed for this note.
+
+Book items referred to in the text (Szabo): Ex. 4.9 (Equivalence of GVB and two-configuration MCSCF).
+
+The GVB result and the comparison with UHF-based perturbation theory are Szabo and Ostlund's (Sec. 4.5).

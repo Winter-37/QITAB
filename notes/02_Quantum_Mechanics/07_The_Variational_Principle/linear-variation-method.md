@@ -12,9 +12,19 @@ order: 30
 date: 2026-10-31
 ---
 
+## Introduction
+
+The variational principle ([[variational-principle]]) says that lower trial energies are better, but not how to search for the minimum. The most useful answer in quantum chemistry is to build the trial function from fixed **basis functions**, $\tilde\Phi=\sum_ic_i\phi_i$, and vary only the coefficients.
+
+**The familiar picture.** Mixing paint from a fixed set of tubes: the colours you can reach are limited by the tubes you have, but within that range the best mixture is found by adjusting the proportions, and adding tubes can only bring you closer to the target.
+
+**The result.** Minimizing the energy with respect to the coefficients turns the Schrödinger equation into a matrix eigenvalue problem, $\mathbf H\mathbf c=E\mathbf c$, which computers solve very efficiently. The lowest eigenvalue is the best estimate of the ground-state energy, and the higher eigenvalues are upper bounds to the excited-state energies. Configuration interaction and Hückel theory have exactly this form, and Hartree–Fock in a basis leads to a similar matrix equation.
+
+**How this note gets there.** It sets up the notation, derives the matrix equation by minimizing with a Lagrange multiplier, discusses all $N$ solutions and what the eigenvalues mean, reaches the same result by projecting the Schrödinger equation, and works the hydrogen atom in an electric field.
+
 ## Setting and notation
 
-Following Szabo and Ostlund, exact eigenvalues of $\hat H$ are written $\mathcal E_\alpha$ and eigenvalues obtained in a finite basis are written $E_\alpha$:
+Exact eigenvalues of $\hat H$ are written $\mathcal E_\alpha$ and eigenvalues obtained in a finite basis are written $E_\alpha$:
 
 $$
 \hat H|\Phi_\alpha\rangle = \mathcal E_\alpha|\Phi_\alpha\rangle,
@@ -29,7 +39,7 @@ $$
 \langle\Psi_i|\Psi_j\rangle = \delta_{ij}.
 $$
 
-(The complex, non-orthogonal case is treated in Szabo Chapter 3.) The trial function is
+The trial function is
 
 $$
 |\tilde\Phi\rangle = \sum_{i=1}^{N} c_i\,|\Psi_i\rangle ,
@@ -262,3 +272,5 @@ print(alpha)                                     # 2.9596
 Szabo and Ostlund, *Modern Quantum Chemistry*, Sec. 1.3.2 (The Linear Variational Problem, pp. 33-37, Eqs. 1.153-1.176) and Exercises 1.21-1.22 (pp. 36-38). Edition and year: add here.
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Secs. 8.3-8.6, pp. 202-231 (determinants, simultaneous linear equations, linear variation functions, matrices and eigenvalues).
+
+The notation $\mathcal E_\alpha$ / $E_\alpha$ follows Szabo and Ostlund, whose Ch. 3 treats the complex, non-orthogonal case.

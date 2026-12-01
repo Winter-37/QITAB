@@ -21,7 +21,7 @@ $E_\text{el}(\mathbf R)$ plus the nuclear repulsion is the potential energy surf
 
 ## Where it is used later
 
-- [[analytic-gradients-and-force-constants|Analytic gradients]] and [[geometry-optimization|geometry optimization]] (Chapters 15–16).
+- [[analytic-gradients-and-force-constants|Analytic gradients]] and [[geometry-optimization|geometry optimization]] (Chapters 15 and 17).
 - [[dmet-analytic-nuclear-gradient|The DMET nuclear gradient]] (Chapter 19).
 - Every chapter that writes $\hat H_\text{el}$ in a basis, starting with Chapter 2.
 

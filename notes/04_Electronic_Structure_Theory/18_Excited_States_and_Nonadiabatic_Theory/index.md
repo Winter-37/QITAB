@@ -4,8 +4,8 @@ States above the ground state and what happens between them: excitation energies
 
 Absorption spectra, fluorescence, photochemistry and excited-state dynamics all need states above the ground state. Earlier chapters already contain several routes to them:
 
-- CIS as the Tamm-Dancoff limit of TDHF (Chapter 17);
-- linear response of a mean field, TDHF (Chapter 17) and TDDFT (this chapter);
+- CIS as the Tamm-Dancoff limit of TDHF (Chapter 16);
+- linear response of a mean field, TDHF (Chapter 16) and TDDFT (this chapter);
 - EOM-CC as the poles of the coupled-cluster response function (Chapters 12 and 17);
 - state-averaged multiconfigurational methods (Chapter 13).
 
@@ -33,7 +33,7 @@ This chapter collects them as excited-state methods: how each describes an excit
 
 **Path.** [[tddft-linear-response]], [[vibronic-band-shapes-franck-condon-and-herzberg-teller]], then the planned sections.
 
-**Needs.** Chapters 8 (Kohn-Sham DFT), 9, 12, 13 and 17 (linear response for variational wave functions); time-dependent theory and the Berry phase (Part 2, Chapter 11). The vibronic section also needs harmonic analysis and electronic absorption from Chapter 16.
+**Needs.** Chapters 8 (Kohn-Sham DFT), 9, 12, 13 and 16 (linear response for variational wave functions); time-dependent theory and the Berry phase (Part 2, Chapter 11). The vibronic section also needs harmonic analysis and electronic absorption from Chapter 17.
 
 **Checkpoint.** From the closed-shell $\mathbf A$ and $\mathbf B$ matrices, show that $\mathbf A-\mathbf B$ is the same for singlets and triplets, and explain why a large Coulomb coupling in the triplet $\mathbf A$ makes Hartree–Fock but not B3LYP unstable for beryllium.
 

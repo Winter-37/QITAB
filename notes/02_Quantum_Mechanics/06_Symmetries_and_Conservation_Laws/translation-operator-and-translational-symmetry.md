@@ -12,6 +12,16 @@ order: 10
 date: 2026-11-05
 ---
 
+## Introduction
+
+A symmetry is an operation that leaves a system looking the same: shifting a crystal by one lattice spacing, rotating an atom, reflecting a molecule through its centre. This chapter shows that each symmetry brings a conserved quantity and often degenerate energy levels. That link is why symmetry is so useful in chemistry, from the labels on orbitals to the selection rules of spectroscopy.
+
+**The familiar picture.** In classical mechanics, a system that looks the same wherever it is placed (no external forces) conserves its total momentum. Symmetry under shifts in space and conservation of momentum go together.
+
+**The result.** In quantum mechanics a shift by a distance $a$ is carried out by an operator $\hat T(a)$, and it turns out to be an exponential of the momentum operator, $\hat T(a)=e^{-ia\hat p/\hbar}$: momentum *generates* translations. If the Hamiltonian is unchanged by every shift, momentum is conserved. If it is unchanged only by shifts of one lattice spacing, as in a crystal, the wave functions obey Bloch's theorem.
+
+**How this note gets there.** It defines the translation operator and shows that momentum generates it, finds how operators change under a shift, derives momentum conservation and Bloch's theorem from translational symmetry, and computes the bands of a lattice of square wells.
+
 ## Definition and generator
 
 **Definition.** The translation operator shifts a function to the right by $a$:
@@ -32,7 +42,7 @@ $$
 
 Momentum is the **generator of translations**.
 
-**Beyond Taylor series.** The result holds for any $\psi$ if the exponential is defined spectrally, $\hat T(a) = \int e^{-iap/\hbar}|p\rangle\langle p|\,dp$: multiply the momentum-space wave function by $e^{-iap/\hbar}$ and transform back (Problem 6.31). This is exactly an FFT shift, and it works for $\psi = \sqrt\lambda\,e^{-\lambda|x|}$ even though $\psi'$ is undefined at $0$ (see the example below).
+**Beyond Taylor series.** The result holds for any $\psi$ if the exponential is defined spectrally, $\hat T(a) = \int e^{-iap/\hbar}|p\rangle\langle p|\,dp$: multiply the momentum-space wave function by $e^{-iap/\hbar}$ and transform back. This is exactly an FFT shift, and it works for $\psi = \sqrt\lambda\,e^{-\lambda|x|}$ even though $\psi'$ is undefined at $0$ (see the example below).
 
 **Unitarity.** Since $\hat p$ is Hermitian, $\hat T(a)^\dagger = e^{+ia\hat p/\hbar} = \hat T(-a) = \hat T(a)^{-1}$ (Problem 6.2: $e^{i\hat Q}$ is unitary for Hermitian $\hat Q$).
 
@@ -50,7 +60,7 @@ $$
 \hat x' = \hat x + a,\qquad \hat p' = \hat p,
 $$
 
-the second because $\hat p$ commutes with any function of $\hat p$. Since $\hat T^\dagger(\cdot)\hat T$ preserves products, every operator that is a power series in $\hat x$ and $\hat p$ transforms as $\hat Q'(\hat x,\hat p) = \hat Q(\hat x+a,\hat p)$ (Problem 6.4).
+the second because $\hat p$ commutes with any function of $\hat p$. Since $\hat T^\dagger(\cdot)\hat T$ preserves products, every operator that is a power series in $\hat x$ and $\hat p$ transforms as $\hat Q'(\hat x,\hat p) = \hat Q(\hat x+a,\hat p)$.
 
 **Active and passive.** Shifting the wave function right by $a$ (active) or the coordinate origin left by $a$ (passive) give the same expectation values. In the passive picture, a point at distance $b$ from the old origin sits at $a+b$ from the new one, which is what $\hat x' = \hat x + a$ expresses.
 
@@ -63,7 +73,7 @@ the second because $\hat p$ commutes with any function of $\hat p$. Since $\hat 
 
 ### Discrete symmetry: Bloch's theorem
 
-**Common eigenstates.** Commuting operators share an eigenbasis, so stationary states can be chosen with $\hat T(a)\psi = \lambda\psi$. A unitary operator has $|\lambda| = 1$; Griffiths writes $\lambda = e^{-iqa}$ with $\hbar q$ the **crystal momentum**:
+**Common eigenstates.** Commuting operators share an eigenbasis, so stationary states can be chosen with $\hat T(a)\psi = \lambda\psi$. A unitary operator has $|\lambda| = 1$; Write $\lambda = e^{-iqa}$ with $\hbar q$ the **crystal momentum**:
 
 $$
 \psi(x-a) = e^{-iqa}\psi(x)
@@ -71,7 +81,7 @@ $$
 \psi(x) = e^{iqx}u(x),\quad u(x+a) = u(x).
 $$
 
-The equivalence: define $u = e^{-iqx}\psi$; then $u(x-a) = e^{-iqx}e^{iqa}\psi(x-a) = u(x)$ (Problem 6.5).
+The equivalence: define $u = e^{-iqx}\psi$; then $u(x-a) = e^{-iqx}e^{iqa}\psi(x-a) = u(x)$.
 
 **Meaning.** Stationary states in a periodic potential are travelling waves modulated by a periodic function, with nonzero velocity. An electron can cross a perfect crystal without scattering; resistance comes from imperfections and thermal motion. The states themselves need not be invariant, only chosen as eigenstates of $\hat T$.
 
@@ -93,7 +103,7 @@ $$
 \frac{d\langle\hat p\rangle}{dt} = \frac i\hbar\langle[\hat H,\hat p]\rangle = 0 .
 $$
 
-Momentum conservation is a consequence of translational symmetry. The nontrivial case is interacting particles: for $V(|x_1-x_2|)$ the joint translation is $e^{-ia(\hat p_1+\hat p_2)/\hbar}$, it commutes with $\hat H$, and the total momentum is conserved (Problem 6.7). The probability distribution of $p$, not only its mean, is constant ([[symmetry-conservation-and-degeneracy]]).
+Momentum conservation is a consequence of translational symmetry. The nontrivial case is interacting particles: for $V(|x_1-x_2|)$ the joint translation is $e^{-ia(\hat p_1+\hat p_2)/\hbar}$, it commutes with $\hat H$, and the total momentum is conserved. The probability distribution of $p$, not only its mean, is constant ([[symmetry-conservation-and-degeneracy]]).
 
 ## Worked examples
 
@@ -105,14 +115,14 @@ Momentum conservation is a consequence of translational symmetry. The nontrivial
     | Gaussian packet $e^{-(x-1)^2}\cos3x$: $\hat T\psi$ vs $\psi(x-a)$ | $3\times10^{-16}$ |
     | $\hat T^\dagger\hat x\hat T f$ vs $(x+a)f$ | $4\times10^{-15}$ |
     | $\hat T^\dagger\hat p\hat T f$ vs $\hat p f$ | $3\times10^{-14}$ |
-    | Cusp $\sqrt\lambda e^{-\lambda|x|}$, $\lambda = 1.3$ (Problem 6.31) | $4.7\times10^{-3}$ max, $1.1\times10^{-4}$ rms |
+    | Cusp $\sqrt\lambda e^{-\lambda|x|}$, $\lambda = 1.3$ | $4.7\times10^{-3}$ max, $1.1\times10^{-4}$ rms |
 
     The cusp error is Gibbs ringing confined to the kink and shrinks as the grid is refined. The spectral definition shifts the function correctly even where its Taylor series does not exist.
 
-!!! example "Bands of a square-well lattice (Problem 6.6)"
+!!! example "Bands of a square-well lattice"
     **Set-up.** Units $\hbar = m = a = 1$. In each cell $V = -V_0$ for $\tfrac14<x<\tfrac34$ and $0$ otherwise, with $V_0 = 20\hbar^2/2ma^2 = 10$.
 
-    **Method 1 (as Griffiths asks).** Discretize the $u_{nq}$ equation on a periodic grid of $M$ points. The first derivative is the central difference $(u_{j+1}-u_{j-1})/2\Delta x$; then $-i q\,D_1$ is Hermitian and the matrix can be diagonalized with a Hermitian solver.
+    **Method 1.** Discretize the $u_{nq}$ equation on a periodic grid of $M$ points. The first derivative is the central difference $(u_{j+1}-u_{j-1})/2\Delta x$; then $-i q\,D_1$ is Hermitian and the matrix can be diagonalized with a Hermitian solver.
 
     **Method 2 (exact check).** Multiply the $2\times2$ transfer matrices of the three pieces of the cell and solve $\cos qa = \tfrac12\mathrm{Tr}\,\mathsf T(E)$ by root finding ([[one-dimensional-scattering-and-transfer-matrix]]).
 
@@ -130,8 +140,10 @@ Momentum conservation is a consequence of translational symmetry. The nontrivial
     - A gap of about $6.3$ separates it from band 2. Band 2 starts at the zone edge ($2.809$) and rises to $14.424$ at $q = 0$.
     - $E(q) = E(-q)$, as time reversal requires for a real potential ([[symmetry-conservation-and-degeneracy]]).
 
-    **Sign in the problem statement.** Griffiths' note to Problem 6.6 labels states as $\psi_{nq} = e^{-iqx}u_{nq}$. That clashes with Eq. (6.12) and with the $u$ equation of part (a), which follows from $e^{+iqx}u$. With $e^{-iqx}$ the first-derivative term changes sign, which is the same as $q\to-q$. The energies are unaffected.
-
 ## Source
 
 Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Secs. 6.1–6.2, Eqs. (6.1)–(6.14), Example 6.1, Figs. 6.2, 6.5, 6.6 (described); Problems 6.2–6.7, 6.31. Page numbers are not given because the PDF used is an e-book rendering without print pagination. All numbers are computed in `griffiths/ch06_symmetry.py` (sections A and B). The transfer-matrix cross-check of Problem 6.6 is an addition.
+
+Method 1 is the one Problem 6.6 asks for. Sign in the problem statement: Griffiths's note to Problem 6.6 labels states as $\psi_{nq} = e^{-iqx}u_{nq}$, which clashes with Eq. (6.12) and with the $u$ equation of part (a), which follows from $e^{+iqx}u$. With $e^{-iqx}$ the first-derivative term changes sign, the same as $q\to-q$; the energies are unaffected.
+
+Book items referred to in the text (Griffiths): Problem 6.31 (Definition and generator); Problem 6.4 (How operators transform); Problem 6.5 (Discrete symmetry: Bloch's theorem); Problem 6.7 (Continuous symmetry: momentum conservation); Problem 6.31 (FFT checks (ħ = 1, 4096-point grid on [−40, 40))); Problem 6.6 (Bands of a square-well lattice).

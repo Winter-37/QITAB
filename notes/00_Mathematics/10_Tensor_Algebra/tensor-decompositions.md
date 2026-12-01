@@ -13,6 +13,16 @@ order: 40
 date: 2026-11-26
 ---
 
+## Introduction
+
+A matrix can be compressed by keeping its largest singular values. The two-electron integrals of quantum chemistry, and the amplitudes of correlated wave functions, are arrays with three, four or more indices, far too large to store as they are. Do similar compressions exist for them?
+
+**The result.** Yes, in several different ways, each with its own strengths. The **CP** decomposition writes a tensor as a short sum of rank-one products; it is the most compact, but awkward to compute. The **Tucker** decomposition compresses each index separately around a small core. **Tensor trains**, known in physics as **matrix product states**, chain small tensors together and are the format of DMRG.
+
+**How this note gets there.** It treats CP decompositions and their pitfalls, Tucker and the higher-order SVD, and tensor trains and matrix product states, and ends with guidance on which format to use when.
+
+## Units and notation
+
 $\mathcal T\in\mathbb R^{n_1\times\cdots\times n_d}$ is an order-$d$ tensor with entries $T_{i_1\cdots i_d}$, here simply a $d$-index array. $\|\mathcal T\|^2=\sum T_{i_1\cdots i_d}^2$ is the Frobenius norm. $a\circ b\circ c$ is the outer product, $(a\circ b\circ c)_{ijk}=a_ib_jc_k$.
 
 The **mode-$k$ unfolding** $T_{(k)}$ is the $n_k\times\prod_{j\ne k}n_j$ matrix with rows labelled by $i_k$. The **sequential unfolding** $T^{\langle k\rangle}$ is the $(n_1\cdots n_k)\times(n_{k+1}\cdots n_d)$ matrix that groups the first $k$ indices into rows. The **mode-$k$ product** $\mathcal T\times_kU$ contracts index $k$ with the columns of $U$.

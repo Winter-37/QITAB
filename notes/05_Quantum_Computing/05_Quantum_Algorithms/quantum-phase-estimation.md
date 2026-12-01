@@ -1,7 +1,7 @@
 ---
 id: quantum-phase-estimation
 title: Quantum phase estimation
-summary: Given controlled-U^{2^j} gates and an eigenstate U|u⟩ = e^{2πiφ}|u⟩, phase estimation writes φ into a t-qubit register in four steps. Hadamards; controlled powers that kick back e^{2πiφk} onto |k⟩; the inverse QFT; measurement. If φ has an exact t-bit expansion the result is exact. Otherwise the nearest t-bit value occurs with probability ≥ 4/π² ≈ 0.405 (verified; my addition), and P(|m−b| > e) ≤ 1/(2(e−1)) (N&C 5.34, verified). An n-bit estimate with success probability 1−ε needs t = n + ⌈log₂(2 + 1/(2ε))⌉ qubits, e.g. t = 7 for n = 4, ε = 0.1, where the worst observed success was 0.975. A non-eigenstate input returns eigenphase φ_u with probability ≈ |⟨u|ψ⟩|². With U = e^{iHτ} this is an energy measurement; for a random 4×4 Hamiltonian all four energies are recovered to within one grid step. This is the route to chemistry energies on fault-tolerant hardware.
+summary: Given controlled-U^{2^j} gates and an eigenstate U|u⟩ = e^{2πiφ}|u⟩, phase estimation writes φ into a t-qubit register in four steps. Hadamards; controlled powers that kick back e^{2πiφk} onto |k⟩; the inverse QFT; measurement. If φ has an exact t-bit expansion the result is exact. Otherwise the nearest t-bit value occurs with probability ≥ 4/π² ≈ 0.405, and P(|m−b| > e) ≤ 1/(2(e−1)) (both verified). An n-bit estimate with success probability 1−ε needs t = n + ⌈log₂(2 + 1/(2ε))⌉ qubits, e.g. t = 7 for n = 4, ε = 0.1, where the worst observed success was 0.975. A non-eigenstate input returns eigenphase φ_u with probability ≈ |⟨u|ψ⟩|². With U = e^{iHτ} this is an energy measurement; for a random 4×4 Hamiltonian all four energies are recovered to within one grid step. This is the route to chemistry energies on fault-tolerant hardware.
 status: in-progress
 kind: algorithm
 level: intermediate
@@ -12,9 +12,15 @@ order: 30
 date: 2026-11-17
 ---
 
-## Overview
+## Introduction
 
-Phase estimation answers: given a unitary $U$ and one of its eigenvectors $|u\rangle$, what is the eigenvalue $e^{2\pi i\varphi}$? For chemistry, take $U=e^{iH\tau}$ for an electronic Hamiltonian $H$. The eigenphases are then energies, and phase estimation becomes a projective measurement of the energy. It returns an eigenvalue of the exact Hamiltonian in the chosen orbital space, i.e. a full-CI energy ([[full-ci]]), with probability set by the overlap of the input state with that eigenstate. This is the main fault-tolerant algorithm for electronic structure, and the benchmark that near-term methods such as VQE and SQD approximate.
+Phase estimation finds the eigenvalue $e^{2\pi i\varphi}$ of a unitary $U$ for a given eigenvector. With $U=e^{iH\tau}$ for an electronic Hamiltonian, the eigenphases are energies, and phase estimation becomes a projective measurement of the energy. It is the main fault-tolerant algorithm for electronic structure, and the benchmark that near-term methods such as VQE and SQD approximate.
+
+**The familiar picture.** The Hadamard test with a controlled-$U$ returns one bit per run, with a probability set by $\operatorname{Re}\langle U\rangle$ ([[measurement-in-quantum-circuits]]). Reading off a phase to many digits that way needs many repetitions.
+
+**The result.** **Phase estimation** uses a register of $t$ ancillas. Hadamards, controlled powers $U^{2^j}$ that kick the phase back onto the register, and an inverse QFT write $\varphi$ into the register as bits. If $\varphi$ has an exact $t$-bit expansion the result is exact. Otherwise the nearest value is found with probability at least $4/\pi^2$, and a few extra qubits make the error probability as small as required. For an input that is not an eigenstate, the algorithm returns eigenphase $\varphi_u$ with probability equal to the squared overlap with $|u\rangle$. The cost is dominated by the controlled powers: $t$ bits need evolution times of order $2^t$.
+
+**How this note gets there.** It gives the algorithm, bounds its performance when $\varphi$ is not a $t$-bit number, treats inputs that are not eigenstates, and recovers the energies of a random Hamiltonian.
 
 ## The algorithm
 
@@ -46,10 +52,10 @@ $$
 \alpha_l=\frac1{2^t}\,\frac{1-e^{2\pi i(2^t\delta-l)}}{1-e^{2\pi i(\delta-l/2^t)}}
 $$
 
-for outcome $m=b+l\pmod{2^t}$ (N&C Eq. 5.26), a sinc-like peak around $\varphi$. Two bounds:
+for outcome $m=b+l\pmod{2^t}$, a sinc-like peak around $\varphi$. Two bounds:
 
-- **Nearest value.** The closest $t$-bit value is obtained with probability at least $4/\pi^2\approx0.405$. The worst case found numerically over 2000 phases with $t=6$ was 0.4058, at phases halfway between grid points. This bound is my addition; Nielsen and Chuang work with the tail bound below.
-- **Tails (N&C Eqs. 5.27–5.34).** Using $|1-e^{i\theta}|\ge2|\theta|/\pi$ on $[-\pi,\pi]$,
+- **Nearest value.** The closest $t$-bit value is obtained with probability at least $4/\pi^2\approx0.405$. The worst case found numerically over 2000 phases with $t=6$ was 0.4058, at phases halfway between grid points.
+- **Tails.** Using $|1-e^{i\theta}|\ge2|\theta|/\pi$ on $[-\pi,\pi]$,
 $$
 P\big(|m-b|>e\big)\le\frac{1}{2(e-1)} .
 $$
@@ -65,7 +71,7 @@ For $n=4$ and $\epsilon=0.1$ this gives $t=7$. Over 300 random phases the worst 
 
 ## Inputs that are not eigenstates
 
-In practice the eigenstate is unknown, which is the whole point for chemistry. Expand the input as $|\psi\rangle=\sum_uc_u|u\rangle$. By linearity the algorithm produces $\sum_uc_u|\tilde\varphi_u\rangle|u\rangle$. Measuring the register returns an estimate of $\varphi_u$ with probability $|c_u|^2$, up to the error above (Exercise 5.8), and leaves the system approximately in $|u\rangle$. Phase estimation is a projective measurement of $U$ in its eigenbasis.
+In practice the eigenstate is unknown, which is the whole point for chemistry. Expand the input as $|\psi\rangle=\sum_uc_u|u\rangle$. By linearity the algorithm produces $\sum_uc_u|\tilde\varphi_u\rangle|u\rangle$. Measuring the register returns an estimate of $\varphi_u$ with probability $|c_u|^2$, up to the error above, and leaves the system approximately in $|u\rangle$. Phase estimation is a projective measurement of $U$ in its eigenbasis.
 
 !!! example "Energies of a random 4×4 Hamiltonian"
     Use $U=e^{iH\tau}$, with $\tau$ chosen so that all phases $E_u\tau/2\pi$ fit in one period, $t=9$ register qubits, and a random input state.
@@ -82,8 +88,8 @@ In practice the eigenstate is unknown, which is the whole point for chemistry. E
 **For electronic structure.** To obtain the ground-state energy:
 
 - **Prepare a state with large overlap $|c_0|^2$.** Hartree–Fock, a CASSCF state or a VQE state is typical. The expected number of repetitions to land in the ground state is $1/|c_0|^2$. Overlap shrinks with system size in general, which is the main open problem for QPE in chemistry.
-- **Implement $e^{iH\tau}$.** This uses Trotterization of the Jordan–Wigner Hamiltonian ([[simulation-of-quantum-systems]], [[jordan-wigner-mapping]]) or more advanced block-encoding methods (planned, Part 6).
-- **Choose $\tau$ and $t$.** These are set by the energy range and the precision wanted. Chemical accuracy, about 1.6 m$E_h$, needs total evolution time of order $10^3\,E_h^{-1}$ (my order-of-magnitude estimate).
+- **Implement $e^{iH\tau}$.** This uses Trotterization of the Jordan–Wigner Hamiltonian ([[simulation-of-quantum-systems]], [[jordan-wigner-mapping]]) or more advanced block-encoding methods (Part 6).
+- **Choose $\tau$ and $t$.** These are set by the energy range and the precision wanted. Chemical accuracy, about 1.6 m$E_h$, needs total evolution time of order $10^3\,E_h^{-1}$ (an order-of-magnitude estimate).
 
 ## Source
 
@@ -92,4 +98,6 @@ Nielsen and Chuang, *Quantum Computation and Quantum Information* (10th annivers
 - Sec. 5.2, pp. 221–223: the procedure, Figures 5.2–5.3, Eqs. (5.20)–(5.21); Exercise 5.7.
 - Sec. 5.2.1, pp. 223–225: performance, Eqs. (5.22)–(5.35); non-eigenstate inputs; the algorithm box; Exercises 5.8–5.9.
 
-Page numbers are those printed in the book. The $4/\pi^2$ bound, the Hamiltonian example and the chemistry remarks are my additions. All checks are in `nielsen_chuang/part5_batch7.py` (section F).
+Page numbers are those printed in the book. The $4/\pi^2$ bound, the Hamiltonian example and the chemistry remarks are not from the book. All checks are in `nielsen_chuang/part5_batch7.py` (section F).
+
+Book items referred to in the text (Nielsen and Chuang): Eq. 5.26; Eqs. 5.27–5.34; Exercise 5.8.

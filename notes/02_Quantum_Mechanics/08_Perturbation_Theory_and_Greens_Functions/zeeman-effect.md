@@ -12,6 +12,16 @@ order: 16
 date: 2026-11-14
 ---
 
+## Introduction
+
+A magnetic field splits atomic spectral lines, as Zeeman observed in 1896. The pattern of the splitting tells which states are involved, and the same physics underlies electron spin resonance.
+
+**The idea.** The electron's orbital motion and its spin both make it a small magnet, and its energy in the field depends on their orientation. But the spin is also coupled to the orbit through the fine structure, and which coupling dominates decides what the states look like.
+
+**The result.** There are three regimes. In a *weak* field the fine structure wins: $j$ stays good, and each level splits into $2j+1$ equally spaced components, with a spacing set by the **Landé $g$ factor**. In a *strong* field the magnetic interaction wins, and the orbital and spin projections are separately good (the Paschen–Back effect). In between, the two have to be diagonalized together.
+
+**How this note gets there.** It writes the Zeeman perturbation, treats the weak- and strong-field limits, and solves the intermediate case for $n=2$ in closed form, checked against direct diagonalization.
+
 ## The perturbation and the three regimes
 
 An electron in a uniform external field $\mathbf B_{ext}$ has orbital and spin magnetic moments $\boldsymbol\mu_l = -(e/2m)\mathbf L$ and $\boldsymbol\mu_s = -(e/m)\mathbf S$, so
@@ -62,7 +72,7 @@ $$
 \boxed{\,E^1_Z = \mu_B\,g_J\,B\,m_j ,\qquad g_J = 1 + \frac{j(j+1) - l(l+1) + \tfrac34}{2j(j+1)}\,}
 $$
 
-$g_J$ is the Landé factor. For one electron it reduces to $g_J = 1\pm1/(2l+1)$ for $j = l\pm\tfrac12$, the form Sakurai gives.
+$g_J$ is the Landé factor. For one electron it reduces to $g_J = 1\pm1/(2l+1)$ for $j = l\pm\tfrac12$.
 
 | Level | $s_{1/2}$ | $p_{1/2}$ | $p_{3/2}$ | $d_{3/2}$ | $d_{5/2}$ |
 |---|---|---|---|---|---|
@@ -136,3 +146,5 @@ Sakurai and Napolitano, *Modern Quantum Mechanics* (3rd ed., Cambridge Universit
 The numerical diagonalization, the comparison table and the field at which $\mu_BB$ equals the $n = 2$ splitting are computed in `griffiths/ch07_perturbation.py` (sections C and C2) with SciPy CODATA constants. The assignment of strong-field labels to $\epsilon_5$-$\epsilon_8$ follows from the limits worked out above.
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Sec. 6.8, pp. 147-149 (the Zeeman effect).
+
+The one-electron form of $g_J$ is Sakurai's.

@@ -1,7 +1,7 @@
 ---
 id: perturbation-theory-second-quantization
 title: Perturbation theory from the resolvent - Brillouin-Wigner versus Rayleigh-Schrödinger, size consistency of energies and wave functions, and the Møller-Plesset wave function
-summary: Jørgensen and Simons' derivation of perturbation theory from one resolvent equation with a free energy parameter ℰ. ℰ = E_j gives Brillouin-Wigner theory, ℰ = E_j⁰ Rayleigh-Schrödinger. Only RS is size consistent: BW denominators contain the total energy, so the BW second-order correlation of n separated HeH⁺ ions falls to 0.3% of n times the monomer value at n = 1000. In RS third order the size-inconsistent renormalization term cancels against part of the main term, leaving a linked expression (J-S Eq. 3.43, checked for water). The first-order wave function is not product separable, yet the projected energy is extensive. The second-order MP wave function contains singles, doubles, triples and quadruples; its singles part is checked against an exact recursion.
+summary: A derivation of perturbation theory from one resolvent equation with a free energy parameter ℰ. ℰ = E_j gives Brillouin-Wigner theory, ℰ = E_j⁰ Rayleigh-Schrödinger. Only RS is size consistent: BW denominators contain the total energy, so the BW second-order correlation of n separated HeH⁺ ions falls to 0.3% of n times the monomer value at n = 1000. In RS third order the size-inconsistent renormalization term cancels against part of the main term, leaving a linked expression (checked for water). The first-order wave function is not product separable, yet the projected energy is extensive. The second-order MP wave function contains singles, doubles, triples and quadruples; its singles part is checked against an exact recursion.
 status: in-progress
 kind: derivation
 level: advanced
@@ -12,6 +12,16 @@ conventions: [ia-letters, physicists-integrals, antisymmetrized-integrals]
 order: 40
 date: 2026-11-03
 ---
+
+## Introduction
+
+Perturbation theory can be organized in more than one way, and the choices lead to different theories with different properties. A single resolvent equation with a free energy parameter contains both standard versions, and it makes clear why only one of them is size-consistent.
+
+**The familiar picture.** Textbook perturbation theory expands the energy and the wave function in powers of a small parameter, with denominators that are differences of unperturbed energies.
+
+**The result.** One equation, with an energy parameter $\mathcal E$ in its denominators, generates both theories. $\mathcal E = E_j$, the exact energy, gives **Brillouin–Wigner** (BW) theory. $\mathcal E = E_j^{(0)}$ gives **Rayleigh–Schrödinger** (RS) theory. BW denominators contain the total energy of the whole system, so BW is not size-consistent. For 1000 separated HeH⁺ ions, its second-order correlation energy is only 0.3% of 1000 times the single-ion value. In RS third order a size-inconsistent renormalization term appears but cancels exactly against part of the main term, leaving a linked expression. The first-order RS wave function is not a product of fragment functions, yet the energy computed from it is extensive.
+
+**How this note gets there.** It derives both theories from one equation, shows that only RS is size-consistent, works out the cancellation in third order, and applies the theory to HeH⁺.
 
 ## One equation, two theories
 
@@ -57,7 +67,7 @@ $$
 - **BW.** With $\mathscr E = E_j$, each denominator retains the total correlation (and first-order) energy of the **other** fragment. Fragment $a$'s energy then depends on whether $b$ exists, however far away.
 
 !!! example "BW versus RS second order for n separated HeH⁺ ions (computed for this note)"
-    J-S's minimal-basis HeH⁺ ([[heh-plus-minimal-basis-model]]), MP partitioning.
+    Minimal-basis HeH⁺ ([[heh-plus-minimal-basis-model]]), MP partitioning.
 
     - **Per ion.** $K = \langle11|22\rangle = 0.1262$, $\Delta_0 = 2(\varepsilon_2 - \varepsilon_1) = 2.8546$ and $E^{(1)} = -J_{11} = -0.9596$.
     - **RS.** $E^{(2)} = -K^2/\Delta_0 = -0.005576$ per ion, for any $n$.
@@ -91,15 +101,15 @@ $$
 
 For two fragments, $\langle j_a^0k_b^0|U|j_a^0k_b^0\rangle - \langle j_a^0j_b^0|U|j_a^0j_b^0\rangle = \langle k_b^0|U_b|k_b^0\rangle - \langle j_b^0|U_b|j_b^0\rangle$: fragment $a$ drops out of the bracket, and $A = A_a + A_b$.
 
-**Møller-Plesset form.** With the HF potential, only doubles contribute (Brillouin's theorem, [[brillouin-theorem]]). The bracket reduces to integrals that all share indices with the numerator (J-S Eq. 3.43):
+**Møller-Plesset form.** With the HF potential, only doubles contribute (Brillouin's theorem, [[brillouin-theorem]]). The bracket reduces to integrals that all share indices with the numerator:
 
 $$
 A = \sum_{\substack{a<b\\ i<j}}\frac{|\langle ij||ab\rangle|^2}{(\varepsilon_i + \varepsilon_j - \varepsilon_a - \varepsilon_b)^2}\Big[\langle ab||ab\rangle + \langle ij||ij\rangle - \langle ai||ai\rangle - \langle aj||aj\rangle - \langle bi||bi\rangle - \langle bj||bj\rangle\Big]
 $$
 
-(occupied $i, j$; virtual $a, b$; J-S write the last four as $(1 + P_{ab})(1 + P_{ij})\langle ai||ai\rangle$). Written this way, the expression is **linked**: it cannot be split into independent sums. The rest of $E^{(3)}$ ($k\ne l$) is linked as well. MBPT builds on this: it never generates the unlinked pieces in the first place ([[linked-cluster-theorem]]).
+(occupied $i, j$; virtual $a, b$; the last four can be written $(1 + P_{ab})(1 + P_{ij})\langle ai||ai\rangle$). Written this way, the expression is **linked**: it cannot be split into independent sums. The rest of $E^{(3)}$ ($k\ne l$) is linked as well. MBPT builds on this: it never generates the unlinked pieces in the first place ([[linked-cluster-theorem]]).
 
-!!! example "Water, STO-3G, Szabo's geometry (computed for this note)"
+!!! example "Water, STO-3G, standard geometry (computed for this note)"
     $A$ from determinant sums over the FCI space, Eq. (3.39): −0.01194124. From the linked orbital formula above: −0.01194124.
 
 ## The perturbed wave function
@@ -124,7 +134,7 @@ $$
 |j^{(1)}\rangle = \sum_{i<j,\,a<b}\frac{\langle ab||ij\rangle}{\varepsilon_i + \varepsilon_j - \varepsilon_a - \varepsilon_b}\,a^\dagger b^\dagger j\,i\,|j^0\rangle .
 $$
 
-**Second order.** Singles, doubles, triples and quadruples (J-S Eq. 3.54). The singles are driven by the first-order doubles (spin orbitals; standard form, equivalent to J-S Eq. 3.55):
+**Second order.** Singles, doubles, triples and quadruples. The singles are driven by the first-order doubles (spin orbitals; standard form):
 
 $$
 t_i^{a(2)}(\varepsilon_i - \varepsilon_a) = \tfrac12\sum_{jbc}\langle aj||bc\rangle t_{ij}^{bc} - \tfrac12\sum_{jkb}\langle jk||ib\rangle t_{jk}^{ab},\qquad t_{ij}^{ab} = \frac{\langle ab||ij\rangle}{\varepsilon_i + \varepsilon_j - \varepsilon_a - \varepsilon_b} .
@@ -145,11 +155,11 @@ The quadruples are the disconnected products of first-order doubles that $|j^{(1
     - **Checks.** The singles formula above gives 8.585611 × 10⁻⁵ against 8.585611 × 10⁻⁵ from the recursion. $\langle j^0|U|j^{(1)}\rangle$ = −0.03549932, which equals PySCF's MP2. $\langle j^0|U|j^{(2)}\rangle$ = −0.00959218, the third-order energy.
     - **Consequence.** Singles, triples and quadruples first affect the energy in fourth order ($E^{(4)}$ needs $|j^{(2)}\rangle$). Fourth order is therefore the first with singles, triples and quadruples contributions, and doubles-only resummations such as D-MBPT(∞) are exact only through third order ([[linked-cluster-theorem]]).
 
-## HeH⁺ (J-S Problem 3.1)
+## HeH⁺
 
-!!! example "Second-order RS for minimal-basis HeH⁺ (computed for this note; J-S in parentheses)"
+!!! example "Second-order RS for minimal-basis HeH⁺ (computed for this note; published values in parentheses)"
     - **First order.** $|1\sigma^2\rangle^{(1)} = \frac{\langle22|11\rangle}{2(\varepsilon_1 - \varepsilon_2)}|2\sigma^2\rangle = -0.0442|2\sigma^2\rangle$ (same). $|1\sigma2\sigma\rangle$ is absent by Brillouin's theorem.
-    - **Normalized.** $0.9990|1\sigma^2\rangle - 0.0442|2\sigma^2\rangle$ (J-S 0.9990, −0.0441). The two-configuration CI gives 0.9984 and −0.0556 (J-S Problem 2.3); first order underestimates the double-excitation coefficient by about 20%.
+    - **Normalized.** $0.9990|1\sigma^2\rangle - 0.0442|2\sigma^2\rangle$ (published 0.9990, −0.0441). The two-configuration CI gives 0.9984 and −0.0556; first order underestimates the double-excitation coefficient by about 20%.
     - **Energies.** $E^{(2)} = -0.005576$ (−0.0056). Two-configuration CI −0.007030 (−0.0070); full CI −0.007245 (−0.0072).
     - **n ions.** Integrals between different ions vanish, so $E^{(2)}$ is a sum over ions.
 
@@ -162,3 +172,7 @@ The quadruples are the disconnected products of first-order doubles that $|j^{(1
 ## Source
 
 Jørgensen and Simons, *Second Quantization-Based Methods in Quantum Chemistry* (Academic Press, New York, 1981), Ch. 3, Secs. A-F and end of Sec. G, pp. 68-78, 84-85, Eqs. (3.1)-(3.55); Problem 3.1 with Solution, pp. 85-87. The singles formula is written in its standard spin-orbital form (J-S Eq. 3.55 is partly illegible in the scan). The remark on quadruples as products is general knowledge. All numbers computed for this note (water with PySCF 2.14).
+
+Book items referred to in the text (J-S): Eq. 3.43 (RS third order: cancelling the unlinked terms); Eq. 3.54 (The Møller-Plesset wave function); Problem 3.1 (HeH⁺); Problem 2.3 (Second-order RS for minimal-basis HeH⁺ (computed for this note; J-S in parentheses)).
+
+The derivation follows Jørgensen and Simons, Ch. 3: the linked third-order energy is their Eq. (3.43) and the second-order singles their Eq. (3.55); the HeH⁺ values in parentheses are theirs (Problem 3.1). The water geometry is Szabo and Ostlund's Table 3.10.

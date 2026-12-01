@@ -12,6 +12,16 @@ order: 20
 date: 2026-11-03
 ---
 
+## Introduction
+
+Many problems in physics have the form "operator acting on an unknown equals a given source": a charge distribution producing a potential, a perturbation driving a response. A **Green's function** solves them all at once. It is the response to a point source, and the response to any source is a sum of point responses.
+
+**The familiar picture.** The sag of a long shelf under several books is the sum of the sags under each book alone. One table of "sag under a single book placed here" lets you work out any load.
+
+**The result.** For a Hamiltonian $H$ the Green's function is the inverse $(E-H)^{-1}$, called the **resolvent**. Its poles sit at the eigenvalues of $H$, so it carries the whole spectrum, and when $H=H_0+V$ it obeys the simple equation $G=G_0+G_0VG$. It is the starting point of scattering theory and of the propagator methods of quantum chemistry.
+
+**How this note gets there.** It defines the Green's matrix of a finite matrix, extends the idea to differential operators, works the attractive delta potential (whose bound state appears as a pole), and connects the energy-domain Green's function with the time-domain propagator.
+
 ## The Green's matrix
 
 **Problem.** Solve $(E\mathbf 1 - \mathbf H_0)\mathbf a = \mathbf b$ for a Hermitian $N\times N$ matrix $\mathbf H_0$, a parameter $E$ and a given $\mathbf b$.
@@ -32,7 +42,7 @@ $$
 
 Every element has a **pole** at each eigenvalue, and the residue is the product of eigenvector components. Locating the poles of $\mathbf G$ is equivalent to solving the eigenvalue problem.
 
-**Adding a perturbation (Szabo Ex. 7.1).** For $\mathbf H = \mathbf H_0 + \mathbf V$, $\mathbf G = (E\mathbf 1 - \mathbf H_0 - \mathbf V)^{-1}$ satisfies
+**Adding a perturbation.** For $\mathbf H = \mathbf H_0 + \mathbf V$, $\mathbf G = (E\mathbf 1 - \mathbf H_0 - \mathbf V)^{-1}$ satisfies
 
 $$
 \mathbf G(E) = \mathbf G_0(E) + \mathbf G_0(E)\,\mathbf V\,\mathbf G(E) .
@@ -58,7 +68,7 @@ $$
 
 the continuous analogue of $(E\mathbf 1 - \mathbf H_0)(E\mathbf 1 - \mathbf H_0)^{-1} = \mathbf 1$.
 
-**Simplest example (Szabo Ex. 7.2).** For $d^2/dx^2$, $\tfrac{d^2}{dx^2}\tfrac12|x - x'| = \delta(x - x')$, so $a(x) = \tfrac12\int dx'\,|x - x'|\,b(x')$ solves $a'' = b$.
+**Simplest example.** For $d^2/dx^2$, $\tfrac{d^2}{dx^2}\tfrac12|x - x'| = \delta(x - x')$, so $a(x) = \tfrac12\int dx'\,|x - x'|\,b(x')$ solves $a'' = b$.
 
 **Integral equation.** For $\mathscr H = \mathscr H_0 + V(x)$, writing $(E - \mathscr H_0)G = \delta + VG$ and applying $G_0$:
 
@@ -88,7 +98,7 @@ $$
 G(x, x'; E) = G_0(x, x'; E) - \frac{G_0(x, 0; E)\,G_0(0, x'; E)}{1 + G_0(0, 0; E)} .
 $$
 
-**Bound state from the pole.** $G$ diverges when $1 + G_0(0,0;E) = 0$, i.e. $i(2E)^{1/2} = -1$, $E = -\tfrac12$. The residue gives the eigenfunction (Szabo Ex. 7.4): $\phi(x) = e^{-|x|}$. This is an instance of the theorem that any attractive potential in one dimension binds at least one state.
+**Bound state from the pole.** $G$ diverges when $1 + G_0(0,0;E) = 0$, i.e. $i(2E)^{1/2} = -1$, $E = -\tfrac12$. The residue gives the eigenfunction: $\phi(x) = e^{-|x|}$. This is an instance of the theorem that any attractive potential in one dimension binds at least one state.
 
 !!! example "Numerical check on a grid (computed for this note)"
     Finite differences on $[-20, 20]$ with 4001 points, the δ function represented by $1/h$ at the origin:
@@ -99,7 +109,7 @@ $$
 
 ## From the time domain: propagators
 
-**Time-dependent Green's function (Szabo Ex. 7.6).** If $i\,\partial_t G(x, x', t) = \mathscr H G(x, x', t)$ with $G(x, x', 0) = \delta(x - x')$, then
+**Time-dependent Green's function.** If $i\,\partial_t G(x, x', t) = \mathscr H G(x, x', t)$ with $G(x, x', 0) = \delta(x - x')$, then
 
 $$
 \psi(x, t) = \int dx'\,G(x, x', t)\,\psi(x', 0)
@@ -118,3 +128,5 @@ is the resolvent above. The many-body Green's functions of [[propagators-and-sup
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 7.1, pp. 381-387, Eqs. (7.1)-(7.25), Ex. 7.1-7.6. Grid calculation computed for this note.
+
+Book items referred to in the text (Szabo): Ex. 7.1 (The Green's matrix); Ex. 7.2 (The Green's function of a differential operator); Ex. 7.4 (Worked example: the attractive δ potential); Ex. 7.6 (From the time domain: propagators).

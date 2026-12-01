@@ -13,11 +13,23 @@ order: 10
 date: 2026-11-25
 ---
 
+## Introduction
+
+Much of quantum chemistry consists of infinite sums: a wave function expanded in a basis, an energy written as a perturbation series, a function written as its Taylor series. Before trusting such a sum we must know whether it adds up to a finite number at all.
+
+**The familiar picture.** $1+\tfrac12+\tfrac14+\tfrac18+\cdots$ creeps up on 2 and never passes it: it **converges**. $1+\tfrac12+\tfrac13+\tfrac14+\cdots$ also has terms that shrink to zero, yet it grows without limit: it **diverges**. Shrinking terms are necessary but not enough.
+
+**The result.** A series converges when its partial sums approach a limit. A few standard tests decide this, mostly by comparing a series with a geometric series (ratio and root tests) or with an integral. Alternating signs can rescue a series, and the distinction between absolute and conditional convergence decides whether terms may be rearranged. For series of functions, **uniform convergence** decides whether the sum may be differentiated or integrated term by term.
+
+**How this note gets there.** It defines convergence, gives the tests for positive series, treats alternating series and absolute versus conditional convergence, discusses series of functions, and works an example.
+
+## Units and notation
+
 $\sum a_n$ means $\sum_{n=1}^\infty a_n$ unless limits are written. $s_N = \sum_{n=1}^Na_n$ is the $N$-th partial sum.
 
 ## Convergence
 
-**Definition.** The series $\sum a_n$ **converges** to $S$ if the partial sums converge, $s_N\to S$ ([[limits-and-continuity]]). Otherwise it diverges, either to infinity or by oscillation, like $1 - 1 + 1 - \cdots$ (Arfken Sec. 5.1).
+**Definition.** The series $\sum a_n$ **converges** to $S$ if the partial sums converge, $s_N\to S$ ([[limits-and-continuity]]). Otherwise it diverges, either to infinity or by oscillation, like $1 - 1 + 1 - \cdots$.
 
 **Necessary condition.** If $\sum a_n$ converges, then $a_n = s_n - s_{n-1}\to0$. The converse is false.
 
@@ -34,18 +46,18 @@ and it diverges for $|r|\ge1$. This is the reference series for the ratio and ro
 
 ## Tests for series of positive terms
 
-Arfken Sec. 5.2 gives these:
+The standard tests:
 
 - **Comparison.** If $0\le a_n\le b_n$ and $\sum b_n$ converges, so does $\sum a_n$. If $a_n\ge b_n\ge0$ and $\sum b_n$ diverges, so does $\sum a_n$. Limit form: if $a_n/b_n\to c$ with $0 < c < \infty$, both converge or both diverge.
 - **Ratio test (d'Alembert).** If $a_{n+1}/a_n\to\rho$: convergence for $\rho < 1$, divergence for $\rho > 1$, no conclusion for $\rho = 1$.
 - **Root test (Cauchy).** Same conclusions with $\rho = \lim a_n^{1/n}$. It is at least as strong as the ratio test.
 - **Integral test (Maclaurin).** If $a_n = f(n)$ with $f$ positive and decreasing, $\sum a_n$ and $\int_1^\infty f(x)\,dx$ converge or diverge together. Moreover $\int_{N+1}^\infty f\le S - s_N\le\int_N^\infty f$, a bound on the truncation error.
 - **The $p$-series.** By the integral test, $\zeta(p) = \sum n^{-p}$ converges for $p > 1$ and diverges for $p\le1$. With the comparison test, this settles most series that arise in practice.
-- **Kummer and Gauss tests.** Sharper tests for the case $\rho = 1$. Gauss's test decides hypergeometric-type series, such as the Legendre series at $x = \pm1$ (Arfken Sec. 5.2, Exercise 5.2.15).
+- **Kummer and Gauss tests.** Sharper tests for the case $\rho = 1$. Gauss's test decides hypergeometric-type series, such as the Legendre series at $x = \pm1$.
 
 ## Alternating series
 
-**Leibniz criterion.** If $a_n > 0$ decreases monotonically to 0, then $\sum(-1)^{n+1}a_n$ converges (Arfken Sec. 5.3). The partial sums bracket the limit alternately, so
+**Leibniz criterion.** If $a_n > 0$ decreases monotonically to 0, then $\sum(-1)^{n+1}a_n$ converges. The partial sums bracket the limit alternately, so
 
 $$
 |S - s_N|\le a_{N+1} .
@@ -57,7 +69,7 @@ The alternating harmonic series $1 - \tfrac12 + \tfrac13 - \cdots = \ln2$ conver
 
 **Definitions.** $\sum a_n$ converges **absolutely** if $\sum|a_n|$ converges. Absolute convergence implies convergence. A series that converges but not absolutely converges **conditionally**.
 
-**Rearrangement.** An absolutely convergent series can be reordered, grouped and multiplied term by term (the Cauchy product) without changing its sum. A conditionally convergent series cannot. Riemann's theorem (Arfken Sec. 5.4): it can be rearranged to converge to any value, or to diverge. Positive and negative parts each diverge, and the order decides how they cancel.
+**Rearrangement.** An absolutely convergent series can be reordered, grouped and multiplied term by term (the Cauchy product) without changing its sum. A conditionally convergent series cannot. Riemann's theorem: it can be rearranged to converge to any value, or to diverge. Positive and negative parts each diverge, and the order decides how they cancel.
 
 **Practical consequence.** Lattice sums of Coulomb interactions in a crystal are conditionally convergent. Their value depends on the summation order (the shape of the summed region), which is why Ewald summation exists.
 
@@ -71,7 +83,7 @@ $$
 
 Pointwise convergence lets $N$ depend on $x$.
 
-**What uniform convergence buys** (Arfken Sec. 5.5):
+**What uniform convergence buys**:
 
 - the sum of continuous functions is continuous;
 - the series may be integrated term by term;
@@ -100,3 +112,7 @@ Pointwise convergence lets $N$ depend on $x$.
 ## Source
 
 Arfken and Weber, *Mathematical Methods for Physicists* (Elsevier, 2005), Sec. 5.1 (fundamental concepts, geometric and harmonic series), Sec. 5.2 (convergence tests), Sec. 5.3 (alternating series), Sec. 5.4 (algebra of series, Riemann's theorem), Sec. 5.5 (series of functions, uniform convergence, Weierstrass M-test). The Ewald remark is general knowledge. Calculations in `Claude outputs/part0_math_batchE.py`, section C.
+
+Book items referred to in the text (Arfken): Sec. 5.1 (Convergence); Exercise 5.2.15 (Tests for series of positive terms); Sec. 5.2 (Tests for series of positive terms); Sec. 5.3 (Alternating series); Sec. 5.4 (Absolute and conditional convergence); Sec. 5.5 (Series of functions).
+
+The tests follow Arfken Sec. 5.2.

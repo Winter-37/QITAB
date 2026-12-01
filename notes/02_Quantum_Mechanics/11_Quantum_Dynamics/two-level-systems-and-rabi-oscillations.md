@@ -12,6 +12,16 @@ order: 10
 date: 2026-11-15
 ---
 
+## Introduction
+
+Until now the Hamiltonian has not depended on time, and stationary states simply stayed as they were. Spectroscopy, though, is about change: light arrives, and an atom or molecule jumps from one state to another. This chapter treats Hamiltonians that vary in time, starting with the simplest case, two states coupled by an oscillating perturbation.
+
+**The familiar picture.** Two pendulums joined by a weak spring: start one swinging and its motion slowly passes to the other and back again. The transfer is complete only if the two pendulums have the same natural frequency.
+
+**The result.** A two-level system driven at a frequency near its energy gap behaves the same way. Its population swings completely from one state to the other and back at the **Rabi frequency**; off resonance the swing is faster and incomplete. This **Rabi flopping** is the basis of pulse sequences in NMR and ESR and of the control of qubits in quantum computers.
+
+**How this note gets there.** It explains why time dependence needs new methods, writes the exact equations for the two amplitudes, solves them for a sinusoidal coupling in the rotating-wave approximation, compares the result with the exact numerical solution and with first-order perturbation theory, and applies it to spin magnetic resonance.
+
 ## Why time dependence is different
 
 If the Hamiltonian does not depend on time, a system in a stationary state stays there forever: probabilities are constant and only phases evolve ([[stationary-states]]). **Transitions** between energy levels require a time-dependent Hamiltonian. The cleanest setting is a system with just two states that matter.
@@ -79,7 +89,7 @@ $\omega_r$ is the **Rabi flopping frequency**.
 - The probability never exceeds 1, and the same result holds starting from the upper state: absorption and stimulated emission are equally probable.
 - For $|V_{ab}|/\hbar\ll|\omega - \omega_0|$ it reduces to the first-order result of [[time-dependent-perturbation-theory]], $P\approx|V_{ab}|^2\sin^2[(\omega_0 - \omega)t/2]/[\hbar^2(\omega_0 - \omega)^2]$.
 
-**An exactly solvable variant.** If the coupling is $H'_{ab} = \gamma e^{i\omega t}$, $H'_{ba} = \gamma e^{-i\omega t}$ (a rotating rather than oscillating perturbation), no term has to be dropped and the same steps give the result exactly. This is the form treated by Sakurai; it corresponds to $\gamma = V_{ab}/2$ above.
+**An exactly solvable variant.** If the coupling is $H'_{ab} = \gamma e^{i\omega t}$, $H'_{ba} = \gamma e^{-i\omega t}$ (a rotating rather than oscillating perturbation), no term has to be dropped and the same steps give the result exactly. It corresponds to $\gamma = V_{ab}/2$ above.
 
 !!! example "How good is the rotating-wave approximation?"
 
@@ -122,3 +132,5 @@ Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge
 Sakurai and Napolitano, *Modern Quantum Mechanics* (3rd ed., Cambridge University Press, 2021), Sec. 5.5.3, pp. 323-325 (exact two-state problem, Rabi's formula (5.193), resonance condition (5.196)); Sec. 5.5.4, pp. 325-326 (spin magnetic resonance); Sec. 5.5.5, pp. 326-327 (maser).
 
 The numerical comparison and the check of the sense of rotation are my own, computed in `griffiths/ch11_dynamics.py` (section A).
+
+The rotating-coupling variant is the form treated by Sakurai.

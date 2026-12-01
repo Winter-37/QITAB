@@ -13,6 +13,16 @@ order: 40
 date: 2026-11-03
 ---
 
+## Introduction
+
+A CI expansion over canonical Hartree–Fock orbitals needs many configurations, because the virtual orbitals are optimized for nothing in particular. There is one set of orbitals that makes the expansion as compact as possible for a given wave function: the **natural orbitals**.
+
+**The familiar picture.** Occupied orbitals hold two electrons and virtuals hold none. In a correlated wave function this is only approximately true: a little density leaks from the occupied orbitals into a few virtual ones.
+
+**The result.** Natural orbitals are the eigenvectors of the one-particle density matrix, and their eigenvalues are **occupation numbers** between 0 and 1 (for spin orbitals). A few virtual natural orbitals have small but significant occupations; the rest have almost none. A CI expansion built from the strongly occupied natural orbitals converges much faster than one over canonical orbitals. For two electrons the result is exact: the full CI wave function needs only $K$ terms in natural orbitals instead of $K^2$. Since the exact natural orbitals require the exact wave function, they are found iteratively in practice.
+
+**How this note gets there.** It defines natural orbitals, explains why they help, derives the two-electron natural expansion, discusses iterative natural orbitals, and demonstrates them for H₂ in 6-31G**.
+
 ## Definition
 
 The 1-RDM in an orthonormal spin-orbital basis, $\gamma_{pq}$ ([[one-particle-rdm]]), is Hermitian. Rotate to another orthonormal basis, $\chi_p = \sum_r\eta_rU_{rp}^*$ ([[change-of-basis]]):
@@ -44,12 +54,12 @@ $$
 
 Natural orbitals give, in a precise sense, the **most rapidly convergent CI expansion**. To reach a given accuracy, fewer configurations are needed when they are built from natural orbitals than from any other orthonormal set. Orbitals with negligible occupation can be discarded with little loss.
 
-Szabo illustrates this with Shavitt and co-workers' water study (39-STO basis, 4120 SDCI configurations, his Table 4.12):
+Shavitt and co-workers' water study illustrates this (39-STO basis, 4120 SDCI configurations):
 
 - 60% of the SDCI correlation energy needs 50 natural-orbital configurations versus 146 canonical ones.
 - The advantage fades for very long expansions (99%: 1652 vs 1760).
 
-## Two electrons: the natural expansion (Szabo Ex. 4.8)
+## Two electrons: the natural expansion
 
 Write the full CI singlet of a two-electron system in spatial orbitals $\psi_p$, $p = 1,\dots,K$:
 
@@ -95,16 +105,16 @@ This is the two-electron case of the singular-value (Schmidt) decomposition of $
 
 **The catch.** Exact natural orbitals require the CI wave function you wanted to avoid computing.
 
-**Approximate natural orbitals** are nearly as good. In the **iterative natural orbital** method (Bender and Davidson, as cited by Szabo):
+**Approximate natural orbitals** are nearly as good. In the **iterative natural orbital** method (Bender and Davidson):
 
 1. Run a short CI with canonical orbitals.
 2. Diagonalize its 1-RDM to get approximate natural orbitals.
 3. Build the next short CI from the most occupied of these.
 4. Repeat.
 
-A few iterations help. Szabo cites a study showing the process can diverge if pushed further. The variational alternative is to optimize the orbitals together with the CI coefficients, which is MCSCF ([[mcscf-and-gvb]]).
+A few iterations help. The process can diverge if pushed further. The variational alternative is to optimize the orbitals together with the CI coefficients, which is MCSCF ([[mcscf-and-gvb]]).
 
-**Two remarks from Jørgensen and Simons (Ch. 2, Sec. D.2).**
+**Two further remarks.**
 
 - **INOs are not MCSCF orbitals.** INOs diagonalize the 1-RDM of a fixed configuration list; MCSCF orbitals minimize the energy.
 - **The list must contain configurations singly excited relative to each other.** If it holds only mutually doubly excited configurations, the 1-RDM is diagonal in any orbital set and every set is "natural". For Be, a list built on $1s^22s^2$ and $1s^22p^2$ needs $1s^22sns$ and $1s^22pnp$ as well. These mimic the orbital-rotation parameters an MCSCF would optimize ([[ci-in-practice]]).
@@ -112,3 +122,7 @@ A few iterations help. Szabo cites a study showing the process can diverge if pu
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 4.4, pp. 254-258, Eqs. (4.41)-(4.46), Table 4.12, Ex. 4.8; Szabo's references to Löwdin (Phys. Rev. 97, 1474, 1955) and Bender-Davidson (J. Phys. Chem. 70, 2675, 1966). H$_2$ numbers computed for this note.
+
+Book items referred to in the text (Szabo): Ex. 4.8 (Two electrons: the natural expansion).
+
+The Shavitt water study is quoted from Szabo and Ostlund's Table 4.12, as are the Bender-Davidson method and the remark on divergence; the two further remarks are Jørgensen and Simons, Ch. 2, Sec. D.2.

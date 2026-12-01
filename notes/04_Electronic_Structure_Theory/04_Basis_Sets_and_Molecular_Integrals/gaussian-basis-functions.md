@@ -1,7 +1,7 @@
 ---
 id: gaussian-basis-functions
 title: Slater and Gaussian functions, contraction, and STO-nG fits
-summary: Slater-type orbitals have the right cusp and tail but awkward multicentre integrals; Gaussians have neither but satisfy the Gaussian product theorem. Contracted Gaussians fitted to Slater functions (STO-1G/2G/3G) by maximizing overlap, exponent scaling, and the integral formulas Szabo uses. Fits recomputed numerically.
+summary: Slater-type orbitals have the right cusp and tail but awkward multicentre integrals; Gaussians have neither but satisfy the Gaussian product theorem. Contracted Gaussians fitted to Slater functions (STO-1G/2G/3G) by maximizing overlap, exponent scaling, and the closed-form 1s integral formulas. Fits recomputed numerically.
 status: in-progress
 kind: theory
 level: intermediate
@@ -12,6 +12,16 @@ conventions: [chemists-integrals]
 order: 10
 date: 2026-11-03
 ---
+
+## Introduction
+
+Every molecular calculation expands orbitals in a finite set of basis functions centred on the atoms. Which functions to use is a compromise between physics and arithmetic. Almost every program today uses Gaussians, although they have the wrong shape.
+
+**The familiar picture.** The hydrogen 1s orbital decays as $e^{-\zeta r}$. It has a cusp (a sharp point) at the nucleus and a slow exponential tail. Slater-type orbitals (STOs) keep this shape, with an effective exponent for each shell.
+
+**The result.** STOs have the right cusp and tail, but their two-electron integrals over three or four centres have no closed form. A Gaussian $e^{-\alpha r^2}$ has neither the cusp nor the tail. Its decisive advantage is the **Gaussian product theorem**: the product of two Gaussians on different centres is a single Gaussian on a point between them, so every integral reduces to one-centre or two-centre form. Wrong shape is repaired by fixed linear combinations of several Gaussians, called **contracted Gaussians**. STO-3G, for example, fits three Gaussians to each Slater function, and a fit for exponent 1 serves for any other exponent by scaling.
+
+**How this note gets there.** It compares Slater and Gaussian 1s functions, proves the product theorem, builds the STO-1G, 2G and 3G fits numerically, and lists the integral formulas for 1s Gaussians.
 
 ## Slater versus Gaussian 1s functions
 
@@ -33,7 +43,7 @@ Higher angular momentum is obtained with Cartesian prefactors $x^ky^lz^m$ ($k+l+
 
 ## Gaussian product theorem
 
-The product of two 1s Gaussians on different centres is a single 1s Gaussian on a centre between them (Szabo Ex. 3.19):
+The product of two 1s Gaussians on different centres is a single 1s Gaussian on a centre between them:
 
 $$
 \phi^{\text{GF}}_{1s}(\alpha,\mathbf r-\mathbf R_A)\,\phi^{\text{GF}}_{1s}(\beta,\mathbf r-\mathbf R_B) = K_{AB}\,\phi^{\text{GF}}_{1s}(p,\mathbf r-\mathbf R_P),
@@ -75,9 +85,9 @@ Maximizing $S$ for a normalized contraction is equivalent to minimizing the leas
 | STO-2G | 0.151623, 0.851819 | 0.678914, 0.430129 | 0.998420 |
 | STO-3G | 0.109818, 0.405771, 2.22766 | 0.444635, 0.535328, 0.154329 | 0.999835 |
 
-These were recomputed here by numerical optimization (Nelder-Mead on log-exponents, numerical radial quadrature). They reproduce Szabo Eqs. (3.219)-(3.221) to all printed digits. The OCR'd text shows 0.534328 for the middle STO-3G coefficient; the optimum is 0.535328, so that is a scan error.
+These were recomputed here by numerical optimization (Nelder-Mead on log-exponents, numerical radial quadrature). They reproduce the published fits to all printed digits; the middle STO-3G coefficient is 0.535328.
 
-**The cusp is still missing (Szabo Ex. 3.20).** At the nucleus,
+**The cusp is still missing.** At the nucleus,
 
 | | STO-1G | STO-2G | STO-3G | Slater |
 |---|---:|---:|---:|---:|
@@ -93,7 +103,7 @@ $$
 \alpha_p(\zeta) = \alpha_p(\zeta = 1)\times\zeta^2,
 $$
 
-with the same $d_p$. **Example (Szabo Ex. 3.21).** For STO-1G H$_2$ with $\zeta = 1.24$, $\alpha = 0.270950\times1.24^2 = 0.41662$. The overlap at $R = 1.4$ bohr is
+with the same $d_p$. **Example.** For STO-1G H$_2$ with $\zeta = 1.24$, $\alpha = 0.270950\times1.24^2 = 0.41662$. The overlap at $R = 1.4$ bohr is
 
 $$
 S_{12} = e^{-\alpha R^2/2} = 0.6648
@@ -117,8 +127,12 @@ V^{C} = -\frac{2\pi Z_C}{p}\,e^{-\mu R^2}\,F_0\big(p|\mathbf R_P - \mathbf R_C|^
 F_0(t) = \tfrac12\sqrt{\pi/t}\,\operatorname{erf}(\sqrt t),
 $$
 
-and two-electron integrals of the same type with $F_0$. These are Szabo's Appendix A formulas, which are standard (e.g. Helgaker-Jørgensen-Olsen Ch. 9). Codes such as PySCF/libcint generalize them to any angular momentum with recursion relations.
+and two-electron integrals of the same type with $F_0$. These are the standard 1s formulas. Codes such as PySCF/libcint generalize them to any angular momentum with recursion relations.
 
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 3.5.1, pp. 153-159, Eqs. (3.203)-(3.224), Table 3.1, Ex. 3.19-3.21; Sec. 3.6.1, pp. 180-184; Appendix A. Fits recomputed for this note.
+
+Book items referred to in the text (Szabo): Ex. 3.19 (Gaussian product theorem); Ex. 3.20 (STO-LG: least-squares fits to a Slater function); Ex. 3.21 (Scaling to other exponents).
+
+The fits reproduce Szabo and Ostlund, Eqs. (3.219)-(3.221); the extracted text of that page shows 0.534328 for the middle STO-3G coefficient, a scan error for 0.535328. The integral formulas are their Appendix A (also Helgaker, Jørgensen and Olsen, Ch. 9).

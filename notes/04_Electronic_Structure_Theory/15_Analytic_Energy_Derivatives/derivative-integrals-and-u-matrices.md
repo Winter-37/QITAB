@@ -13,6 +13,16 @@ order: 30
 date: 2026-11-07
 ---
 
+## Introduction
+
+Every analytic derivative involves the same bookkeeping: how the integrals change when the nuclei move, and how the MO coefficients respond. Setting up this machinery once, with fixed notation, makes all the derivations that follow shorter and easier to check.
+
+**The setting.** MO integrals depend on a nuclear coordinate in two ways: through the atomic basis functions, which move with their atoms, and through the MO coefficients, which change as the SCF solution changes.
+
+**The result.** The coefficient response is written as $\partial\mathbf C/\partial x = \mathbf C\mathbf U^x$. Differentiating orthonormality gives $U^x_{pq} + U^x_{qp} + S^x_{pq} = 0$, so only the antisymmetric part of $\mathbf U^x$ is genuinely unknown. Derivative integrals split into **skeleton** (or core) derivatives, with the MO coefficients held fixed, and terms containing $\mathbf U^x$. Wigner's $2n+1$ rule says which orders of response each derivative order needs. A few further relations handle second derivatives and the nuclear repulsion.
+
+**How this note gets there.** It fixes the notation, expands the MO coefficients, defines skeleton integrals and total derivatives, analyses orthonormality, and lists the response quantities each derivative order needs.
+
 ## Notation used in this folder
 
 The gradient notes in this folder (RHF and CI gradients, CPHF, CPCI, Z-vector, RHF Hessian) follow Yamaguchi, Osamura, Goddard and Schaefer (YOGS below), translated into the notebook's notation.
@@ -40,7 +50,7 @@ $$
 
 The overlap, one-electron and two-electron AO integrals are expanded in the same way. For a field with field-independent basis functions only $h_{\mu\nu}$ changes; the expansions are kept general.
 
-**The U matrices (YOGS Eqs. 3.5-3.8).** The perturbed MOs are expanded in the unperturbed ones:
+**The U matrices.** The perturbed MOs are expanded in the unperturbed ones:
 
 $$
 \frac{\partial C_{\mu q}}{\partial x} = \sum_p C_{\mu p}U^x_{pq},
@@ -50,7 +60,7 @@ $$
 
 that is, $\partial\mathbf C/\partial x = \mathbf C\mathbf U^x$. The sum over $p$ runs over all MOs, occupied and virtual. $U^x_{pq}$ is the amount of MO $p$ mixed into MO $q$.
 
-**Second-order relation (YOGS Eq. 3.14).** Differentiating $\partial\mathbf C/\partial x = \mathbf C\mathbf U^x$ with respect to $y$ and comparing with the definition of $\mathbf U^{xy}$:
+**Second-order relation.** Differentiating $\partial\mathbf C/\partial x = \mathbf C\mathbf U^x$ with respect to $y$ and comparing with the definition of $\mathbf U^{xy}$:
 
 $$
 \frac{\partial U^x_{pq}}{\partial y} = U^{xy}_{pq} - \sum_mU^y_{pm}U^x_{mq} .
@@ -67,10 +77,10 @@ $$
 $$
 
 - **One-electron integrals.** These also contain the operator derivative $\langle\chi_\mu|\partial\hat h/\partial x|\chi_\nu\rangle$, which is the Hellmann-Feynman term of [[analytic-gradients-and-force-constants]].
-- **Two-electron integrals.** These contain only the four basis-function derivatives, because $r_{12}^{-1}$ does not depend on nuclear positions (YOGS Eq. 3.32).
+- **Two-electron integrals.** These contain only the four basis-function derivatives, because $r_{12}^{-1}$ does not depend on nuclear positions.
 - **Gaussians.** The derivative of a Cartesian Gaussian is a Gaussian with angular momentum one higher and one lower ([[gaussian-basis-functions]]), so derivative integrals cost a small multiple of ordinary integrals.
 
-**Skeleton MO integrals (YOGS Eqs. 3.40, 3.75).** Transform the AO derivatives with the unperturbed coefficients held fixed:
+**Skeleton MO integrals.** Transform the AO derivatives with the unperturbed coefficients held fixed:
 
 $$
 S^x_{pq} = \sum_{\mu\nu}C_{\mu p}C_{\nu q}\frac{\partial S_{\mu\nu}}{\partial x},\qquad
@@ -82,7 +92,7 @@ Second skeleton derivatives ($S^{xy}$, $h^{xy}$, $(pq|rs)^{xy}$) are defined the
 
 ## Total derivatives of MO integrals
 
-Differentiate $h_{pq} = \sum_{\mu\nu}C_{\mu p}C_{\nu q}h_{\mu\nu}$ with the product rule and insert $\partial\mathbf C/\partial x = \mathbf{CU}^x$ (YOGS Eqs. 3.59, 3.78, and the two-electron analogue in Sec. 3.9):
+Differentiate $h_{pq} = \sum_{\mu\nu}C_{\mu p}C_{\nu q}h_{\mu\nu}$ with the product rule and insert $\partial\mathbf C/\partial x = \mathbf{CU}^x$:
 
 $$
 \frac{\partial S_{pq}}{\partial x} = S^x_{pq} + \sum_m\big(U^x_{mp}S_{mq} + U^x_{mq}S_{pm}\big),
@@ -98,7 +108,7 @@ Each index of an MO integral picks up one U-term. In matrix form, $\partial\math
 
 ## Orthonormality: what is really unknown
 
-**First order (YOGS Eq. 3.46).** The MOs stay orthonormal, $S_{pq} = \delta_{pq}$, at every geometry. So $\partial S_{pq}/\partial x = 0$, and with $S_{mq} = \delta_{mq}$:
+**First order.** The MOs stay orthonormal, $S_{pq} = \delta_{pq}$, at every geometry. So $\partial S_{pq}/\partial x = 0$, and with $S_{mq} = \delta_{mq}$:
 
 $$
 U^x_{pq} + U^x_{qp} + S^x_{pq} = 0,
@@ -110,12 +120,12 @@ $$
 
 - **Symmetric part.** It is fixed by the skeleton overlap: $\tfrac12(U^x_{pq} + U^x_{qp}) = -\tfrac12S^x_{pq}$.
 - **Antisymmetric part.** It describes orbital rotation and is the real unknown. It is determined by the variational conditions: by CPHF for an SCF reference ([[cphf-closed-shell]]).
-- **Independent and non-independent pairs (YOGS Sec. 10.1).** An RHF energy is invariant to rotations among occupied orbitals and among virtual orbitals. So the variational conditions fix only the occupied-virtual elements $U^x_{ai}$; then $U^x_{ia} = -U^x_{ai} - S^x_{ai}$. The occupied-occupied and virtual-virtual elements are fixed only by a convention:
-    - **Canonical orbitals.** Keeping $\mathbf F$ diagonal gives YOGS Eq. 10.26. That formula divides by $\varepsilon_q - \varepsilon_p$, so it fails for degenerate orbitals.
+- **Independent and non-independent pairs.** An RHF energy is invariant to rotations among occupied orbitals and among virtual orbitals. So the variational conditions fix only the occupied-virtual elements $U^x_{ai}$; then $U^x_{ia} = -U^x_{ai} - S^x_{ai}$. The occupied-occupied and virtual-virtual elements are fixed only by a convention:
+    - **Canonical orbitals.** Keeping $\mathbf F$ diagonal gives the canonical-orbital formula. That formula divides by $\varepsilon_q - \varepsilon_p$, so it fails for degenerate orbitals.
     - **Any other choice** obeying the symmetric constraint. $U^x_{pq} = -\tfrac12S^x_{pq}$ is the simplest.
     - **Invariance.** Energy derivatives of methods invariant to these rotations do not depend on the choice. Wave-function derivatives such as $\partial C_I/\partial x$ do ([[cpci-and-ci-hessian]]).
 
-**Second order (YOGS Eqs. 3.50-3.55, 4.50).** In the same way, $U^{xy}_{pq} + U^{xy}_{qp} + \xi^{xy}_{pq} = 0$. Here $\xi^{xy} = S^{xy} + \eta^{xy}$ collects products of first-order $U$ and $S$ matrices. Its diagonal is
+**Second order.** In the same way, $U^{xy}_{pq} + U^{xy}_{qp} + \xi^{xy}_{pq} = 0$. Here $\xi^{xy} = S^{xy} + \eta^{xy}$ collects products of first-order $U$ and $S$ matrices. Its diagonal is
 
 $$
 \eta^{xy}_{pp} = 2\sum_m\big(U^x_{pm}U^y_{pm} - S^x_{pm}S^y_{pm}\big),
@@ -125,7 +135,7 @@ which is the form used in the RHF Hessian ([[rhf-analytic-hessian]]).
 
 ## Nuclear repulsion
 
-With $V_{\text{nn}} = \sum_{A<B}Z_AZ_B/R_{AB}$ (YOGS Sec. 3.10):
+With $V_{\text{nn}} = \sum_{A<B}Z_AZ_B/R_{AB}$:
 
 $$
 \frac{\partial V_{\text{nn}}}{\partial X_A} = -\sum_{B\neq A}Z_AZ_B\frac{X_A - X_B}{R_{AB}^3},
@@ -137,7 +147,7 @@ with the remaining Cartesian blocks following by symmetry. These are added to th
 
 ## Which response is needed at which order
 
-**Wigner's 2n+1 rule (YOGS Sec. 2.10).** If the wave-function parameters are variational, knowing them to order $n$ fixes the energy to order $2n+1$. Parameters that are not variational for the energy must be known to the same order as the derivative. That is why a CI built on fixed SCF orbitals needs orbital response already for the gradient.
+**Wigner's 2n+1 rule.** If the wave-function parameters are variational, knowing them to order $n$ fixes the energy to order $2n+1$. Parameters that are not variational for the energy must be known to the same order as the derivative. That is why a CI built on fixed SCF orbitals needs orbital response already for the gradient.
 
 | Derivative | RHF (orbitals variational) | CI on SCF orbitals | MCSCF (orbitals and CI variational) |
 |---|---|---|---|
@@ -146,7 +156,7 @@ with the remaining Cartesian blocks following by symmetry. These are added to th
 | $E^{xyz}$ | $\mathbf U^x$ | $\mathbf U^{xyz}$ and $\partial C_I/\partial x$ | $\mathbf U^x$, $\partial C_I/\partial x$ |
 | $E^{xyzw}$ | $\mathbf U^{xy}$ | $\mathbf U^{xyzw}$ and $\partial^2C_I/\partial x\partial y$ | $\mathbf U^{xy}$, $\partial^2C_I/\partial x\partial y$ |
 
-This is YOGS Table 2.1, adapted. The CI column is without the Z-vector method; with it, the highest-order $\mathbf U$ in each row is replaced by one Z-vector solve ([[z-vector-method]]).
+Adapted from a published table. The CI column is without the Z-vector method; with it, the highest-order $\mathbf U$ in each row is replaced by one Z-vector solve ([[z-vector-method]]).
 
 !!! example "Water: skeleton integrals and U matrices (computed for this note)"
     Water with R(OH) = 1.95 bohr and HOH = 110° (the geometry of [[analytic-gradients-and-force-constants]]). All 9 Cartesian coordinates.
@@ -154,9 +164,13 @@ This is YOGS Table 2.1, adapted. The CI column is without the Z-vector method; w
     - **Skeleton AO integrals, 6-31G.** The analytic derivatives (PySCF `int1e_ipovlp`, `int2e_ip1`, `hcore_generator`) agree with central differences of the AO integrals (step $10^{-4}$ bohr) to $9\times10^{-10}$ ($S$), $7\times10^{-9}$ ($h$) and $1\times10^{-9}$ (ERI).
     - **U matrices.** $\mathbf U^x$ was assembled from CPHF (occupied-virtual block), orthonormality (virtual-occupied block) and the canonical condition (occupied-occupied and virtual-virtual blocks). It was compared with $\mathbf C^{\mathsf T}\mathbf S\,\partial\mathbf C/\partial x$ from finite differences of sign-aligned canonical MOs.
         - **STO-3G.** Maximum deviation $2\times10^{-6}$ (step $10^{-4}$).
-        - **6-31G, step $10^{-3}$.** Deviation $1.4\times10^{-7}$ in the occupied-virtual block and $3\times10^{-7}$ in the occupied-occupied block, but $2\times10^{-2}$ in the virtual-virtual block. Two virtual orbitals lie only 0.014 $E_h$ apart (1.0568 and 1.0710), so the canonical virtual-virtual elements, which carry $1/(\varepsilon_b - \varepsilon_a)$, are ill-conditioned. This is YOGS's warning about Eq. 10.26 seen in practice. No energy derivative of an RHF or CISD wave function depends on that block.
+        - **6-31G, step $10^{-3}$.** Deviation $1.4\times10^{-7}$ in the occupied-virtual block and $3\times10^{-7}$ in the occupied-occupied block, but $2\times10^{-2}$ in the virtual-virtual block. Two virtual orbitals lie only 0.014 $E_h$ apart (1.0568 and 1.0710), so the canonical virtual-virtual elements, which carry $1/(\varepsilon_b - \varepsilon_a)$, are ill-conditioned. This is the standard warning about the canonical-orbital formula, seen in practice. No energy derivative of an RHF or CISD wave function depends on that block.
     - **Orthonormality.** With canonical $\mathbf U^x$, the total $\partial F_{pq}/\partial x$ is diagonal to $10^{-14}$.
 
 ## Source
 
 Yamaguchi, Osamura, Goddard and Schaefer, *A New Dimension to Quantum Chemistry: Analytic Derivative Methods in Ab Initio Molecular Electronic Structure Theory* (Oxford University Press, New York, 1994), Ch. 2, Secs. 2.8-2.10 and Table 2.1, pp. 20-27; Ch. 3, Secs. 3.1-3.10, Eqs. (3.1)-(3.127), pp. 29-52; Sec. 10.1, Eq. (10.26), p. 132. Equations read from the page images and converted to the notation above. Computations: PySCF 2.15, scripts `gradients/common.py` and `gradients/rhf_grad_hess.py`.
+
+Book items referred to in the text (YOGS): Eqs. 3.5-3.8 (Expansion of the MO coefficients); Eq. 3.14 (Expansion of the MO coefficients); Eq. 3.32 (Skeleton (core) derivative integrals); Eqs. 3.40, 3.75 (Skeleton (core) derivative integrals); Eqs. 3.59, 3.78, and the two-electron analogue in Sec. 3.9 (Total derivatives of MO integrals); Eq. 3.46 (Orthonormality: what is really unknown); Sec. 10.1 (Orthonormality: what is really unknown); Eqs. 3.50-3.55, 4.50 (Orthonormality: what is really unknown); Sec. 3.10 (Nuclear repulsion); Sec. 2.10 (Which response is needed at which order).
+
+The canonical-orbital formula is YOGS Eq. (10.26), with their warning about it; the table of required response quantities is adapted from their Table 2.1.

@@ -1,7 +1,7 @@
 ---
 id: multipole-methods-and-integral-screening
 title: Scaling of molecular integrals, Schwarz screening, classical versus nonclassical Coulomb integrals, and multipole methods up to the fast multipole method
-summary: In large systems the significant overlap and kinetic integrals grow linearly and the significant two-electron integrals quadratically, not quartically. Most of the latter are classical interactions between non-overlapping distributions; only the nonclassical part, which decays as erfc, grows linearly. The Schwarz inequality |(ab|cd)| ≤ (ab|ab)^½(cd|cd)^½ lets codes skip negligible integrals. Classical integrals can be computed from multipole expansions, and the fast multipole method evaluates their total contribution in linear time. HJO's hydrogen-chain model (counts, 6.9 bohr cutoff, 3.2 bohr extent), the erfc ratio and the convergence of a bipolar multipole expansion were all checked numerically.
+summary: In large systems the significant overlap and kinetic integrals grow linearly and the significant two-electron integrals quadratically, not quartically. Most of the latter are classical interactions between non-overlapping distributions; only the nonclassical part, which decays as erfc, grows linearly. The Schwarz inequality |(ab|cd)| ≤ (ab|ab)^½(cd|cd)^½ lets codes skip negligible integrals. Classical integrals can be computed from multipole expansions, and the fast multipole method evaluates their total contribution in linear time. The published hydrogen-chain model (counts, 6.9 bohr cutoff, 3.2 bohr extent), the erfc ratio and the convergence of a bipolar multipole expansion were all checked numerically.
 status: in-progress
 kind: algorithm
 level: advanced
@@ -13,9 +13,19 @@ order: 90
 date: 2026-11-04
 ---
 
-## How many integrals are significant? (HJO Sec. 9.12)
+## Introduction
 
-**HJO's model.** A linear chain of $n$ hydrogen atoms 1 bohr apart, each carrying one unnormalized $1s$ Gaussian of unit exponent. An integral is "significant" if larger than $10^{-10}$.
+For $n$ basis functions there are about $n^4/8$ two-electron integrals, which would make large molecules hopeless. Most of them, however, are negligible or can be computed in bulk by classical electrostatics, and this is what allows calculations on systems with thousands of atoms.
+
+**The familiar picture.** Two charge distributions that are far apart interact like point charges, or like a few multipoles. Two distributions that barely overlap with themselves contribute nothing at all.
+
+**The result.** A product of two Gaussians on distant atoms is negligible. The number of significant products therefore grows linearly with molecular size, and the number of significant integrals only quadratically. The **Schwarz inequality** $|(ab|cd)| \le (ab|ab)^{1/2}(cd|cd)^{1/2}$ gives a cheap rigorous bound for skipping them. Of the significant integrals, all but a linear number describe classical interactions between non-overlapping distributions. The nonclassical remainder decays like the complementary error function. The classical part can be computed from **multipole expansions**, and the **fast multipole method** groups distant distributions hierarchically to evaluate it in linear time.
+
+**How this note gets there.** It counts significant integrals in a model chain, separates classical and nonclassical parts, derives Schwarz screening, expands an integral in multipoles, and builds up to the fast multipole method.
+
+## How many integrals are significant?
+
+**The model.** A linear chain of $n$ hydrogen atoms 1 bohr apart, each carrying one unnormalized $1s$ Gaussian of unit exponent. An integral is "significant" if larger than $10^{-10}$.
 
 **Overlap and kinetic integrals.**
 
@@ -32,7 +42,7 @@ $$
 - **Quadratic, not quartic.** $g_{abcd}$ is small only if $S_{ab}$ or $S_{cd}$ is small, so the significant count grows as (significant pairs)², i.e. **quadratically**, once the overlaps go linear.
 - **No further gain in practice.** The $1/R_{PQ}$ tail would make the count linear only for separations of order $10^{10}$ bohr.
 
-!!! example "HJO's hydrogen-chain model recomputed (computed for this note)"
+!!! example "The hydrogen-chain model (computed for this note)"
     Unnormalized $e^{-r^2}$ on each of $n$ collinear centres 1 bohr apart, threshold $10^{-10}$:
 
     | $n$ | $S$ total | $S$ significant | $T$ significant | $g$ total | $g$ significant | nonclassical $g$ significant | Schwarz bound significant |
@@ -46,7 +56,7 @@ $$
     | 30 | 900 | 348 | 394 | 810 000 | 103 772 | 23 106 | 109 268 |
     | 40 | 1 600 | 478 | 544 | 2 560 000 | 193 152 | 32 196 | 204 928 |
 
-    - **Overlap.** Significant overlaps grow by exactly 13 per atom ($2\times6 + 1$: neighbours within 6.89 bohr). The cutoff $\sqrt{2\ln[(\pi/2)^{3/2}/10^{-10}]}$ = 6.89 bohr matches HJO's 6.9.
+    - **Overlap.** Significant overlaps grow by exactly 13 per atom ($2\times6 + 1$: neighbours within 6.89 bohr). The cutoff $\sqrt{2\ln[(\pi/2)^{3/2}/10^{-10}]}$ = 6.89 bohr matches the published 6.9 bohr.
     - **Nonclassical integrals** grow by a constant 909 per added atom from $n = 20$ to 40, i.e. linearly.
     - **All significant integrals.** Their count grows roughly as $n^2$ (doubling $n$ from 20 to 40 multiplies it by 4.6, still approaching the asymptotic factor 4). At $n = 40$ they are only 7.5% of all $n^4$ integrals.
     - **Schwarz bound.** It never fails (apart from underflow below $10^{-100}$), and it flags only 2-6% more integrals than are truly significant.
@@ -65,11 +75,11 @@ $$
 - **Decay.** The nonclassical part decays faster than any overlap, so the number of significant nonclassical integrals grows linearly.
 - **Small separations.** At small $R_{PQ}$ both parts diverge and the integral is their small difference.
 
-**Extent of a Gaussian (HJO Eqs. 9.12.10-9.12.14).**
+**Extent of a Gaussian.**
 
 - **Definition.** For target accuracy $10^{-k}$, take $r_p = \operatorname{erfc}^{-1}(10^{-k})/\sqrt p$.
 - **Classical test.** If $R_{PQ} > r_p + r_q$, then $\sqrt{pq/(p+q)}R_{PQ}\ge\operatorname{erfc}^{-1}(10^{-k})$ and the interaction is classical to that accuracy.
-- **Model value.** In the model, $p = 2$ and $k = 10$ give $r_p$ = 3.23 bohr (HJO 3.2), so classical integrals appear beyond 6.4 bohr.
+- **Model value.** In the model, $p = 2$ and $k = 10$ give $r_p$ = 3.23 bohr (published 3.2), so classical integrals appear beyond 6.4 bohr.
 
 !!! example "The erfc ratio (computed for this note)"
     For two $s$ distributions with $p = q = 2$:
@@ -86,7 +96,7 @@ $$
 - **Nonclassical integrals** need MD, OS or Rys ([[electron-repulsion-integrals-md-os-rys]]); their number grows linearly.
 - **Classical integrals** need only multipole moments. Their total contribution to the Coulomb matrix can even be obtained in linear time without forming individual integrals.
 
-## The Schwarz inequality and screening (HJO Sec. 9.12.4)
+## The Schwarz inequality and screening
 
 **Positive definiteness.** Through the Fourier representation of $1/r_{12}$, the self-repulsion of any real charge distribution is
 
@@ -104,9 +114,9 @@ $$
 
 **Limitation.** The bound measures overlap only. It does not see the $1/R_{PQ}$ decay between distant pairs, so it cannot reduce the count below quadratic.
 
-**Outside HJO (general knowledge, not from the book):** positive-definiteness of the ERI matrix is also what makes Cholesky decomposition and density fitting of it possible. Notes on those do not exist yet.
+**Further consequence.** Positive-definiteness of the ERI matrix is also what makes its Cholesky decomposition and density fitting possible ([[density-fitting-and-cholesky-decomposition]]).
 
-## Multipole expansion of a two-electron integral (HJO Sec. 9.13)
+## Multipole expansion of a two-electron integral
 
 **Setting.** Write $\mathbf r_1 = \mathbf P + \mathbf r_{1P}$, $\mathbf r_2 = \mathbf Q + \mathbf r_{2Q}$ and $\mathbf R_{QP} = \mathbf Q - \mathbf P$. Where $\lvert\mathbf r_{1P} - \mathbf r_{2Q}\rvert < R_{QP}$, the partial-wave expansion of $1/r_{12}$ and the addition theorem for solid harmonics give the **bipolar multipole expansion** (9.13.19):
 
@@ -127,7 +137,7 @@ $$
 - **Asymptotic, not convergent.** Gaussian distributions always overlap a little, so the convergence condition never holds everywhere and the expansion is strictly asymptotic. It is useful as long as the overlapping region contributes less than the target error, which is exactly the extent criterion.
 
 !!! example "Convergence of a multipole expansion for a (pₓ p_z | p_y d_xy)-type primitive integral (computed for this note)"
-    **Setup.** Bra: $x_A$ and $z_B$ primitives ($a = 0.8$, $b = 0.6$; $A$ at the origin, $B = (1, 0.3, 0)$). Ket: $y_C$ and $x_Dy_D$ ($c = 0.7$, $d = 0.5$), both displaced by about $R$ along $z$. I expanded $1/\lvert\mathbf R + \mathbf r_{2Q} - \mathbf r_{1P}\rvert$ in Cartesian Taylor form to total order $L$, used the exact Cartesian moments of each overlap distribution about its own centre, and compared with the exact MD integral. Relative errors:
+    **Setup.** Bra: $x_A$ and $z_B$ primitives ($a = 0.8$, $b = 0.6$; $A$ at the origin, $B = (1, 0.3, 0)$). Ket: $y_C$ and $x_Dy_D$ ($c = 0.7$, $d = 0.5$), both displaced by about $R$ along $z$. The test expands $1/\lvert\mathbf R + \mathbf r_{2Q} - \mathbf r_{1P}\rvert$ in Cartesian Taylor form to total order $L$, uses the exact Cartesian moments of each overlap distribution about its own centre, and compares with the exact MD integral. Relative errors:
 
     | $R_{PQ}$ (bohr) | $L$ = 0 | 2 | 4 | 6 | 8 | 10 |
     |---:|---:|---:|---:|---:|---:|---:|
@@ -143,13 +153,13 @@ $$
 **Practical steps.**
 
 - **Contracted integrals.** Moments are contracted first, so the expansion acts on contracted pairs.
-- **Changing origin.** Moments are moved to a common origin with the translation matrix built from the addition theorem (HJO Secs. 9.13.3-9.13.4).
+- **Changing origin.** Moments are moved to a common origin with the translation matrix built from the addition theorem.
 - **Real arithmetic.** Real versions of the moments and of the translation and interaction matrices avoid complex numbers (9.13.5-9.13.7).
 - **Generating the harmonics.** The scaled harmonics are generated by recurrences like those of [[solid-harmonics-angular-basis]] (9.13.8).
 
-## From the naive multipole method to the FMM (HJO Sec. 9.14)
+## From the naive multipole method to the FMM
 
-HJO present the multipole methods for point charges first.
+The multipole methods are easiest to present for point charges first.
 
 **Naive box method.**
 
@@ -174,8 +184,12 @@ Every step costs a fixed amount per box or particle, so the total cost is **line
 - **Branches.** At each level the CFMM introduces branches with even near-field widths $Q_n$ (in boxes).
 - **Assignment.** Each distribution goes to the branch with $Q_n = \max\big(Q_1, 2\lceil r_p/\Lambda_l\rceil\big)$, where $r_p = p^{-1/2}\operatorname{erfc}^{-1}(10^{-k})$ is its extent (the same definition as above) and $\Lambda_l$ the box size at level $l$. This guarantees that the far field contains only classical interactions.
 - **Steps.** They are those of the FMM, with sums replaced by integrals over the Gaussians.
-- **Cost (HJO).** It depends on the extents. If every Gaussian spans the whole system, nothing is far field and the cost reverts to explicit (quartic) integration. Linear scaling sets in only for systems much larger than the largest extent; in general the cost lies between explicit integration and the point-charge FMM.
+- **Cost.** It depends on the extents. If every Gaussian spans the whole system, nothing is far field and the cost reverts to explicit (quartic) integration. Linear scaling sets in only for systems much larger than the largest extent; in general the cost lies between explicit integration and the point-charge FMM.
 
 ## Source
 
 Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, Chichester, 2000), Secs. 9.12-9.14, pp. 398-425, Eqs. (9.12.1)-(9.14.25), Figs. 9.12-9.16. The integral counts, cutoff distance, extent, erfc ratio, Schwarz test and multipole-convergence example were computed for this note (NumPy, SciPy, SymPy; my own MD code). The FMM description and the CFMM summary follow HJO and were not implemented.
+
+Book items referred to in the text (HJO): Sec. 9.12 (How many integrals are significant?); Eqs. 9.12.10-9.12.14 (Classical and nonclassical parts); Sec. 9.12.4 (The Schwarz inequality and screening); Sec. 9.13 (Multipole expansion of a two-electron integral); Secs. 9.13.3-9.13.4 (Convergence of a multipole expansion for a (pₓ p_z | p_y d_xy)-type primitive integral (computed for this note)); Sec. 9.14 (From the naive multipole method to the FMM).
+
+The hydrogen-chain model, its cutoff (6.9 bohr) and extent (3.2 bohr), and the cost discussion of the FMM are Helgaker, Jørgensen and Olsen's, Secs. 9.12-9.14. The remark on Cholesky decomposition and density fitting is not from that book.

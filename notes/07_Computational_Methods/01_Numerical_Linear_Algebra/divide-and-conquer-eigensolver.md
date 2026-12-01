@@ -13,9 +13,15 @@ order: 60
 date: 2026-11-21
 ---
 
-## Overview
+## Introduction
 
-Divide and conquer (Cuppen 1981; Dongarra and Sorensen 1987) was designed to expose parallelism. It turned out to beat QR iteration and bisection/inverse iteration even on serial machines, although it needs more memory than QR. It works on the symmetric tridiagonal $\mathbf T$ (diagonal $\alpha_i$, off-diagonal $\beta_i$) of [[householder-tridiagonalization]].
+Divide and conquer (Cuppen 1981; Dongarra and Sorensen 1987) was designed to expose parallelism in the tridiagonal eigenproblem. It turned out to beat QR iteration and bisection with inverse iteration even on serial machines, at the cost of more memory, and it is the algorithm behind `numpy.linalg.eigh`.
+
+**The familiar picture.** Divide and conquer in general: split a problem into halves, solve them recursively, and merge the results cheaply.
+
+**The result.** Tear $\mathbf T$ into two tridiagonal halves plus a rank-one term and solve the halves recursively. The merge diagonalizes $\boldsymbol\Delta+\rho\mathbf z\mathbf z^{\mathsf T}$. Its eigenvalues are the roots of the **secular equation** $1+\rho\sum_i\zeta_i^2/(\delta_i-\lambda)=0$, which interlace the $\delta_i$, and its eigenvectors are $(\boldsymbol\Delta-\lambda)^{-1}\mathbf z$. **Deflation** removes trivial roots and shrinks the merges. Computing the eigenvectors stably needs accurate differences $\delta_i-\lambda$, which the Gu–Eisenstat trick provides.
+
+**How this note gets there.** It derives the tearing, the secular equation and the interlacing, treats deflation and the stable eigenvector formula, and checks each step numerically.
 
 ## Tearing
 
@@ -56,7 +62,7 @@ f(\lambda) = 1+\rho\sum_{i=1}^n\frac{\zeta_i^2}{\delta_i-\lambda}.
 \label{secular}
 $$
 
-With all $\zeta_i\ne0$, no $\delta_i$ is an eigenvalue, so the eigenvalues are exactly the roots of $f$, the **secular equation** (Lang Eq. (23)).
+With all $\zeta_i\ne0$, no $\delta_i$ is an eigenvalue, so the eigenvalues are exactly the roots of $f$, the **secular equation**.
 
 **Eigenvectors.** From $(\boldsymbol\Delta+\rho\mathbf z\mathbf z^{\mathsf T})\mathbf y = \lambda\mathbf y$ we get $(\boldsymbol\Delta-\lambda)\mathbf y = -\rho\,\mathbf z(\mathbf z^{\mathsf T}\mathbf y)$, hence
 
@@ -65,7 +71,7 @@ $$
 \label{dc-vec}
 $$
 
-This is a cheap entry-wise scaling of $\mathbf z$ (Lang Eq. (24)). Substituting back reproduces $f(\lambda_i) = 0$.
+This is a cheap entry-wise scaling of $\mathbf z$. Substituting back reproduces $f(\lambda_i) = 0$.
 
 **Interlacing.** Take $\rho>0$. Then $f'(\lambda) = \rho\sum_i\zeta_i^2/(\delta_i-\lambda)^2>0$, so $f$ increases between its poles.
 
@@ -82,7 +88,7 @@ For $\rho<0$ the order is reversed, with $\lambda_i<\delta_i$. Each root is brac
 
 ## Deflation
 
-The assumptions above are often violated, and that helps. If $\zeta_i = 0$, then $\delta_i$ is already an eigenvalue of $\mathbf T$, with eigenvector column $i$ of $\mathbf X$. If two $\delta_i$ (nearly) coincide, a rotation in their plane zeroes one of the corresponding $\zeta$'s, so all but one of them are (very good approximations to) eigenvalues. In both cases the secular problem and the product $\mathbf X\mathbf Y$ shrink. Lang notes that such deflation is frequent in practice.
+The assumptions above are often violated, and that helps. If $\zeta_i = 0$, then $\delta_i$ is already an eigenvalue of $\mathbf T$, with eigenvector column $i$ of $\mathbf X$. If two $\delta_i$ (nearly) coincide, a rotation in their plane zeroes one of the corresponding $\zeta$'s, so all but one of them are (very good approximations to) eigenvalues. In both cases the secular problem and the product $\mathbf X\mathbf Y$ shrink. Such deflation is frequent in practice.
 
 ## Computing orthogonal eigenvectors
 
@@ -94,7 +100,7 @@ $$
 \label{zhat}
 $$
 
-Lang describes the idea only in words ("formula (24) applied to a slightly modified vector $\mathbf z$"). Eq. [[#zhat]] is the standard Löwner-type formula, checked numerically in the worked example.
+The published description gives the idea only in words. Eq. [[#zhat]] is the standard Löwner-type formula, checked numerically in the worked example.
 
 ## Cost, parallelism, software
 
@@ -128,4 +134,8 @@ Grotendorst, *Modern Methods and Algorithms of Quantum Chemistry* (NIC Series Vo
 
 - Papers cited by Lang, not read for this note: J. J. M. Cuppen, *Numer. Math.* **36**, 177 (1981); J. J. Dongarra and D. C. Sorensen, *SIAM J. Sci. Stat. Comput.* **8**, s139 (1987); M. Gu and S. C. Eisenstat, *SIAM J. Matrix Anal. Appl.* **15**, 1266 (1994).
 
-The determinant-lemma derivation, the interlacing proof and Eq. [[#zhat]] are mine (standard results; Lang states the conclusions). The routine `dstedc` is named from LAPACK, not from Lang. Numbers: `Claude outputs/part7_ch1_numerical_linear_algebra.py`, section F.
+The determinant-lemma derivation, the interlacing proof and Eq. [[#zhat]] are worked out here (standard results; Lang states the conclusions). The routine `dstedc` is named from LAPACK, not from Lang. Numbers: `Claude outputs/part7_ch1_numerical_linear_algebra.py`, section F.
+
+Book items referred to in the text (Lang): Eq. (23); Eq. (24).
+
+Lang's chapter describes the stable eigenvector computation only in words and notes that deflation is frequent in practice.

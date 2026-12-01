@@ -13,6 +13,16 @@ order: 50
 date: 2026-11-03
 ---
 
+## Introduction
+
+To use determinants in any calculation, one needs the matrix elements of the Hamiltonian between them. Written out directly, each matrix element is a sum over $N!\times N!$ products of orbitals. The **Slater–Condon rules** reduce it to a handful of one- and two-electron integrals, and they are the workhorse behind Hartree–Fock and configuration interaction.
+
+**The familiar picture.** The energy of a configuration is roughly the sum of its orbital energies corrected for electron repulsion. Two configurations that differ by moving many electrons hardly interact.
+
+**The result.** The matrix element depends only on how many spin orbitals the two determinants differ in, once they are lined up for **maximum coincidence**. If none differ, it is the diagonal energy: the one-electron integrals of the occupied orbitals plus half the antisymmetrized repulsions of all pairs. If one differs, it is a short sum of one- and two-electron terms. If two differ, it is a single antisymmetrized two-electron integral. If more than two differ, it is zero, because the Hamiltonian contains at most two-electron operators. The same rules give the frozen-orbital ionization energy as minus an orbital energy.
+
+**How this note gets there.** It defines the operators, states maximum coincidence and the three cases, applies them to the ground and excited determinants, outlines the derivation, and checks the rules against a full CI code.
+
 ## Operators
 
 Quantum chemistry needs two kinds of $N$-electron operators (see [[molecular-hamiltonian]]):
@@ -44,7 +54,7 @@ The determinants are then classified by the number of differing spin orbitals:
 - **Case 3:** two differences, $m\to p$ and $n\to q$: $|L\rangle = |\cdots pq\cdots\rangle$.
 - **Three or more differences:** both matrix elements vanish.
 
-## The rules (Szabo Tables 2.3 and 2.4)
+## The rules
 
 Sums over $m, n$ run over the spin orbitals occupied in $|K\rangle$.
 
@@ -77,16 +87,16 @@ $$
 \langle\Psi_0|\hat H|\Psi_{ij}^{ab}\rangle = \langle ij||ab\rangle ,
 $$
 
-and the ground state does not couple to triples and higher. The single-excitation element is the occupied-virtual Fock matrix element $f_{ia}$, which vanishes for Hartree-Fock orbitals (Brillouin's theorem, Szabo Ch. 3).
+and the ground state does not couple to triples and higher. The single-excitation element is the occupied-virtual Fock matrix element $f_{ia}$, which vanishes for Hartree-Fock orbitals (Brillouin's theorem).
 
-**Reading energies off a picture.** Each occupied spin orbital contributes $\langle m|h|m\rangle$, and each distinct pair contributes $\langle mn||mn\rangle = \langle mn|mn\rangle - \langle mn|nm\rangle$. Example (Szabo Ex. 2.11):
+**Reading energies off a picture.** Each occupied spin orbital contributes $\langle m|h|m\rangle$, and each distinct pair contributes $\langle mn||mn\rangle = \langle mn|mn\rangle - \langle mn|nm\rangle$. Example:
 
 $$
 \langle\chi_1\chi_2\chi_3|\hat H|\chi_1\chi_2\chi_3\rangle
 = \sum_{m=1}^{3}\langle m|h|m\rangle + \langle12||12\rangle + \langle13||13\rangle + \langle23||23\rangle .
 $$
 
-!!! example "One-electron operator between singles (Szabo Ex. 2.13)"
+!!! example "One-electron operator between singles"
     Both determinants are singles relative to the same $|\Psi_0\rangle$. Bring them into maximum coincidence first.
     $$
     \langle\Psi_i^a|\hat{\mathcal O}_1|\Psi_j^b\rangle =
@@ -99,12 +109,12 @@ $$
     $$
     The minus sign in the third line comes from the reordering. Write $|\Psi_i^a\rangle = |\cdots a\cdots j\cdots\rangle$ and $|\Psi_j^a\rangle = |\cdots i\cdots a\cdots\rangle$. Moving $a$ to the same column in both costs one swap, and the remaining difference is $j\to i$.
 
-!!! example "Ionization energy from the rules (Szabo Ex. 2.14)"
+!!! example "Ionization energy from the rules"
     Remove an electron from $\chi_i$: $|{}^{N-1}\Psi_i\rangle$ has all orbitals of $|\Psi_0\rangle$ except $\chi_i$, with the same orbitals (no relaxation). With the Case 1 rule for both energies, the difference is every term that contains $i$:
     $$
     {}^{N}E_0 - {}^{N-1}E_i = \langle i|h|i\rangle + \sum_{j}^{N}\langle ij||ij\rangle .
     $$
-    Here $\tfrac12\sum_{mn}$ loses the terms $m=i$ and $n=i$, which are equal, giving $\sum_j\langle ij||ij\rangle$ (and $\langle ii||ii\rangle = 0$). The right side is the Hartree-Fock orbital energy $\varepsilon_i$, so the frozen-orbital ionization energy is ${}^{N-1}E_i - {}^NE_0 = -\varepsilon_i$. This is Koopmans' theorem, derived in Szabo Ch. 3.
+    Here $\tfrac12\sum_{mn}$ loses the terms $m=i$ and $n=i$, which are equal, giving $\sum_j\langle ij||ij\rangle$ (and $\langle ii||ii\rangle = 0$). The right side is the Hartree-Fock orbital energy $\varepsilon_i$, so the frozen-orbital ionization energy is ${}^{N-1}E_i - {}^NE_0 = -\varepsilon_i$. This is Koopmans' theorem ([[koopmans-theorem]]).
 
 ## Outline of the derivation
 
@@ -120,9 +130,9 @@ where $\mathscr P_n$ permutes electron labels and $p_n$ is its parity. Three ste
 2. **Reduce to one electron or one pair.** $\hat{\mathcal O}_1$ and $\hat{\mathcal O}_2$ are symmetric in the electron labels, so they commute with every $\mathscr P_n$. One can use $\langle K|\hat{\mathcal O}_1|L\rangle = N\langle K|h(1)|L\rangle$ and $\langle K|\hat{\mathcal O}_2|L\rangle = \tfrac{N(N-1)}{2}\langle K|r_{12}^{-1}|L\rangle$.
 3. **Count surviving terms.** In $\langle K|h(1)|L\rangle$ electrons $2,\dots,N$ must match exactly, which leaves the electron-1 integrals. In $\langle K|r_{12}^{-1}|L\rangle$ electrons $3,\dots,N$ must match, which leaves "direct" and "exchange" assignments of electrons 1 and 2. That is the origin of $\langle mn|pq\rangle - \langle mn|qp\rangle$. Counting the $(N-1)!$ or $(N-2)!$ permutations of the spectator electrons cancels the prefactors.
 
-Szabo works through each case explicitly (Sec. 2.3.4). The second-quantized route ([[second-quantized-operators]]) is shorter.
+Each case can be worked through explicitly in first quantization. The second-quantized route ([[second-quantized-operators]]) is shorter.
 
-**Independent-electron check (Szabo Ex. 2.15).** If $h\chi_p = \varepsilon_p\chi_p$, then $\sum_i h(i)$ commutes with every permutation and acts on each Hartree product as $\sum_{i\in\text{occ}}\varepsilon_i$. A determinant of eigen-spin-orbitals is therefore an eigenfunction with eigenvalue $\varepsilon_p + \varepsilon_q + \cdots + \varepsilon_r$.
+**Independent-electron check.** If $h\chi_p = \varepsilon_p\chi_p$, then $\sum_i h(i)$ commutes with every permutation and acts on each Hartree product as $\sum_{i\in\text{occ}}\varepsilon_i$. A determinant of eigen-spin-orbitals is therefore an eigenfunction with eigenvalue $\varepsilon_p + \varepsilon_q + \cdots + \varepsilon_r$.
 
 ## Verification in code
 
@@ -172,3 +182,7 @@ print(np.linalg.eigvalsh(H)[0] + mol.energy_nuc(), fci.FCI(mf).kernel()[0])
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 2.3.3-2.3.4, pp. 68-81, Tables 2.3-2.6, Eqs. (2.95)-(2.158), Ex. 2.11-2.16.
+
+Book items referred to in the text (Szabo): Tables 2.3 and 2.4 (The rules); Ch. 3 (Ground state and excited determinants); Ex. 2.11 (Ground state and excited determinants); Ex. 2.13 (One-electron operator between singles); Ex. 2.14 (Ionization energy from the rules); Ex. 2.15 (Outline of the derivation).
+
+Koopmans' theorem is derived in Szabo and Ostlund, Ch. 3; each case of the rules is worked through in their Sec. 2.3.4.

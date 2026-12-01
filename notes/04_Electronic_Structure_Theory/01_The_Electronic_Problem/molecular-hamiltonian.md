@@ -12,6 +12,16 @@ order: 20
 date: 2026-11-03
 ---
 
+## Introduction
+
+Almost all of chemistry, from bond lengths to reaction rates, follows in principle from one equation: the Schrödinger equation for the electrons and nuclei of a molecule. The first step is to write down its Hamiltonian, the operator for the total energy.
+
+**The familiar picture.** A molecule is a collection of positively charged nuclei and negatively charged electrons. Like charges repel, opposite charges attract, and everything moves. Classically the energy is the kinetic energy of every particle plus the Coulomb energy of every pair.
+
+**The result.** The quantum **molecular Hamiltonian** has exactly these five pieces: the kinetic energy of the electrons and of the nuclei, the electron–nucleus attraction, and the electron–electron and nucleus–nucleus repulsions. Relativity and the magnetic interactions of spins are left out, which is accurate for light elements. When the nuclei are held fixed, what remains is the **electronic Hamiltonian**. It splits into a sum of **one-electron operators** (kinetic energy and nuclear attraction of each electron) and a sum of **two-electron operators** (the repulsion of each pair). That split organizes the rest of electronic structure theory: the one-electron part is easy, and the two-electron part is what makes the problem hard.
+
+**How this note gets there.** It writes the full Hamiltonian in atomic units, separates the clamped-nucleus electronic Hamiltonian, and rewrites it in one- and two-electron form.
+
 ## The full Hamiltonian
 
 Quantum chemistry mostly seeks approximate solutions of the nonrelativistic, time-independent Schrödinger equation $\hat H|\Phi\rangle = \mathcal E|\Phi\rangle$ for $N$ electrons at $\mathbf r_i$ and $M$ nuclei at $\mathbf R_A$.

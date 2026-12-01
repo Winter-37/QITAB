@@ -12,6 +12,16 @@ order: 60
 date: 2026-11-14
 ---
 
+## Introduction
+
+H₂⁺, two protons and one electron, is the simplest molecule and the simplest chemical bond. It answers the central question of chemistry in its plainest form: why should an electron shared between two nuclei hold them together?
+
+**The idea in words.** Near either proton the electron should look like a hydrogen 1s electron, so try a wave function that is the sum of two 1s functions, one on each proton. This is the **LCAO** idea (linear combination of atomic orbitals), the basis of molecular orbital theory. Compute the energy with the protons held a distance $R$ apart and see whether it has a minimum.
+
+**The result.** It does. The symmetric combination piles up electron density between the protons and gives a minimum near $R=2.5$ bohr with a binding energy of 1.76 eV, against the exact 2.00 bohr and 2.79 eV. The antisymmetric combination, with a node between the protons, is repulsive at every distance. These are the **bonding** and **antibonding** orbitals. Letting the orbital exponent vary improves both numbers.
+
+**How this note gets there.** It sets up the Hamiltonian with clamped protons, builds the trial function, evaluates the overlap and two energy integrals in closed form, plots the energy curves, and optimizes the exponent.
+
 ## Setup
 
 H₂⁺ is one electron in the field of two protons. Clamp the protons at separation $R$ ([[born-oppenheimer-approximation]]) and work in atomic units. With $r_a$ and $r_b$ the distances of the electron from the two protons,
@@ -57,7 +67,7 @@ D(R) = \Big\langle\phi_a\Big|\frac1{r_b}\Big|\phi_a\Big\rangle = \frac1R - \Big(
 X(R) = \Big\langle\phi_a\Big|\frac1{r_a}\Big|\phi_b\Big\rangle = (1 + R)\,e^{-R} .
 $$
 
-$D$ is the attraction between the electron cloud on $a$ and proton $b$; it is the potential $\Phi(r)$ of a 1s charge cloud met in [[helium-ground-state-variational]], evaluated at $r = R$. $X$ has no classical analogue: it is the attraction of the overlap density $\phi_a\phi_b$ to a proton. Griffiths calls $X$ the exchange integral; it is a one-electron resonance integral and should not be confused with the two-electron exchange integral of Hartree-Fock theory.
+$D$ is the attraction between the electron cloud on $a$ and proton $b$; it is the potential $\Phi(r)$ of a 1s charge cloud met in [[helium-ground-state-variational]], evaluated at $r = R$. $X$ has no classical analogue: it is the attraction of the overlap density $\phi_a\phi_b$ to a proton. $X$ is sometimes called the exchange integral, but it is a one-electron resonance integral and should not be confused with the two-electron exchange integral of Hartree-Fock theory.
 
 ## Energy curves
 
@@ -67,7 +77,7 @@ $$
 \boxed{\,E_\pm(R) = -\frac12 - \frac{D \pm X}{1 \pm I} + \frac1R\,}
 $$
 
-In Griffiths' notation, with $x = R/a$ and $F(x) = E_+/|E_1|$,
+With $x = R/a$ and $F(x) = E_+/|E_1|$,
 
 $$
 F(x) = -1 + \frac2x\;\frac{(1 - \tfrac23x^2)\,e^{-x} + (1 + x)\,e^{-2x}}{1 + (1 + x + \tfrac13x^2)\,e^{-x}} ,
@@ -124,3 +134,5 @@ Sakurai has no section on H₂⁺, so the note rests on Griffiths.
 The scaled-exponent matrix elements, the tables, the virial check and the statement that $E_-$ exceeds $-\tfrac12$ on a grid of 400 separations between 0.3 and 20 $a_0$ are computed in `griffiths/ch08_variational.py`. The reference curve is a PySCF one-electron calculation in aug-cc-pV5Z.
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Sec. 13.5, pp. 357-365 (approximate treatments of the H₂⁺ ground electronic state); the exact solution is in [[hydrogen-molecule-ion-exact]].
+
+Griffiths calls $X$ the exchange integral; the $x = R/a$, $F(x)$ notation is his.

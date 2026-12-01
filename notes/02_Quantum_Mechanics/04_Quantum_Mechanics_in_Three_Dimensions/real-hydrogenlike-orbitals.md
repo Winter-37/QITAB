@@ -13,6 +13,18 @@ order: 35
 date: 2026-11-20
 ---
 
+## Introduction
+
+The hydrogen wave functions of [[hydrogen-atom]] are complex: their angular parts contain $e^{im\phi}$. The orbitals drawn in chemistry books, $2p_x$, $3d_{xy}$, $3d_{z^2}$, are real, with lobes pointing along axes. This note connects the two and asks what orbital pictures actually show.
+
+**The idea.** States with the same energy can be mixed freely and remain solutions. Combining the $m$ and $-m$ functions, just as $e^{i\phi}+e^{-i\phi}=2\cos\phi$, removes the complex factor and gives real orbitals whose angular parts are simple polynomials in $x$, $y$ and $z$. They are still eigenfunctions of the energy and of $\hat L^2$, but no longer of $\hat L_z$.
+
+**Two easily confused quantities.** The probability *density* $|\psi|^2$ says how likely the electron is to be found per unit volume at a point; the *radial distribution* $r^2R^2$ says how likely each distance from the nucleus is. For a 1s electron the density is largest at the nucleus, yet the most likely distance is the Bohr radius.
+
+**How this note gets there.** It builds the real orbitals, counts radial and angular nodes, compares density and radial distribution, describes the cusp at the nucleus, and explains what the familiar pictures do and do not show.
+
+## Units and notation
+
 Atomic units with an infinitely heavy nucleus of charge $Z$; lengths are in bohr. For hydrogen with the true reduced mass, multiply lengths by $m_e/\mu = 1.000545$. $\psi_{n\ell m} = R_{n\ell}(r)Y_\ell^m(\theta,\phi)$ are the complex eigenfunctions of [[hydrogen-atom]].
 
 ## From complex to real orbitals

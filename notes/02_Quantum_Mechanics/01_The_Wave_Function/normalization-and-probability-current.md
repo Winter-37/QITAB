@@ -12,6 +12,16 @@ order: 20
 date: 2026-11-04
 ---
 
+## Introduction
+
+Born's rule ([[wave-function-and-statistical-interpretation]]) says that $|\Psi|^2$ is a probability density, so the total probability of finding the particle somewhere must be one. That is a condition we impose on $\Psi$ at one moment. Afterwards $\Psi$ evolves by the Schrödinger equation, which knows nothing about our condition. If the total probability drifted to 0.9 or 1.2 a little later, the probabilistic reading of $\Psi$ would fall apart.
+
+**The familiar picture.** Think of a fixed amount of dye spreading along a long pipe of water. The amount of dye in any stretch of the pipe can change only by dye flowing in or out through the two ends of that stretch, and the total never changes. Every conserved quantity behaves this way: there is a density, and a current that carries it from place to place.
+
+**The result.** Probability behaves exactly like the dye. Provided the potential energy is real, the Schrödinger equation keeps $\int|\Psi|^2dx$ constant for all time, and the probability in any interval changes only through a **probability current** $J$ flowing across its ends. The same argument shows that the overlap of two solutions is also constant, the first sign that time evolution in quantum mechanics is unitary.
+
+**How this note gets there.** It first says which functions can be normalized at all, then proves that the norm is conserved, identifying the current $J$ along the way. Finally it breaks the argument on purpose: an imaginary potential makes probability leak away exponentially, a simple model of a decaying state.
+
 ## Normalization
 
 The Born rule needs the total probability to be one:
@@ -66,7 +76,7 @@ $$
 = \frac{i\hbar}{2m}\left[\Psi^*\frac{\partial\Psi}{\partial x} - \frac{\partial\Psi^*}{\partial x}\Psi\right]_{-\infty}^{+\infty} = 0 .
 $$
 
-The boundary term vanishes because a normalizable $\Psi$ goes to zero at $\pm\infty$. Strictly, the step also needs $\partial\Psi/\partial x$ to stay bounded there. Griffiths assumes (his footnote 15) that $\Psi$ and all its derivatives vanish at infinity: mathematical counterexamples exist but do not arise in physics.
+The boundary term vanishes because a normalizable $\Psi$ goes to zero at $\pm\infty$. Strictly, the step also needs $\partial\Psi/\partial x$ to stay bounded there. The standard assumption is that $\Psi$ and all its derivatives vanish at infinity: mathematical counterexamples exist but do not arise in physics.
 
 **Where $V^*=V$ was used.** In Step 3 the potential terms are $-(i/\hbar)(V - V^*)|\Psi|^2$, which is zero only for a real potential. The imaginary-potential section below shows what happens otherwise.
 
@@ -96,7 +106,7 @@ $J$ is the rate at which probability flows past a point, positive in the $+x$ di
 **Two cases.**
 
 - **Plane wave.** For $\Psi = Ae^{i(kx-\omega t)}$, $J = (\hbar k/m)|A|^2$: the density times the classical velocity $p/m$.
-- **Real spatial part.** If $\Psi = f(x)e^{i\theta(t)}$ with $f$ real, then $\Psi^*\Psi' = ff'$ is real and $J=0$. This includes the Gaussian of Griffiths Problem 1.9 (Problem 1.14b) and every bound stationary state.
+- **Real spatial part.** If $\Psi = f(x)e^{i\theta(t)}$ with $f$ real, then $\Psi^*\Psi' = ff'$ is real and $J=0$. This includes the Gaussian of [[de-broglie-and-heisenberg-uncertainty]] and every bound stationary state.
 
 ## Overlaps are conserved too
 
@@ -111,7 +121,7 @@ All inner products are constant in time, not just norms. In the language of [[hi
 
 ## Imaginary potential: a model of decay
 
-To describe an unstable particle with lifetime $\tau$, the total probability should decay. Griffiths Problem 1.17 does this crudely with a complex potential
+To describe an unstable particle with lifetime $\tau$, the total probability should decay. A crude way to achieve this is a complex potential
 
 $$
 V = V_0 - i\Gamma, \qquad V_0 \text{ real},\ \Gamma>0 .
@@ -136,7 +146,7 @@ The non-Hermitian $-i\Gamma$ acts as a sink, removing probability uniformly from
 
 ## Worked examples
 
-!!! example "Normalizing $\Psi = Ae^{-\lambda|x|}e^{-i\omega t}$ (Griffiths Problem 1.5)"
+!!! example "Normalizing $\Psi = Ae^{-\lambda|x|}e^{-i\omega t}$"
     **Normalization.**
 
     $$
@@ -180,6 +190,6 @@ The non-Hermitian $-i\Gamma$ acts as a sink, removing probability uniformly from
 
 ## Source
 
-Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 1.4, Eqs. (1.20)-(1.27), footnotes 14-15; Problems 1.5, 1.14, 1.15, 1.17. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The current $J$, the overlap result and the decay law are the answers to those problems, derived here, not quoted. Numbers recomputed with `griffiths/ch01_wave_function.py` (sections C, F, G).
+Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 1.4, Eqs. (1.20)-(1.27), footnotes 14-15; Problems 1.5, 1.14, 1.15, 1.17. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The current $J$, the overlap result and the decay law are the answers to those problems, derived here, not quoted. Numbers recomputed with `griffiths/ch01_wave_function.py` (sections C, F, G). The boundary assumption is Griffiths's footnote 15. The $J=0$ case is Problem 1.14(b), the decay model Problem 1.17, and the worked normalization Problem 1.5.
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Sec. 1.6, pp. 14-16 (probability and normalization).

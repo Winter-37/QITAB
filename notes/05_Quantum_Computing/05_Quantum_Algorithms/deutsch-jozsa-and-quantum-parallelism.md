@@ -12,14 +12,15 @@ order: 10
 date: 2026-11-17
 ---
 
-## Overview
+## Introduction
 
-Why can a quantum computer be faster? It is *not* simply that it evaluates a function on all inputs at once, since a measurement returns only one result. The speed-up comes from **interference**. Many evaluations are combined so that the amplitudes of unwanted answers cancel and the wanted global property survives. Deutsch's and the Deutsch–Jozsa algorithms are the smallest examples. They are of no practical use, but they contain the structure of phase estimation and Shor's algorithm:
+Why can a quantum computer be faster? Not simply because it evaluates a function on all inputs at once, since a measurement returns only one result. The speed-up comes from **interference**. Deutsch's and the Deutsch–Jozsa algorithms are the smallest examples. They are of no practical use, but they have the structure of phase estimation and Shor's algorithm: superpose, query, interfere, measure.
 
-1. superpose;
-2. query, with the answer written into phases;
-3. interfere with a Fourier-type transform;
-4. measure.
+**The familiar picture.** A classical computer learns about a function one evaluation at a time. Deciding with certainty whether a function on $n$ bits is constant or balanced can take $2^{n-1}+1$ evaluations.
+
+**The result.** A reversible oracle applied to a uniform superposition puts every value $f(x)$ into one state, **quantum parallelism**, but a measurement reads out only one of them. With the answer qubit in $|-\rangle$, the oracle instead writes $f$ into phases (**phase kickback**), and a final layer of Hadamards interferes them. The amplitude of the all-zeros outcome is $\pm1$ for a constant $f$ and exactly 0 for a balanced one, so one query decides the question. A randomized classical algorithm also succeeds with high probability, so the separation holds only for exact answers.
+
+**How this note gets there.** It defines the oracle and parallelism, derives phase kickback, works through Deutsch's and the Deutsch–Jozsa algorithms with numerical checks, and discusses what the separation does and does not show.
 
 ## The oracle and quantum parallelism
 
@@ -81,7 +82,7 @@ $$
 
     The quantum algorithm uses one query in every case. A deterministic classical algorithm may see $2^{n-1}$ equal values before it can conclude, so it needs $2^{n-1}+1$ queries.
 
-**Caveat.** A randomized classical algorithm that queries $k$ random inputs and answers "constant" if they all agree errs with probability at most $2^{1-k}$ for a balanced $f$, independent of $n$ (N&C Exercise 1.1). The exponential separation therefore holds only for *exact* answers. Speed-ups that survive against bounded-error classical algorithms, such as Simon's and Shor's, need more structure. Phase estimation, built on the same superpose–query–interfere pattern, is the general tool ([[quantum-phase-estimation]]).
+**Caveat.** A randomized classical algorithm that queries $k$ random inputs and answers "constant" if they all agree errs with probability at most $2^{1-k}$ for a balanced $f$, independent of $n$. The exponential separation therefore holds only for *exact* answers. Speed-ups that survive against bounded-error classical algorithms, such as Simon's and Shor's, need more structure. Phase estimation, built on the same superpose–query–interfere pattern, is the general tool ([[quantum-phase-estimation]]).
 
 ## Source
 
@@ -92,3 +93,5 @@ Nielsen and Chuang, *Quantum Computation and Quantum Information* (10th annivers
 - Sec. 1.4.4, pp. 34–36: Deutsch–Jozsa, Eqs. (1.46)–(1.51), and Exercise 1.1.
 
 Page numbers are those printed in the book. All checks are in `nielsen_chuang/part5_batch7.py` (section D).
+
+Book items referred to in the text (Nielsen and Chuang): Exercise 1.1.

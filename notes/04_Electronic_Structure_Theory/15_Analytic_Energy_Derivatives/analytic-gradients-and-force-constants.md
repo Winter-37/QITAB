@@ -13,6 +13,16 @@ order: 20
 date: 2026-11-03
 ---
 
+## Introduction
+
+Finding equilibrium structures and transition states, and computing vibrational frequencies, all need derivatives of the energy with respect to nuclear positions. Computing them analytically rather than by finite differences is faster and more accurate, and it is what made routine geometry optimization possible.
+
+**The familiar picture.** The force on a nucleus is minus the slope of the potential energy surface. Classically it is the electrostatic force of the electrons and the other nuclei. The curvature of the surface gives the force constants that fix vibrational frequencies.
+
+**The result.** A nuclear displacement changes the electronic Hamiltonian through the electron–nucleus attraction. Treating it as a perturbation in response theory gives the energy to second order. The first-order term is the Hellmann–Feynman force, and the second-order force constants contain a field-gradient term minus an orbital and CI relaxation term. This assumes a complete basis. Atom-centred basis functions move with the nuclei, which adds extra terms, the **Pulay forces**, computed from derivatives of the integrals.
+
+**How this note gets there.** It treats a nuclear displacement as a perturbation, expands the energy to second order, and adds the corrections for moving basis functions, checked for water.
+
 ## Nuclear displacement as a perturbation
 
 **Expansion of the potential.** Move nucleus $A$ from $\mathbf R_A^0$ to $\mathbf R_A^0 + \mathbf u_A$. Only the electron-nuclear attraction depends explicitly on nuclear positions ([[molecular-hamiltonian]]). By Taylor expansion,
@@ -51,7 +61,7 @@ $$
 
 and $\mathbf G_A^i$ defined analogously with the state-rotation operators $\mathbf R$.
 
-**Result (J-S Eqs. 5.51-5.52).**
+**Result.**
 
 $$
 E(\mathbf u) = \langle0|H|0\rangle + \sum_A\mathbf u_A\cdot\mathbf V_{1A} + \sum_{AB}\mathbf u_A\cdot\mathbf M_{AB}\cdot\mathbf u_B,\qquad \mathbf M_{AB} = \mathbf V_{2A}\delta_{AB} - \mathbf D_{AB}.
@@ -69,12 +79,12 @@ The force-constant matrix $\mathbf M$ (half the Cartesian Hessian) has three par
 
 **The hidden assumption.** The derivation writes the Hamiltonian at $\mathbf R^0$ and at $\mathbf R^0 + \mathbf u$ in the **same** orbitals. That is exact only for a complete basis. Real calculations use atom-centred functions that move with the nuclei. Integrating $|\mathbf r - \mathbf R_A|^{-1}$ over a density that moves with $A$ is equivalent to expanding the density, $\rho(\mathbf r - \mathbf u_A)$, which brings in derivatives of the basis functions.
 
-**J-S's two remedies.**
+**Two remedies.**
 
 1. **Enlarge the basis** so that the first and second derivatives of the important functions lie in it. The derivative of a Cartesian Gaussian is a combination of Gaussians with angular momentum one higher and one lower ([[gaussian-basis-functions]]). Adding those functions makes the formalism above exact for the dominant orbitals.
-2. **Differentiate the integrals** explicitly (Thomsen and Swanstrom, 1973, as cited by J-S). For CH₂ in an s, p basis, second derivatives of $(pp|pp)$ involve only integrals like $(pp|pf)$ and $(pp|dd)$, never $(dd|dd)$ or $(ff|ff)$. A basis enlarged with full d and f sets would need all of those.
+2. **Differentiate the integrals** explicitly (Thomsen and Swanstrom, 1973). For CH₂ in an s, p basis, second derivatives of $(pp|pp)$ involve only integrals like $(pp|pf)$ and $(pp|dd)$, never $(dd|dd)$ or $(ff|ff)$. A basis enlarged with full d and f sets would need all of those.
 
-J-S note that the second route had become the standard one. It is how all modern analytic gradient codes work; the extra contributions are now called **Pulay forces** (general knowledge).
+The second route has become the standard one. It is how all modern analytic gradient codes work; the extra contributions are now called **Pulay forces** (general knowledge).
 
 !!! example "Hellmann-Feynman versus analytic RHF gradients, water (computed for this note)"
     Geometry: R(OH) = 1.95 bohr, HOH = 110°, deliberately away from equilibrium. "HF-only" contracts the converged density with derivatives of the nuclear-attraction operator (basis held fixed) and adds the nuclear-repulsion force.
@@ -86,8 +96,12 @@ J-S note that the second route had become the standard one. It is how all modern
     | cc-pVTZ | 0.13840 | 0.33131 | 0.389 |
 
     - **STO-3G oxygen.** The z-force on O is −0.01256 analytically but 2.88183 from Hellmann-Feynman alone. The minimal basis cannot polarize the O 1s core to follow its moving nucleus.
-    - **Trend.** The Pulay term shrinks with basis size but is still larger than the true gradient in cc-pVTZ. Hellmann-Feynman forces become accurate only near the complete-basis limit, or with floating or derivative-augmented bases (J-S's remedy 1).
+    - **Trend.** The Pulay term shrinks with basis size but is still larger than the true gradient in cc-pVTZ. Hellmann-Feynman forces become accurate only near the complete-basis limit, or with floating or derivative-augmented bases (remedy 1).
 
 ## Source
 
 Jørgensen and Simons, *Second Quantization-Based Methods in Quantum Chemistry* (Academic Press, New York, 1981), Ch. 5, Sec. G, pp. 113-116, Eqs. (5.38)-(5.52). The term "Pulay forces" and the remark on modern codes are general knowledge. Water gradients computed with PySCF 2.14.
+
+Book items referred to in the text (J-S): Eqs. 5.51-5.52 (Energy through second order).
+
+The two remedies and the Thomsen-Swanstrom reference are as given by Jørgensen and Simons, Ch. 5.

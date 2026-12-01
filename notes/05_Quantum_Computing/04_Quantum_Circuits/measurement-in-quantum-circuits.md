@@ -12,28 +12,28 @@ order: 30
 date: 2026-11-17
 ---
 
-## Overview
+## Introduction
 
-In the circuit model the only measurement is projective, on single qubits, in the computational basis, drawn as a meter. Everything else must be built from it. This note shows how to:
+In the circuit model the only measurement is projective, on single qubits, in the computational basis. Every other measurement must be built from it, and these constructions are how quantum computers read out expectation values, overlaps and eigenvalues.
 
-- measure in other bases, including the Bell basis;
-- move measurements around a circuit without changing its output;
-- measure an operator rather than a basis.
+**The familiar picture.** Measuring an observable means choosing its eigenbasis and finding which basis state the system is in.
 
-The last construction, the **Hadamard test**, is how a quantum computer estimates expectation values and overlaps, and how phase estimation extracts eigenvalues.
+**The result.** Measuring in another basis is a unitary change of basis followed by a computational-basis measurement; a **Bell measurement** is a CNOT then a Hadamard. **Deferred measurement** moves mid-circuit measurements to the end, turning classical controls into quantum controls. **Implicit measurement** says that unmeasured qubits may be treated as measured. An observable that is both Hermitian and unitary is measured with one ancilla, two Hadamards and a controlled-$U$. For a general unitary the same circuit, the **Hadamard test**, gives the real or imaginary part of $\langle\psi|U|\psi\rangle$.
+
+**How this note gets there.** It covers measurement in other bases, the two principles and why they hold, and the Hadamard test with its uses in VQE, subspace methods and phase estimation.
 
 ## Measuring in another basis
 
 To measure in an orthonormal basis $\{|b_k\rangle\}$, apply the unitary $W$ that maps $|b_k\rangle\mapsto|k\rangle$, then measure in the computational basis. The POVM elements are $W^\dagger|k\rangle\langle k|W=|b_k\rangle\langle b_k|$.
 
 - **Single qubit.** Measuring $X$ means applying $H$ then measuring. Measuring $Y$ means applying $S^\dagger$, then $H$, then measuring. This is how Pauli strings are measured in VQE: rotate each qubit into the $Z$ basis, then measure ([[variational-quantum-eigensolver]]).
-- **Bell measurement (Exercise 4.33).** The Bell circuit is $H$ on qubit 1 followed by a CNOT, so its inverse, a CNOT then $H$ on qubit 1, maps $|\beta_{xy}\rangle\to|xy\rangle$. A computational measurement after it has POVM elements $|\beta_{xy}\rangle\langle\beta_{xy}|$ (verified). The measurement operators are $|xy\rangle\langle xy|\,(H\otimes I)\,\mathrm{CNOT}$, which leave the qubits in $|xy\rangle$ rather than in the Bell state.
+- **Bell measurement.** The Bell circuit is $H$ on qubit 1 followed by a CNOT, so its inverse, a CNOT then $H$ on qubit 1, maps $|\beta_{xy}\rangle\to|xy\rangle$. A computational measurement after it has POVM elements $|\beta_{xy}\rangle\langle\beta_{xy}|$ (verified). The measurement operators are $|xy\rangle\langle xy|\,(H\otimes I)\,\mathrm{CNOT}$, which leave the qubits in $|xy\rangle$ rather than in the Bell state.
 
 ## Two principles
 
 **Deferred measurement.** Measurements in the middle of a circuit, whose results control later gates, can always be moved to the end. Each classically controlled gate is replaced by the same gate quantum-controlled on the unmeasured qubit. The output statistics are unchanged. Teleportation in deferred form is the standard example ([[quantum-teleportation]]).
 
-The reason is that **measurement commutes with controls** (Exercise 4.35). Two orders give identical outcome probabilities and post-measurement states (verified for a random controlled-$U$):
+The reason is that **measurement commutes with controls**. Two orders give identical outcome probabilities and post-measurement states (verified for a random controlled-$U$):
 
 - measure the control, then apply $U$ to the target if the result is 1;
 - apply controlled-$U$, then measure the control.
@@ -46,13 +46,13 @@ $$
 \rho'=P_0\rho P_0+P_1\rho P_1,\qquad P_m=I\otimes|m\rangle\langle m| ,
 $$
 
-and $\operatorname{tr}_2\rho'=\operatorname{tr}_2\rho$ (Exercise 4.32, verified). Measuring one subsystem never changes the statistics of another. This is the no-signalling property again.
+and $\operatorname{tr}_2\rho'=\operatorname{tr}_2\rho$ (verified). Measuring one subsystem never changes the statistics of another. This is the no-signalling property again.
 
 **Measurement and irreversibility.** A measurement usually destroys quantum information. It need not when the outcome reveals nothing about the state, as in teleportation (uniformly random outcomes) and syndrome measurements in error correction. A measurement can be undone only if it carries no information about the state measured.
 
 ## Measuring an operator: the Hadamard test
 
-Let $U$ be both Hermitian and unitary, so its eigenvalues are $\pm1$. Examples are a Pauli string and $\hat n\cdot\boldsymbol\sigma$. To measure $U$ as an observable (Exercise 4.34):
+Let $U$ be both Hermitian and unitary, so its eigenvalues are $\pm1$. Examples are a Pauli string and $\hat n\cdot\boldsymbol\sigma$. To measure $U$ as an observable:
 
 1. Start the ancilla in $|0\rangle$ and the system in $|\psi\rangle$.
 2. Apply $H$ to the ancilla.
@@ -73,7 +73,7 @@ $$
 P(0)=\tfrac12\big(1+\operatorname{Im}\langle\psi|U|\psi\rangle\big).
 $$
 
-Verified for random $4\times4$ unitaries. The general form is my addition, a standard construction not stated in Nielsen and Chuang. Uses:
+Verified for random $4\times4$ unitaries. The general form is a standard construction. Uses:
 
 - **Overlaps and matrix elements.** With $U$ the circuit that prepares one state from another, the test gives overlaps. Quantum subspace methods and non-orthogonal VQE use it to build Hamiltonian and overlap matrices.
 - **Time evolution.** With $U=e^{-iHt}$, it measures $\langle e^{-iHt}\rangle$, the signal from which energies are extracted in single-ancilla phase-estimation variants.
@@ -90,3 +90,7 @@ Nielsen and Chuang, *Quantum Computation and Quantum Information* (10th annivers
 - Exercises 4.32–4.35, Eq. (4.40).
 
 Exercise 5.9 (p. 225) connects Exercise 4.34 to phase estimation. Page numbers are those printed in the book. All checks are in `nielsen_chuang/part5_batch7.py` (section C).
+
+The Hadamard test for a general unitary is not stated in Nielsen and Chuang.
+
+Book items referred to in the text (Nielsen and Chuang): Exercise 4.33; Exercise 4.35; Exercise 4.32; Exercise 4.34.

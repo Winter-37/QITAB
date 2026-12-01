@@ -12,7 +12,19 @@ order: 20
 date: 2026-11-08
 ---
 
-Notation: as in [[variational-quantum-eigensolver]]. $\hat T = \hat T_1 + \hat T_2$ the coupled-cluster excitation operator in spin orbitals; $M$ qubits.
+## Introduction
+
+The ansatz, the parametrized circuit, decides what VQE can represent and whether the optimizer can find it. The choice is a compromise between circuit depth on real hardware and physical structure.
+
+**The familiar picture.** In classical quantum chemistry the form of the wave function defines the method: a CI expansion, a coupled-cluster exponential, an MCSCF state.
+
+**The result.** **Hardware-efficient** circuits are shallow and native to the device, but conserve no symmetry and suffer **barren plateaus**, gradients that vanish exponentially with the number of qubits. **Unitary coupled cluster** conserves particle number and spin projection and connects to classical CC, but is deep after Trotterization. Symmetry-preserving gates, the Hamiltonian variational ansatz and adaptive constructions sit in between. On H₂, a one-layer hardware-efficient circuit converges to a one-electron state, while two layers or a single UCCD parameter reach FCI.
+
+**How this note gets there.** It compares the fixed-structure and adaptive families, and tests a hardware-efficient circuit against UCCD on H₂.
+
+## Notation
+
+As in [[variational-quantum-eigensolver]]. $\hat T = \hat T_1 + \hat T_2$ the coupled-cluster excitation operator in spin orbitals; $M$ qubits.
 
 ## Fixed-structure ansätze
 

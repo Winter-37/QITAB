@@ -1,7 +1,7 @@
 ---
 id: lithium-ground-state
 title: The lithium ground state - Pauli principle, perturbation theory and screened orbitals
-summary: Why lithium's ground configuration is 1s²2s, a 3×3 Slater determinant, and not 1s³. Covers the zeroth-order energy (−275.5 eV) and the first-order correction E⁽¹⁾ = 2J₁ₛ₂ₛ + J₁ₛ₁ₛ − K₁ₛ₂ₛ (exact fraction 5965/1944 E_h), giving −192.0 eV against the exact −203.5 eV. Then a variational determinant with separate effective charges for 1s and 2s (Wilson's function). Minimizing it gives b₁ = 2.680, b₂ = 1.868 and W = −201.19 eV (Levine: 2.686, 1.776, −201.2 eV). W is flat along b₂, and a nodeless Slater 2s does better (−201.85 eV). Hartree–Fock limit −202.3 eV, so the correlation energy is 1.25 eV.
+summary: Why lithium's ground configuration is 1s²2s, a 3×3 Slater determinant, and not 1s³. Covers the zeroth-order energy (−275.5 eV) and the first-order correction E⁽¹⁾ = 2J₁ₛ₂ₛ + J₁ₛ₁ₛ − K₁ₛ₂ₛ (exact fraction 5965/1944 E_h), giving −192.0 eV against the exact −203.5 eV. Then a variational determinant with separate effective charges for 1s and 2s (Wilson's function). Minimizing it gives b₁ = 2.680, b₂ = 1.868 and W = −201.19 eV (Wilson: 2.686, 1.776, −201.2 eV). W is flat along b₂, and a nodeless Slater 2s does better (−201.85 eV). Hartree–Fock limit −202.3 eV, so the correlation energy is 1.25 eV.
 status: needs-revision
 kind: derivation
 level: intermediate
@@ -12,6 +12,18 @@ conventions: [atomic-units]
 order: 10
 date: 2026-11-20
 ---
+
+## Introduction
+
+Helium has two electrons, and both fit in the 1s orbital. Lithium has three, and here the Pauli principle first changes the answer qualitatively: the third electron cannot join the other two, so it has to go into a higher shell. This is the start of the shell structure behind the periodic table.
+
+**The familiar picture.** In general chemistry, lithium is written 1s²2s: two core electrons and one valence electron, which is easy to remove (lithium forms Li⁺ readily). The 2s electron is partly shielded from the nuclear charge $+3$ by the two 1s electrons, so it feels an effective charge between 1 and 3.
+
+**The result.** An antisymmetric wave function with three electrons in 1s is identically zero, so the ground configuration is 1s²2s, written as a single 3×3 **Slater determinant**. If electron repulsion is ignored, the energy is −275.5 eV. First-order perturbation theory, using Coulomb ($J$) and exchange ($K$) integrals, gives −192.0 eV; the exact value is −203.5 eV. A variational determinant with separate effective charges for the 1s and 2s orbitals, which builds in shielding, gives −201.2 eV. The remaining gap to the Hartree–Fock limit (−202.3 eV) and to the exact energy measures the **correlation energy**.
+
+**How this note gets there.** It shows why 1s³ vanishes, evaluates the zeroth- and first-order energies term by term, and then minimizes the screened two-parameter determinant numerically.
+
+## Units and notation
 
 Atomic units, infinite nuclear mass, $Z = 3$:
 
@@ -79,9 +91,9 @@ $$
     | same, $b_2$ fixed at Wilson's 1.776 | 2.676 | 1.776 | −7.39226 | −201.15 |
     | nodeless Slater 2s, $r\,e^{-b_2r/2}$, optimized | 2.686 | 1.275 | −7.41790 | −201.85 |
     | Hartree–Fock limit (ROHF/cc-pV5Z) | | | −7.43272 | −202.26 |
-    | exact (Levine) | | | −7.4785 | −203.5 |
+    | exact | | | −7.4785 | −203.5 |
 
-    - **Comparison with Levine.** Levine quotes Wilson (1933): $b_1 = 2.686$, $b_2 = 1.776$, $W = -201.2$ eV. The minimum energy agrees, and so does $b_1$ (to 0.006), but the minimizing $b_2$ here is 1.868. The surface is very flat along $b_2$: fixing $b_2 = 1.776$ costs only 1.3 m$E_h$ (0.04 eV), less than the rounding of −201.2 eV. Whether Wilson's 2s function had exactly this form is **to verify** against the original paper.
+    - **Comparison with Wilson (1933).** Wilson's values are $b_1 = 2.686$, $b_2 = 1.776$, $W = -201.2$ eV. The minimum energy agrees, and so does $b_1$ (to 0.006), but the minimizing $b_2$ here is 1.868. The surface is very flat along $b_2$: fixing $b_2 = 1.776$ costs only 1.3 m$E_h$ (0.04 eV), less than the rounding of −201.2 eV. Whether Wilson's 2s function had exactly this form is **to verify** against the original paper.
     - **Screening.** $b_1 \approx 2.68$ is close to the helium-like $Z - 5/16 = 2.6875$. $b_2$ shows strong, but not complete, screening of the 2s electron by the 1s pair.
     - **A nodeless 2s helps.** The Slater-type 2s does better by 0.66 eV. The radial node is not lost: after orthogonalization to $f$, $g'$ has one, placed where the energy wants it rather than fixed by $b_2$.
     - **Limits of one determinant.** No choice of orbitals in a single determinant can go below the Hartree–Fock limit. The remaining 0.046 $E_h$ (1.25 eV) is the correlation energy, which needs $r_{ij}$-dependent terms or several determinants.
@@ -89,3 +101,5 @@ $$
 ## Source
 
 Levine, *Quantum Chemistry* (7th ed., Pearson, 2014), Sec. 10.5, pp. 273-277 (Pauli principle, why 1s³ is forbidden); Sec. 10.6, pp. 277-278 (Slater determinants, Eqs. (10.40)-(10.47)); Sec. 10.7, pp. 278-279 (perturbation treatment, Eqs. (10.48)-(10.51), −275.5 and −192.0 eV against −203.5 eV); Sec. 10.8, pp. 279-280 (two-parameter variation function, Eqs. (10.52)-(10.54), and Wilson's results as quoted: E. B. Wilson Jr., *J. Chem. Phys.* **1**, 210 (1933)). Calculations in `part2_levine_gaps.py`, section C (SymPy for the integrals, NumPy radial grid for W; PySCF ROHF/cc-pV5Z for the HF limit).
+
+The exact energy in the table is the value Levine quotes in Sec. 10.7.

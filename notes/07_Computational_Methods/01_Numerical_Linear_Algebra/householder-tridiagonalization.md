@@ -13,7 +13,17 @@ order: 30
 date: 2026-11-21
 ---
 
-## Overview
+## Introduction
+
+Direct eigensolvers for a full symmetric matrix first reduce it to a simpler form. This reduction, Phase I, costs most of the flops of a dense diagonalization.
+
+**The familiar picture.** Gaussian elimination reduces a matrix to triangular form with a finite sequence of operations.
+
+**The result.** No finite procedure can give the eigenvalues of every matrix, since they are the roots of a polynomial of degree $n$. So a direct solver splits the work: Phase I is a finite reduction to a **tridiagonal** matrix $\mathbf T=\mathbf Q_1^{\mathsf T}\mathbf A\mathbf Q_1$ with the same eigenvalues, and Phase II iterates on $\mathbf T$ cheaply. The reduction uses $n-2$ Householder reflections at $\tfrac43n^3$ flop. The blocked variant moves half of that into matrix–matrix products. Eigenvectors are recovered by back-transformation $\mathbf q=\mathbf Q_1\mathbf v$, and banded matrices are reduced by chasing bulges with rotations instead.
+
+**How this note gets there.** It states the two phases, carries out the reduction step by step, gives the blocked form, the back-transformation and the banded case, and works an exact $4\times4$ example.
+
+## Two phases
 
 No finite sequence of arithmetic operations and root extractions can produce the eigenvalues of every matrix: that would contradict Galois theory, since the eigenvalues are the roots of a polynomial of degree $n$. So every eigensolver has an iterative part. *Direct* solvers split the work into two phases:
 
@@ -28,9 +38,9 @@ T_{ii} = \alpha_i,\quad T_{i,i-1} = T_{i-1,i} = \beta_i,\quad T_{ij} = 0\ \ (|i-
 \label{tri}
 $$
 
-The eigenvalues of $\mathbf T$ and $\mathbf A$ coincide. If $\mathbf T\mathbf v = \mathbf v\lambda$, then $\mathbf A(\mathbf Q_1\mathbf v) = (\mathbf Q_1\mathbf v)\lambda$: eigenvalues are invariant under similarity, and eigenvectors transform with $\mathbf Q_1$ (Lang Sec. 2.4).
+The eigenvalues of $\mathbf T$ and $\mathbf A$ coincide. If $\mathbf T\mathbf v = \mathbf v\lambda$, then $\mathbf A(\mathbf Q_1\mathbf v) = (\mathbf Q_1\mathbf v)\lambda$: eigenvalues are invariant under similarity, and eigenvectors transform with $\mathbf Q_1$.
 
-## The reduction (Lang Algorithm 1)
+## The reduction
 
 Step $k = 1,\dots,n-2$ treats column (and, by symmetry, row) $k$. Take the reflection $\mathbf H_k = \mathbf 1 - \tau_k\mathbf y_k\mathbf y_k^{\mathsf T}$ that maps the subcolumn $\mathbf A(k{+}1{:}n, k)$ onto a multiple of its first unit vector ([[givens-rotations-and-householder-reflections]]):
 
@@ -65,7 +75,7 @@ Nearly all of it is the symmetric matrix–vector product $\mathbf A\mathbf y_k$
 
 ## Blocking
 
-The intermediate matrices need not be formed at every step. After $s$ steps (Lang Eq. (19)),
+The intermediate matrices need not be formed at every step. After $s$ steps,
 
 $$
 \mathbf A_s = \mathbf A_0 - \mathbf Y_s\mathbf V_s^{\mathsf T} - \mathbf V_s\mathbf Y_s^{\mathsf T},\qquad
@@ -73,9 +83,9 @@ $$
 \label{factored}
 $$
 
-The blocked algorithm (Lang Algorithm 2) therefore updates $\mathbf A$ only every $n_b$ steps. In between it reconstructs the one column it needs from Eq. [[#factored]], and corrects $\mathbf z_k$ by $-\mathbf Y(\mathbf V^{\mathsf T}\mathbf y_k\tau_k) - \mathbf V(\mathbf Y^{\mathsf T}\mathbf y_k\tau_k)$. The rank-2 updates become one rank-$2n_b$ matrix–matrix product (BLAS-3). The products $\mathbf A\mathbf y_k$ remain BLAS-2, so about half of the $\tfrac43n^3$ flop run at matrix–matrix speed. This is LAPACK's `dsytrd`.
+The blocked algorithm therefore updates $\mathbf A$ only every $n_b$ steps. In between it reconstructs the one column it needs from Eq. [[#factored]], and corrects $\mathbf z_k$ by $-\mathbf Y(\mathbf V^{\mathsf T}\mathbf y_k\tau_k) - \mathbf V(\mathbf Y^{\mathsf T}\mathbf y_k\tau_k)$. The rank-2 updates become one rank-$2n_b$ matrix–matrix product (BLAS-3). The products $\mathbf A\mathbf y_k$ remain BLAS-2, so about half of the $\tfrac43n^3$ flop run at matrix–matrix speed. This is LAPACK's `dsytrd`.
 
-A further step is to reduce first to a band (almost entirely BLAS-3), then reduce the band to tridiagonal form. According to Lang this typically wins when no eigenvectors are wanted.
+A further step is to reduce first to a band (almost entirely BLAS-3), then reduce the band to tridiagonal form. This typically wins when no eigenvectors are wanted.
 
 ## Back-transformation of eigenvectors
 
@@ -85,13 +95,13 @@ $$
 (\mathbf q_1|\cdots|\mathbf q_m) = \mathbf H_1\mathbf H_2\cdots\mathbf H_{n-2}\,(\mathbf v_1|\cdots|\mathbf v_m),
 $$
 
-which costs about $2n^2m$ flop. Grouping $n_b$ reflections into the compact WY form $\mathbf 1-\mathbf Y\mathbf T\mathbf Y^{\mathsf T}$ makes this almost entirely BLAS-3 (Lang Algorithm 3). It parallelizes well. Only the $m$ wanted vectors are back-transformed, which is where computing a subset of eigenpairs saves time.
+which costs about $2n^2m$ flop. Grouping $n_b$ reflections into the compact WY form $\mathbf 1-\mathbf Y\mathbf T\mathbf Y^{\mathsf T}$ makes this almost entirely BLAS-3. It parallelizes well. Only the $m$ wanted vectors are back-transformed, which is where computing a subset of eigenpairs saves time.
 
 ## Banded matrices
 
-If $A_{ij} = 0$ for $|i-j|>b$ with $b\ll n$, Algorithm 1 would destroy the band. Schwarz's algorithm instead zeroes the outermost band entry of column $j$ with a rotation in the plane of the two rows next to it. That rotation creates one fill-in entry $b$ positions further down, just outside the band. The next rotation removes the fill-in and creates another $b$ rows lower, and so on: the bulge is chased off the end of the matrix. Repeating this for every band entry, column by column, costs about $6bn^2$ flop.
+If $A_{ij} = 0$ for $|i-j|>b$ with $b\ll n$, the Householder reduction would destroy the band. Schwarz's algorithm instead zeroes the outermost band entry of column $j$ with a rotation in the plane of the two rows next to it. That rotation creates one fill-in entry $b$ positions further down, just outside the band. The next rotation removes the fill-in and creates another $b$ rows lower, and so on: the bulge is chased off the end of the matrix. Repeating this for every band entry, column by column, costs about $6bn^2$ flop.
 
-If eigenvectors are needed, each rotation must also be applied to an explicit $n\times n$ matrix $\mathbf Q_1$, which costs $\approx3n^3$ flop and dominates. Householder-based band reductions (Murata–Horikoshi, Lang) allow coarser parallelism and blocked accumulation of $\mathbf Q_1$. The same bulge-chasing idea drives the tridiagonal QR iteration ([[tridiagonal-qr-iteration]]).
+If eigenvectors are needed, each rotation must also be applied to an explicit $n\times n$ matrix $\mathbf Q_1$, which costs $\approx3n^3$ flop and dominates. Householder-based band reductions (Murata–Horikoshi and others) allow coarser parallelism and blocked accumulation of $\mathbf Q_1$. The same bulge-chasing idea drives the tridiagonal QR iteration ([[tridiagonal-qr-iteration]]).
 
 !!! example "Worked example: an exact 4×4 reduction"
     $$
@@ -108,7 +118,7 @@ If eigenvectors are needed, each rotation must also be applied to an explicit $n
     $$
     \mathbf T = \begin{pmatrix}4&-3&0&0\\-3&\tfrac{10}{3}&-\tfrac53&0\\0&-\tfrac53&-\tfrac{33}{25}&\tfrac{68}{75}\\0&0&\tfrac{68}{75}&\tfrac{149}{75}\end{pmatrix}.
     $$
-    The floating-point Algorithm 1 reproduces these to $10^{-15}$.
+    The floating-point reduction reproduces these to $10^{-15}$.
 
     Checks:
 
@@ -130,4 +140,8 @@ If eigenvectors are needed, each rotation must also be applied to an explicit $n
 
 Grotendorst, *Modern Methods and Algorithms of Quantum Chemistry* (NIC Series Vol. 3, 2nd ed., John von Neumann Institute for Computing, Jülich, 2000): chapter by B. Lang, "Direct Solvers for Symmetric Eigenvalue Problems", pp. 231-257, Secs. 1.3, 2.4, 4.1-4.4, pp. 233, 237, 241-245, Eqs. (18)-(19), Algorithms 1-4.
 
-The argument for why the zeros survive and the cost sum are mine. Numbers: `Claude outputs/part7_ch1_numerical_linear_algebra.py`, sections C and I.
+The argument for why the zeros survive and the cost sum are worked out here. Numbers: `Claude outputs/part7_ch1_numerical_linear_algebra.py`, sections C and I.
+
+Book items referred to in the text (Lang): Sec. 2.4; Algorithm 1; Eq. (19); Algorithm 2; Algorithm 3.
+
+The band-reduction remarks follow Lang's chapter, which also describes a Householder-based band reduction of its own.

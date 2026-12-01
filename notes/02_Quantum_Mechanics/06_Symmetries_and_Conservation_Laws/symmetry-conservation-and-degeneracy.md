@@ -12,6 +12,16 @@ order: 40
 date: 2026-11-05
 ---
 
+## Introduction
+
+Symmetry brings two things in quantum mechanics: quantities that do not change in time, and energy levels shared by several states. The three 2p orbitals of hydrogen share one energy because of rotational symmetry; but the 2s orbital also has that energy, and explaining it needs a further, less obvious symmetry.
+
+**What "conserved" means.** A quantum system usually has no definite value of an observable, so "conserved" must mean that the *probabilities* of all outcomes stay constant. That holds when the observable's operator commutes with the Hamiltonian.
+
+**When symmetry gives degeneracy.** One symmetry, or several that commute with each other, does not force degeneracy. Two symmetries that do *not* commute with each other do; that is why a central potential has $2\ell+1$ degenerate states for each $\ell$. An extra, "accidental" degeneracy points to a hidden symmetry, such as the Runge–Lenz vector in hydrogen.
+
+**How this note gets there.** It defines conservation, proves when symmetry produces degeneracy, and applies the argument to central potentials, the free particle, the square well, hydrogen's $n^2$ degeneracy and, through time reversal, Kramers degeneracy.
+
 ## What "conserved" means in quantum mechanics
 
 **Two definitions.** A system generally has no definite value of $Q$ before or after a process, so "conserved" can mean:
@@ -51,14 +61,14 @@ A discrete translation conserves only crystal momentum.
 
 **Non-commuting symmetries force degeneracy.** Let $[\hat H,\hat Q] = [\hat H,\hat\Lambda] = 0$ but $[\hat Q,\hat\Lambda]\neq0$. Take $\psi$ a common eigenstate of $\hat H$ and $\hat Q$. If every such $\psi$ were also an eigenstate of $\hat\Lambda$, the three operators would share a complete eigenbasis and $\hat Q$, $\hat\Lambda$ would commute, which is false. So for some level, $\hat\Lambda\psi$ is a different state with the same energy, and that level is degenerate.
 
-!!! example "Central potentials: 2ℓ + 1 (Example 6.3)"
+!!! example "Central potentials: 2ℓ + 1"
     **Argument.** $[\hat H,\hat L_\pm] = 0$, so $\hat H(\hat L_\pm\psi_{n\ell m}) = E_n\hat L_\pm\psi_{n\ell m}$. Since $\hat L_\pm\psi_{n\ell m}\propto\psi_{n\ell,m\pm1}$ with a nonzero coefficient except at the ends of the ladder, every $m$ in a multiplet has the same energy. (The radial equation does not contain $m$, so this was known; the point is that rotational invariance is the reason.)
 
     **Normal degeneracy.** $2\ell+1$. Symmetry fixes the size of each degenerate set, not where it falls in the spectrum: the infinite spherical well shows $1,3,5,7,1,9,\ldots$
 
     **Excess degeneracy** signals more symmetry: hydrogen has $n^2$ and the 3D oscillator has $(n+1)(n+2)/2$. A degeneracy whose symmetry is not identified is called *accidental*, but usually a hidden symmetry is responsible.
 
-!!! example "Free particle in 1D (Problem 6.18)"
+!!! example "Free particle in 1D"
     **Two symmetries.** $\hat H = \hat p^2/2m$ commutes with translations and with parity, but these do not commute with each other: $\hat\Pi\hat T(a) = \hat T(-a)\hat\Pi$.
 
     **Translation basis.** Momentum eigenstates $f_p(x) = e^{ipx/\hbar}/\sqrt{2\pi\hbar}$ diagonalize $\hat T$, and parity maps $f_p\to f_{-p}$.
@@ -67,7 +77,7 @@ A discrete translation conserves only crystal momentum.
 
     **Conclusion.** Either way, the pair $\pm p$ is degenerate. Both symmetries are needed: translations alone would not tie $f_p$ to $f_{-p}$.
 
-## The square well and hidden symmetry (Problem 6.33)
+## The square well and hidden symmetry
 
 **States.** A 2D infinite well of side $L$, centred at the origin, has
 
@@ -84,7 +94,7 @@ $$
 \hat R\,\psi_{ab} = (-1)^{b+1}\psi_{ba}.
 $$
 
-This was confirmed on a grid for $(a,b) = (1,2)$, $(2,3)$, $(5,7)$ and $(2,4)$. The constant depends on the sign convention of the sine factors; with the book's $(x-L/2)$ form it is $(-1)^{b+1}$.
+This was confirmed on a grid for $(a,b) = (1,2)$, $(2,3)$, $(5,7)$ and $(2,4)$. The constant depends on the sign convention of the sine factors; with sine factors written in the $(x-L/2)$ form it is $(-1)^{b+1}$.
 
 **(b) Symmetric combinations.** For $\psi_\pm = (\psi_{ab}\pm\psi_{ba})/\sqrt2$,
 
@@ -104,9 +114,9 @@ which is $\pm(-1)^{a+1}\psi_\pm$ exactly when $a$ and $b$ have the same parity.
 
     **Reading.** The two degenerate states lie in different one-dimensional irreps. No operation of the square connects them, so the degeneracy is not explained by the geometric symmetry.
 
-    **The hidden symmetry.** It is separability: $\hat H = \hat H_x+\hat H_y$, and $\hat H_x$ is itself conserved. $\hat H_x$ does not commute with the $90°$ rotation, and $\psi_{57} = (\psi_++\psi_-)/\sqrt2$ is its eigenstate. By the non-commuting-symmetries argument above, the pair $\{\psi_+,\psi_-\}$ must be degenerate. (This identification is my reading; Griffiths only asks for the existence of an additional symmetry.)
+    **The hidden symmetry.** It is separability: $\hat H = \hat H_x+\hat H_y$, and $\hat H_x$ is itself conserved. $\hat H_x$ does not commute with the $90°$ rotation, and $\psi_{57} = (\psi_++\psi_-)/\sqrt2$ is its eigenstate. By the non-commuting-symmetries argument above, the pair $\{\psi_+,\psi_-\}$ must be degenerate.
 
-## Hydrogen: the Runge–Lenz vector (Problem 6.34)
+## Hydrogen: the Runge–Lenz vector
 
 **The vector.** The Coulomb problem conserves the Laplace–Runge–Lenz vector
 
@@ -132,7 +142,7 @@ $$
 |c_{n\ell}|^2 = k^2\,\frac{2(\ell+1)}{2\ell+3}\left[1-\frac{(\ell+1)^2}{n^2}\right].
 $$
 
-This vanishes only for $\ell = n-1$. Starting from $\psi_{n00}$, $\hat M_+$ climbs $\ell = 0,1,\ldots,n-1$, and $\hat L_-$ fills in each multiplet. Together they connect all $\sum_{\ell=0}^{n-1}(2\ell+1) = n^2$ states (Griffiths Fig. 6.9 draws this for $n=3$). The phase of $c_{n\ell}$ is convention-dependent.
+This vanishes only for $\ell = n-1$. Starting from $\psi_{n00}$, $\hat M_+$ climbs $\ell = 0,1,\ldots,n-1$, and $\hat L_-$ fills in each multiplet. Together they connect all $\sum_{\ell=0}^{n-1}(2\ell+1) = n^2$ states. The phase of $c_{n\ell}$ is convention-dependent.
 
 !!! example "Direct check in atomic units (ħ = m = k = 1)"
     **Method.** $\hat{\mathbf M}$ was applied symbolically to SymPy's hydrogen functions in Cartesian form, using $\hat{\mathbf p}\times\hat{\mathbf L}-\hat{\mathbf L}\times\hat{\mathbf p} = 2\hat{\mathbf p}\times\hat{\mathbf L}-2i\hbar\hat{\mathbf p}$. The ratio to the target state was evaluated at two unrelated points.
@@ -146,7 +156,7 @@ This vanishes only for $\ell = n-1$. Starting from $\psi_{n00}$, $\hat M_+$ clim
 
     The ratios are constant in space (the same at both points), which confirms that $\hat M_+$ maps onto the single state predicted. The negative sign is the phase in SymPy's Condon–Shortley convention.
 
-## Time reversal and Kramers degeneracy (Problems 6.36–6.37)
+## Time reversal and Kramers degeneracy
 
 **Spinless particles.** Time reversal reverses motion, not time: $\hat\Theta\Psi(x,t) = \Psi^*(x,t)$. Then $\hat x' = \hat x$ and $\hat p' = -\hat p$, since $-i\hbar\,d/dx$ changes sign under conjugation. $\hat\Theta$ is **antiunitary** (antilinear, $\hat\Theta(c\psi) = c^*\hat\Theta\psi$). The invariance condition, from "evolve, reverse, evolve, return", is $[\hat\Theta,\hat H] = 0$.
 
@@ -157,7 +167,7 @@ This vanishes only for $\ell = n-1$. Starting from $\psi_{n00}$, $\hat M_+$ clim
 - Hydrogen states map $\psi_{n\ell m}\to\psi_{n\ell m}^* = (-1)^m\psi_{n\ell,-m}$ (Condon–Shortley), the same energy with reversed $L_z$.
 - A magnetic field breaks the symmetry: reversing the velocity reverses the Lorentz force, and the particle does not retrace its orbit.
 
-**Spin ½.** Spin must also flip, and Griffiths' choice (6.84) is $\hat\Theta\binom ab = \binom{-b^*}{a^*}$. Then $\hat\Theta^2 = -1$.
+**Spin ½.** Spin must also flip, and a standard choice is $\hat\Theta\binom ab = \binom{-b^*}{a^*}$. Then $\hat\Theta^2 = -1$.
 
 **Kramers' theorem.** Suppose $\hat\Theta\psi = c\psi$. Then $\hat\Theta^2\psi = \hat\Theta(c\psi) = c^*\hat\Theta\psi = |c|^2\psi$, which contradicts $\hat\Theta^2 = -1$. So $\psi$ and $\hat\Theta\psi$ are distinct, and every level of a time-reversal-invariant Hamiltonian is at least doubly degenerate. The same holds for any odd number of spin-½ particles. (The book prints "Kramer's degeneracy"; the name is Kramers.)
 
@@ -175,3 +185,7 @@ This vanishes only for $\ell = n-1$. Starting from $\psi_{n00}$, $\hat M_+$ clim
 ## Source
 
 Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Secs. 6.3, 6.6, 6.8.2 (energy conservation), Eqs. (6.15), (6.39), (6.82)–(6.84), Example 6.3, Figs. 6.9–6.11 (described); Problems 6.18, 6.33, 6.34, 6.36, 6.37. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The square-well group analysis, the Runge–Lenz constants and the Kramers check are computed in `griffiths/ch06_symmetry.py` (sections E, G, I). The closed form for $|c_{n\ell}|$ is my solution of Problem 6.34 and is confirmed by the direct computation. The $D_4$ irrep labels, the separability explanation and the remark on odd-electron molecules are additions.
+
+Identifying the extra square-well symmetry as separability is this note's reading; Problem 6.33 only asks for its existence. Fig. 6.9 draws the ladder of hydrogen states for $n=3$. The spin-½ time-reversal choice is Griffiths Eq. (6.84).
+
+Book items referred to in the text (Griffiths): Example 6.3 (Central potentials: 2ℓ + 1); Problem 6.18 (Free particle in 1D); Problem 6.33 (The square well and hidden symmetry); Problem 6.34 (Hydrogen: the Runge–Lenz vector); Problems 6.36–6.37 (Time reversal and Kramers degeneracy).

@@ -12,9 +12,19 @@ order: 50
 date: 2026-11-04
 ---
 
+## Introduction
+
+In 1922 Stern and Gerlach sent a beam of silver atoms through a nonuniform magnetic field and saw it split into exactly two beams. Orbital angular momentum cannot do that: an integer $\ell$ always gives an odd number, $2\ell+1$, of beams. The electron carries an extra, intrinsic angular momentum, its **spin**, with only two possible projections.
+
+**The familiar picture.** The Earth spins on its axis as well as orbiting the Sun. The electron's spin is *not* literally a rotation (the surface of a spinning electron of any reasonable size would move faster than light), but it obeys the same commutation relations as orbital angular momentum.
+
+**The result.** Spin $s=\tfrac12$ allows two states, "up" and "down" along any chosen axis. A spin state is a two-component column, a **spinor**, and the spin operators are $2\times2$ matrices, $\hbar/2$ times the Pauli matrices. Spin is behind the two electrons per orbital of chemistry, the singlet and triplet states of molecules, and NMR and ESR spectroscopy.
+
+**How this note gets there.** It introduces spin as an angular momentum that allows half-integer values, sets up the spin-½ matrices, works measurements along different axes, gives the matrices for higher spins, and follows a spin in static and oscillating magnetic fields, ending with the Stern–Gerlach experiment.
+
 ## Spin as intrinsic angular momentum
 
-**What spin is.** Besides orbital $\mathbf L$, elementary particles carry an intrinsic angular momentum $\mathbf S$. It is not motion of parts: a classical spinning electron would need a surface speed far above $c$ (Problem 4.28).
+**What spin is.** Besides orbital $\mathbf L$, elementary particles carry an intrinsic angular momentum $\mathbf S$. It is not motion of parts: a classical spinning electron would need a surface speed far above $c$.
 
 **Algebra.** Only the commutation relations are postulated:
 
@@ -53,7 +63,7 @@ $$
 
 $\mathsf S_+ = \hbar\begin{pmatrix}0&1\\0&0\end{pmatrix}$ and $\mathsf S_- = \hbar\begin{pmatrix}0&0\\1&0\end{pmatrix}$ are not Hermitian, so they are not observables.
 
-**Pauli algebra** (Problem 4.29, checked numerically):
+**Pauli algebra**:
 
 $$
 \sigma_j\sigma_k = \delta_{jk}\mathbf 1 + i\sum_l\epsilon_{jkl}\sigma_l .
@@ -69,7 +79,7 @@ $$
 
 gives $P(+\hbar/2) = \tfrac12|a+b|^2$.
 
-**Arbitrary axis** $\hat r = (\sin\theta\cos\phi, \sin\theta\sin\phi, \cos\theta)$ (Problem 4.33). With $\mathsf S_r = \hat r\cdot\mathsf S$:
+**Arbitrary axis** $\hat r = (\sin\theta\cos\phi, \sin\theta\sin\phi, \cos\theta)$. With $\mathsf S_r = \hat r\cdot\mathsf S$:
 
 $$
 \chi_+^{(r)} = \begin{pmatrix}\cos(\theta/2)\\ e^{i\phi}\sin(\theta/2)\end{pmatrix},\qquad
@@ -80,7 +90,7 @@ with eigenvalues $\pm\hbar/2$. Every spinor is "spin up" along some axis, which 
 
 ## Measurement examples
 
-!!! example "Griffiths Example 4.2"
+!!! example "Measurements on a general spinor"
     $\chi = \frac{1}{\sqrt6}\begin{pmatrix}1+i\\2\end{pmatrix}$.
 
     | Measurement | Outcome | Probability |
@@ -103,9 +113,9 @@ with eigenvalues $\pm\hbar/2$. Every spinor is "spin up" along some axis, which 
 
     **Uncertainty.** $\sigma_{S_x}\sigma_{S_y} = 0.0700\,\hbar^2 = \tfrac\hbar2|\langle S_z\rangle|$: the $S_x$–$S_y$ uncertainty relation is saturated here. For a pure spin-½ state the stronger Schrödinger–Robertson form is always an equality ([[generalized-uncertainty-principle]]).
 
-**Incompatibility in practice.** A particle in $\chi_+$ has a definite $S_z$ but no definite $S_x$. Measuring $S_x$ and getting $+\hbar/2$ leaves it in $\chi_+^{(x)}$. A subsequent $S_z$ measurement is then 50/50: the first measurement's information is gone. Griffiths uses this as the cleanest setting for the conceptual puzzles of measurement.
+**Incompatibility in practice.** A particle in $\chi_+$ has a definite $S_z$ but no definite $S_x$. Measuring $S_x$ and getting $+\hbar/2$ leaves it in $\chi_+^{(x)}$. A subsequent $S_z$ measurement is then 50/50: the first measurement's information is gone. It is the cleanest setting for the conceptual puzzles of measurement.
 
-## Higher spins (Problems 4.34, 4.62)
+## Higher spins
 
 **Matrix elements.** For spin $s$, in the basis $m = s,\ldots,-s$:
 
@@ -134,7 +144,7 @@ $$
 \mathsf H = -\gamma\,\mathbf B\cdot\mathsf S .
 $$
 
-**Larmor precession** (Example 4.3). Take $\mathbf B = B_0\hat k$, so $\mathsf H = -\gamma B_0\mathsf S_z$ with $E_\pm = \mp\gamma B_0\hbar/2$; the moment parallel to the field is lower in energy. Starting from $\chi(0) = (\cos\tfrac\alpha2,\sin\tfrac\alpha2)^{\rm T}$:
+**Larmor precession**. Take $\mathbf B = B_0\hat k$, so $\mathsf H = -\gamma B_0\mathsf S_z$ with $E_\pm = \mp\gamma B_0\hbar/2$; the moment parallel to the field is lower in energy. Starting from $\chi(0) = (\cos\tfrac\alpha2,\sin\tfrac\alpha2)^{\rm T}$:
 
 $$
 \langle\mathbf S\rangle(t) = \frac\hbar2\left(\sin\alpha\cos\gamma B_0t,\ -\sin\alpha\sin\gamma B_0t,\ \cos\alpha\right).
@@ -142,7 +152,7 @@ $$
 
 $\langle\mathbf S\rangle$ keeps its angle $\alpha$ to $\mathbf B$ and precesses at the **Larmor frequency** $\omega = \gamma B_0$, as classically: this is Ehrenfest's theorem for torques. Matrix-exponential propagation reproduces the formula to $10^{-6}$ (printed precision) at $t = 0$, 1 and 2.5.
 
-**Oscillating field** (Problem 4.36). For $\mathbf B = B_0\cos(\omega t)\,\hat k$, $\mathsf H(t)$ commutes with itself at different times, so
+**Oscillating field**. For $\mathbf B = B_0\cos(\omega t)\,\hat k$, $\mathsf H(t)$ commutes with itself at different times, so
 
 $$
 \chi(t) = \exp\!\left[\frac{i\gamma B_0}{2\omega}\sin(\omega t)\,\sigma_z\right]\chi(0).
@@ -156,10 +166,14 @@ $$
 
 Direct integration of the Schrödinger equation agrees to $10^{-8}$. A complete flip requires $\gamma B_0/2\omega\ge\pi/2$, i.e. $B_0\ge\pi\omega/\gamma$.
 
-**Stern–Gerlach** (Example 4.4). An inhomogeneous field $\mathbf B = -\alpha x\,\hat\imath + (B_0+\alpha z)\,\hat k$ exerts a force $\mathbf F = \nabla(\boldsymbol\mu\cdot\mathbf B)$. The $x$ component averages out under fast Larmor precession about $B_0\hat k$, leaving $F_z = \gamma\alpha S_z$. A beam therefore splits into $2s+1$ discrete streams: two for silver atoms, whose net spin is that of the single outer electron. This is the prototype of both **state preparation** (select one stream) and **measurement** (record which stream).
+**Stern–Gerlach**. An inhomogeneous field $\mathbf B = -\alpha x\,\hat\imath + (B_0+\alpha z)\,\hat k$ exerts a force $\mathbf F = \nabla(\boldsymbol\mu\cdot\mathbf B)$. The $x$ component averages out under fast Larmor precession about $B_0\hat k$, leaving $F_z = \gamma\alpha S_z$. A beam therefore splits into $2s+1$ discrete streams: two for silver atoms, whose net spin is that of the single outer electron. This is the prototype of both **state preparation** (select one stream) and **measurement** (record which stream).
 
 ## Source
 
 Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Secs. 4.4.1-4.4.2, Eqs. (4.134)-(4.170), Examples 4.2-4.4, Figs. 4.14-4.15 (described); Problems 4.28-4.36, 4.62. Page numbers are not given because the PDF used is an e-book rendering without print pagination. Problem answers and the Bloch-sphere and qubit remark are worked or added here, and the numerical checks are in `griffiths/ch04_3d.py` (section E).
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Sec. 10.1, pp. 265-268 (electron spin), Sec. 10.9, pp. 280-283 (spin magnetic moment), and Sec. 10.10, pp. 283-288 (ladder operators for electron spin).
+
+The general-spinor example is Griffiths Example 4.2.
+
+Book items referred to in the text (Griffiths): Problem 4.28 (Spin as intrinsic angular momentum); Problem 4.29, checked numerically (Spin 1/2); Problem 4.33 (Spin 1/2); Problems 4.34, 4.62 (Higher spins); Example 4.3 (Spin in a magnetic field); Problem 4.36 (Spin in a magnetic field); Example 4.4 (Spin in a magnetic field).

@@ -12,6 +12,16 @@ order: 20
 date: 2026-11-15
 ---
 
+## Introduction
+
+For a spherically symmetric potential, scattering can be calculated exactly by a method that exploits the symmetry, much as atomic orbitals are sorted by angular momentum.
+
+**The idea in words.** Expand the incoming plane wave into parts of definite angular momentum $l$, the **partial waves**: $l=0$ (the s wave) is a head-on approach, and larger $l$ means passing at a larger distance. A central potential cannot change $l$, so each partial wave scatters independently, and conservation of probability allows the potential to do only one thing to it: shift its phase. One number per $l$, the **phase shift** $\delta_l$, contains all the scattering information.
+
+**Why it is efficient.** At low energy a particle with angular momentum $l$ passes too far from a short-range potential to feel it, so only a few phase shifts, often only $\delta_0$, are needed.
+
+**How this note gets there.** It sets up the expansion, writes the amplitude and cross section in terms of phase shifts, derives the unitarity bound and the optical theorem, shows how the phase shifts are found by matching at the edge of the potential, and treats the hard sphere at low and high energy.
+
 ## Setting
 
 For a spherically symmetric potential, angular momentum is conserved and the Schrödinger equation separates: $\psi = R_l(r)Y_l^m(\theta,\phi)$ with $u = rR_l$ obeying the radial equation ([[central-potentials-and-spherical-harmonics]]). A plane wave along $z$ has $m = 0$ only, so the scattering state is a sum over $l$ of terms $R_l(r)P_l(\cos\theta)$, called **partial waves**. Each scatters on its own.
@@ -92,7 +102,7 @@ $$
 \mathrm{Im}\,f(0) = \frac1k\sum_l(2l+1)\sin^2\delta_l \quad\Rightarrow\quad \boxed{\,\sigma = \frac{4\pi}{k}\,\mathrm{Im}\,f(0)\,}
 $$
 
-The total cross section is fixed by the forward amplitude: the flux removed from the beam appears as destructive interference between the incident wave and the forward scattered wave. The theorem holds in general, not only for central potentials (Sakurai proves it from the Lippmann-Schwinger equation).
+The total cross section is fixed by the forward amplitude: the flux removed from the beam appears as destructive interference between the incident wave and the forward scattered wave. The theorem holds in general, not only for central potentials (it can be proved from the Lippmann–Schwinger equation).
 
 ## Finding the phase shifts
 
@@ -148,3 +158,5 @@ Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge
 Sakurai and Napolitano, *Modern Quantum Mechanics* (3rd ed., Cambridge University Press, 2021), Sec. 6.4, pp. 388-400: partial-wave amplitude (6.114), unitarity (6.121)-(6.122), determination of phase shifts by matching, and the hard sphere including the high-energy limit and shadow scattering (Sec. 6.4.5, pp. 398-400); Sec. 6.2.2, pp. 381-384, for the general proof of the optical theorem.
 
 Note on conventions: Sakurai defines $\beta_l$ as the dimensionless $(r/R_l)\,dR_l/dr$ at $r = a$; here $\beta_l$ is $R_l'/R_l$, so the two differ by a factor $a$. The table is computed in `griffiths/ch10_scattering.py` (section A).
+
+Sakurai proves the general optical theorem from the Lippmann–Schwinger equation.

@@ -13,11 +13,21 @@ order: 30
 date: 2026-11-04
 ---
 
+## Introduction
+
+Second-quantized operators are defined with a finite set of orbitals, so they are not exactly the operators of first quantization. They are their projections onto the space the basis spans. Most of the time the difference does not matter, but some exact identities fail in a finite basis, and knowing which ones saves confusion.
+
+**The familiar picture.** In first quantization, $[\hat x, \hat p_x] = i$ for each electron, and the matrix of a product of two operators is the product of their matrices.
+
+**The result.** In a finite basis the second-quantized representation of a product $\hat A\hat B$ differs from the product of the representations by a one-electron term. That term vanishes only when the basis is complete. The canonical commutator $[\hat x, \hat p_x]$ is therefore not $iN$ but a general one-electron operator. For water its expectation value rises from about 29% of $iN$ in STO-3G to 96% in aug-cc-pVQZ. Second-quantized operators are independent of $N$ but depend on the basis, while first-quantized operators are the reverse.
+
+**How this note gets there.** It derives the product rule, works out the canonical commutator with the water calculations, and compares the two formalisms.
+
 ## Operator products
 
 **Setup.** Let $A^c = \sum_iA^c(\mathbf x_i)$ and $B^c = \sum_iB^c(\mathbf x_i)$ be one-electron operators in first quantization (superscript $c$ for "coordinate"), with second-quantized representations $\hat A = \sum_{PQ}A_{PQ}a_P^\dagger a_Q$ and $\hat B = \sum_{PQ}B_{PQ}a_P^\dagger a_Q$ in an orthonormal spin-orbital basis. Sums and linear combinations are represented faithfully: $aA^c + bB^c\to a\hat A + b\hat B$.
 
-**The product is not.** $A^cB^c$ has a one-electron part $O^c = \sum_iA^c(\mathbf x_i)B^c(\mathbf x_i)$ and a two-electron part $T^c = \tfrac12\sum_{i\ne j}[A^c(\mathbf x_i)B^c(\mathbf x_j) + A^c(\mathbf x_j)B^c(\mathbf x_i)]$. Representing each part and anticommuting to collect terms gives (HJO Eq. 1.5.15)
+**The product is not.** $A^cB^c$ has a one-electron part $O^c = \sum_iA^c(\mathbf x_i)B^c(\mathbf x_i)$ and a two-electron part $T^c = \tfrac12\sum_{i\ne j}[A^c(\mathbf x_i)B^c(\mathbf x_j) + A^c(\mathbf x_j)B^c(\mathbf x_i)]$. Representing each part and anticommuting to collect terms gives
 
 $$
 \widehat{A^cB^c} = \hat A\hat B + \sum_{PQ}\Big(O_{PQ} - \sum_RA_{PR}B_{RQ}\Big)a_P^\dagger a_Q,
@@ -44,7 +54,7 @@ a general one-electron operator. Only in a complete basis does it reduce to $i\d
 - the Thomas-Reiche-Kuhn sum rule;
 - hypervirial and gauge-origin relations.
 
-!!! example "Water, RHF, Szabo's geometry (computed for this note)"
+!!! example "Water, RHF, standard geometry (computed for this note)"
     For each basis: $\langle0|[\hat x, \hat p_x]|0\rangle/iN$ (exactly 1 in a complete basis), and the resolution-of-identity defect $\langle i|x^2|i\rangle - \sum_p\langle i|x|p\rangle^2$ averaged over the occupied MOs (exactly 0 in a complete basis). $x$ lies in the molecular plane perpendicular to the $C_2$ axis, $z$ along it.
 
     | Basis | Functions | $\langle[\hat x,\hat p_x]\rangle/iN$ | RI defect, $x^2$ | $\langle[\hat z,\hat p_z]\rangle/iN$ | RI defect, $z^2$ |
@@ -77,3 +87,7 @@ a general one-electron operator. Only in a complete basis does it reduce to $i\d
 ## Source
 
 Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, Chichester, 2000), Secs. 1.5-1.6, pp. 14-19, Eqs. (1.5.1)-(1.6.2), Box 1.2. The traceless-commutator remark and the list of consequences are general knowledge. Water calculations with PySCF 2.14.
+
+Book items referred to in the text (HJO): Eq. 1.5.15 (Operator products).
+
+The water geometry is Szabo and Ostlund's (Table 3.10).

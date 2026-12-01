@@ -12,9 +12,15 @@ order: 30
 date: 2026-11-17
 ---
 
-## Overview
+## Introduction
 
-Phase estimation needs controlled $e^{-iH\tau}$. The simplest implementation splits $H=\sum_kc_kP_k$ into Pauli strings, each exponentiated by a CNOT ladder and one $R_z$ ([[simulation-of-quantum-systems]]), and multiplies them in a product formula. The product is not $e^{-iH\Delta t}$, so the energy that QPE returns is shifted. This note asks how large the shift is, how it scales with the step $\Delta t$, and what step size chemical accuracy requires. The answers differ from the generic operator-norm analysis in instructive ways.
+Phase estimation needs a controlled $e^{-iH\tau}$. The simplest implementation splits $H$ into Pauli strings, exponentiates each, and multiplies the pieces in a product formula. The product is not $e^{-iH\Delta t}$, so the energy that QPE returns is shifted.
+
+**The familiar picture.** The generic Trotter analysis bounds the operator-norm error of each step by commutators: $O(\Delta t^2)$ per step for the first-order product ([[simulation-of-quantum-systems]]).
+
+**The result.** QPE measures the eigenvalues of the Trotter unitary, that is, of an **effective Hamiltonian** $H+O(\Delta t)$, and the energy error is not the operator-norm error. For a real molecular Hamiltonian, the first-order correction has zero expectation value in the real ground state, so even first-order Trotter gives an energy error proportional to $\Delta t^2$. The measured orders are 2.00 for H₂, an H₄ chain and frozen-core LiH. Chemical accuracy needs steps of a few tenths of $E_h^{-1}$; for H₂ with 12 readout bits that means about 12,300 Trotter steps.
+
+**How this note gets there.** It defines the effective Hamiltonian, shows why the first-order energy shift vanishes, measures the convergence for three molecules, and turns the step size into a gate count.
 
 ## What QPE measures with a Trotter unitary
 
@@ -96,4 +102,4 @@ For larger molecules the number of terms grows as $O(N^4)$, and the step needed 
 
 - Product formulas and BCH: Nielsen and Chuang (2010), Sec. 4.7.2, Eqs. (4.103)–(4.106), pp. 207–209. In this notebook: [[simulation-of-quantum-systems]].
 - A. M. Childs, Y. Su, M. C. Tran, N. Wiebe and S. Zhu, "Theory of Trotter error with commutator scaling", *Phys. Rev. X* **11**, 011020 (2021), doi:10.1103/PhysRevX.11.011020.
-- The vanishing first-order energy shift for real Hamiltonians, the H₂ similarity argument, all tables and the cost arithmetic are my analysis, computed in `qcchem/part6_ch4_qpe.py` (section C).
+- The vanishing first-order energy shift for real Hamiltonians, the H₂ similarity argument, all tables and the cost arithmetic are worked out here, computed in `qcchem/part6_ch4_qpe.py` (section C).

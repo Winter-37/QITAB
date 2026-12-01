@@ -13,6 +13,16 @@ order: 60
 date: 2026-11-26
 ---
 
+## Introduction
+
+When a molecule's geometry changes, the matrices that describe it change, and so do their eigenvalues and eigenvectors: orbital energies, vibrational frequencies, excitation energies. How fast? The question is at the heart of analytic gradients and response properties.
+
+**The result.** For a nondegenerate eigenvalue of a symmetric matrix the derivative is simply the expectation value of the derivative matrix in the eigenvector, $d\lambda_k=\mathbf v_k^{\mathsf T}\mathbf A'\mathbf v_k$: the matrix version of the Hellmann–Feynman theorem. The eigenvector's derivative is a sum over the other eigenvectors divided by eigenvalue differences, so it becomes large when two eigenvalues come close, and degenerate eigenvalues need special treatment.
+
+**How this note gets there.** It derives the nondegenerate formulas, examines near-degeneracy and true degeneracy, extends the results to the generalized eigenproblem with an overlap matrix, and works an example.
+
+## Units and notation
+
 $\mathbf A(t)$ is real symmetric and smooth in a parameter $t$, with $\mathbf A' = d\mathbf A/dt$ and $\mathbf A'' = d^2\mathbf A/dt^2$ at the point of interest. Its eigenpairs are $(\lambda_k, \mathbf v_k)$ with $\mathbf v_j^{\rm T}\mathbf v_k = \delta_{jk}$, and $W_{jk} = \mathbf v_j^{\rm T}\mathbf A'\mathbf v_k$. Hermitian matrices work the same way with $\mathbf v^\dagger$ in place of $\mathbf v^{\rm T}$, apart from the phase remark below.
 
 The formulas are collected as a lookup table in [[matrix-differentiation-identities]] (Part 9).

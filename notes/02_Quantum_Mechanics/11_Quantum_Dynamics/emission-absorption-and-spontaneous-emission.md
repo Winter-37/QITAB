@@ -12,6 +12,16 @@ order: 50
 date: 2026-11-15
 ---
 
+## Introduction
+
+Why does an excited atom emit light even in the dark, and how long does it take? Einstein answered the first question in 1917 without quantum mechanics, by asking what is needed for atoms to be in equilibrium with thermal radiation. This note combines his argument with time-dependent perturbation theory to compute absorption and emission rates.
+
+**The idea.** In a light wave, the electric field pushes the electron back and forth. The wavelength of visible light is much larger than an atom, so the field is nearly uniform across it, and the interaction reduces to the field times the atom's dipole moment: the **electric dipole approximation**.
+
+**The result.** Light of the right frequency drives absorption and stimulated emission at equal rates. Einstein's equilibrium argument then requires a third process, **spontaneous emission**, at a rate proportional to $\omega^3$ times the squared transition dipole. For hydrogen's 2p state it gives a lifetime of 1.6 ns. Only transitions with a nonzero dipole matrix element occur, which gives the selection rules $\Delta l=\pm1$, $\Delta m=0,\pm1$.
+
+**How this note gets there.** It treats an atom in a light wave, extends the result to incoherent light, derives Einstein's A and B coefficients, computes lifetimes for an oscillator and for hydrogen, and gives the selection rules and oscillator strengths.
+
 ## An atom in a light wave
 
 Visible light has a wavelength of about 5000 Å, an atom a size of about 1 Å. Over the atom the field is therefore nearly uniform, and for an electron bound by a much stronger internal field the magnetic force is negligible. In this **electric dipole approximation** a wave polarized along $z$ acts through

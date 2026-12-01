@@ -13,6 +13,16 @@ date: 2026-11-03
 conventions: [ia-letters, antisymmetrized-integrals]
 ---
 
+## Introduction
+
+Once the Hartree–Fock determinant is found, the natural next step is to improve it by mixing in excited determinants. **Brillouin's theorem** says that single excitations alone do not help: they do not interact directly with the Hartree–Fock ground state.
+
+**The familiar picture.** Variational optimization of orbitals should leave nothing to gain from small changes of those orbitals. A single excitation $i\to a$ is exactly such a small change: it mixes a bit of virtual orbital $a$ into occupied orbital $i$.
+
+**The result.** The Hamiltonian matrix element between the Hartree–Fock determinant and any singly excited determinant equals the occupied–virtual element of the Fock operator, $f_{ia}$, and the Hartree–Fock equations make it zero. The leading correction to Hartree–Fock therefore comes from double excitations. The same construction defines the **Hartree–Fock Hamiltonian**, a sum of Fock operators, which has every determinant as an eigenfunction with eigenvalue equal to a sum of orbital energies. The difference between the true Hamiltonian and this sum, the **fluctuation potential**, is the starting point of Møller–Plesset perturbation theory.
+
+**How this note gets there.** It proves the theorem from the Slater–Condon rules, defines the Hartree–Fock Hamiltonian, and identifies the fluctuation potential.
+
 ## Brillouin's theorem
 
 For the Hartree-Fock determinant $|\Psi_0\rangle$ and any single excitation $|\Psi_i^a\rangle$, the Case 2 [[slater-condon-rules]] give
@@ -33,7 +43,7 @@ $$
 
 **Consequences.**
 
-- **Truncated CI.** In CI on top of Hartree-Fock (Szabo Ch. 4), singles enter the ground state only indirectly, through doubles. CISD has small singles amplitudes, and CIS gives no correlation to the ground state.
+- **Truncated CI.** In CI on top of Hartree-Fock, singles enter the ground state only indirectly, through doubles. CISD has small singles amplitudes, and CIS gives no correlation to the ground state.
 - **Second-order energy.** In MP2, the second-order energy contains only doubles.
 - **One-particle properties.** For one-electron properties, singles matter more than their energy contribution suggests.
 
@@ -48,7 +58,7 @@ $$
 \hat H_0 = \sum_{i=1}^N f(i) = \sum_i\big[h(i) + v^{\text{HF}}(i)\big].
 $$
 
-**Every determinant is an eigenfunction (Szabo Ex. 3.7).** $\hat H_0$ is a sum of one-electron operators that is symmetric under permutation of electron labels, so it commutes with antisymmetrization. Acting on each Hartree product of canonical spin orbitals gives the sum of their orbital energies:
+**Every determinant is an eigenfunction.** $\hat H_0$ is a sum of one-electron operators that is symmetric under permutation of electron labels, so it commutes with antisymmetrization. Acting on each Hartree product of canonical spin orbitals gives the sum of their orbital energies:
 
 $$
 \hat H_0|\Psi_0\rangle = \Big(\sum_i\varepsilon_i\Big)|\Psi_0\rangle,
@@ -70,7 +80,7 @@ $$
 
 $\hat V$ is the difference between the true instantaneous electron repulsion and its mean-field average.
 
-**Expectation value (Szabo Ex. 3.8).** With the rules for one- and two-electron operators,
+**Expectation value.** With the rules for one- and two-electron operators,
 
 $$
 \langle\Psi_0|\hat V|\Psi_0\rangle = \tfrac12\sum_{ij}\langle ij||ij\rangle - \sum_{ij}\langle ij||ij\rangle = -\tfrac12\sum_{ij}\langle ij||ij\rangle .
@@ -82,8 +92,10 @@ $$
 E_0 = \langle\Psi_0|\hat H_0|\Psi_0\rangle + \langle\Psi_0|\hat V|\Psi_0\rangle = \sum_i\varepsilon_i - \tfrac12\sum_{ij}\langle ij||ij\rangle .
 $$
 
-In perturbation language, $E_0^{(0)} = \sum_i\varepsilon_i$ and $E_0^{(1)} = -\tfrac12\sum_{ij}\langle ij||ij\rangle$. The Hartree-Fock energy is correct through first order. Correlation starts at second order. This partition defines Møller-Plesset perturbation theory (Szabo Ch. 6).
+In perturbation language, $E_0^{(0)} = \sum_i\varepsilon_i$ and $E_0^{(1)} = -\tfrac12\sum_{ij}\langle ij||ij\rangle$. The Hartree-Fock energy is correct through first order. Correlation starts at second order. This partition defines Møller-Plesset perturbation theory.
 
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 3.3.2-3.3.3, pp. 128-131, Eqs. (3.98)-(3.111), Ex. 3.7-3.8.
+
+Book items referred to in the text (Szabo): Ch. 4 (Brillouin's theorem); Ex. 3.7 (The Hartree-Fock Hamiltonian); Ex. 3.8 (The fluctuation potential); Ch. 6 (The fluctuation potential).

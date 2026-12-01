@@ -13,6 +13,18 @@ order: 20
 date: 2026-11-25
 ---
 
+## Introduction
+
+Calculus rests on one idea: what happens to a quantity as something else gets closer and closer to a value, without necessarily reaching it. Speed at an instant, the slope of a curve at a point, the area under a curve are all defined as **limits**.
+
+**The familiar picture.** Walk halfway to a wall, then half the remaining distance, and so on. You never reach the wall in a finite number of steps, yet the remaining distance becomes as small as you like. The wall is the limit of your positions.
+
+**The result.** $\lim_{x\to a}f(x)=L$ means that $f(x)$ can be made as close to $L$ as wanted by taking $x$ close enough to $a$. The ε–δ definition makes "close enough" precise, so that limits can be proved rather than guessed. A function is **continuous** where its limit equals its value: no jumps and no holes. **Order notation**, $O(h^2)$ and the like, describes how fast a quantity vanishes, and it is used throughout numerical analysis and perturbation theory.
+
+**How this note gets there.** It starts with limits of sequences, moves to limits of functions, defines continuity, introduces order notation, and works an example.
+
+## Units and notation
+
 Real-valued functions of a real variable. The same definitions hold for complex functions with $|\cdot|$ the modulus ([[analytic-functions-and-cauchy-theorem]]) and for vectors with $|\cdot|$ the length.
 
 ## Limits of sequences

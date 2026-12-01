@@ -12,11 +12,18 @@ order: 40
 date: 2026-11-17
 ---
 
-## Overview
+## Introduction
 
-A fixed ansatz such as UCCSD ([[vqe-ansatze]]) includes every excitation whether it matters or not, and a single Trotter step of it is not exact. ADAPT-VQE (Grimsley, Economou, Barnes and Mayhall 2019) lets the molecule choose: the circuit grows one operator at a time, each time adding the generator that lowers the energy fastest. This note states the algorithm, derives the selection gradient, and compares ADAPT with single-step UCCSD, CCSD and CCSD(T) on weakly and strongly correlated systems.
+A fixed ansatz such as UCCSD ([[vqe-ansatze]]) includes every excitation whether it matters or not, and a single Trotter step of it is not exact. ADAPT-VQE (Grimsley, Economou, Barnes and Mayhall 2019) lets the molecule choose which operators go into the circuit.
 
-**Notation.**
+**The familiar picture.** Selected CI keeps the determinants that contribute most to the energy, rather than every determinant up to a fixed excitation level.
+
+**The result.** ADAPT grows the circuit one operator at a time from a pool of anti-Hermitian generators. At each step it measures every pool gradient $\langle\psi|[\hat H,\hat A_m]|\psi\rangle$, appends the operator with the largest, and re-optimizes all parameters. For a stretched H₆ chain, single-step UCCSD stays 4.7 m$E_h$ above FCI, while ADAPT reaches chemical accuracy after 77 operators and continues toward FCI; CCSD and CCSD(T) fall below FCI. The costs are many gradient measurements, and a standard stopping rule that is not an error bound.
+
+**How this note gets there.** It states the algorithm and the selection gradient, compares ADAPT with UCCSD and coupled cluster for H₄, LiH and H₆, and sets out the costs.
+
+## Notation
+
 - Spin orbitals in the interleaved order; occupied $i,j$; virtual $a,b$.
 - Jordan–Wigner qubit operators.
 - A pool generator $\hat A_m=\hat\tau_m-\hat\tau_m^\dagger$, with $\hat\tau_m=a_a^\dagger a_i$ (single) or $a_a^\dagger a_b^\dagger a_ja_i$ (double), spin-conserving. $\hat A_m$ is anti-Hermitian, so $e^{\theta\hat A_m}$ is unitary.

@@ -12,6 +12,16 @@ order: 70
 date: 2026-11-15
 ---
 
+## Introduction
+
+The adiabatic theorem ([[sudden-and-adiabatic-approximations]]) says that a slowly changed system stays in its instantaneous eigenstate. It says nothing about the state's phase, which was long thought unimportant. In 1984 Berry showed that when the parameters of a Hamiltonian are carried around a closed loop, the state returns with an extra phase that depends only on the geometry of the loop, not on how long the trip took.
+
+**The familiar picture.** Carry an arrow over the surface of a globe around a closed path, always keeping it parallel to itself: it comes back rotated by an angle set by the area enclosed. The Berry phase is the quantum version of this geometric rotation.
+
+**Why it matters for chemistry.** When the nuclei move around a **conical intersection** of two potential energy surfaces, the electronic wave function changes sign. This affects molecular spectra and reaction dynamics, and it is the molecular counterpart of the Aharonov–Bohm effect.
+
+**How this note gets there.** It shows where the phase comes from, proves that it is physical rather than a convention, computes it for a spin ½, explains the sign change for real Hamiltonians at conical intersections, and connects it with the Aharonov–Bohm effect.
+
 ## Where the phase comes from
 
 In adiabatic evolution a system that starts in the $n$-th eigenstate of $H(t)$ stays in it ([[sudden-and-adiabatic-approximations]]):

@@ -12,6 +12,14 @@ order: 70
 date: 2026-11-17
 ---
 
+## Introduction
+
+A free particle in three dimensions, or one inside a spherical box, has radial wave functions that are not sines and cosines but their spherical cousins, the **spherical Bessel functions** $j_l$ and $n_l$. They appear in scattering theory, in the spherical well, and in the expansion of a plane wave into angular-momentum components.
+
+**The familiar picture.** Ripples spreading from a stone dropped in a pond weaken as they spread. In three dimensions a spherical wave's amplitude falls as $1/r$, so the radial functions look like sines and cosines divided by $r$, with corrections near the origin that depend on the angular momentum.
+
+**How this note gets there.** It shows where the functions come from, defines them through Rayleigh's formulas, gives their small- and large-argument limits, recursion relations and Wronskian, uses their zeros to quantize the spherical well, and derives the plane-wave expansion.
+
 ## Where they come from
 
 For $V = 0$ the radial equation for $u = rR$ at energy $E = \hbar^2k^2/2m$ is

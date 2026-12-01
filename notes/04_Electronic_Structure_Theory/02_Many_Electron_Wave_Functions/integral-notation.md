@@ -13,7 +13,17 @@ order: 20
 date: 2026-11-03
 ---
 
-## Definitions (Szabo Table 2.2)
+## Introduction
+
+Every energy expression in quantum chemistry is written with one- and two-electron integrals over orbitals. Two incompatible notations for the two-electron integrals are in common use, and confusing them is one of the most frequent sources of errors in derivations and code.
+
+**The familiar picture.** The repulsion energy of two charge distributions $\rho_1$ and $\rho_2$ is $\iint\rho_1(\mathbf r_1)\rho_2(\mathbf r_2)/r_{12}$. With orbitals, the "charge distributions" are products of two orbitals, one product for each electron.
+
+**The result.** **Chemists' notation** $(pq|rs)$ groups the two orbitals of electron 1 on the left and those of electron 2 on the right, so it reads directly as the repulsion of two charge distributions. **Physicists' notation** $\langle pq|rs\rangle$ groups the orbitals by bra and ket, so it reads as a matrix element between two-electron product states. The two are related by $\langle pq|rs\rangle = (pr|qs)$. The **antisymmetrized integral** $\langle pq\|rs\rangle$ combines the direct and exchange terms. Both notations have eightfold permutational symmetry for real orbitals. The **Coulomb** and **exchange** integrals $J$ and $K$ are their most important special cases.
+
+**How this note gets there.** It defines both notations for spin and spatial orbitals, lists their symmetries, defines $J$ and $K$, and gives the conventions used by PySCF.
+
+## Definitions
 
 Spin orbitals are $\chi$ with coordinate $\mathbf x = \{\mathbf r,\omega\}$, and spatial orbitals are $\psi$ with coordinate $\mathbf r$. The one-electron operator $h$ and $r_{12}^{-1}$ act as written.
 
@@ -72,7 +82,7 @@ $$
 - $J_{pq}$ is the classical Coulomb repulsion between the charge clouds $|\psi_p(\mathbf r_1)|^2$ and $|\psi_q(\mathbf r_2)|^2$.
 - $K_{pq}$ has no classical analogue. It arises only from antisymmetry.
 
-**Properties (Szabo Ex. 2.19, 2.20).**
+**Properties.**
 
 - $J_{pp} = K_{pp}$.
 - $J_{pq}^* = J_{pq}$ and $K_{pq}^* = K_{pq}$: both are real.
@@ -95,3 +105,5 @@ assert abs(phys[0, 1, 0, 1] - eri[0, 0, 1, 1]) < 1e-14            # <01|01> = (0
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 2.3.2 and 2.3.6, pp. 67-68 and 85-86, Table 2.2, Eqs. (2.179)-(2.185), Ex. 2.19-2.20. PySCF conventions from the PySCF documentation and checked in code.
+
+Book items referred to in the text (Szabo): Table 2.2 (Definitions); Ex. 2.19, 2.20 (Coulomb and exchange integrals).

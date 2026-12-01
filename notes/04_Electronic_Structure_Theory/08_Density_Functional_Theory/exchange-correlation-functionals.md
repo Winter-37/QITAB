@@ -13,6 +13,18 @@ order: 20
 date: 2026-11-17
 ---
 
+## Introduction
+
+Kohn–Sham DFT is exact in principle, but its accuracy rests entirely on the approximation used for the exchange–correlation energy. Hundreds of functionals exist. They are usually organized by **Perdew's ladder**, from the simplest to the most expensive, with each rung using more information about the electrons.
+
+**The familiar picture.** The uniform electron gas, electrons spread evenly over a positive background, is one system whose exchange and correlation energies per electron are known accurately. A molecule's density is far from uniform, but locally it can be compared with a uniform gas of the same density.
+
+**The result.** **Rung 1**, the local density approximation (LDA), uses the uniform-gas energy at each point's density. **Rung 2**, generalized-gradient approximations (GGAs) such as BLYP and PBE, also uses the density gradient. **Rung 3**, meta-GGAs, adds the kinetic-energy density. **Rung 4**, hybrids such as B3LYP and PBE0, mixes in a fraction of exact Hartree–Fock exchange computed from the orbitals. **Rung 5**, double hybrids, adds an MP2-like correlation term. Higher rungs are generally more accurate but more expensive. None of them describes dispersion properly, which is usually added as an empirical correction.
+
+**How this note gets there.** It climbs the ladder rung by rung, adds dispersion, compares the accuracy of each rung, and checks the LDA formulas, Becke's functionals for argon and the B3LYP decomposition numerically.
+
+## Units and notation
+
 Atomic units; $\rho = \rho^\alpha + \rho^\beta$. Every functional below is an approximation to the exact but unknown $E_{xc}[\rho]$ of [[kohn-sham-dft]]. It is customary to split $E_{xc} = E_x + E_c$ and model each part.
 
 ## Rung 1: local (spin-)density approximation
@@ -92,7 +104,7 @@ $a_0 = 0.20$, $a_x = 0.72$, $a_c = 0.81$, i.e. $0.08E_x^{\text{LSDA}} + 0.20E_x^
 | M06 / M06-2X / M06-HF | 27% / 54% / 100% | Minnesota meta-GGAs, about 35 parameters each |
 | BMK | 42% | fitted for barrier heights (kinetics) |
 
-Range-separated hybrids, which switch from semilocal to exact exchange with interelectronic distance, are not covered in Levine and are left as a planned section.
+Range-separated hybrids, which switch from semilocal to exact exchange with interelectronic distance, are not covered here yet.
 
 ## Rung 5: double hybrids
 
@@ -113,7 +125,7 @@ None of the functionals above contains the long-range correlation that produces 
 
 ## How good is each rung
 
-Weighted mean absolute errors on the GMTKN30 database (quadruple-zeta basis, D3 added to most functionals; Goerigk and Grimme 2011, as quoted by Levine), in kcal/mol:
+Weighted mean absolute errors on the GMTKN30 database (quadruple-zeta basis, D3 added to most functionals; Goerigk and Grimme 2011), in kcal/mol:
 
 | LDA | GGA | meta-GGA | hybrid | double hybrid | MP2/CBS |
 |---:|---:|---:|---:|---:|---:|
@@ -129,12 +141,12 @@ B3LYP-D3 scored 3.8, worse than the average hybrid. No functional is best for ev
     For the triplet O atom (LSDA, cc-pVTZ), the spin-polarized formula gives $-7.341\,313\,E_h$ (libxc agrees). Treating the same density as unpolarized gives $-7.250\,892\,E_h$: spin polarization lowers the exchange energy by 0.090 $E_h$.
 
 !!! example "Exchange and correlation energies of argon"
-    Evaluated with the HF/aug-cc-pV5Z density ($E_{\text{HF}} = -526.817\,347\,E_h$), compared with Becke's values as quoted by Levine:
+    Evaluated with the HF/aug-cc-pV5Z density ($E_{\text{HF}} = -526.817\,347\,E_h$), compared with Becke's published values:
 
     | | $E_x^{\text{HF}}$ | $E_x^{\text{LSDA}}$ | $E_x^{\text{B88}}$ | $E_c^{\text{LSDA}}$ (PW92) | $E_c^{\text{PW91}}$ |
     |---|---:|---:|---:|---:|---:|
     | this work | −30.185 | −27.863 | −30.153 | −1.424 | −0.771 |
-    | Becke (Levine) | −30.19 | −27.86 | −30.15 | −1.431 | −0.768 |
+    | Becke | −30.19 | −27.86 | −30.15 | −1.431 | −0.768 |
 
     - **Exchange.** LSDA underestimates $|E_x|$ by 8%; one gradient parameter brings B88 within 0.03 $E_h$.
     - **Correlation.** LSDA roughly doubles the correlation energy; the reference value is about $-0.72\,E_h$. With VWN5 instead of PW92, $E_c^{\text{LSDA}} = -1.431$.
@@ -146,3 +158,5 @@ B3LYP-D3 scored 3.8, worse than the average hybrid. No functional is best for ev
 ## Source
 
 Levine, *Quantum Chemistry* (7th ed., Pearson, 2014), Sec. 16.5, pp. 559-570: LDA and jellium, Eqs. (16.52)-(16.58); $E_x$ and $E_c$, Eqs. (16.59)-(16.60); X$\alpha$, Eq. (16.61); LSDA, Eq. (16.65); GGA and B88, Eqs. (16.63)-(16.64); Becke's Ar values; VWN3/VWN5; meta-GGA, Eq. (16.66); hybrids, Eq. (16.67), B3PW91 history, B97, PBE0, BMK; double hybrids, Eqs. (16.69)-(16.70); Jacob's ladder; dispersion corrections; Minnesota functionals; GMTKN30 errors. Calculations in `part4_dft.py`, sections B, C and D (PySCF 2.15.1 with libxc).
+
+The GMTKN30 errors and Becke's argon values are as quoted by Levine, Sec. 16.5.

@@ -12,6 +12,16 @@ order: 60
 date: 2026-11-04
 ---
 
+## Introduction
+
+Position and momentum have an uncertainty relation, and one for energy and time, $\Delta E\,\Delta t\gtrsim\hbar$, is often quoted, for instance to connect the lifetime of an excited state with the width of its spectral line. But time is not an observable like the others. There is no time operator: time is the clock against which everything else changes.
+
+**The idea.** What can be measured is how fast things change. The rate of change of an average $\langle Q\rangle$ is set by how far $\hat Q$ fails to commute with the Hamiltonian, so the spread in energy controls how quickly anything can happen.
+
+**The result.** Define $\Delta t$ as the time $\langle Q\rangle$ takes to change by one standard deviation of $Q$. Then $\sigma_H\,\Delta t\ge\hbar/2$. A stationary state, with sharp energy, never changes; to change quickly a state needs a wide spread of energies. The relation says nothing about "borrowing" energy for a short time.
+
+**How this note gets there.** It explains why the relation differs from the position–momentum one, derives the general rate equation for averages (the generalized Ehrenfest theorem), obtains the energy–time relation from it, and applies it to a two-state beat, the time to reach an orthogonal state, a passing wave packet and a resonance width, and the virial theorem.
+
 ## Why it is different from position–momentum
 
 $\Delta x\,\Delta p\ge\hbar/2$ relates spreads of two dynamical variables measured on an ensemble. In non-relativistic quantum mechanics, time is *not* a dynamical variable: it is the parameter on which everything else depends, and there is no time operator to measure. Relativity puts $(ct,x)$ and $(E/c,p)$ in four-vectors, which suggests an analogous energy–time relation. In this theory, however, the relation needs its own derivation, and its $\Delta t$ has a different meaning.
@@ -26,7 +36,7 @@ $$
 
 **Conservation.** If $\hat Q$ has no explicit time dependence and commutes with $\hat H$, then $\langle Q\rangle$ is constant, for every state. This is the quantum meaning of a conserved quantity.
 
-**Special cases** (Griffiths Problems 3.18-3.19).
+**Special cases**.
 
 | $Q$ | Result | Meaning |
 |---|---|---|
@@ -52,13 +62,13 @@ $$
 \quad\Longrightarrow\quad \Delta E\,\Delta t\ge\frac{\hbar}{2}.
 $$
 
-**What $\Delta t$ is.** It is the time for $\langle Q\rangle$ to move by one standard deviation $\sigma_Q$. It depends on which observable is watched; this is the Mandelstam–Tamm formulation (Griffiths footnote 25). If $\Delta E$ is small, *every* observable changes slowly. A stationary state, with $\Delta E=0$, never changes at all.
+**What $\Delta t$ is.** It is the time for $\langle Q\rangle$ to move by one standard deviation $\sigma_Q$. It depends on which observable is watched; this is the Mandelstam–Tamm formulation. If $\Delta E$ is small, *every* observable changes slowly. A stationary state, with $\Delta E=0$, never changes at all.
 
-**What it is not.** Griffiths stresses that it is not licence to "borrow" energy $\Delta E$ for a time $\hbar/2\Delta E$. Nothing in the derivation violates energy conservation; the relation concerns spreads and rates.
+**What it is not.** It is not licence to "borrow" energy $\Delta E$ for a time $\hbar/2\Delta E$. Nothing in the derivation violates energy conservation; the relation concerns spreads and rates.
 
 ## Examples
 
-!!! example "Two-state beat (Griffiths Example 3.5 and Problem 3.20)"
+!!! example "Two-state beat"
     **State.** $\Psi = (\psi_1e^{-iE_1t/\hbar}+\psi_2e^{-iE_2t/\hbar})/\sqrt2$ in the infinite well ($a=1$, $\hbar=m=1$).
 
     **Rough estimate.** Take $\Delta E\approx E_2-E_1$ and $\Delta t\approx$ the beat period $2\pi\hbar/(E_2-E_1)$. This gives $\Delta E\,\Delta t\approx 2\pi\hbar$.
@@ -75,14 +85,14 @@ $$
     \min_t\left[\sigma_H\sigma_x - \tfrac{\hbar}{2}\left|\tfrac{d\langle x\rangle}{dt}\right|\right] = 0.349 > 0 .
     $$
 
-!!! example "Time to become orthogonal (Griffiths Problem 3.38)"
+!!! example "Time to become orthogonal"
     For the same state, $\langle\Psi(0)|\Psi(t)\rangle = \tfrac12(e^{-iE_1t/\hbar}+e^{-iE_2t/\hbar})$, which first vanishes at
 
     $$
     \tau = \frac{\pi\hbar}{E_2-E_1}.
     $$
 
-    With $\Delta t = \tau/\pi$ (Vaidman's version, Griffiths footnote 41) and $\Delta E = \sigma_H = (E_2-E_1)/2$:
+    With $\Delta t = \tau/\pi$ (Vaidman's version) and $\Delta E = \sigma_H = (E_2-E_1)/2$:
 
     $$
     \Delta E\,\Delta t = \frac{\hbar}{2}\quad\text{exactly}.
@@ -90,7 +100,7 @@ $$
 
     An equal two-state superposition reaches an orthogonal state as fast as the bound allows.
 
-!!! example "Passing wave packet and resonance width (Griffiths Examples 3.6-3.7)"
+!!! example "Passing wave packet and resonance width"
     **Wave packet.** A packet of width $\Delta x$ passes a point in $\Delta t = m\Delta x/p$. With $\Delta E = p\Delta p/m$, this gives $\Delta E\,\Delta t = \Delta x\,\Delta p\ge\hbar/2$.
 
     **$\Delta(1232)$ resonance.** Its mass histogram has width about 120 MeV/$c^2$, and its lifetime is about $10^{-23}$ s:
@@ -100,9 +110,9 @@ $$
     \hbar/2 = 3.29\times10^{-22}\ \text{MeV s}.
     $$
 
-    The mass spread is about as small as the principle allows. Griffiths admits (footnote 26) that the lifetime is in practice *inferred* from the width this way, so the example is circular as a test.
+    The mass spread is about as small as the principle allows. In practice the lifetime is *inferred* from the width this way, so the example is circular as a test.
 
-## Virial theorem (Griffiths Problem 3.37)
+## Virial theorem
 
 **Derivation.** Apply the generalized Ehrenfest theorem to $Q = xp$. With $[\hat H,x\hat p] = -i\hbar\left(\hat p^2/m - xV'\right)$:
 
@@ -129,3 +139,7 @@ $$
 ## Source
 
 Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 3.5.3, Eqs. (3.71)-(3.76), Examples 3.5-3.7; Problems 3.18-3.22, 3.37 (Eqs. 3.112-3.113), 3.38; footnotes 23-26, 41. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The commutator $[\hat H,x\hat p]$, the power-law corollary and all numerical tables are worked here, not quoted. Numbers from `griffiths/ch03_formalism.py` (section D).
+
+The 'borrowing' caveat follows Griffiths; the circularity of the resonance example is his footnote 26.
+
+Book items referred to in the text (Griffiths): Problems 3.18-3.19 (Generalized Ehrenfest theorem); footnote 25 (Derivation of …); Example 3.5 and Problem 3.20 (Two-state beat); Problem 3.38 (Time to become orthogonal); footnote 41 (Time to become orthogonal); Examples 3.6-3.7 (Passing wave packet and resonance width); Problem 3.37 (Virial theorem).

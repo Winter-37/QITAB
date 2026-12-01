@@ -13,6 +13,16 @@ date: 2026-11-03
 conventions: [ia-letters]
 ---
 
+## Introduction
+
+An SCF calculation gives a density matrix in the basis of atomic functions. Every one-electron property, such as the dipole moment, follows from it. So do the atomic charges and orbital populations that chemists use to describe electron distributions.
+
+**The familiar picture.** Polar bonds are described by partial charges: in HeH⁺ most of the electron density sits on helium, and in water the oxygen is negative. A dipole moment measures the separation of positive and negative charge.
+
+**The result.** The expectation value of any one-electron operator is the trace of the density matrix times the operator's matrix in the basis. The dipole moment is the simplest example. Dividing the electrons among atoms needs a rule for the overlap terms shared between two atoms. **Mulliken analysis** splits each overlap term equally, giving the populations $(\mathbf{PS})_{\mu\mu}$. **Löwdin analysis** first orthogonalizes the basis symmetrically. Both are well defined but depend strongly on the basis set, so atomic charges are a convention, not an observable.
+
+**How this note gets there.** It derives one-electron expectation values from the density matrix, computes SCF dipole moments, and defines Mulliken and Löwdin populations with a worked HeH⁺ example.
+
 ## One-electron expectation values
 
 For a sum of spin-free one-electron operators $\hat O_1 = \sum_i o(i)$ and a closed-shell determinant, the Case 1 rule ([[slater-condon-rules]]) gives $2\sum_i(\psi_i|o|\psi_i)$. Expanding the MOs in the basis ([[rhf]]):
@@ -45,7 +55,7 @@ $$
 
 **Mulliken ($\alpha = 0$ or 1).** Population of function $\mu$: $(\mathbf{PS})_{\mu\mu}$. The overlap population $P_{\mu\nu}S_{\nu\mu}$ between functions on two atoms is shared equally between them.
 
-**Löwdin ($\alpha = \tfrac12$).** $(\mathbf S^{1/2}\mathbf P\mathbf S^{1/2})_{\mu\mu}$. These are the diagonal elements of the density matrix in the symmetrically orthogonalized basis, $\mathbf P' = \mathbf X^{-1}\mathbf P\mathbf X^{-\dagger}$ with $\mathbf X = \mathbf S^{-1/2}$ (Szabo Ex. 3.18, [[basis-orthogonalization]]). They are always between 0 and 2.
+**Löwdin ($\alpha = \tfrac12$).** $(\mathbf S^{1/2}\mathbf P\mathbf S^{1/2})_{\mu\mu}$. These are the diagonal elements of the density matrix in the symmetrically orthogonalized basis, $\mathbf P' = \mathbf X^{-1}\mathbf P\mathbf X^{-\dagger}$ with $\mathbf X = \mathbf S^{-1/2}$ ([[basis-orthogonalization]]). They are always between 0 and 2.
 
 **Atomic charge.**
 
@@ -56,11 +66,11 @@ $$
 !!! warning "Populations are not observables"
     No population scheme is unique. The numbers depend strongly on the basis set and only make sense when comparing molecules in the same, **balanced** basis.
 
-    Szabo's illustration: in a complete basis placed on one centre, every electron would be assigned to that atom.
+    An extreme case: in a complete basis placed on one centre, every electron would be assigned to that atom.
 
-    Mulliken populations can even be negative or exceed 2 in diffuse basis sets. For physically motivated charges use methods based on the density or electrostatic potential instead (Hirshfeld, natural population analysis, ESP fitting); these are beyond Szabo.
+    Mulliken populations can even be negative or exceed 2 in diffuse basis sets. For physically motivated charges use methods based on the density or electrostatic potential instead (Hirshfeld, natural population analysis, ESP fitting; [[bond-orders-and-atomic-charges]]).
 
-!!! example "STO-3G HeH⁺ (Szabo Sec. 3.5.3)"
+!!! example "STO-3G HeH⁺"
     From the converged $\mathbf P$ and $\mathbf S$ of [[scf-procedure]]:
 
     | | He | H |
@@ -72,8 +82,8 @@ $$
 
     Both schemes split the +1 charge roughly equally. The ordering of the two charges reverses between schemes, which shows how little meaning a 0.05 difference carries.
 
-!!! example "SCF dipole moments (au) at Szabo's standard geometries"
-    PySCF 2.14 RHF, Cartesian $d$ functions, geometries of Szabo Table 3.10:
+!!! example "SCF dipole moments (au) of small molecules"
+    PySCF 2.14 RHF, Cartesian $d$ functions, standard geometries:
 
     | Molecule | STO-3G | 4-31G | 6-31G* | 6-31G** |
     |---|---:|---:|---:|---:|
@@ -82,8 +92,12 @@ $$
     | H$_2$O | 0.679 | 1.026 | 0.875 | 0.859 |
     | FH | 0.507 | 0.897 | 0.780 | 0.776 |
 
-    The polyatomic entries are magnitudes. The CO entries are signed, positive meaning C$^-$O$^+$. Experimentally carbon is the negative end, $\mu = +0.044$ au. Szabo (Table 3.24) notes that the minimal STO-3G basis gives the right sign. Every basis of double-zeta quality or better gives the wrong sign at the Hartree-Fock level (near-HF-limit value −0.110 au): a small dipole from two large, opposite contributions (O more negative vs the carbon lone pair), which correlation corrects. Split-valence 4-31G exaggerates polarity, and polarization functions bring the values down towards experiment. Compare Szabo Tables 3.24-3.25.
+    The polyatomic entries are magnitudes. The CO entries are signed, positive meaning C$^-$O$^+$. Experimentally carbon is the negative end, $\mu = +0.044$ au. The minimal STO-3G basis gives the right sign. Every basis of double-zeta quality or better gives the wrong sign at the Hartree-Fock level (near-HF-limit value −0.110 au): a small dipole from two large, opposite contributions (O more negative vs the carbon lone pair), which correlation corrects. Split-valence 4-31G exaggerates polarity, and polarization functions bring the values down towards experiment. Compare Szabo Tables 3.24-3.25.
 
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 3.4.7, pp. 149-152, Eqs. (3.186)-(3.198), Ex. 3.18; Sec. 3.5.3, p. 177; Sec. 3.7.4, pp. 203-205. Numbers recomputed for this note.
+
+Book items referred to in the text (Szabo): Sec. 3.5.3 (STO-3G HeH⁺).
+
+The Löwdin density matrix is Szabo and Ostlund, Exercise 3.18; the single-centre illustration, the geometries (Table 3.10) and the CO sign remark (Table 3.24) are theirs.

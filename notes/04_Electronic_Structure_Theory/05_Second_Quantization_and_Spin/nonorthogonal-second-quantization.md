@@ -12,6 +12,14 @@ order: 80
 date: 2026-11-04
 ---
 
+## Introduction
+
+Second quantization is usually set up with orthonormal spin orbitals. Valence-bond theory, nonorthogonal CI and some embedding schemes use orbitals that overlap. The algebra still works, but the anticommutators pick up the overlap matrix.
+
+**The result.** For spin orbitals with overlap matrix $\mathbf S$, creation operators still anticommute among themselves, but $\{a_P, a_Q^\dagger\} = S_{PQ}$. The inner product of two occupation-number vectors is the determinant of their orbital overlaps, as in Löwdin's rule. An annihilator removes an electron from every occupied orbital it overlaps, and one- and two-electron operators carry a factor of $\mathbf S^{-1}$ on each index. **Biorthogonal annihilators** $\bar a_P = \sum_Q (S^{-1})_{PQ}a_Q$ restore $\{\bar a_P, a_Q^\dagger\} = \delta_{PQ}$, at the price of no longer being the adjoints of the creators.
+
+**How this note gets there.** It builds the Fock space from Löwdin-orthonormalized auxiliary operators, derives the anticommutators and the operator forms, introduces the biorthogonal annihilators, and checks everything with explicit matrices.
+
 ## Fock space for nonorthogonal spin orbitals
 
 **Inner product.** For spin orbitals with overlap $S_{PQ} = \int\phi_P^*(\mathbf x)\phi_Q(\mathbf x)\,\mathrm d\mathbf x$, the Fock space is built from ON vectors as before, but the inner product is the overlap of the corresponding determinants:
@@ -36,7 +44,7 @@ $$
 
 Nonorthogonality affects only the mixed anticommutator, which is nonzero for every overlapping pair.
 
-**Annihilation.** Since $a_P$ is a combination of orthonormal annihilators, $a_P|\text{vac}\rangle = 0$. On an ON vector it removes an electron from **each** occupied spin orbital it overlaps (HJO Eq. 1.9.15):
+**Annihilation.** Since $a_P$ is a combination of orthonormal annihilators, $a_P|\text{vac}\rangle = 0$. On an ON vector it removes an electron from **each** occupied spin orbital it overlaps:
 
 $$
 a_P|\mathbf k\rangle = \sum_Qk_Q\Gamma_Q^{\mathbf k}S_{PQ}\,|k_1,\ldots,0_Q,\ldots,k_M\rangle,\qquad \Gamma_Q^{\mathbf k} = \prod_{R<Q}(-1)^{k_R} .
@@ -87,3 +95,5 @@ $$
 ## Source
 
 Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, Chichester, 2000), Sec. 1.9, pp. 27-30, Eqs. (1.9.1)-(1.9.25). The list of applications and the Löwdin-rule comparison are general knowledge. Numerical checks computed for this note (NumPy, SciPy).
+
+Book items referred to in the text (HJO): Eq. 1.9.15 (Anticommutation relations).

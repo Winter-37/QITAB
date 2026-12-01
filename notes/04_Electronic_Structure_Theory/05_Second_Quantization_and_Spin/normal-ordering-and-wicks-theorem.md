@@ -13,6 +13,16 @@ order: 70
 date: 2026-11-07
 ---
 
+## Introduction
+
+Matrix elements of long operator strings are tedious to evaluate by repeated anticommutation. **Wick's theorem** does it in one step. With the Hartree–Fock determinant as the reference, it is the main working tool of perturbation theory and coupled-cluster theory.
+
+**The familiar picture.** Applied to the vacuum, an annihilation operator gives zero. Moving every annihilator to the right therefore leaves only the few terms that survive.
+
+**The result.** With the Hartree–Fock determinant as the **Fermi vacuum**, $a_i$ (occupied) and $a_a^\dagger$ (virtual) act as creators of **quasiparticles**: holes and particles. A **normal-ordered** string, written $\{\cdots\}$, has every quasi-annihilator on the right, so its expectation value in the reference is zero. Only two **contractions** are nonzero: $a_i^\dagger a_j \to \delta_{ij}$ and $a_a a_b^\dagger \to \delta_{ab}$. Wick's theorem writes any string as its normal-ordered form plus all ways of contracting pairs, with a sign for each crossing. Applied to the Hamiltonian it gives $\hat H = E_{\text{HF}} + \sum f_{pq}\{a_p^\dagger a_q\} + \tfrac14\sum\langle pq\|rs\rangle\{a_p^\dagger a_q^\dagger a_s a_r\}$, the starting point of many-body perturbation theory.
+
+**How this note gets there.** It sets the conventions, defines quasiparticles, normal order and contractions, states Wick's theorem, and derives the normal-ordered Hamiltonian.
+
 ## Conventions
 
 - **Basis.** Real orthonormal spin orbitals $\{\chi_p\}$, with $a_p^\dagger$ and $a_p$ obeying $\{a_p,a_q^\dagger\}=\delta_{pq}$ and all other anticommutators zero ([[creation-and-annihilation-operators]]).

@@ -13,6 +13,18 @@ order: 50
 date: 2026-11-07
 ---
 
+## Introduction
+
+For second derivatives, and for gradients of non-variational methods, the response of the orbitals to the perturbation is needed explicitly. It follows from the **coupled-perturbed Hartree–Fock** (CPHF) equations, one linear system per perturbation.
+
+**The familiar picture.** When a molecule is distorted or placed in a field, its orbitals adjust. Each orbital changes in response to the perturbation and in response to the changes of all the others, because they share the same Coulomb and exchange field. That mutual coupling is the "coupled" in CPHF.
+
+**The result.** Differentiating the Brillouin condition $F_{ai} = 0$ gives, for each perturbation $x$, a linear system $\sum_{bj}M_{ai,bj}U^x_{bj} = B^x_{ai}$. The matrix $\mathbf M$, made of orbital-energy differences plus two-electron integrals, is the same for every perturbation: it is a quarter of the closed-shell orbital Hessian, and also equals the static singlet RPA matrix $\mathbf A + \mathbf B$. Only the right-hand side depends on the perturbation. The occupied–occupied and virtual–virtual parts of $\mathbf U$ follow by convention, and orbital-energy derivatives come out at no extra cost.
+
+**How this note gets there.** It derives first-order CPHF, treats the non-independent pairs and orbital-energy derivatives, extends to second order, and checks against finite differences for water.
+
+## Notation
+
 Notation: [[derivative-integrals-and-u-matrices]]. Here $i,j,k,l$ are occupied, $a,b$ are virtual, $p,q$ are general MOs, $x,y$ are perturbations, and canonical RHF orbitals are assumed unless stated.
 
 ## First-order CPHF
@@ -25,7 +37,7 @@ $$
 
 The occupied-virtual elements $F_{ai} = 0$ are the variational conditions. The rest are conventions defining canonical orbitals.
 
-**Derivative of the Fock matrix (YOGS Eqs. 10.5-10.9).** Insert the MO-integral derivatives:
+**Derivative of the Fock matrix.** Insert the MO-integral derivatives:
 
 $$
 \frac{\partial F_{pq}}{\partial x} = F^x_{pq} + \sum_m\big(U^x_{mp}F_{mq} + U^x_{mq}F_{pm}\big) + \sum_m\sum_kU^x_{mk}A_{pq,mk},
@@ -41,7 +53,7 @@ $$
 
 $F^x$ is the skeleton Fock derivative: integrals differentiated, MO coefficients held fixed.
 
-**Eliminating the dependent elements (YOGS Eqs. 10.10-10.17).**
+**Eliminating the dependent elements.**
 
 - **Fock terms.** With canonical orbitals and $U^x_{qp} = -U^x_{pq} - S^x_{pq}$, the second term is $\varepsilon_qU^x_{qp} + \varepsilon_pU^x_{pq} = -(\varepsilon_q - \varepsilon_p)U^x_{pq} - S^x_{pq}\varepsilon_q$.
 - **Occupied-occupied part of the $A$-sum.** $A_{pq,kl}$ is symmetric in $k,l$, so only the symmetric part $-\tfrac12S^x_{kl}$ of $U^x_{kl}$ contributes:
@@ -50,7 +62,7 @@ $$
 \sum_{kl}U^x_{kl}A_{pq,kl} = -\sum_{kl}S^x_{kl}\big[2(pq|kl) - (pk|ql)\big].
 $$
 
-**The CPHF equations (YOGS Eqs. 10.21-10.23).** Setting $\partial F_{ai}/\partial x = 0$ gives
+**The CPHF equations.** Setting $\partial F_{ai}/\partial x = 0$ gives
 
 $$
 \sum_{bj}M_{ai,bj}U^x_{bj} = B^x_{ai},
@@ -73,11 +85,11 @@ YOGS write the same equations with the opposite overall sign, $(\varepsilon_i - 
     - $4\mathbf M$ is the closed-shell occupied-virtual orbital Hessian $E^{(2)}_{ai,bj}$ of [[generalized-fock-matrix-and-orbital-hessian]]. So CPHF is one Newton step on the perturbed energy, and $\mathbf M$ is positive definite exactly when the RHF solution is a stable minimum ([[scf-second-order-and-stability]]).
     - $\mathbf M$ is $\mathbf A + \mathbf B$ of singlet RPA ([[polarization-propagator-rpa]]): CPHF is the $\omega = 0$ limit of time-dependent Hartree-Fock.
 - **Solution.** Iterative, with $\varepsilon_a - \varepsilon_i$ as preconditioner, and without building $\mathbf M$. The product $\mathbf{MU}$ needs only one AO Fock-like build per perturbation from the trial density $\sum_{ai}C_{\mu a}U_{ai}C_{\nu i}$. YOGS mention direct solution only for dimensions below about 1000.
-- **Electric fields.** For $\hat h \to \hat h + F_k\hat r_k$ with field-independent basis functions, $S^F = 0$ and $F^F_{pq} = (r_k)_{pq}$, so $B^F_{ai} = -(r_k)_{ai}$ (YOGS Sec. 17.5, with the sign of the field perturbation as written here).
+- **Electric fields.** For $\hat h \to \hat h + F_k\hat r_k$ with field-independent basis functions, $S^F = 0$ and $F^F_{pq} = (r_k)_{pq}$, so $B^F_{ai} = -(r_k)_{ai}$.
 
 ## Non-independent pairs and orbital-energy derivatives
 
-**Occupied-occupied and virtual-virtual elements (YOGS Eq. 10.26).** If canonical orbitals are kept, set $\partial F_{pq}/\partial x = 0$ for $p\neq q$ inside one block:
+**Occupied-occupied and virtual-virtual elements.** If canonical orbitals are kept, set $\partial F_{pq}/\partial x = 0$ for $p\neq q$ inside one block:
 
 $$
 U^x_{pq} = \frac{1}{\varepsilon_q - \varepsilon_p}\Big[F^x_{pq} - S^x_{pq}\varepsilon_q - \sum_{kl}S^x_{kl}\big[2(pq|kl) - (pk|ql)\big] + \sum_{bj}U^x_{bj}A_{pq,bj}\Big].
@@ -87,7 +99,7 @@ $$
 - **When it is not needed.** RHF Hessians and gradients of methods invariant within the occupied and virtual spaces (CISD with all electrons correlated, for example) do not need these elements. Any choice obeying $U^x_{pq} + U^x_{qp} = -S^x_{pq}$ gives the same result ([[rhf-analytic-hessian]]).
 - **When it is needed.** It matters when the orbital partition is not invariant: frozen-core correlated methods, and wave-function derivatives in canonical orbitals.
 
-**Orbital-energy derivative (YOGS Eq. 10.25).** The diagonal of $\partial\mathbf F/\partial x$ costs nothing once $\mathbf U^x_{\text{vo}}$ is known:
+**Orbital-energy derivative.** The diagonal of $\partial\mathbf F/\partial x$ costs nothing once $\mathbf U^x_{\text{vo}}$ is known:
 
 $$
 \frac{\partial\varepsilon_p}{\partial x} = F^x_{pp} - S^x_{pp}\varepsilon_p - \sum_{kl}S^x_{kl}\big[2(pp|kl) - (pk|pl)\big] + \sum_{bj}U^x_{bj}\big[4(pp|bj) - (pb|pj) - (pj|pb)\big].
@@ -95,7 +107,7 @@ $$
 
 ## Second-order CPHF
 
-**Same matrix (YOGS Sec. 10.4, Eqs. 18.29-18.30).** Differentiating $\partial F_{ai}/\partial x = 0$ once more gives
+**Same matrix.** Differentiating $\partial F_{ai}/\partial x = 0$ once more gives
 
 $$
 \sum_{bj}M_{ai,bj}U^{xy}_{bj} = B^{xy}_{ai}.
@@ -155,3 +167,5 @@ print(np.diag(alpha))                                   # 1.27881484 8.76462017 
 ## Source
 
 Yamaguchi, Osamura, Goddard and Schaefer, *A New Dimension to Quantum Chemistry* (Oxford University Press, New York, 1994), Ch. 10, Secs. 10.1-10.4, Eqs. (10.1)-(10.41), pp. 128-138; Sec. 17.5, pp. 332-335; Sec. 18.1-18.2, Eqs. (18.3)-(18.6) and (18.29)-(18.30), pp. 356-359. Equations read from the page images; signs rearranged so that $\mathbf M$ is positive definite. The CPHF method as cited by YOGS: J. Gerratt and I. M. Mills, *J. Chem. Phys.* **49**, 1719 (1968), doi:10.1063/1.1670299. The identification of $\mathbf M$ with the orbital Hessian and RPA $\mathbf A + \mathbf B$ is my own, checked against the formulas in the linked notes. Computations: PySCF 2.15, `gradients/rhf_grad_hess.py`, `gradients/deps.py`, `gradients/extras.py`.
+
+Book items referred to in the text (YOGS): Eqs. 10.5-10.9 (First-order CPHF); Eqs. 10.10-10.17 (First-order CPHF); Eqs. 10.21-10.23 (First-order CPHF); Sec. 17.5, with the sign of the field perturbation as written here (First-order CPHF); Eq. 10.26 (Non-independent pairs and orbital-energy derivatives); Eq. 10.25 (Non-independent pairs and orbital-energy derivatives); Sec. 10.4, Eqs. 18.29-18.30 (Second-order CPHF).

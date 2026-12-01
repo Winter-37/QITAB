@@ -1,7 +1,7 @@
 ---
 id: mp2
 title: Møller-Plesset partitioning and the second-order energy (MP2)
-summary: With the Hartree-Fock Hamiltonian as H0, E(0)+E(1) is the Hartree-Fock energy and correlation starts at second order. E(2) in spin-orbital, physicists'-integral and closed-shell spatial forms; its identity with first-order pairs; the minimal-basis H2 result K12²/2(ε1−ε2); computed basis-set and bond-length trends for H2 reproducing Szabo Tables 6.3-6.4; why RHF-based MP2 diverges when H2 dissociates while UHF-based MP2 does not; and Szabo's literature results for geometries and dipole moments.
+summary: With the Hartree-Fock Hamiltonian as H0, E(0)+E(1) is the Hartree-Fock energy and correlation starts at second order. E(2) in spin-orbital, physicists'-integral and closed-shell spatial forms; its identity with first-order pairs; the minimal-basis H2 result K12²/2(ε1−ε2); computed basis-set and bond-length trends for H2 reproducing published tables; why RHF-based MP2 diverges when H2 dissociates while UHF-based MP2 does not; and literature results for geometries and dipole moments.
 status: in-progress
 kind: derivation
 level: intermediate
@@ -12,6 +12,16 @@ conventions: [ia-letters, physicists-integrals, antisymmetrized-integrals]
 order: 10
 date: 2026-11-03
 ---
+
+## Introduction
+
+Perturbation theory is the cheapest systematic way to add correlation to Hartree–Fock. Its second-order energy, **MP2**, is the simplest correlated method in common use, the starting point of many others, and a good first estimate of correlation effects.
+
+**The familiar picture.** When a Hamiltonian can be split into a solvable part and a small remainder, perturbation theory gives the corrections order by order. The Hartree–Fock determinant is an exact eigenfunction of a sum of Fock operators, so that sum is a natural solvable part.
+
+**The result.** With the **Møller–Plesset partition**, the zeroth- and first-order energies together give exactly the Hartree–Fock energy. Correlation starts at second order, with $E^{(2)} = \tfrac14\sum_{ijab}|\langle ij\|ab\rangle|^2/(\varepsilon_i + \varepsilon_j - \varepsilon_a - \varepsilon_b)$, a sum over all double excitations. It is size-consistent and costs a single integral transformation. For minimal-basis H₂ it reduces to $K_{12}^2/2(\varepsilon_1 - \varepsilon_2)$. MP2 typically recovers most of the correlation energy near equilibrium. It fails when the orbital-energy gap closes: RHF-based MP2 diverges as H₂ dissociates, while UHF-based MP2 stays finite.
+
+**How this note gets there.** It sets up the partition, derives $E^{(2)}$ in spin-orbital and closed-shell forms, solves minimal-basis H₂, and computes basis-set and bond-length trends.
 
 ## The Møller-Plesset partition
 
@@ -91,7 +101,7 @@ Expanding the exact result in powers of the two-electron integrals reproduces th
 
 ## Basis-set dependence
 
-!!! example "H₂ at R = 1.4 bohr (reproducing Szabo Table 6.3; computed for this note)"
+!!! example "H₂ at R = 1.4 bohr (computed for this note)"
     Correlation energies in hartree; percent of full CI in the same basis.
 
     | Basis | $E^{(2)}$ | $E^{(2)} + E^{(3)}$ | Full CI |
@@ -101,20 +111,20 @@ Expanding the exact result in powers of the two-electron integrals reproduces th
     | 6-31G** | −0.0263 (78%) | −0.0319 (94%) | −0.0339 |
     | cc-pVTZ | −0.0317 (80%) | −0.0373 (95%) | −0.0394 |
 
-    - **Agreement with Szabo.** The first three rows match his table; Szabo lists 87% for STO-3G $E^{(2)}+E^{(3)}$, and −0.0180/−0.0206 = 87.6%. For H, 4-31G and 6-31G are the same basis.
-    - **Last row.** Szabo's large basis is a (10s,5p,1d) set from the literature (−0.0321, 81%; −0.0376, 95%; full CI −0.0397). cc-pVTZ is used here instead and behaves the same way. The exact nonrelativistic value is −0.0409.
+    - **Agreement.** The first three rows match the published table, which lists 87% for STO-3G $E^{(2)}+E^{(3)}$, and −0.0180/−0.0206 = 87.6%. For H, 4-31G and 6-31G are the same basis.
+    - **Last row.** The published large basis is a (10s,5p,1d) set from the literature (−0.0321, 81%; −0.0376, 95%; full CI −0.0397). cc-pVTZ is used here instead and behaves the same way. The exact nonrelativistic value is −0.0409.
     - **Trend.** The fraction recovered at second order grows with the basis. Judging MP2 from minimal-basis numbers underrates it.
 
-!!! example "H₂ equilibrium bond length in bohr (reproducing Szabo Table 6.4; computed for this note)"
+!!! example "H₂ equilibrium bond length in bohr (computed for this note)"
     | Basis | SCF | MP2 | Full CI |
     |---|---:|---:|---:|
     | STO-3G | 1.346 | 1.368 | 1.389 |
     | 4-31G | 1.379 | 1.394 | 1.410 |
     | 6-31G** | 1.384 | 1.387 | 1.395 |
 
-    Szabo: 1.346/1.368/1.389, 1.380/1.394/1.410, 1.385/1.387/1.396. The 0.001-bohr differences are at the level of rounding and integral accuracy. Exact: 1.401. Correlation lengthens the bond; MP2 moves the SCF value in the right direction but by too little in the polarized basis.
+    Published: 1.346/1.368/1.389, 1.380/1.394/1.410, 1.385/1.387/1.396. The 0.001-bohr differences are at the level of rounding and integral accuracy. Exact: 1.401. Correlation lengthens the bond; MP2 moves the SCF value in the right direction but by too little in the polarized basis.
 
-**Other molecules (Szabo Tables 6.5-6.10; literature values, checked against the page images).**
+**Other molecules (literature values).**
 
 - **X-H bonds (CH₄, NH₃, H₂O, HF).** At 6-31G** the largest SCF bond-length error is 0.03 bohr, and MP2 reduces every error below 0.01 bohr. MP2 roughly halves the SCF error in the bond angles of NH₃ and H₂O.
 - **Multiple bonds.** For N₂ and CO (6-31G*), SCF is about 0.03 bohr too short and MP2 overcorrects (N₂: SCF 2.039, MP2 2.133, MP2+MP3 2.109, experiment 2.074). The third-order term partly undoes the overshoot.
@@ -138,9 +148,11 @@ Expanding the exact result in powers of the two-electron integrals reproduces th
     | 10 | −0.595971 | −1.164213 | −0.933164 | −0.933164 | −0.933164 | 0.1001 |
 
     - **RMP2** turns over and plunges as the gap $\varepsilon_2 - \varepsilon_1$ (RHF orbital energies) closes: at 10 bohr it is 0.23 hartree *below* the exact energy.
-    - **UMP2** is correct at both ends but recovers almost nothing at intermediate R (at 4 bohr, 0.05 mHa of the 7.9 mHa UHF-to-FCI gap). Szabo's point: the UHF function $|\phi_1\bar\phi_2|$ has the wrong form; the exact singlet is $2^{-1/2}(|\phi_1\bar\phi_2| + |\phi_2\bar\phi_1|)$. Fixing the long-range region needs a multiconfigurational zeroth order.
+    - **UMP2** is correct at both ends but recovers almost nothing at intermediate R (at 4 bohr, 0.05 mHa of the 7.9 mHa UHF-to-FCI gap). The reason: the UHF function $|\phi_1\bar\phi_2|$ has the wrong form; the exact singlet is $2^{-1/2}(|\phi_1\bar\phi_2| + |\phi_2\bar\phi_1|)$. Fixing the long-range region needs a multiconfigurational zeroth order.
     - **The UHF solution** appears at R ≈ 2.18 bohr in this basis ([[scf-second-order-and-stability]]).
 
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 6.5, pp. 350-354, Eqs. (6.58)-(6.77), Ex. 6.8-6.9; Sec. 6.8, pp. 370-378, Tables 6.3-6.10, Eqs. (6.96)-(6.101), Figs. 6.2-6.3. Tables marked "computed" were computed for this note with PySCF 2.14; the others quote Szabo's literature values.
+
+The H₂ tables reproduced are Szabo and Ostlund's Tables 6.3-6.4; the other molecules are their Tables 6.5-6.10 (checked against the page images), and the UMP2 argument is theirs.

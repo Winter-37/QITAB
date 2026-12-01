@@ -13,6 +13,16 @@ order: 10
 date: 2026-11-03
 ---
 
+## Introduction
+
+An $N$-electron wave function depends on $4N$ coordinates, but every one-electron property, such as the dipole moment or the kinetic energy, needs much less information. The **one-particle reduced density matrix** (1-RDM) contains exactly that information, and it is the quantity that connects wave functions to orbitals, occupations and densities.
+
+**The familiar picture.** The electron density $\rho(\mathbf r)$ is what X-ray diffraction measures. It gives the probability of finding an electron at a point and determines all electrostatic properties.
+
+**The result.** Integrating $|\Psi|^2$ over all electrons but one gives the density. Keeping that one electron's coordinate different in $\Psi$ and $\Psi^*$ gives the 1-RDM $\gamma(\mathbf x_1, \mathbf x_1')$, whose diagonal is the density. In a spin-orbital basis it becomes a Hermitian matrix with trace $N$. Every one-electron expectation value is the trace of $\gamma$ with the operator's matrix. In second quantization, $\gamma_{pq} = \langle a_q^\dagger a_p\rangle$. For a single determinant, $\gamma$ is a projector onto the occupied orbitals ($\gamma^2 = \gamma$). For correlated wave functions it is not: its eigenvalues, the **natural occupation numbers**, lie between 0 and 1 without being only 0 or 1.
+
+**How this note gets there.** It defines the density and the 1-RDM, gives the matrix form and its properties, writes expectation values as traces, and treats the single-determinant case.
+
 ## Density function and density matrix
 
 For a normalized $N$-electron wave function $\Phi(\mathbf x_1,\dots,\mathbf x_N)$, $|\Phi|^2\,\mathrm d\mathbf x_1\cdots\mathrm d\mathbf x_N$ is the joint probability of all electron positions. Integrating out all but one electron gives the **one-electron density**:
@@ -45,12 +55,12 @@ $$
 \gamma_{pq} = \int\mathrm d\mathbf x_1\mathrm d\mathbf x_1'\ \chi_p^*(\mathbf x_1)\,\gamma(\mathbf x_1,\mathbf x_1')\,\chi_q(\mathbf x_1').
 $$
 
-**Properties (Szabo Ex. 4.4, 4.5).**
+**Properties.**
 
 - $\gamma_{pq}^* = \gamma_{qp}$: the matrix $\boldsymbol\gamma$ is Hermitian. This follows from $\gamma(\mathbf x_1,\mathbf x_1')^* = \gamma(\mathbf x_1',\mathbf x_1)$.
 - $\operatorname{tr}\boldsymbol\gamma = \sum_p\gamma_{pp} = \int\rho = N$.
 
-**Second quantization (Szabo Ex. 4.7).** With $\hat\psi(\mathbf x) = \sum_p\chi_p(\mathbf x)a_p$,
+**Second quantization.** With $\hat\psi(\mathbf x) = \sum_p\chi_p(\mathbf x)a_p$,
 
 $$
 \gamma(\mathbf x_1,\mathbf x_1') = \langle\Phi|\hat\psi^\dagger(\mathbf x_1')\,\hat\psi(\mathbf x_1)|\Phi\rangle
@@ -62,7 +72,7 @@ The diagonal element $\gamma_{pp} = \langle\hat n_p\rangle$ is the mean occupati
 
 ## One-electron expectation values
 
-For $\hat{\mathcal O}_1 = \sum_i h(\mathbf x_i)$ (Szabo Ex. 4.6):
+For $\hat{\mathcal O}_1 = \sum_i h(\mathbf x_i)$:
 
 $$
 \langle\Phi|\hat{\mathcal O}_1|\Phi\rangle = \int\mathrm d\mathbf x_1\ \big[h(\mathbf x_1)\,\gamma(\mathbf x_1,\mathbf x_1')\big]_{\mathbf x_1'=\mathbf x_1} = \sum_{pq}h_{qp}\gamma_{pq} = \operatorname{tr}(\mathbf h\boldsymbol\gamma),
@@ -70,7 +80,7 @@ $$
 
 with $h_{qp} = \langle q|h|p\rangle$. The prime is removed only **after** $h$ acts, which matters for differential operators such as the kinetic energy.
 
-All one-electron properties of any state are fixed by its 1-RDM: dipole moments, kinetic and nuclear-attraction energies, populations. The two-electron energy needs the second-order matrix, which is not treated in Szabo.
+All one-electron properties of any state are fixed by its 1-RDM: dipole moments, kinetic and nuclear-attraction energies, populations. The two-electron energy needs the second-order matrix ([[density-matrices-second-quantization]]).
 
 ## Single-determinant (Hartree-Fock) case
 
@@ -105,3 +115,5 @@ with eigenvalues between 0 and 2 (equal to 2 or 0 for a closed-shell determinant
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 4.4, pp. 252-254, Eqs. (4.33)-(4.40), Ex. 4.4-4.7. The field-operator form and the spin-summed matrix are standard notation added here.
+
+Book items referred to in the text (Szabo): Ex. 4.4, 4.5 (Discrete representation); Ex. 4.7 (Discrete representation); Ex. 4.6 (One-electron expectation values).

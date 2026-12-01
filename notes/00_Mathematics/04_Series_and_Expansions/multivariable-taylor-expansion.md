@@ -13,6 +13,18 @@ order: 40
 date: 2026-11-25
 ---
 
+## Introduction
+
+The energy of a molecule depends on all its atomic coordinates at once. Near a geometry, it is approximated by its value, plus a term linear in the displacements (the **gradient**), plus a quadratic term (the **Hessian**, the matrix of second derivatives). This multivariable Taylor expansion is the basis of geometry optimization, harmonic vibrational analysis and the multipole expansion.
+
+**The familiar picture.** Near the bottom of a valley the ground looks like a bowl, steeper in some directions than in others. The gradient says which way is downhill; the Hessian describes the shape of the bowl.
+
+**The result.** To second order, $f(\mathbf x+\mathbf a)\approx f+\mathbf g^{\mathsf T}\mathbf a+\tfrac12\mathbf a^{\mathsf T}\mathbf H\mathbf a$. Setting the derivative of this model to zero gives the Newton step $\mathbf a=-\mathbf H^{-1}\mathbf g$ towards a minimum, and the eigenvalues of the Hessian give the vibrational frequencies. Expanding $1/|\mathbf r-\mathbf a|$ in this way gives the multipole expansion of electrostatics.
+
+**How this note gets there.** It writes the general expansion, builds the quadratic model, expands $1/|\mathbf r-\mathbf a|$, and works examples.
+
+## Units and notation
+
 $\mathbf x\in\mathbb R^n$, $\mathbf g = \nabla f$ the gradient, $H_{ij} = \partial_i\partial_jf$ the Hessian, both at the expansion point. Repeated indices are summed.
 
 ## The expansion
@@ -24,7 +36,7 @@ f(\mathbf x + \mathbf a) = \sum_{n=0}^\infty\frac1{n!}(\mathbf a\cdot\nabla)^nf(
 \label{exp}
 $$
 
-(Arfken Sec. 5.6, for two and three variables). The exponential form is the three-dimensional translation operator $e^{-i\mathbf a\cdot\hat{\mathbf p}/\hbar}$.
+The exponential form is the three-dimensional translation operator $e^{-i\mathbf a\cdot\hat{\mathbf p}/\hbar}$.
 
 **To second order.**
 
@@ -92,3 +104,5 @@ $$
 ## Source
 
 Arfken and Weber, *Mathematical Methods for Physicists* (Elsevier, 2005), Sec. 5.6 (Taylor expansion in more than one variable and the operator form), Sec. 12.1 (the generating function as the expansion of the potential of a displaced charge). Normal-coordinate and Newton-step remarks are standard. Calculations in `Claude outputs/part0_math_batchE.py`, section C.
+
+Book items referred to in the text (Arfken): Sec. 5.6, for two and three variables (The expansion).

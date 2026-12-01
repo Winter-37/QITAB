@@ -12,6 +12,16 @@ order: 80
 date: 2026-11-03
 ---
 
+## Introduction
+
+Wave functions are functions, not lists of numbers, yet quantum chemistry handles them with matrices. The bridge is the idea of this note: a function expanded in a complete orthonormal set of functions behaves exactly like a vector, with the expansion coefficients as its components.
+
+**The familiar picture.** A musical sound can be described by its waveform, or by how much of each pure frequency it contains; the second description is a list of numbers. Fourier series do this for periodic functions, and any complete orthonormal set of functions does the same.
+
+**The result.** Integrals of products of functions become scalar products of coefficient vectors; operators acting on functions become matrices; and an operator eigenvalue equation, such as the Schrödinger equation, becomes a matrix eigenvalue problem. Completeness also produces the **Dirac delta function**, the infinitely sharp spike that represents a single point.
+
+**How this note gets there.** It treats functions as vectors, derives the delta function from completeness, carries bra–ket notation over to functions, defines local, nonlocal and Hermitian operators on functions, reduces the operator eigenvalue equation to a matrix problem, and introduces position kets.
+
 ## Functions as vectors
 
 Let $\{\psi_i(x)\}_{i=1}^{\infty}$ be orthonormal on an interval (limits dropped below),
@@ -66,7 +76,7 @@ $$
 \delta_\varepsilon(x) = \begin{cases}1/(2\varepsilon) & -\varepsilon<x<\varepsilon\\ 0 & \text{otherwise.}\end{cases}
 $$
 
-Check (Szabo Ex. 1.14): $\int a(x)\delta_\varepsilon(x)\,\mathrm dx = \frac{1}{2\varepsilon}\int_{-\varepsilon}^{\varepsilon}a(x)\,\mathrm dx$, the average of $a$ over $[-\varepsilon,\varepsilon]$. For continuous $a$ this tends to $a(0)$ as $\varepsilon\to0$ (mean value theorem).
+Check: $\int a(x)\delta_\varepsilon(x)\,\mathrm dx = \frac{1}{2\varepsilon}\int_{-\varepsilon}^{\varepsilon}a(x)\,\mathrm dx$, the average of $a$ over $[-\varepsilon,\varepsilon]$. For continuous $a$ this tends to $a(0)$ as $\varepsilon\to0$ (mean value theorem).
 
 ## Bra-ket notation for functions
 
@@ -112,7 +122,7 @@ This is the same condition as for matrices, so the proofs in [[matrix-eigenvalue
 
 ## Operator eigenvalue problem becomes a matrix problem
 
-**Matrix representation (Szabo Ex. 1.15).** Since $\hat O\psi_i$ is again a function, expand it:
+**Matrix representation.** Since $\hat O\psi_i$ is again a function, expand it:
 
 $$
 \hat O\psi_i(x) = \sum_j \psi_j(x)\,O_{ji},
@@ -122,7 +132,7 @@ $$
 
 In bra-ket form this is $\hat O|i\rangle = \sum_j|j\rangle\langle j|\hat O|i\rangle$, the identity inserted.
 
-**Eigenvalue problem (Szabo Ex. 1.16).** Expand the unknown eigenfunction, $\phi(x) = \sum_i c_i\psi_i(x)$, insert into $\hat O\phi = \omega\phi$, multiply by $\psi_j^*$ and integrate:
+**Eigenvalue problem.** Expand the unknown eigenfunction, $\phi(x) = \sum_i c_i\psi_i(x)$, insert into $\hat O\phi = \omega\phi$, multiply by $\psi_j^*$ and integrate:
 
 $$
 \sum_i O_{ji}\,c_i = \omega\,c_j
@@ -132,7 +142,7 @@ $$
 
 $\mathbf O$ is infinite. Truncating to the first $N$ basis functions gives an $N\times N$ problem whose eigenvalues approximate the true ones; the lowest is an upper bound to the exact lowest eigenvalue ([[linear-variation-method]]). This truncation is what every finite-basis electronic-structure calculation does.
 
-## The full picture: position kets (Szabo Ex. 1.17)
+## The full picture: position kets
 
 Introduce a continuous orthonormal basis $|x\rangle$ with
 
@@ -153,3 +163,5 @@ Then a function is the component of an abstract ket along $|x\rangle$: $b(x) = \
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 1.2, pp. 24-30, Eqs. (1.116)-(1.140), Ex. 1.14-1.17.
+
+Book items referred to in the text (Szabo): Ex. 1.14 (The Dirac delta function); Ex. 1.15 (Operator eigenvalue problem becomes a matrix problem); Ex. 1.16 (Operator eigenvalue problem becomes a matrix problem); Ex. 1.17 (The full picture: position kets).

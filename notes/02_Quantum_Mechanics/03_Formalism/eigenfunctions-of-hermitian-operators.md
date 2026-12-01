@@ -12,6 +12,16 @@ order: 20
 date: 2026-11-04
 ---
 
+## Introduction
+
+If observables are Hermitian operators ([[hilbert-space-and-hermitian-operators]]), the possible results of measuring one are its eigenvalues, and the states with those definite results are its eigenfunctions. Two properties make this usable. The eigenvalues must be real, since they are measurement results. And there must be enough eigenfunctions to describe any state as a combination of them.
+
+**The familiar picture.** For a symmetric matrix both are theorems: the eigenvalues are real, the eigenvectors are orthogonal, and there are enough of them to span the space.
+
+**What changes in infinite dimensions.** For an operator with a **discrete spectrum**, such as the oscillator Hamiltonian, reality and orthogonality carry over, and completeness is taken as an axiom. For an operator with a **continuous spectrum**, such as momentum, the eigenfunctions (plane waves) cannot be normalized, so they are not states at all. They are still complete in a generalized sense, and orthonormal "up to a delta function".
+
+**How this note gets there.** It proves reality and orthogonality in the discrete case, states completeness, constructs the momentum and position eigenfunctions with their delta-function normalization, sorts the Chapter 2 Hamiltonians by type of spectrum, and asks whether a particle in a box has a definite momentum.
+
 ## Two kinds of spectrum
 
 - **Discrete.** The eigenvalues are separated, and the eigenfunctions are normalizable, so they are physical states. Example: the oscillator Hamiltonian.
@@ -31,11 +41,11 @@ Some operators have both, such as the finite-well Hamiltonian with its bound sta
 
 These two theorems are why stationary states of the infinite well and the oscillator came out orthogonal: they are eigenfunctions of a Hermitian $\hat H$ with distinct eigenvalues.
 
-**Degeneracy.** Any combination of eigenfunctions with the same eigenvalue is again an eigenfunction (Griffiths Problem 3.7). Gram–Schmidt within each degenerate subspace produces an orthonormal set, so the eigenfunctions can always be *chosen* orthonormal.
+**Degeneracy.** Any combination of eigenfunctions with the same eigenvalue is again an eigenfunction. Gram–Schmidt within each degenerate subspace produces an orthonormal set, so the eigenfunctions can always be *chosen* orthonormal.
 
-Example (Problem 3.7b): $e^{\pm x}$ are eigenfunctions of $d^2/dx^2$ with eigenvalue 1, and $\cosh x$, $\sinh x$ are an orthogonal pair on $(-1,1)$.
+Example: $e^{\pm x}$ are eigenfunctions of $d^2/dx^2$ with eigenvalue 1, and $\cosh x$, $\sinh x$ are an orthogonal pair on $(-1,1)$.
 
-**Completeness.** In finite dimensions, the eigenvectors of a Hermitian matrix span the space ([[matrix-eigenvalue-problem]]). The proof does not carry over to infinite dimensions. Following Dirac, Griffiths takes it as an **axiom**, or more precisely as a restriction on which Hermitian operators can represent observables:
+**Completeness.** In finite dimensions, the eigenvectors of a Hermitian matrix span the space ([[matrix-eigenvalue-problem]]). The proof does not carry over to infinite dimensions. Following Dirac, it is taken as an **axiom**, or more precisely as a restriction on which Hermitian operators can represent observables:
 
 > the eigenfunctions of an observable are complete.
 
@@ -79,9 +89,9 @@ $$
 
 Completeness is trivial: $f(x) = \int f(y)\,\delta(x-y)\,dy$, so $c(y) = f(y)$.
 
-**General statement.** For a continuous spectrum, the eigenfunctions with *real* eigenvalues are Dirac-orthonormalizable and complete, even though none of them lies in Hilbert space. That is all quantum mechanics needs. Griffiths (footnote 14) notes that eigenfunctions with non-real eigenvalues blow up at infinity. The real-eigenvalue family lives in the "suburbs" of Hilbert space: a rigged Hilbert space, where each member has a finite inner product with every member of $L^2$.
+**General statement.** For a continuous spectrum, the eigenfunctions with *real* eigenvalues are Dirac-orthonormalizable and complete, even though none of them lies in Hilbert space. That is all quantum mechanics needs. Eigenfunctions with non-real eigenvalues blow up at infinity. The real-eigenvalue family lives in the "suburbs" of Hilbert space: a rigged Hilbert space, where each member has a finite inner product with every member of $L^2$.
 
-## Which Chapter 2 Hamiltonians have which spectrum (Griffiths Problem 3.9)
+## Which Chapter 2 Hamiltonians have which spectrum
 
 | Spectrum | Example (besides the oscillator, free particle and finite well) |
 |---|---|
@@ -91,10 +101,10 @@ Completeness is trivial: $f(x) = \int f(y)\,\delta(x-y)\,dy$, so $c(y) = f(y)$.
 
 ## Worked example
 
-!!! example "Is the ground state of the infinite well a momentum eigenstate? (Griffiths Problem 3.10)"
+!!! example "Is the ground state of the infinite well a momentum eigenstate?"
     **No.** $\psi_1 = \sqrt{2/a}\sin(\pi x/a)$ is a superposition of $e^{\pm i\pi x/a}$: momenta $\pm\pi\hbar/a$ with equal weight, cut off by the walls.
 
-    **Momentum distribution** ([[generalized-statistical-interpretation]], Griffiths Problem 3.34). $|\Phi_1(p)|^2$ is in fact peaked at $p=0$ and decays as $p^{-4}$. The sharp edges of the box mix in a broad range of momenta. As $n$ grows, the peaks move toward $\pm n\pi\hbar/a$:
+    **Momentum distribution** ([[generalized-statistical-interpretation]]). $|\Phi_1(p)|^2$ is in fact peaked at $p=0$ and decays as $p^{-4}$. The sharp edges of the box mix in a broad range of momenta. As $n$ grows, the peaks move toward $\pm n\pi\hbar/a$:
 
     | $n$ | 1 | 2 | 5 | 10 |
     |---|---|---|---|---|
@@ -108,3 +118,7 @@ Completeness is trivial: $f(x) = \int f(y)\,\delta(x-y)\,dy$, so $c(y) = f(y)$.
 Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 3.3, Eqs. (3.30)-(3.42), Theorems 1-2, Examples 3.2-3.3; Problems 3.7-3.10, 3.34; footnotes 11-14. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The table of most probable momenta and the extrapolated $\langle p^2\rangle$ are computed answers to Problem 3.34, not quoted. Numbers from `griffiths/ch03_formalism.py` (section B).
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Secs. 7.2-7.3, pp. 156-167 (Hermitian operators; expansion in eigenfunctions), and Sec. 7.7, pp. 177-180 (position eigenfunctions).
+
+Completeness is taken as an axiom following Griffiths (after Dirac); the blow-up of eigenfunctions with non-real eigenvalues is his footnote 14.
+
+Book items referred to in the text (Griffiths): Problem 3.7 (Discrete spectra: two theorems); Problem 3.9 (Which Chapter 2 Hamiltonians have which spectrum); Problem 3.10 (Is the ground state of the infinite well a momentum eigenstate?); Problem 3.34 (Is the ground state of the infinite well a momentum eigenstate?); Problem 3.7b (Discrete spectra: two theorems).

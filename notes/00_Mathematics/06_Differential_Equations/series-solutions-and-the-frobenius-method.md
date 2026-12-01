@@ -13,11 +13,23 @@ order: 40
 date: 2026-11-25
 ---
 
+## Introduction
+
+Many differential equations of physics cannot be solved with elementary functions, but they can be solved as power series. This is how the harmonic oscillator, the angular equation and the hydrogen radial equation are solved, and how their energies come out quantized.
+
+**The idea.** Substitute a power series for the unknown function, collect equal powers, and obtain a **recurrence relation** for the coefficients. Near points where the equation's coefficients blow up, a plain power series fails, but a series times a power $x^s$ often works (the **Frobenius method**), with $s$ fixed by an **indicial equation**.
+
+**The result.** For the equations of quantum mechanics the series usually grows too fast and ruins normalization, unless it stops after finitely many terms. That happens only for special values of a parameter, and those values are the allowed energies.
+
+**How this note gets there.** It classifies ordinary and singular points, builds series about ordinary points, develops the Frobenius method, shows how termination gives quantization, and works examples.
+
+## Units and notation
+
 $y'' + P(x)y' + Q(x)y = 0$ in standard form. Series are about $x_0 = 0$ unless stated (shift $x\to x - x_0$ otherwise).
 
 ## Ordinary and singular points
 
-**Definitions** (Arfken Sec. 9.4):
+**Definitions**:
 
 - $x_0$ is an **ordinary point** if $P$ and $Q$ are analytic there.
 - It is a **regular singular point** if $P$ or $Q$ is singular, but $(x - x_0)P$ and $(x - x_0)^2Q$ are analytic.
@@ -51,7 +63,7 @@ The even and odd coefficients decouple, giving an even solution (from $a_0$) and
 
 ## The Frobenius method
 
-**The ansatz at a regular singular point.** About a regular singular point, try (Arfken Sec. 9.5)
+**The ansatz at a regular singular point.** About a regular singular point, try
 
 $$
 y = x^s\sum_{k=0}^\infty a_kx^k,\qquad a_0\ne0 .
@@ -71,12 +83,12 @@ $$
 J_\nu(x) = \sum_{m=0}^\infty\frac{(-1)^m}{m!\,\Gamma(m + \nu + 1)}\Big(\frac x2\Big)^{2m + \nu} .
 $$
 
-**Fuchs's theorem.** At an ordinary point, or a regular singular point, at least one Frobenius solution exists. It converges up to the nearest other singularity (Arfken Sec. 9.5). At an irregular singular point the ansatz can fail. There one first factors out the asymptotic behaviour, such as $e^{-x^2/2}$ for the oscillator or $e^{-\kappa r}$ for hydrogen.
+**Fuchs's theorem.** At an ordinary point, or a regular singular point, at least one Frobenius solution exists. It converges up to the nearest other singularity. At an irregular singular point the ansatz can fail. There one first factors out the asymptotic behaviour, such as $e^{-x^2/2}$ for the oscillator or $e^{-\kappa r}$ for hydrogen.
 
 **The second solution.** Let the indicial roots be $s_1\ge s_2$ (real parts):
 
 - **$s_1 - s_2$ not an integer.** Both roots give independent Frobenius series.
-- **$s_1 - s_2$ an integer, or zero.** The smaller root may fail, and the second solution has the form $y_2 = cy_1\ln x + x^{s_2}\sum b_kx^k$ (Arfken Sec. 9.6). It can also be obtained from the Wronskian ([[second-order-linear-differential-equations]]). The Neumann function $Y_0$ (Bessel), the Legendre function $Q_l$, and the irregular solutions at the nucleus are of this kind. All are singular at the regular singular point, and physical boundary conditions usually exclude them.
+- **$s_1 - s_2$ an integer, or zero.** The smaller root may fail, and the second solution has the form $y_2 = cy_1\ln x + x^{s_2}\sum b_kx^k$. It can also be obtained from the Wronskian ([[second-order-linear-differential-equations]]). The Neumann function $Y_0$ (Bessel), the Legendre function $Q_l$, and the irregular solutions at the nucleus are of this kind. All are singular at the regular singular point, and physical boundary conditions usually exclude them.
 
 ## Termination and quantization
 
@@ -104,3 +116,5 @@ So the boundary condition at infinity forces $E = (n + \tfrac12)\hbar\omega$.
 ## Source
 
 Arfken and Weber, *Mathematical Methods for Physicists* (Elsevier, 2005), Sec. 9.4 (singular points), Sec. 9.5 (series solutions, Frobenius's method, the indicial equation, Fuchs's theorem, with the oscillator and Bessel examples), Sec. 9.6 (a second solution, logarithmic terms), Sec. 13.1 (Hermite functions). Calculations in `Claude outputs/part0_math_batchE.py`, section E.
+
+Book items referred to in the text (Arfken): Sec. 9.4 (Ordinary and singular points); Sec. 9.5 (The Frobenius method); Sec. 9.5 (The Frobenius method); Sec. 9.6 (The Frobenius method).

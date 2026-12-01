@@ -12,6 +12,16 @@ order: 50
 date: 2026-11-05
 ---
 
+## Introduction
+
+The periodic table is the central organizing fact of chemistry: elements in the same column behave alike because their outer electrons are arranged alike. Quantum mechanics explains that arrangement, and the labels spectroscopists give to the states of atoms.
+
+**The first idea.** Without electron repulsion, electrons would fill hydrogen-like shells holding 2, 8, 18 and 32 electrons. The real rows of the table hold 2, 8, 8, 18, 18 and 32. The difference comes from **screening**: inner electrons partly hide the nucleus from outer ones, and orbitals that penetrate close to the nucleus (s more than p, p more than d) feel more of its charge and fill first. That is why 4s fills before 3d.
+
+**Labelling states.** An atom with several electrons outside closed shells has several states of the same configuration, differing in how the electrons' orbital and spin angular momenta combine. They are labelled by **term symbols** such as $^3P_0$, and **Hund's rules** say which is the ground state.
+
+**How this note gets there.** It explains shells, screening and the order of filling, builds term symbols by counting microstates for p², p³ and d², states Hund's rules with their rationale, and reproduces the ground terms of the first 36 elements automatically.
+
 ## Shells, screening and the order of filling
 
 **Hydrogenic counting.** Without repulsion, electrons occupy hydrogenic orbitals $(n,\ell,m)$ with two spins each. Shell $n$ holds $2n^2$ electrons (2, 8, 18, 32, ...). The real row lengths (2, 8, 8, 18, 18, 32, ...) differ because of repulsion.
@@ -42,11 +52,11 @@ For example, carbon's ground state is $^3P_0$: $S=1$, $L=1$, $J=0$.
 | $p^3$ (N, P, ...) | $^2D$, $^2P$, $^4S$ |
 | $d^2$ (Ti, ...) | $^1G$, $^3F$, $^1D$, $^3P$, $^1S$ |
 
-**Why $p^2$ has no $^3D$** (Problem 5.18b). The top of the $L=2$ ladder, $M_L = 2$, puts both electrons in $m=1$. That spatial state is symmetric, so it can only pair with the spin singlet. $^1D$ exists; $^3D$ does not.
+**Why $p^2$ has no $^3D$**. The top of the $L=2$ ladder, $M_L = 2$, puts both electrons in $m=1$. That spatial state is symmetric, so it can only pair with the spin singlet. $^1D$ exists; $^3D$ does not.
 
 ## Hund's rules
 
-These are empirical rules for the ground term, in this order (Problem 5.18):
+These are empirical rules for the ground term, in this order:
 
 1. **Maximum $S$.** Parallel spins require an antisymmetric spatial state, which keeps electrons apart and lowers the repulsion (the exchange hole, [[bosons-fermions-and-exchange-forces]]). For helium it predicts orthohelium below parahelium ([[helium-atom-independent-particle-model]]).
 2. **Then maximum $L$.** Electrons orbiting in the same sense avoid each other better.
@@ -59,7 +69,7 @@ These are empirical rules for the ground term, in this order (Problem 5.18):
 - $L = |\sum m_\ell|$;
 - choose $J$ by rule 3.
 
-!!! example "Automated check against Griffiths Table 5.1 (Z = 1–36)"
+!!! example "Automated check of the ground terms (Z = 1–36)"
     The algorithm above was applied to the open subshells of each configuration in Table 5.1. For chromium, $(4s)(3d)^5$, all six spins are parallel: $S = 3$ and $L = 0$.
 
     **Result.** All 36 ground terms agree with the table, with no mismatches. Selected entries:
@@ -77,13 +87,13 @@ These are empirical rules for the ground term, in this order (Problem 5.18):
     | Ni | $(\mathrm{Ar})(4s)^2(3d)^8$ | $^3F_4$ |
     | Cu | $(\mathrm{Ar})(4s)(3d)^{10}$ | $^2S_{1/2}$ |
 
-    **Dysprosium** (Problem 5.19). The configuration $[\mathrm{Xe}]4f^{10}6s^2$ gives $S = 2$, $L = 6$ and, since the shell is more than half filled, $J = L+S = 8$: $^5I_8$, matching the quoted ground state.
+    **Dysprosium**. The configuration $[\mathrm{Xe}]4f^{10}6s^2$ gives $S = 2$, $L = 6$ and, since the shell is more than half filled, $J = L+S = 8$: $^5I_8$, matching the quoted ground state.
 
 **Caveats.**
 
 - Hund's rules predict the ground term of a *given* configuration. They do not predict which configuration is lowest: Cr and Cu take one 4s electron into 3d, and this anomaly is an input here.
 - LS coupling degrades for heavy atoms, where spin–orbit coupling competes (jj coupling).
-- Griffiths notes the rules are empirical. Their first-rule rationale (reduced repulsion) is the usual textbook story; detailed analyses attribute much of the triplet stabilization to changes in electron–nucleus attraction. That refinement is mentioned here, not developed.
+- The rules are empirical. Their first-rule rationale (reduced repulsion) is the usual textbook story; detailed analyses attribute much of the triplet stabilization to changes in electron–nucleus attraction. That refinement is mentioned here, not developed.
 
 **Link to quantum chemistry.** A high-spin open-shell determinant (all unpaired spins parallel) is an eigenfunction of $S^2$ with $S = S_{\max}$. Lower-spin terms need combinations of determinants ([[spin-adapted-configurations]]). This is one reason high-spin ROHF/UHF references are the natural starting point for open-shell atoms.
 
@@ -92,3 +102,7 @@ These are empirical rules for the ground term, in this order (Problem 5.18):
 Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 5.2.2, Eqs. (5.44)-(5.45), Table 5.1; Problems 5.17-5.19. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The microstate decompositions and the Hund's-rule check are computed in `griffiths/ch05_identical.py` (section E). The remark on the mechanism behind Hund's first rule is my addition; no specific reference is given here, and it should be checked before relying on it.
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Sec. 11.2, pp. 295-298 (orbitals and the periodic table), and Sec. 11.5, pp. 305-316 (angular momentum in many-electron atoms, term symbols, Hund's rules).
+
+The ground terms were checked against Griffiths Table 5.1.
+
+Book items referred to in the text (Griffiths): Problem 5.18b (Term symbols); Problem 5.18 (Hund's rules); Problem 5.19 (Automated check of the ground terms (Z = 1–36)).

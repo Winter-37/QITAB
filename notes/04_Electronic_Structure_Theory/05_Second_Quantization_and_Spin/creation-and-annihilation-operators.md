@@ -1,7 +1,7 @@
 ---
 id: creation-and-annihilation-operators
 title: Creation and annihilation operators
-summary: Second quantization in Szabo's convention. Creation and annihilation operators are defined by their action on Slater determinants, their anticommutation relations follow from determinant antisymmetry, determinants become strings of creation operators on the vacuum, and overlaps are evaluated by moving annihilators to the right.
+summary: Second quantization with the first-column convention for creation operators. Creation and annihilation operators are defined by their action on Slater determinants, their anticommutation relations follow from determinant antisymmetry, determinants become strings of creation operators on the vacuum, and overlaps are evaluated by moving annihilators to the right.
 status: in-progress
 kind: derivation
 level: intermediate
@@ -12,6 +12,16 @@ conventions: [ia-letters]
 order: 10
 date: 2026-11-03
 ---
+
+## Introduction
+
+Slater determinants carry their antisymmetry in an $N\times N$ determinant, and manipulating them means expanding determinants again and again. **Second quantization** moves the antisymmetry into the algebra of two kinds of operators. Determinants then become operator strings, and most derivations become short.
+
+**The familiar picture.** In a determinant, swapping two columns changes the sign and two equal columns give zero. These rules, applied by hand, are what make Slater–Condon derivations tedious.
+
+**The result.** A **creation operator** $a_p^\dagger$ adds spin orbital $p$ to a determinant, at the front. An **annihilation operator** $a_p$ removes it, with a sign that records its position. Every property of determinants follows from three **anticommutation relations**: $\{a_p^\dagger, a_q^\dagger\} = 0$, $\{a_p, a_q\} = 0$ and $\{a_p, a_q^\dagger\} = \delta_{pq}$. A determinant is a string of creation operators acting on the **vacuum**, the state with no electrons. Overlaps and matrix elements are evaluated by moving annihilators to the right, where they destroy the vacuum.
+
+**How this note gets there.** It defines the operators by their action on determinants, derives the anticommutators, writes determinants as operator strings, and compares the formulations of three standard texts.
 
 ## Creation operators
 
@@ -114,7 +124,7 @@ $$
 
 **Strategy for any matrix element:** move annihilators to the right with the anticommutators until each hits $|\,\rangle$ (giving zero) or is cancelled by a $\delta$.
 
-!!! example "Overlap of two determinants, again (Szabo Eqs. 2.223-2.230)"
+!!! example "Overlap of two determinants, again"
     $|K\rangle = a_p^\dagger a_q^\dagger|\,\rangle$ and $|L\rangle = a_r^\dagger a_s^\dagger|\,\rangle$, so $\langle K|L\rangle = \langle\,|a_qa_pa_r^\dagger a_s^\dagger|\,\rangle$.
 
     - **Move $a_p$ right.** Use $a_pa_r^\dagger = \delta_{pr} - a_r^\dagger a_p$:
@@ -126,11 +136,11 @@ $$
     \langle K|L\rangle = \delta_{pr}\delta_{qs} - \delta_{ps}\delta_{qr},
     $$
 
-    the same as expanding the determinants ([[slater-determinants]], Ex. 2.5).
+    the same as expanding the determinants ([[slater-determinants]]).
 
 ## Useful identities with a reference determinant
 
-Let $|\Psi_0\rangle = |\chi_1\cdots\chi_i\chi_j\cdots\chi_N\rangle$, with $i,j$ occupied and $a,b$ virtual (Szabo Ex. 2.27, 2.28).
+Let $|\Psi_0\rangle = |\chi_1\cdots\chi_i\chi_j\cdots\chi_N\rangle$, with $i,j$ occupied and $a,b$ virtual.
 
 - **Occupation number.** $a_p^\dagger a_q$ conserves particle number. For any determinant $|K\rangle$, $\langle K|a_p^\dagger a_q|K\rangle = \delta_{pq}$ if $\chi_p$ is occupied in $|K\rangle$ and $0$ otherwise. So $\hat n_p = a_p^\dagger a_p$ is the occupation-number operator.
 - **Annihilation conditions.**
@@ -172,7 +182,7 @@ This differs from Szabo's first-column convention (warning above), but the antic
 
 **Occupation-number operators.** $\hat N_P = a_P^\dagger a_P$ satisfies $\hat N_P|\mathbf k\rangle = k_P|\mathbf k\rangle$. The ON operators are Hermitian projectors ($\hat N_P^2 = \hat N_P$) that commute with each other, and $\hat N = \sum_P\hat N_P$ counts electrons. ON vectors are their simultaneous eigenvectors.
 
-**Excitation operators (HJO Exercise 1.1).**
+**Excitation operators.**
 
 $$
 a_P^\dagger a_Q|\mathbf k\rangle = \varepsilon_{PQ}\Gamma_P^{\mathbf k}\Gamma_Q^{\mathbf k}(1 - k_P + \delta_{PQ})k_Q\,|\mathbf k;\ k_Q\to0,\ k_P\to\delta_{PQ}\rangle,\qquad \varepsilon_{PQ} = \begin{cases}+1 & P\le Q\\ -1 & P>Q\end{cases}
@@ -212,8 +222,10 @@ $$
 \langle0|t^\dagger u|0\rangle = \delta_{tu}\,\nu_t ,
 $$
 
-with $\nu_t$ the occupation (1 or 0) of $\phi_t$ (J-S Eq. 1.14). For a multideterminant state the same matrix elements are computed from the expansion coefficients; this is how all of J-S's MCSCF and CI formulas are written ([[mcscf-second-order-optimization]]).
+with $\nu_t$ the occupation (1 or 0) of $\phi_t$. For a multideterminant state the same matrix elements are computed from the expansion coefficients; this is how MCSCF and CI formulas are written ([[mcscf-second-order-optimization]]).
 
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 2.4.1, pp. 89-95, Eqs. (2.190)-(2.230), Ex. 2.24-2.28. Jørgensen and Simons, *Second Quantization-Based Methods in Quantum Chemistry* (Academic Press, New York, 1981), Ch. 1, Sec. A, pp. 2-5, Eqs. (1.1)-(1.14). Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, Chichester, 2000), Secs. 1.1-1.3, pp. 1-9, Eqs. (1.1.1)-(1.3.18); Exercise 1.1.
+
+Book items referred to in the text: Szabo Eqs. 2.223-2.230 (Overlap of two determinants, again); Ex. 2.5 (Overlap of two determinants, again); Szabo Ex. 2.27, 2.28 (Useful identities with a reference determinant); HJO Exercise 1.1 (Helgaker, Jørgensen and Olsen: the Fock space of occupation-number vectors); J-S Eq. 1.14 (The same algebra in Jørgensen and Simons).

@@ -13,6 +13,16 @@ date: 2026-11-03
 conventions: [ia-letters]
 ---
 
+## Introduction
+
+The most famous failure of Hartree–Fock is the dissociation of H₂. Restricted Hartree–Fock gives a good bond near equilibrium but the wrong energy for two separated hydrogen atoms. Seeing why, and what unrestricted Hartree–Fock does about it, explains the difference between dynamic and static correlation.
+
+**The familiar picture.** Pulling H₂ apart should give two neutral hydrogen atoms, each with one electron. Two separated H atoms with opposite spins have no energy of interaction.
+
+**The result.** The RHF determinant puts both electrons in the bonding orbital. Written in atomic orbitals, it is half covalent (H + H) and half ionic (H⁺ + H⁻) at every distance, so it dissociates to a mixture that lies far above two atoms. UHF lets the $\alpha$ electron drift to one atom and the $\beta$ electron to the other. Beyond an **instability point** this broken-symmetry solution has lower energy, and it reaches the correct limit. But it is then an equal mixture of singlet and triplet: the energy is right and the spin is wrong.
+
+**How this note gets there.** It expands the RHF wave function into ionic and covalent parts, parametrizes UHF by one rotation angle, locates the instability point, and recomputes the STO-3G curves.
+
 ## Why RHF fails
 
 In minimal-basis H$_2$ the RHF orbital is $\psi_1 = [2(1+S_{12})]^{-1/2}(\phi_1 + \phi_2)$ ([[minimal-basis-h2-model]]). Expanding the spatial part of $|\psi_1\bar\psi_1\rangle$:
@@ -48,7 +58,7 @@ $$
 - $\theta = 0$ is RHF.
 - $\theta = 45^\circ$ puts $\alpha$ entirely on atom 1 and $\beta$ on atom 2.
 
-Both sets are orthonormal (Szabo Ex. 3.42).
+Both sets are orthonormal.
 
 **Energy and its curvature.** The energy $E(\theta) = \langle\psi_1^\alpha\bar\psi_1^\beta|\hat H|\psi_1^\alpha\bar\psi_1^\beta\rangle$ is even in $\theta$, so $\theta = 0$ is always stationary. Its curvature there is
 
@@ -62,7 +72,7 @@ checked against a finite-difference second derivative to $10^{-7}$.
 - **Long bonds.** $E''(0) < 0$, so RHF becomes a **maximum** along $\theta$ and the energy drops by breaking spin symmetry.
 - **Crossover.** The point where $E''(0) = 0$ is the **RHF→UHF instability point** (Coulson-Fischer point).
 
-**Wave function.** Expanding the determinant (Szabo Eq. 3.381):
+**Wave function.** Expanding the determinant:
 
 $$
 |\psi_1^\alpha\bar\psi_1^\beta\rangle = \cos^2\theta\,|\psi_1\bar\psi_1\rangle - \sin^2\theta\,|\psi_2\bar\psi_2\rangle - \sqrt2\cos\theta\sin\theta\,|{}^3\Psi_1^2\rangle,
@@ -75,7 +85,7 @@ where $|{}^3\Psi_1^2\rangle$ is the $M_S = 0$ triplet configuration ([[spin-adap
 $$
 \langle\hat{\mathcal S}^2\rangle = 2\cdot2\cos^2\theta\sin^2\theta = \sin^2 2\theta .
 $$
-- **The limit.** As $R\to\infty$, $\theta\to45^\circ$ and the wave function becomes $|\phi_1\bar\phi_2\rangle$: 50% singlet and 50% triplet (Szabo Ex. 3.44). The correct singlet would be $2^{-1/2}(|\phi_1\bar\phi_2\rangle + |\phi_2\bar\phi_1\rangle)$.
+- **The limit.** As $R\to\infty$, $\theta\to45^\circ$ and the wave function becomes $|\phi_1\bar\phi_2\rangle$: 50% singlet and 50% triplet. The correct singlet would be $2^{-1/2}(|\phi_1\bar\phi_2\rangle + |\phi_2\bar\phi_1\rangle)$.
 
 ## STO-3G numbers
 
@@ -92,8 +102,8 @@ $\zeta = 1.24$ throughout. $\theta$ is found by minimizing $E(\theta)$ directly.
 
 **Observations.**
 
-- $\theta = 39.5^\circ$ at $R = 4.0$ bohr agrees with Szabo Ex. 3.43. The $\langle\hat{\mathcal S}^2\rangle = \sin^22\theta$ value at 4.0 bohr matches PySCF `spin_square()` (0.963988).
-- The instability point computed from $E''(0) = 0$ is $R_c = 2.180$ bohr. Szabo states "in the vicinity of 2.3 a.u."; his value was read from the tabulated integrals of his Appendix D. This note's value is the root of the analytic $E''(0)$ with PySCF integrals.
+- $\theta = 39.5^\circ$ at $R = 4.0$ bohr agrees with the published value. The $\langle\hat{\mathcal S}^2\rangle = \sin^22\theta$ value at 4.0 bohr matches PySCF `spin_square()` (0.963988).
+- The instability point computed from $E''(0) = 0$ is $R_c = 2.180$ bohr. The published estimate is about 2.3 bohr, read from tabulated integrals. This note's value is the root of the analytic $E''(0)$ with PySCF integrals.
 - RHF is already 0.29 hartree too high at 4 bohr. UHF follows FCI within 8 mHa there and reaches the atomic limit.
 
 ## Lessons
@@ -105,3 +115,7 @@ $\zeta = 1.24$ throughout. $\theta$ is found by minimizing $E(\theta)$ directly.
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 3.8.7, pp. 221-229, Eqs. (3.355)-(3.382), Figs. 3.17-3.19, Ex. 3.42-3.44. All numbers computed for this note.
+
+Book items referred to in the text (Szabo): Ex. 3.42 (One-parameter UHF); Eq. 3.381 (One-parameter UHF); Ex. 3.44 (One-parameter UHF).
+
+The angle at 4.0 bohr is Szabo and Ostlund's Exercise 3.43; their instability point (about 2.3 a.u.) was read from the integrals of their Appendix D.

@@ -13,16 +13,19 @@ order: 20
 date: 2026-11-21
 ---
 
-## Overview
+## Introduction
 
-Direct eigensolvers transform $\mathbf A\mapsto\mathbf Q^{\mathsf T}\mathbf A\mathbf Q$ by orthogonal matrices. Such transformations keep $\mathbf A$ symmetric, have the trivial inverse $\mathbf Q^{\mathsf T}$, and are backward stable ([[floating-point-and-eigenvalue-perturbation]]). In practice $\mathbf Q$ is always a product of two elementary kinds:
+Direct eigensolvers transform $\mathbf A\mapsto\mathbf Q^{\mathsf T}\mathbf A\mathbf Q$ by orthogonal matrices. Such transformations keep $\mathbf A$ symmetric, have the trivial inverse $\mathbf Q^{\mathsf T}$, and are backward stable ([[floating-point-and-eigenvalue-perturbation]]). In practice $\mathbf Q$ is always a product of two elementary kinds.
 
-- **Rotations**, which introduce one zero at a time and touch two rows or columns.
-- **Householder reflections**, which zero a whole subvector at once.
+**The familiar picture.** A rotation in a plane, as in the $2\times2$ diagonalization of [[matrix-eigenvalue-problem]], and a reflection through a mirror plane.
+
+**The result.** A **Givens rotation** acts on two rows or columns and zeroes one chosen entry. A **Householder reflection** $\mathbf 1-\tau\mathbf y\mathbf y^{\mathsf T}$ zeroes a whole subvector at once. The parameters are chosen with the sign that avoids cancellation. Neither matrix is ever formed: a reflection is applied to an $\ell\times m$ block in about $4\ell m$ flop, and the symmetric two-sided update has a cheaper special form. Several reflections can be collected in the **compact WY form**, which turns their application into matrix–matrix products that run at full speed on modern hardware.
+
+**How this note gets there.** It derives both transformations, how to apply them, the two-sided symmetric update and their stability, and builds the WY form, with numerical checks.
 
 ## Plane (Givens) rotations
 
-The $(i,j)$ rotation is the identity except in rows and columns $i,j$ (Lang Eq. (8)):
+The $(i,j)$ rotation is the identity except in rows and columns $i,j$:
 
 $$
 G_{ii} = G_{jj} = c,\qquad G_{ij} = s,\qquad G_{ji} = -s,\qquad c^2+s^2 = 1 .
@@ -31,7 +34,7 @@ $$
 
 It is orthogonal, and $c = \cos\theta$, $s = \sin\theta$ for some angle. The angle itself is never needed.
 
-**Zeroing an entry.** To annihilate $x_j$ against $x_i$, choose (Lang Eq. (9))
+**Zeroing an entry.** To annihilate $x_j$ against $x_i$, choose
 
 $$
 r = \sqrt{x_i^2+x_j^2},\qquad c = \frac{x_i}{r},\qquad s = -\frac{x_j}{r}
@@ -52,8 +55,8 @@ $$
 
 This costs $4m$ multiplications and $2m$ additions for an $n\times m$ matrix. $\mathbf A\mapsto\mathbf A\mathbf G$ does the same to columns $i,j$.
 
-!!! warning "A sign in Lang"
-    Lang's text (p. 239) prints the row update as $c\,\mathbf a_i + s\,\mathbf a_j$, $-s\,\mathbf a_i + c\,\mathbf a_j$. With his own Eqs. (8)-(9) that combination is $\mathbf G\mathbf A$, not $\mathbf G^{\mathsf T}\mathbf A$. On $\mathbf x = (3,4)$ it gives $(-1.4, 4.8)$ instead of $(5,0)$. The formulas above are consistent with Eqs. [[#givens]]-[[#givens-cs]] (checked numerically).
+!!! warning "A sign to watch"
+    A published version prints the row update as $c\,\mathbf a_i + s\,\mathbf a_j$, $-s\,\mathbf a_i + c\,\mathbf a_j$. With the rotation defined as above, that combination is $\mathbf G\mathbf A$, not $\mathbf G^{\mathsf T}\mathbf A$. On $\mathbf x = (3,4)$ it gives $(-1.4, 4.8)$ instead of $(5,0)$. The formulas above are consistent with Eqs. [[#givens]]-[[#givens-cs]] (checked numerically).
 
 **Symmetric two-sided use.** $\mathbf A\mapsto\mathbf G^{\mathsf T}\mathbf A\mathbf G$ keeps $\mathbf A$ symmetric, so only one triangle needs updating: about $6n$ flop. The backward error of one application is at most $6\varepsilon\|\mathbf A\|_F$. *Fast Givens* rotations scale $\mathbf G$ implicitly and halve the multiplications. Rotations in disjoint planes commute and can be applied in parallel.
 
@@ -84,7 +87,7 @@ $$
 \label{house-x}
 $$
 
-To zero entries $i+1,\dots,j$ only, apply this to the subvector $\mathbf x(i{:}j)$ and pad $\mathbf y$ with zeros (Lang Eq. (11)). Only entries $i$ to $j$ change.
+To zero entries $i+1,\dots,j$ only, apply this to the subvector $\mathbf x(i{:}j)$ and pad $\mathbf y$ with zeros. Only entries $i$ to $j$ change.
 
 **Why that sign.** The other sign, $y_1 = x_1-\sigma\|\mathbf x\|$, is just as valid algebraically. But when $\mathbf x$ is nearly parallel to $\mathbf e_1$ the subtraction cancels, $y_1$ loses all its digits, and $\mathbf H$ no longer maps $\mathbf x$ to $\mathbf e_1$. With the sign of Eq. [[#house-y]] the two terms add.
 
@@ -103,7 +106,7 @@ $$
 \mathbf H\mathbf A\mathbf H = \mathbf A - \mathbf y\mathbf z^{\mathsf T} - \mathbf z\mathbf y^{\mathsf T} + \tau(\mathbf y^{\mathsf T}\mathbf z)\,\mathbf y\mathbf y^{\mathsf T}.
 $$
 
-With $\mathbf v = \mathbf z - \tfrac12\tau(\mathbf y^{\mathsf T}\mathbf z)\,\mathbf y$ the last three terms combine into a symmetric rank-2 update (Lang Eqs. (14)-(15)):
+With $\mathbf v = \mathbf z - \tfrac12\tau(\mathbf y^{\mathsf T}\mathbf z)\,\mathbf y$ the last three terms combine into a symmetric rank-2 update:
 
 $$
 \mathbf H\mathbf A\mathbf H = \mathbf A - \mathbf y\mathbf v^{\mathsf T} - \mathbf v\mathbf y^{\mathsf T}.
@@ -138,7 +141,7 @@ $$
 \label{cwy}
 $$
 
-It needs less storage, but applying it takes a third matrix product. (Lang prints the new column as $-\tau_{k+1}\mathbf T\mathbf y_{k+1}$. The factor $\mathbf Y^{\mathsf T}$ is needed for the dimensions to match, and the form above is the one verified numerically.) LAPACK applies blocks of reflections this way.
+It needs less storage, but applying it takes a third matrix product. (It is sometimes printed as $-\tau_{k+1}\mathbf T\mathbf y_{k+1}$. The factor $\mathbf Y^{\mathsf T}$ is needed for the dimensions to match, and the form above is the one verified numerically.) LAPACK applies blocks of reflections this way.
 
 !!! example "Worked example"
     **Rotation.** $\mathbf x = (3,4)$: $r = 5$, $c = 0.6$, $s = -0.8$, and $\mathbf G^{\mathsf T}\mathbf x = (5, 0)$ (computed: $(5, -4.4\times10^{-16})$).
@@ -160,4 +163,8 @@ It needs less storage, but applying it takes a third matrix product. (Lang print
 
 Grotendorst, *Modern Methods and Algorithms of Quantum Chemistry* (NIC Series Vol. 3, 2nd ed., John von Neumann Institute for Computing, Jülich, 2000): chapter by B. Lang, "Direct Solvers for Symmetric Eigenvalue Problems", pp. 231-257, Secs. 2.3, 2.4, 3, pp. 236-241, Eqs. (8)-(17).
 
-The derivations of Eqs. [[#house-x]], [[#house-sym]] and of the WY recursion are mine. Numbers and the two sign checks: `Claude outputs/part7_ch1_numerical_linear_algebra.py`, section B.
+The derivations of Eqs. [[#house-x]], [[#house-sym]] and of the WY recursion are worked out here. Numbers and the two sign checks: `Claude outputs/part7_ch1_numerical_linear_algebra.py`, section B.
+
+Book items referred to in the text (Lang): Eq. (8); Eq. (9); p. 239; Eq. (11); Eqs. (14)-(15).
+
+The row-update sign and the WY column formula corrected here are as printed in Lang's chapter (p. 239 and Sec. 3).

@@ -1,7 +1,7 @@
 ---
 id: homonuclear-diatomic-molecular-orbitals
 title: Molecular orbitals of homonuclear diatomic molecules - LCAO shapes, correlation diagram, configurations and bond orders
-summary: H₂⁺-like LCAO molecular orbitals (σ_g1s, σ_u*1s, ..., π_u2p, σ_g2p, π_g*2p, σ_u*2p), their labels (λ, g/u, bonding/antibonding) and three naming schemes. The united-atom/separated-atom correlation diagram and the noncrossing rule, the filling order, and the ground configurations and bond orders of H₂ to Ne₂. Checked - the filling order reproduces every bond order in Levine's Table 13.2, which correlates with D_e (r = 0.97) and R_e (r = −0.82) for Li₂–Ne₂. The order of σ_g2p and π_u2p switches between N₂ and O₂; EOM-IP-CCSD confirms it, while Hartree–Fock orbital energies get it wrong for both N₂ and F₂.
+summary: H₂⁺-like LCAO molecular orbitals (σ_g1s, σ_u*1s, ..., π_u2p, σ_g2p, π_g*2p, σ_u*2p), their labels (λ, g/u, bonding/antibonding) and three naming schemes. The united-atom/separated-atom correlation diagram and the noncrossing rule, the filling order, and the ground configurations and bond orders of H₂ to Ne₂. Checked - the filling order reproduces every tabulated bond order from H₂⁺ to Ne₂, which correlates with D_e (r = 0.97) and R_e (r = −0.82) for Li₂–Ne₂. The order of σ_g2p and π_u2p switches between N₂ and O₂; EOM-IP-CCSD confirms it, while Hartree–Fock orbital energies get it wrong for both N₂ and F₂.
 status: in-progress
 kind: theory
 level: introductory
@@ -11,6 +11,18 @@ related: [diatomic-electronic-terms, heteronuclear-diatomic-molecular-orbitals, 
 order: 10
 date: 2026-11-18
 ---
+
+## Introduction
+
+Molecular-orbital theory had its first great success with the diatomic molecules of the first two rows. A single filling scheme explains why He₂ and Ne₂ are not chemically bound, why N₂ has a triple bond, and why O₂ is paramagnetic, which no Lewis structure predicts.
+
+**The familiar picture.** H₂⁺ has exact one-electron orbitals: a bonding $\sigma_g$ orbital with charge built up between the nuclei and an antibonding $\sigma_u^*$ orbital with a node between them. Atomic orbitals fill in a fixed order, 1s, 2s, 2p.
+
+**The result.** Approximate molecular orbitals of many-electron diatomics are taken as **LCAOs**, sums and differences of matching atomic orbitals on the two atoms. Each is labelled by its angular momentum about the axis ($\sigma, \pi, \delta$), its parity (g or u) and whether it is bonding or antibonding. A **correlation diagram** connecting the separated atoms to the united atom fixes the order in which they fill. The **bond order**, half the number of bonding minus antibonding electrons, follows from the configuration and tracks the measured bond energies and lengths. One subtlety: the $\sigma_g2p$ and $\pi_u2p$ orbitals swap order between N₂ and O₂, because 2s–2p mixing is strong early in the row.
+
+**How this note gets there.** It builds and labels the LCAO orbitals, constructs the correlation diagram, fills it for H₂ to Ne₂, and checks the orbital order against accurate ionization energies.
+
+## Notation
 
 Nuclei $a$ and $b$ lie on the $z$ axis. Orbitals are real unless stated, and $\phi_a$ is an atomic orbital (AO) on nucleus $a$.
 
@@ -74,10 +86,10 @@ From O₂ on, $\sigma_g2p$ lies **below** $\pi_u2p$.
 - **Bonding π electrons.** B₂ is held by two π electrons in degenerate $\pi_{u}$ orbitals. With one electron in each and parallel spins, Hund's rule gives a triplet, as observed.
 - **Paramagnetic O₂.** The same argument for its two $\pi_g^*$ electrons explains the paramagnetism of O₂, an early success of MO theory. The resulting terms are worked out in [[diatomic-electronic-terms]].
 - **Ionization.** Removing a bonding electron weakens the bond: N₂ → N₂⁺ lowers $D_e$ from 9.91 to 8.85 eV. Removing an antibonding electron strengthens it: O₂ → O₂⁺ raises $D_e$ from 5.21 to 6.78 eV. Either electron still lowers the total energy; ionization always costs energy.
-- **Bond order zero is not zero binding.** He₂, Be₂ and Ne₂ have bond order 0 but shallow minima from dispersion, an electron-correlation effect that no single-configuration MO picture contains. Be₂ is unusually short (2.45 Å) for such a molecule, which Levine attributes to 2s–2p hybridization.
+- **Bond order zero is not zero binding.** He₂, Be₂ and Ne₂ have bond order 0 but shallow minima from dispersion, an electron-correlation effect that no single-configuration MO picture contains. Be₂ is unusually short (2.45 Å) for such a molecule, usually attributed to 2s–2p hybridization.
 
 !!! example "Bond order against bond strength, and where σ_g2p sits"
-    The filling order reproduces all 14 bond orders of Levine's Table 13.2 (H₂⁺ to Ne₂, ions included). Over Li₂–Ne₂, bond order correlates with $D_e$ ($r = 0.97$) and anticorrelates with $R_e$ ($r = -0.82$).
+    The filling order reproduces all 14 tabulated bond orders (H₂⁺ to Ne₂, ions included). Over Li₂–Ne₂, bond order correlates with $D_e$ ($r = 0.97$) and anticorrelates with $R_e$ ($r = -0.82$).
 
     Hartree–Fock orbital energies are not a reliable guide to the $\sigma_g2p$/$\pi_u2p$ order. The order of the ionization energies is, and getting it right needs electron correlation. Calculations at the Table 13.2 $R_e$, cc-pVTZ:
 
@@ -93,3 +105,5 @@ From O₂ on, $\sigma_g2p$ lies **below** $\pi_u2p$.
 ## Source
 
 Levine, *Quantum Chemistry* (7th ed., Pearson, 2014), Sec. 13.6, pp. 365-369 (LCAO MOs of H₂⁺ excited states, $\pi$ MOs, real and complex forms, 2s–2p mixing); Sec. 13.7, pp. 369-375 (Table 13.1 nomenclature, Fig. 13.16 correlation diagram, noncrossing rule, filling order, configurations, Table 13.2, ionization trends, van der Waals molecules); Sec. 13.14, p. 392 (rules for which AOs contribute). Calculations in `part3_batchC.py`, section A (PySCF 2.15.1; HF/ROHF and EOM-IP-CCSD, cc-pVTZ).
+
+The 14 bond orders compared are those of Levine's Table 13.2.

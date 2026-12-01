@@ -13,6 +13,16 @@ date: 2026-11-03
 conventions: [ia-letters, physicists-integrals, antisymmetrized-integrals]
 ---
 
+## Introduction
+
+Hartree–Fock produces orbital energies along with the orbitals. **Koopmans' theorem** gives them a physical meaning: they approximate the energies needed to remove an electron from the molecule, which photoelectron spectroscopy measures directly.
+
+**The familiar picture.** In the orbital picture, ionization removes an electron from one orbital and leaves the rest untouched. The electron in the highest occupied orbital is the easiest to remove.
+
+**The result.** If the orbitals of the ion are taken to be the same as those of the neutral molecule, the ionization energy from occupied orbital $i$ is exactly $-\varepsilon_i$. Similarly, $-\varepsilon_a$ for a virtual orbital is the frozen-orbital electron affinity. Two errors are made. The orbitals of the ion **relax**, which lowers its energy and makes the true ionization energy smaller. The ion also has less **correlation energy** than the neutral molecule, which acts in the opposite direction. For valence ionization energies the two errors partly cancel, so Koopmans values are often good to about 1 eV. For electron affinities both errors act in the same direction, and the values are poor.
+
+**How this note gets there.** It states and derives the theorem, analyses the error balance, compares computed values for small molecules, and contrasts Koopmans values with ΔSCF energy differences.
+
 ## Statement
 
 Let $|{}^N\Psi_0\rangle$ be the $N$-electron Hartree-Fock determinant with canonical orbital energies $\varepsilon_p$ ([[fock-operator]]).
@@ -43,13 +53,13 @@ $$
 
 The term $j=i$ is zero.
 
-**Attachment (Szabo Ex. 3.6).**
+**Attachment.**
 
 $$
 {}^NE_0 - {}^{N+1}E^a = -\langle a|h|a\rangle - \sum_j^N\langle aj||aj\rangle = -\varepsilon_a .
 $$
 
-**Double ionization (Szabo Ex. 3.5).** Removing electrons from $\chi_k$ and $\chi_l$ costs
+**Double ionization.** Removing electrons from $\chi_k$ and $\chi_l$ costs
 
 $$
 -\varepsilon_k - \varepsilon_l + \langle kl|kl\rangle - \langle kl|lk\rangle .
@@ -68,12 +78,12 @@ For ionization the two errors have opposite signs and partly cancel, so Koopmans
 
 **Where it fails qualitatively.**
 
-- **N$_2$ (Szabo Table 3.16).** Koopmans' theorem predicts the wrong ordering of the two lowest ionized states ($^2\Pi_u$ vs $^2\Sigma_g^+$).
-- **Core ionizations** (standard result, not from Szabo). Relaxation dominates and the error is many eV.
+- **N$_2$.** Koopmans' theorem predicts the wrong ordering of the two lowest ionized states ($^2\Pi_u$ vs $^2\Sigma_g^+$).
+- **Core ionizations** (standard result). Relaxation dominates and the error is many eV.
 
 ## Worked examples
 
-!!! example "HeH⁺, STO-3G (Szabo Sec. 3.5.3)"
+!!! example "HeH⁺, STO-3G"
     At $R = 1.4632$ bohr ($\zeta_{\text{He}} = 2.0925$, $\zeta_{\text{H}} = 1.24$):
 
     | Quantity | Orbital energy | Koopmans prediction |
@@ -83,8 +93,8 @@ For ionization the two errors have opposite signs and partly cancel, so Koopmans
 
     The positive EA means the frozen-orbital model binds an extra electron. It does not mean HeH is stable: He + H$^+$ binds an electron much more strongly. Recomputed with the SCF code in [[scf-procedure]].
 
-!!! example "First Koopmans IPs, Szabo's standard molecules (hartree)"
-    $-\varepsilon_{\text{HOMO}}$ from RHF at the geometries of Szabo Table 3.10, Cartesian $d$ functions, PySCF 2.14:
+!!! example "First Koopmans IPs of small molecules (hartree)"
+    $-\varepsilon_{\text{HOMO}}$ from RHF at standard geometries, Cartesian $d$ functions, PySCF 2.14:
 
     | Molecule | STO-3G | 4-31G | 6-31G* | 6-31G** |
     |---|---:|---:|---:|---:|
@@ -96,11 +106,11 @@ For ionization the two errors have opposite signs and partly cancel, so Koopmans
     | H$_2$O | 0.391 | 0.500 | 0.498 | 0.497 |
     | FH | 0.464 | 0.628 | 0.629 | 0.627 |
 
-    STO-3G underestimates valence IPs badly. The split-valence and polarized sets agree with each other to about 0.01 hartree. Compare Szabo Tables 3.14-3.17 for his values and the experimental numbers.
+    STO-3G underestimates valence IPs badly. The split-valence and polarized sets agree with each other to about 0.01 hartree. Published values and experimental numbers for comparison are listed in Source.
 
-## Why the canonical orbitals are the right ones, and ΔSCF (Helgaker, Jørgensen and Olsen)
+## Why the canonical orbitals are the right ones, and ΔSCF
 
-**Diagonal elements.** HJO first note that, in any set of orbitals satisfying the HF conditions, $f_{pp}$ equals the IP for removing an electron from $\phi_p$ with frozen orbitals (Eq. 10.5.2).
+**Diagonal elements.** In any set of orbitals satisfying the HF conditions, $f_{pp}$ equals the IP for removing an electron from $\phi_p$ with frozen orbitals (Eq. 10.5.2).
 
 **Why canonical orbitals.** The ionized state can be expanded as $\sum_pc_pa_{p\sigma}|\text{HF}\rangle$ and optimized variationally. The resulting CI matrix is
 
@@ -114,17 +124,17 @@ so the cationic states diagonalize the occupied block of $\mathbf f$. In the can
 
 **ΔSCF.** Relaxing the ion's orbitals gives $\text{IP}^{\Delta\text{SCF}} = E^{N-1}_{\text{HF}} - E^N_{\text{HF}}$. Relaxation always lowers the ion's energy, so ΔSCF IPs are always below Koopmans IPs.
 
-!!! example "H₂O and N₂ ionization potentials, Koopmans versus ΔSCF (HJO Tables 10.1-10.3 recomputed, $E_h$)"
-    **Method.** Cation states are open-shell ROHF. Core and inner-valence holes are kept by the maximum-overlap method; outer holes use symmetry-constrained occupations. Geometries are optimized at the RHF level in each basis, as in HJO. Water uses cc-pCVXZ on O and cc-pVXZ on H.
+!!! example "H₂O and N₂ ionization potentials, Koopmans versus ΔSCF ($E_h$)"
+    **Method.** Cation states are open-shell ROHF. Core and inner-valence holes are kept by the maximum-overlap method; outer holes use symmetry-constrained occupations. Geometries are optimized at the RHF level in each basis. Water uses cc-pCVXZ on O and cc-pVXZ on H.
 
-    **H₂O, cc-pVDZ, at HJO's reference geometry (Table 10.1):**
+    **H₂O, cc-pVDZ, at the published reference geometry:**
 
     | | $1b_2$ | $3a_1$ | $1b_1$ |
     |---|---:|---:|---:|
     | Koopmans | 0.7002 | 0.5510 | 0.4895 |
     | ΔSCF (mine) | 0.6432 | 0.4666 | 0.3945 |
-    | ΔSCF (HJO) | 0.6433 | **0.4464** | 0.3945 |
-    | FCI (HJO, quoted) | 0.6836 | 0.5027 | 0.4350 |
+    | ΔSCF (published) | 0.6433 | **0.4464** | 0.3945 |
+    | FCI (quoted) | 0.6836 | 0.5027 | 0.4350 |
 
     **H₂O, cc-pCVQZ (optimized $R$ = 1.7756 bohr, 106.22°):**
 
@@ -132,7 +142,7 @@ so the cationic states diagonalize the occupied block of $\mathbf f$. In the can
     |---|---:|---:|---:|---:|---:|
     | Koopmans | 20.556 | 1.358 | 0.728 | 0.582 | 0.509 |
     | ΔSCF | 19.813 | 1.266 | 0.658 | 0.489 | 0.410 |
-    | Experiment (HJO, quoted) | 19.83 | 1.18 | 0.676 | 0.540 | 0.463 |
+    | Experiment (quoted) | 19.83 | 1.18 | 0.676 | 0.540 | 0.463 |
 
     **N₂, cc-pCVQZ (optimized $R$ = 2.0136 bohr):**
 
@@ -140,13 +150,13 @@ so the cationic states diagonalize the occupied block of $\mathbf f$. In the can
     |---|---:|---:|---:|---:|---:|---:|
     | Koopmans | 15.670 | 15.666 | 1.494 | 0.768 | 0.627 | 0.637 |
     | ΔSCF | 15.400 | 15.394 | 1.400 | 0.732 | 0.575 | 0.588 |
-    | Experiment (HJO, quoted) | 15.06 | 15.06 | 1.37 | 0.684 | 0.617 | 0.570 |
+    | Experiment (quoted) | 15.06 | 15.06 | 1.37 | 0.684 | 0.617 | 0.570 |
 
-    - **Agreement.** The cc-pCVDZ and cc-pCVTZ rows also match HJO's Tables 10.2 and 10.3 to ±0.001 $E_h$ (the $\pi_u$ ΔSCF to 0.001).
-    - **Misprint in Table 10.1.** The one disagreement is the $3a_1$ ΔSCF value. I get 0.4666 by both maximum-overlap and symmetry-constrained ROHF (UHF gives 0.4634). In Table 10.2 the same ionization has Koopmans − ΔSCF = 0.084 at cc-pCVDZ, exactly my 0.5510 − 0.4666, whereas HJO's 0.4464 implies 0.105. I take 0.4464 to be a transposition of 0.4664.
-    - **Knock-on effect.** HJO's "correlation corrections of 40-56 m$E_h$" (FCI − ΔSCF) then become 40, 36 and 41 m$E_h$.
+    - **Agreement.** The cc-pCVDZ and cc-pCVTZ rows also match the published values to ±0.001 $E_h$ (the $\pi_u$ ΔSCF to 0.001).
+    - **A probable misprint.** The one disagreement is the $3a_1$ ΔSCF value. This note gets 0.4666 by both maximum-overlap and symmetry-constrained ROHF (UHF gives 0.4634). In Table 10.2 the same ionization has Koopmans − ΔSCF = 0.084 at cc-pCVDZ, exactly 0.5510 − 0.4666, whereas the published 0.4464 implies 0.105. The published value is probably a transposition of 0.4664.
+    - **Knock-on effect.** The published correlation corrections of 40-56 m$E_h$ (FCI − ΔSCF) then become 40, 36 and 41 m$E_h$.
 
-**HJO's conclusions.**
+**Conclusions.**
 
 - **Relaxation.** It is large for core holes (0.27 $E_h$ in N₂, 0.74 in H₂O) and below 0.1 $E_h$ for valence holes. Relative to the IP it matters more for valence holes, e.g. 24% for the water $1b_1$.
 - **Basis-set limit.** Both methods converge to it within a few m$E_h$ by cc-pCVQZ, while the errors against experiment reach 0.73 $E_h$.
@@ -158,3 +168,7 @@ so the cationic states diagonalize the occupied block of $\mathbf f$. In the can
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 3.3.1, pp. 123-128, Eqs. (3.71)-(3.97), Ex. 3.5-3.6; Sec. 3.7.2, pp. 194-200. Tables computed for this note. Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, Chichester, 2000), Sec. 10.5, pp. 454-458, Eqs. (10.5.1)-(10.5.17), Tables 10.1-10.3; their values recomputed with PySCF 2.14, experimental and FCI values quoted.
+
+Book items referred to in the text (Szabo): Ex. 3.6 (Derivation); Ex. 3.5 (Derivation); Table 3.16 (Why it works for IPs, and fails for EAs); Sec. 3.5.3 (HeH⁺, STO-3G).
+
+First Koopmans IPs are at the geometries of Szabo and Ostlund, Table 3.10; compare their Tables 3.14-3.17 for their values and the experimental numbers. The ΔSCF section follows Helgaker, Jørgensen and Olsen, Sec. 10.5 (the frozen-orbital IP is their Eq. 10.5.2), and its example recomputes their Tables 10.1-10.3 at their geometries; the "published" and "quoted" rows are theirs. The suspected misprint is the $3a_1$ ΔSCF entry of their Table 10.1.

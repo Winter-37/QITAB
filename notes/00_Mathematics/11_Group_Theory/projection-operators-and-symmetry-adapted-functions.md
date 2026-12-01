@@ -13,6 +13,18 @@ order: 20
 date: 2026-11-26
 ---
 
+## Introduction
+
+Character tables say which symmetry labels a set of orbitals contains. **Projection operators** go further: they actually build the combinations of orbitals with each label, the **symmetry-adapted functions**, from which molecular orbitals are formed.
+
+**The idea.** Apply every symmetry operation of the group to a function, weight each result by the corresponding character, and add. Everything that does not have the chosen symmetry cancels; what survives has exactly that symmetry. For the two hydrogen 1s orbitals of water, for example, this gives their sum and their difference.
+
+**Why it pays.** The Hamiltonian cannot mix functions of different symmetry, so in a symmetry-adapted basis its matrix breaks into separate blocks, one per symmetry. Smaller matrices are faster to diagonalize, and every resulting orbital carries its symmetry label.
+
+**How this note gets there.** It defines the transfer operators and the character projector, proves why the Hamiltonian becomes block-diagonal, and shows how it is all done in practice.
+
+## Units and notation
+
 $G$ is a finite group of order $|G|$. It acts on a space $V$ of functions through linear operators $\hat O_g$ with $\hat O_g\hat O_h=\hat O_{gh}$. For a point-group operation with $3\times3$ matrix $R_g$, $(\hat O_gf)(\mathbf r)=f(R_g^{-1}\mathbf r)$ ([[molecular-symmetry-and-point-groups]]). These operators are unitary for the ordinary inner product.
 
 $\rho^\Gamma(g)$ are the matrices of a unitary irrep $\Gamma$ of dimension $d_\Gamma$, and $\chi^\Gamma(g)=\operatorname{tr}\rho^\Gamma(g)$ its character. A set $\phi_1,\dots,\phi_{d_\Gamma}$ **transforms as** $\Gamma$ (is a set of partners) if

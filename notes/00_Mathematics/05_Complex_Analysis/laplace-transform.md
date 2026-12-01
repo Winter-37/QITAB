@@ -13,11 +13,23 @@ order: 40
 date: 2026-11-26
 ---
 
-$F(t)$ is defined for $t\ge0$; $f(s) = \mathcal L[F](s)$ with complex $s$. $u(t - a)$ is the Heaviside step at $t = a$. The convolution on $[0, t]$ is $(F_1 * F_2)(t) = \int_0^tF_1(t - z)F_2(z)\,dz$. Notation follows Arfken Secs. 15.8–15.12.
+## Introduction
+
+Many problems start at a definite time: a reaction begins, a field is switched on, a circuit is closed. The **Laplace transform** is designed for such problems. It turns differentiation into multiplication, so a linear differential equation with initial conditions becomes an algebraic equation that can be solved and transformed back.
+
+**The familiar picture.** Logarithms turn multiplication into addition; the Laplace transform turns calculus into algebra in a similar way.
+
+**Where it appears in quantum chemistry.** Beyond kinetics and time-dependent problems, the Laplace transform writes $1/x$ as an integral of exponentials, $1/x=\int_0^\infty e^{-xt}dt$. Approximating that integral by a short sum is the trick behind Laplace-transformed MP2, which removes energy denominators and makes the method cheaper for large molecules.
+
+**How this note gets there.** It defines the transform with a table, lists its properties, solves linear equations with it, discusses inversion, explains the exponential sums used in Laplace-transformed MP2, and works examples.
+
+## Units and notation
+
+$F(t)$ is defined for $t\ge0$; $f(s) = \mathcal L[F](s)$ with complex $s$. $u(t - a)$ is the Heaviside step at $t = a$. The convolution on $[0, t]$ is $(F_1 * F_2)(t) = \int_0^tF_1(t - z)F_2(z)\,dz$.
 
 ## Definition and table
 
-**Definition** (Arfken Eq. 15.99):
+**Definition**:
 
 $$
 f(s) = \mathcal L[F](s) = \int_0^\infty e^{-st}F(t)\,dt .
@@ -28,7 +40,7 @@ $$
 
 **Relation to Fourier.** For $F = 0$ at $t < 0$, $f(-i\omega)$ is the Fourier transform of $F$ ([[fourier-transforms-and-the-dirac-delta]]). The Laplace variable $s$ is a frequency continued into the complex plane, which buys convergence for growing or non-decaying $F$.
 
-**Standard transforms** (Arfken Sec. 15.8):
+**Standard transforms**:
 
 | $F(t)$ | $f(s)$ |
 |---|---|
@@ -43,21 +55,21 @@ $$
 
 ## Properties
 
-**Rules** (Arfken Secs. 15.9–15.10):
+**Rules**:
 
 - **Derivatives.** $\mathcal L[F'] = sf(s) - F(0)$ and $\mathcal L[F''] = s^2f(s) - sF(0) - F'(0)$. Differentiation becomes multiplication, and the initial conditions are built in.
 - **Shifts.** $\mathcal L[e^{-at}F(t)] = f(s + a)$ and $\mathcal L[F(t - a)u(t - a)] = e^{-as}f(s)$.
 - **Moments and integrals.** $\mathcal L[t^nF] = (-d/ds)^nf$ and $\mathcal L[\int_0^tF] = f(s)/s$.
 - **Limits.** $F(0^+) = \lim_{s\to\infty}sf(s)$, and $F(\infty) = \lim_{s\to0}sf(s)$ when the limit exists.
 
-**The convolution (Faltung) theorem** (Arfken Sec. 15.11):
+**The convolution (Faltung) theorem**:
 
 $$
 \mathcal L[F_1 * F_2] = f_1(s)\,f_2(s) .
 \label{conv}
 $$
 
-For a linear time-invariant system, the response to an input is the convolution of the input with the impulse response. Its transform is the input's transform times the transfer function (Arfken Sec. 15.7).
+For a linear time-invariant system, the response to an input is the convolution of the input with the impulse response. Its transform is the input's transform times the transfer function.
 
 ## Solving linear equations
 
@@ -71,13 +83,13 @@ $$
 
 The poles of $\tilde B$ sit at the negative rate constants. Every linear kinetic scheme works this way, with a matrix $(s\mathbf 1 - \mathbf K)^{-1}$ in place of the scalar fraction.
 
-**Oscillators.** Damped and driven oscillators transform the same way (Arfken Examples 15.9.1, 15.10.1, 15.11.1). The poles of $1/(s^2 + 2\gamma s + \omega_0^2)$ at $-\gamma\pm i\omega_d$ give the damped oscillation ([[second-order-linear-differential-equations]]).
+**Oscillators.** Damped and driven oscillators transform the same way. The poles of $1/(s^2 + 2\gamma s + \omega_0^2)$ at $-\gamma\pm i\omega_d$ give the damped oscillation ([[second-order-linear-differential-equations]]).
 
 **The resolvent.** For a time-independent Hamiltonian, $\mathcal L[e^{-i\hat Ht}] = (s + i\hat H)^{-1}$. With $s = -iE + \eta$ this is $i(E - \hat H + i\eta)^{-1}$, $i$ times the retarded resolvent of [[neumann-series-and-operator-expansions]]. Time propagation and energy-domain Green's functions are the two sides of one transform.
 
 ## Inversion
 
-**The Bromwich integral** (Arfken Sec. 15.12, Eq. 15.212):
+**The Bromwich integral**:
 
 $$
 F(t) = \frac1{2\pi i}\int_{\gamma - i\infty}^{\gamma + i\infty}e^{st}f(s)\,ds,
@@ -148,3 +160,7 @@ The denominator no longer couples the four indices. Each quadrature point become
 ## Source
 
 Arfken and Weber, *Mathematical Methods for Physicists* (Elsevier, 2005), Sec. 15.7 (transfer functions), Sec. 15.8 (Laplace transforms, Eq. 15.99, table, Examples 15.8.1–15.8.2), Sec. 15.9 (transforms of derivatives, Examples 15.9.1–15.9.3), Sec. 15.10 (other properties, Example 15.10.1), Sec. 15.11 (convolution theorem, Example 15.11.1), Sec. 15.12 (inverse transform, Bromwich integral, Eq. 15.212, Example 15.12.1). The Laplace-MP2 reference is from memory and marked to verify. The exponential-sum fits are computed here, not taken from published minimax tables. Calculations in `Claude outputs/part0_math_batchG.py`, section E.
+
+Book items referred to in the text (Arfken): Eq. 15.99 (Definition and table); Sec. 15.8 (Definition and table); Secs. 15.9–15.10 (Properties); Sec. 15.11 (Properties); Sec. 15.7 (Properties); Examples 15.9.1, 15.10.1, 15.11.1 (Solving linear equations); Sec. 15.12, Eq. 15.212 (Inversion).
+
+The notation follows Arfken Secs. 15.8–15.12.

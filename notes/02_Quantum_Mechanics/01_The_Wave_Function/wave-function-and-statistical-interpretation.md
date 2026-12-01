@@ -12,9 +12,15 @@ order: 10
 date: 2026-11-04
 ---
 
-## Overview
+## Introduction
 
-Classical mechanics describes one particle by a trajectory $x(t)$, obtained from Newton's law and initial data. Quantum mechanics replaces the trajectory by a complex function $\Psi(x,t)$, the **wave function**, which obeys a first-order-in-time wave equation. $\Psi$ does not say where the particle *is*; it gives a probability distribution for where a position measurement will find it. This note fixes the equation of motion, the probabilistic reading of $\Psi$, and the elementary statistics that the reading requires.
+Around 1900 classical physics began to fail for small objects. Light shining on a metal ejects electrons only above a threshold frequency, however intense the light. The spectrum of radiation from a hot body cannot be reproduced classically. By classical electrodynamics an electron orbiting a nucleus should radiate its energy away and spiral in, yet atoms are stable and emit light only at sharp frequencies. And electrons fired one at a time through two slits build up an interference pattern, as waves do, while each one arrives at the screen as a single dot, as a particle does. A new mechanics was needed for electrons, atoms and molecules, and all of quantum chemistry rests on it.
+
+**The classical picture.** In classical mechanics the state of a particle at an instant is its position and velocity. Newton's second law, $m\,d^2x/dt^2 = F$, then fixes the whole trajectory $x(t)$: given $x_0$ and $v_0$, the future is determined.
+
+**What quantum mechanics changes.** The state is no longer a pair of numbers but a whole function, the **wave function** $\Psi(x,t)$, which obeys its own equation of motion, the Schrödinger equation. $\Psi$ does not say where the particle *is*. It gives the probabilities of the results a position measurement can return. This is Born's statistical interpretation, the rule that connects the mathematics to experiment.
+
+**How this note gets there.** It writes down the Schrödinger equation and reads three structural facts off its form, states Born's rule and what it implies about measurement, and then collects the probability tools (densities, expectation values, variance) that the rest of quantum mechanics uses constantly, with two worked distributions.
 
 ## The Schrödinger equation in one dimension
 
@@ -24,7 +30,7 @@ $$
 i\hbar\,\frac{\partial \Psi}{\partial t} = -\frac{\hbar^2}{2m}\,\frac{\partial^2 \Psi}{\partial x^2} + V\Psi .
 $$
 
-Here $\hbar = h/2\pi$, the reduced Planck constant. Griffiths quotes $\hbar = 1.054573\times10^{-34}$ J s; the SI value, exact since the 2019 redefinition fixed $h$, is $\hbar = 1.054571817\ldots\times10^{-34}$ J s (relative difference about $10^{-6}$, irrelevant for anything in these notes).
+Here $\hbar = h/2\pi = 1.054571817\ldots\times10^{-34}$ J s is the reduced Planck constant, exact since the 2019 redefinition of the SI fixed $h$.
 
 Three structural facts follow from the form of the equation:
 
@@ -44,7 +50,7 @@ $$
 
 $|\Psi|^2$ has units of 1/length in one dimension, so $\Psi$ has units of length$^{-1/2}$.
 
-**What a single measurement does.** Suppose a measurement finds the particle near a point $C$. Where was it just before? Griffiths sorts the possible answers into three positions:
+**What a single measurement does.** Suppose a measurement finds the particle near a point $C$. Where was it just before? There are three classic answers:
 
 | Position | Answer | Consequence |
 |---|---|---|
@@ -52,9 +58,9 @@ $|\Psi|^2$ has units of 1/length in one dimension, so $\Psi$ has units of length
 | Orthodox (Copenhagen) | It was not anywhere definite; the measurement produced the value. | Measurement is a special kind of process, unlike ordinary Schrödinger evolution. |
 | Agnostic | The question is not testable, so do not ask it. | Avoids the problem rather than solving it. |
 
-Bell (1964) showed that the realist and orthodox answers make *different* experimental predictions (for entangled pairs), which removed the agnostic option. Experiments favour the orthodox answer over local hidden variables. Griffiths notes (his footnote 8) that this is slightly too strong: nonlocal hidden-variable theories (Bohm) and the many-worlds formulation do not fit the three boxes. The full argument is in Griffiths Ch. 12.
+Bell (1964) showed that the realist and orthodox answers make *different* experimental predictions (for entangled pairs), which removed the agnostic option. Experiments favour the orthodox answer over local hidden variables. This summary is slightly too strong: nonlocal hidden-variable theories (Bohm) and the many-worlds formulation do not fit the three boxes. Bell's argument is in [[epr-and-bell-inequalities]].
 
-**Repeated measurement and collapse.** A second position measurement made immediately after the first returns the same value. In the orthodox picture this is explained by **collapse**: the measurement replaces $\Psi$ by a function sharply peaked at $C$, which then spreads again under the Schrödinger equation. There are thus two distinct kinds of evolution: smooth, deterministic, linear evolution under the Schrödinger equation between measurements, and abrupt, random collapse at a measurement. The theory itself does not say what physically counts as a measurement; Griffiths defers this to the Afterword.
+**Repeated measurement and collapse.** A second position measurement made immediately after the first returns the same value. In the orthodox picture this is explained by **collapse**: the measurement replaces $\Psi$ by a function sharply peaked at $C$, which then spreads again under the Schrödinger equation. There are thus two distinct kinds of evolution: smooth, deterministic, linear evolution under the Schrödinger equation between measurements, and abrupt, random collapse at a measurement. The theory itself does not say what physically counts as a measurement.
 
 **Interference.** A single electron sent through a double slit makes one dot on the screen, at a random place. Only the accumulated pattern of many independent electrons, each described by the same $\Psi$, reproduces the two-slit interference fringes. This is the Born rule seen directly: $|\Psi|^2$ is the histogram that emerges, dot by dot. Detecting which slit each electron used changes $\Psi$ (by collapse) and removes the fringes.
 
@@ -106,7 +112,7 @@ A density may diverge at a point (see the falling rock below) as long as it stay
 
 ## Worked examples
 
-!!! example "Discrete: the age distribution (Griffiths Sec. 1.3.1)"
+!!! example "Discrete: the age distribution"
     Fourteen people: one aged 14, one aged 15, three aged 16, two aged 22, two aged 24, five aged 25.
 
     | Quantity | Value |
@@ -122,7 +128,7 @@ A density may diverge at a point (see the falling rock below) as long as it stay
 
     Nobody in the room is 21 or 23: the mean and median need not be outcomes.
 
-!!! example "Continuous: a falling rock photographed at random times (Griffiths Example 1.2, Problem 1.2)"
+!!! example "Continuous: a falling rock photographed at random times"
     A rock falls from rest through height $h$. Photographs are taken at uniformly random times during the fall, and the distance fallen, $x$, is read off each one.
 
     **Density.** $x = \tfrac12 g t^2$, $v = gt$, total time $T=\sqrt{2h/g}$. The fraction of photographs taken in $[t, t+dt]$ is $dt/T$, and
@@ -159,6 +165,6 @@ A density may diverge at a point (see the falling rock below) as long as it stay
 
 ## Source
 
-Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Secs. 1.1-1.3, Eqs. (1.1)-(1.19), Example 1.1, Example 1.2, Problems 1.1-1.2, footnotes 3 and 8. Page numbers are not given because the PDF used is an e-book rendering without print pagination. Equations were read from the page images. All numbers recomputed for this note with `griffiths/ch01_wave_function.py` (sections A, B, H; SymPy and SciPy `constants`, CODATA 2018).
+Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Secs. 1.1-1.3, Eqs. (1.1)-(1.19), Example 1.1, Example 1.2, Problems 1.1-1.2, footnotes 3 and 8. Page numbers are not given because the PDF used is an e-book rendering without print pagination. Equations were read from the page images. All numbers recomputed for this note with `griffiths/ch01_wave_function.py` (sections A, B, H; SymPy and SciPy `constants`, CODATA 2018). The age distribution is from Sec. 1.3.1 and the falling rock from Example 1.2 and Problem 1.2. The three positions on measurement and their caveat follow Sec. 1.2 and footnote 8; the measurement problem is taken up in Griffiths's Ch. 12 and Afterword. Griffiths quotes $\hbar = 1.054573\times10^{-34}$ J s, about $10^{-6}$ (relative) from the exact SI value used here.
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Secs. 1.4-1.6, pp. 7-16 (time-dependent Schrödinger equation, Born interpretation, probability), and Sec. 3.8, pp. 54-55 (requirements for an acceptable wave function).

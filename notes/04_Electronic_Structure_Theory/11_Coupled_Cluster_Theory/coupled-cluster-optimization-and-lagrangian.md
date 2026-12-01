@@ -1,7 +1,7 @@
 ---
 id: coupled-cluster-optimization-and-lagrangian
 title: Solving the coupled-cluster equations and making them variational - Newton, the perturbation-based quasi-Newton step, DIIS, the CC Lagrangian, the Hellmann-Feynman theorem and Lagrangian density matrices
-summary: The CC amplitude equations are solved by a quasi-Newton step in which the Jacobian is replaced by its orbital-energy diagonal, t ← t − Ω(t)/ε, accelerated by DIIS. Recomputed: HJO Table 13.2 for water CCSD/cc-pVDZ, digit for digit, including the 49-iteration crawl at 2R_ref without DIIS and the 13-15 iterations with DIIS. Because the CC energy is not variational, properties need a Lagrangian with multipliers t̄ that solve one linear system with the transposed Jacobian. The derivative is then a transition expectation value ⟨Λ|V|CC⟩. Checked for the water dipole: the Λ-density gives 1.365395 a.u. and the fixed-orbital finite-field derivative 1.365394, while the naive ⟨HF|e^{−T}z e^{T}|HF⟩ is off by 6 × 10⁻³.
+summary: The CC amplitude equations are solved by a quasi-Newton step in which the Jacobian is replaced by its orbital-energy diagonal, t ← t − Ω(t)/ε, accelerated by DIIS. Recomputed: a published table for water CCSD/cc-pVDZ, digit for digit, including the 49-iteration crawl at 2R_ref without DIIS and the 13-15 iterations with DIIS. Because the CC energy is not variational, properties need a Lagrangian with multipliers t̄ that solve one linear system with the transposed Jacobian. The derivative is then a transition expectation value ⟨Λ|V|CC⟩. Checked for the water dipole: the Λ-density gives 1.365395 a.u. and the fixed-orbital finite-field derivative 1.365394, while the naive ⟨HF|e^{−T}z e^{T}|HF⟩ is off by 6 × 10⁻³.
 status: in-progress
 kind: algorithm
 level: advanced
@@ -13,9 +13,19 @@ order: 90
 date: 2026-11-04
 ---
 
+## Introduction
+
+Coupled-cluster amplitudes are found by solving nonlinear equations, and the energy is not variational. Both facts shape how coupled cluster is used in practice: how its equations are iterated, and how its molecular properties are computed.
+
+**The familiar picture.** For variational methods, such as Hartree–Fock or CI, the derivative of the energy with respect to a perturbation is the expectation value of the perturbing operator (Hellmann–Feynman). Coupled cluster lacks this property.
+
+**The result.** The amplitude equations are solved by a quasi-Newton step in which the Jacobian is replaced by its diagonal of orbital-energy differences, accelerated by DIIS. Without DIIS, convergence can be very slow for stretched bonds. To get properties, the energy is turned into a **Lagrangian** by adding the amplitude equations times multipliers $\bar t$, found from one linear system with the transposed Jacobian. The Lagrangian is stationary in all parameters, so first derivatives become transition expectation values between the left ($\Lambda$) and right coupled-cluster states.
+
+**How this note gets there.** It develops Newton and quasi-Newton solvers with convergence data for water, builds the Lagrangian, and checks the water dipole moment against finite differences.
+
 ## Newton and quasi-Newton
 
-**The vector function and its Jacobian (HJO Sec. 13.4.1).**
+**The vector function and its Jacobian.**
 
 $$
 \Omega_\mu(\mathbf t) = \langle\mu|e^{-\hat T}\hat He^{\hat T}|\text{HF}\rangle,\qquad
@@ -25,7 +35,7 @@ $$
 - **Newton step.** $\mathbf A\,\Delta\mathbf t = -\boldsymbol\Omega$.
 - **Cost.** Each step needs many Jacobian-vector products, which is too expensive for routine ground-state work. The same products are unavoidable in response theory and EOM-CC, though.
 
-**Perturbation-based quasi-Newton (HJO Sec. 13.4.2).** In canonical orbitals $[\hat f, \hat\tau_\mu] = \varepsilon_\mu\hat\tau_\mu$, where $\varepsilon_\mu$ is the sum of virtual minus the sum of occupied orbital energies. So
+**Perturbation-based quasi-Newton.** In canonical orbitals $[\hat f, \hat\tau_\mu] = \varepsilon_\mu\hat\tau_\mu$, where $\varepsilon_\mu$ is the sum of virtual minus the sum of occupied orbital energies. So
 
 $$
 \Omega_\mu = \varepsilon_\mu t_\mu + \langle\mu|e^{-\hat T}\hat\Phi e^{\hat T}|\text{HF}\rangle,\qquad
@@ -36,16 +46,16 @@ $$
 - **First iteration.** It starts from zero amplitudes and gives the MP1 amplitudes, so the first energy is MP2.
 - **Typical cost.** 10-20 iterations for six decimals, up to 50 in hard cases.
 
-**DIIS (HJO Sec. 13.4.3).**
+**DIIS.**
 
 - **Extrapolation.** $\mathbf t^{(n+1)} = \sum_kw_k(\mathbf t^{(k)} + \Delta\mathbf t^{(k)})$ with $\sum_kw_k = 1$.
 - **Weights.** They minimize $\|\sum_kw_k\Delta\mathbf t^{(k)}\|$.
 - **Not an optimizer itself.** DIIS only recombines the quasi-Newton steps already taken.
 
-!!! example "HJO Table 13.2 recomputed: CCSD/cc-pVDZ water, energy error per iteration ($E_h$; computed for this note)"
-    **Setup.** Iteration 1 is the energy of the MP1 amplitudes. Plain quasi-Newton is PySCF's `update_amps`. DIIS is my own: error vector $\Delta\mathbf t$, extrapolating from iteration 1 onwards, at most 8 vectors.
+!!! example "CCSD/cc-pVDZ water, energy error per iteration ($E_h$; computed for this note)"
+    **Setup.** Iteration 1 is the energy of the MP1 amplitudes. Plain quasi-Newton is PySCF's `update_amps`. DIIS is implemented here: error vector $\Delta\mathbf t$, extrapolating from iteration 1 onwards, at most 8 vectors.
 
-    | It. | QN, $R_{\text{ref}}$ | +DIIS | HJO +DIIS | QN, $2R_{\text{ref}}$ | +DIIS | HJO +DIIS |
+    | It. | QN, $R_{\text{ref}}$ | +DIIS | +DIIS, published | QN, $2R_{\text{ref}}$ | +DIIS | +DIIS, published |
     |---:|---:|---:|---:|---:|---:|---:|
     | 1 | 0.009388 | 0.009388 | 0.009387 | 0.032697 | 0.032697 | 0.032698 |
     | 2 | 0.004537 | 0.004537 | 0.004536 | 0.063687 | 0.063687 | 0.063687 |
@@ -58,14 +68,14 @@ $$
     | 9 | 0.000006 | | 0.000000 | 0.003146 | −0.000023 | −0.000022 |
     | 10 | 0.000003 | | | 0.002590 | 0.000086 | 0.000073 |
 
-    - **Plain quasi-Newton.** It matches HJO's QN columns to ±1 in the last digit throughout. At $2R_{\text{ref}}$ it needs 49 iterations to reach $10^{-6}$, exactly as in HJO. Converged energies: −76.238116 and −75.929633 $E_h$.
+    - **Plain quasi-Newton.** It matches the published QN columns to ±1 in the last digit throughout. At $2R_{\text{ref}}$ it needs 49 iterations to reach $10^{-6}$, exactly as published. Converged energies: −76.238116 and −75.929633 $E_h$.
     - **DIIS.** It agrees through iteration 9. Beyond that the details depend on the subspace size.
     - **Undershoot.** Negative entries are energies *below* the converged CCSD energy, a visible sign that the CC energy is not variational.
     - **Why $2R_{\text{ref}}$ is slow.** The HF weight drops to 0.59, so $\hat\Phi$ is no longer small and the diagonal Jacobian is a poor model. That is where DIIS pays off most (49 → 13-15 iterations).
 
 ## The Lagrangian: making CC variational
 
-**Construction (HJO Sec. 13.5.1).** With a perturbation $\alpha\hat V$:
+**Construction.** With a perturbation $\alpha\hat V$:
 
 $$
 L(\alpha,\mathbf t,\bar{\mathbf t}) = \langle\text{HF}|(\hat H + \alpha\hat V)e^{\hat T}|\text{HF}\rangle + \sum_\mu\bar t_\mu\langle\mu|e^{-\hat T}(\hat H + \alpha\hat V)e^{\hat T}|\text{HF}\rangle .
@@ -80,7 +90,7 @@ $$
 
 These are the "Λ equations".
 
-**Hellmann-Feynman (HJO Sec. 13.5.2).** Because $L$ is stationary,
+**Hellmann-Feynman.** Because $L$ is stationary,
 
 $$
 \frac{dE}{d\alpha}\Big|_0 = \frac{\partial L}{\partial\alpha}\Big|_0 = \langle\Lambda|\hat V|\text{CC}\rangle,\qquad
@@ -88,11 +98,11 @@ $$
 $$
 
 - **No perturbed amplitudes.** The expression never needs the response of $\mathbf t$ to $\alpha$.
-- **Size-extensive.** The first-order properties are size-extensive (HJO Exercise 13.1).
+- **Size-extensive.** The first-order properties are size-extensive.
 - **Real form.** For a manifestly real property, use $\tfrac12(\langle\Lambda|\hat V|\text{CC}\rangle + \text{c.c.})$.
 - **Variational energy.** $E = \langle\Lambda|\hat H|\text{CC}\rangle$ is variational, so it is less sensitive to errors in $\mathbf t$ than $\langle\text{HF}|\hat H|\text{CC}\rangle$.
 
-**Density matrices (HJO Sec. 13.5.3).**
+**Density matrices.**
 
 - **Definition.** $D_{PQ} = \langle\Lambda|a^\dagger_Pa_Q|\text{CC}\rangle$ and $d_{PQRS}$ likewise.
 - **Energy.** $E = \sum D_{PQ}h_{PQ} + \tfrac12\sum d_{PQRS}g_{PQRS}$.
@@ -109,8 +119,12 @@ $$
 
     - **Λ density.** It reproduces the true energy derivative at fixed orbitals to $10^{-6}$.
     - **Projected value.** Using $\hat T$ alone is wrong by $6\times10^{-3}$, more than half the size of the correlation correction itself.
-    - **Orbital relaxation.** Allowing the orbitals to respond changes the derivative by another $1.8\times10^{-3}$. Analytic CC gradients therefore also need orbital-response multipliers (not treated in HJO Ch. 13).
+    - **Orbital relaxation.** Allowing the orbitals to respond changes the derivative by another $1.8\times10^{-3}$. Analytic CC gradients therefore also need orbital-response multipliers (not treated here).
 
 ## Source
 
 Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, Chichester, 2000), Secs. 13.4-13.5, pp. 670-677, Eqs. (13.4.1)-(13.5.17), Table 13.2. Recomputed for this note with PySCF 2.14 (RCCSD, `solve_lambda`, `make_rdm1`), my own DIIS driver and finite-field runs (`hjo/c13/t132.py`, `hjo/c13/lagr.py`).
+
+Book items referred to in the text (HJO): Sec. 13.4.1 (Newton and quasi-Newton); Sec. 13.4.2 (Newton and quasi-Newton); Sec. 13.4.3 (Newton and quasi-Newton); Sec. 13.5.1 (The Lagrangian: making CC variational); Sec. 13.5.2 (The Lagrangian: making CC variational); Exercise 13.1 (The Lagrangian: making CC variational); Sec. 13.5.3 (The Lagrangian: making CC variational).
+
+"Published" values are Helgaker, Jørgensen and Olsen, Table 13.2; their Ch. 13 does not treat the orbital-response multipliers.

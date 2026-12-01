@@ -13,6 +13,16 @@ date: 2026-11-03
 conventions: [ia-letters, chemists-integrals]
 ---
 
+## Introduction
+
+The simplest approximate wave function for $N$ electrons is a single Slater determinant. **Hartree–Fock theory** asks which determinant is best, in the sense of lowest energy, and answers with a set of one-electron equations. It is the foundation of almost every method that follows.
+
+**The familiar picture.** In the orbital picture of atoms and molecules, each electron moves in its own orbital, feeling the nuclei and an average field from all the other electrons. The orbitals and the field must agree with each other: the field is made by electrons in the orbitals, and the orbitals are shaped by the field.
+
+**The result.** Minimizing the energy of a determinant over its spin orbitals, while keeping them orthonormal, gives the **Hartree–Fock equations**. Each occupied orbital is an eigenfunction of one effective one-electron operator, the **Fock operator**. Strictly, the minimization gives a more general equation with a matrix of Lagrange multipliers. Because a determinant is unchanged by mixing its occupied orbitals among themselves, that matrix can always be diagonalized, leaving the **canonical** form $f\chi_i = \varepsilon_i\chi_i$ with orbital energies $\varepsilon_i$.
+
+**How this note gets there.** It states the minimization problem, sets up the Lagrangian with orthonormality constraints, takes its first variation, and transforms to canonical orbitals.
+
 ## Problem
 
 Find the single determinant $|\Psi_0\rangle = |\chi_1\cdots\chi_i\cdots\chi_N\rangle$ with the lowest energy
@@ -43,11 +53,11 @@ $$
 \mathcal L[\{\chi_i\}] = E_0[\{\chi_i\}] - \sum_{i,j}^N\varepsilon_{ji}\big(\langle i|j\rangle - \delta_{ij}\big).
 $$
 
-$\mathcal L$ is real, and $\langle i|j\rangle^* = \langle j|i\rangle$. Taking the complex conjugate of the constraint sum therefore shows the multipliers form a Hermitian matrix, $\varepsilon_{ji} = \varepsilon_{ij}^*$ (Szabo Eq. 3.40, Ex. 3.2).
+$\mathcal L$ is real, and $\langle i|j\rangle^* = \langle j|i\rangle$. Taking the complex conjugate of the constraint sum therefore shows the multipliers form a Hermitian matrix, $\varepsilon_{ji} = \varepsilon_{ij}^*$.
 
 ## First variation
 
-Vary every occupied spin orbital, $\chi_i\to\chi_i + \delta\chi_i$, and keep first-order terms (Szabo Ex. 3.3):
+Vary every occupied spin orbital, $\chi_i\to\chi_i + \delta\chi_i$, and keep first-order terms:
 
 $$
 \delta\mathcal L = \sum_i^N\langle\delta\chi_i|h|\chi_i\rangle
@@ -101,3 +111,5 @@ They are delocalized and have definite symmetry, and their eigenvalues have the 
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 3.2, pp. 115-123, Eqs. (3.24)-(3.70), Ex. 3.2-3.3.
+
+Book items referred to in the text (Szabo): Ex. 3.2 (Lagrangian); Eq. 3.40 (Lagrangian); Ex. 3.3 (First variation).

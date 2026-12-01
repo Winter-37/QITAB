@@ -13,9 +13,19 @@ order: 30
 date: 2026-11-04
 ---
 
+## Introduction
+
+Orbital optimization needs the derivative of the energy with respect to orbital rotations, for any wave function, not just a single determinant. That derivative can be written with one matrix built from the density matrices, the **generalized Fock matrix**, and it is the basic quantity of MCSCF and of analytic gradients.
+
+**The familiar picture.** For Hartree–Fock the orbital gradient is the occupied–virtual block of the Fock matrix, and it vanishes at convergence.
+
+**The result.** For any wave function the orbital gradient is twice the antisymmetric part of $F_{mn} = \sum_q D_{mq}h_{nq} + \sum_{qrs}d_{mqrs}g_{nqrs}$, which contracts the one- and two-electron densities with the integrals. Dividing the orbitals into **inactive** (doubly occupied), **active** and **virtual** reduces $F$ to an inactive and an active Fock matrix plus a small matrix that needs only active densities. The Hessian follows as a similar contraction. For a closed shell it is dominated by orbital-energy differences, which is why simple approximations to it work. Products of the Hessian with a vector can be built from transformed integrals without ever forming the Hessian.
+
+**How this note gets there.** It derives the gradient, splits it into inactive, active and Q matrices, derives the Hessian, and shows how to form Hessian–vector products, with checks on high-spin O₂.
+
 ## Gradient from the generalized Fock matrix
 
-**Definition (HJO Sec. 10.8.3).** For a real state with densities $D_{pq} = \langle\hat E_{pq}\rangle$ and $d_{pqrs} = \langle\hat e_{pqrs}\rangle$,
+**Definition.** For a real state with densities $D_{pq} = \langle\hat E_{pq}\rangle$ and $d_{pqrs} = \langle\hat e_{pqrs}\rangle$,
 
 $$
 F_{mn} = \sum_\sigma\langle a^\dagger_{m\sigma}[a_{n\sigma},\hat H]\rangle = \sum_qD_{mq}h_{nq} + \sum_{qrs}d_{mqrs}g_{nqrs},\qquad
@@ -30,7 +40,7 @@ $$
 
 ## Inactive, active and Q matrices
 
-**Simplification (HJO Sec. 10.8.4).** Densities with a virtual index vanish, and those with an inactive index reduce to lower-rank densities ($D_{iq} = 2\delta_{iq}$, $d_{pqis} = 2\delta_{is}D_{pq} - \delta_{iq}D_{ps}$). The generalized Fock matrix then needs only
+**Simplification.** Densities with a virtual index vanish, and those with an inactive index reduce to lower-rank densities ($D_{iq} = 2\delta_{iq}$, $d_{pqis} = 2\delta_{is}D_{pq} - \delta_{iq}D_{ps}$). The generalized Fock matrix then needs only
 
 $$
 {}^{\text I}F_{mn} = h_{mn} + \sum_i(2g_{mnii} - g_{miin}),\qquad
@@ -49,7 +59,7 @@ $$
 - **Closed shell.** $\mathbf F$ has only inactive rows, $2\,{}^{\text I}\mathbf F$. The gradient is $E^{(1)}_{ai} = 4\,{}^{\text I}F_{ai}$, the familiar Fock matrix.
 - **High spin.** $D_{vw} = \delta_{vw}$ and $d_{vwxy} = \delta_{vw}\delta_{xy} - \delta_{vy}\delta_{wx}$. So $Q_{vm} = \sum_w(g_{mvww} - g_{mwwv})$, a Fock-like matrix with equal Coulomb and exchange weights, and $\mathbf Q = \mathbf 0$ for a doublet.
 
-**Operation counts (HJO Sec. 10.8.5).** Here $n$ counts all orbitals, $O$ occupied, $V$ virtual, $I$ inactive and $A$ active.
+**Operation counts.** Here $n$ counts all orbitals, $O$ occupied, $V$ virtual, $I$ inactive and $A$ active.
 
 | Quantity | Cost (multiplications) |
 |---|---|
@@ -63,7 +73,7 @@ $$
 
 ## The Hessian
 
-**General form (HJO Sec. 10.8.6).** Using the Jacobi identity, the Hessian becomes
+**General form.** Using the Jacobi identity, the Hessian becomes
 
 $$
 E^{(2)}_{pq,rs} = (1 - P_{pq})(1 - P_{rs})\big[2D_{pr}h_{qs} - (F_{pr} + F_{rp})\delta_{qs} + 2Y_{pqrs}\big],\qquad
@@ -85,7 +95,7 @@ $$
 
 ## Hessian-vector products without the Hessian
 
-**One-index transformation (HJO Sec. 10.8.7).** The commutator $\hat H^\kappa = [\hat\kappa,\hat H]$ is a Hamiltonian whose integrals are one-index transformed:
+**One-index transformation.** The commutator $\hat H^\kappa = [\hat\kappa,\hat H]$ is a Hamiltonian whose integrals are one-index transformed:
 
 $$
 h^\kappa_{pq} = \sum_m(\kappa_{pm}h_{mq} + \kappa_{qm}h_{pm}),\qquad
@@ -94,17 +104,21 @@ $$
 
 The transformed vector is then a gradient built from $\hat H^\kappa$, plus $\boldsymbol\kappa$ times the ordinary gradient (10.8.61). This costs $n^2O^3$ per vector, compared with $n^2O^4$ to build the Hessian.
 
-**AO formulation (HJO Sec. 10.8.8).** For closed-shell and high-spin states, ${}^{\text I}\mathbf F^\kappa$ (and ${}^{\text A}\mathbf F^\kappa$, $\mathbf Q^\kappa$) are AO Fock builds with a modified density $P_{\rho\sigma} = 4\sum_{iq}\kappa_{iq}C_{\rho i}C_{\sigma q}$. Each trial vector costs about one SCF iteration ($n^4$). Newton iterations remain dearer because each one transforms several trial vectors. My closed-shell version is in [[scf-convergence-diis-and-newton]].
+**AO formulation.** For closed-shell and high-spin states, ${}^{\text I}\mathbf F^\kappa$ (and ${}^{\text A}\mathbf F^\kappa$, $\mathbf Q^\kappa$) are AO Fock builds with a modified density $P_{\rho\sigma} = 4\sum_{iq}\kappa_{iq}C_{\rho i}C_{\sigma q}$. Each trial vector costs about one SCF iteration ($n^4$). Newton iterations remain dearer because each one transforms several trial vectors. My closed-shell version is in [[scf-convergence-diis-and-newton]].
 
 !!! example "Checks (computed for this note)"
     - **High-spin generalized Fock matrix, ³Σ⁻ O₂ in 6-31G** at $R$ = 2.28 bohr.
-        - **Setup.** 7 inactive and 2 active orbitals, perturbed away from the ROHF solution by a random rotation. I built ${}^{\text I}\mathbf F$, ${}^{\text A}\mathbf F$ and $\mathbf Q^{\text{high-spin}}$ from MO integrals and assembled $\mathbf F$ as above.
+        - **Setup.** 7 inactive and 2 active orbitals, perturbed away from the ROHF solution by a random rotation. ${}^{\text I}\mathbf F$, ${}^{\text A}\mathbf F$ and $\mathbf Q^{\text{high-spin}}$ are built from MO integrals and $\mathbf F$ is assembled as above.
         - **Gradient.** For all 95 nonredundant inactive-active, inactive-virtual and active-virtual rotations, $2(F_{pq} - F_{qp})$ equals the finite-difference energy derivative to $8\times10^{-9}$ (largest component 6.5). The sign follows the rotation convention: positive for HJO's $\exp(-\hat\kappa)$.
         - **Energy.** $\tfrac12\sum(D_{pq}h_{pq} + \delta_{pq}F_{pq}) + h_{\text{nuc}}$ reproduces the energy, −148.14940276 $E_h$.
         - **Converged ROHF.** The nonredundant block of $\mathbf F - \mathbf F^{\mathsf T}$ is $6\times10^{-8}$.
     - **Closed-shell Hessian, water/STO-3G at $1.3R_{\text{ref}}$.** The canonical-basis formula matches a central-difference Hessian of $E(\boldsymbol\kappa)$ to $8\times10^{-5}$, the finite-difference noise for elements up to 80 $E_h$.
-    - **Not verified.** The one-index-transformed form (10.8.61) and the AO expressions (10.8.62)-(10.8.65) are described from HJO but were not coded separately. My Hessian-vector product uses the equivalent $\mathbf J$/$\mathbf K$ form.
+    - **Not verified.** The one-index-transformed form (10.8.61) and the AO expressions (10.8.62)-(10.8.65) are described but were not coded separately. The Hessian-vector product here uses the equivalent $\mathbf J$/$\mathbf K$ form.
 
 ## Source
 
 Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, Chichester, 2000), Secs. 10.8.3-10.8.8, pp. 481-490, Eqs. (10.8.16)-(10.8.65). Checks computed for this note with NumPy, SciPy and PySCF 2.14 (`hjo/c10/genfock.py`, `fdcheck.py`).
+
+Book items referred to in the text (HJO): Sec. 10.8.3 (Gradient from the generalized Fock matrix); Sec. 10.8.4 (Inactive, active and Q matrices); Sec. 10.8.5 (Inactive, active and Q matrices); Sec. 10.8.6 (The Hessian); Sec. 10.8.7 (Hessian-vector products without the Hessian); Sec. 10.8.8 (Hessian-vector products without the Hessian).
+
+The one-index-transformed form and the AO expressions are Helgaker, Jørgensen and Olsen, Eqs. (10.8.61)-(10.8.65).

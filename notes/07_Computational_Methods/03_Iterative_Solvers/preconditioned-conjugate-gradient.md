@@ -1,7 +1,7 @@
 ---
 id: preconditioned-conjugate-gradient
 title: Preconditioned conjugate gradients, and CPHF as the example
-summary: CG converges according to the spectrum of A, so solve an equivalent system whose matrix C⁻ᵀAC⁻¹ has a smaller condition number or tighter clusters. Algorithm 5.3 needs only solves with M = CᵀC, and its residuals are M⁻¹-orthogonal. For orbital-response equations the orbital-energy-difference diagonal is the natural M. Water RHF/cc-pVDZ CPHF: κ drops from 69.4 to 3.3, CG iterations from 24-34 to 11-12, and the polarizability matches finite field to all five printed decimals. N&W's Algorithm 5.3 as printed starts with p₀ = −r₀; the correct start is p₀ = −y₀, and the printed version needs 42-64 iterations on the same problem.
+summary: CG converges according to the spectrum of A, so solve an equivalent system whose matrix C⁻ᵀAC⁻¹ has a smaller condition number or tighter clusters. The algorithm needs only solves with M = CᵀC, and its residuals are M⁻¹-orthogonal. For orbital-response equations the orbital-energy-difference diagonal is the natural M. Water RHF/cc-pVDZ CPHF: κ drops from 69.4 to 3.3, CG iterations from 24-34 to 11-12, and the polarizability matches finite field to all five printed decimals. A published version of the algorithm starts with p₀ = −r₀; the correct start is p₀ = −y₀, and that version needs 42-64 iterations on the same problem.
 status: in-progress
 kind: algorithm
 level: advanced
@@ -14,13 +14,19 @@ order: 50
 date: 2026-11-21
 ---
 
-## Overview
+## Introduction
 
-The CG error after $k$ steps is set by how well a degree-$k$ polynomial with $Q(0) = 1$ can be made small on the spectrum of $\mathbf A$ ([[linear-conjugate-gradient-method]]). **Preconditioning** changes the spectrum: solve an equivalent system whose matrix has a smaller condition number, or eigenvalues in a few tight clusters.
+The CG error after $k$ steps is set by how well a polynomial of degree $k$ can be made small on the spectrum of $\mathbf A$ ([[linear-conjugate-gradient-method]]). Changing the spectrum is therefore the most effective way to speed CG up.
+
+**The familiar picture.** SCF and coupled-cluster iterations divide residuals by orbital-energy differences, a diagonal approximation to the inverse of the matrix.
+
+**The result.** **Preconditioning** solves an equivalent system with matrix $\mathbf C^{-\mathsf T}\mathbf A\mathbf C^{-1}$, which has a smaller condition number or tighter eigenvalue clusters. The algorithm needs only solves with $\mathbf M=\mathbf C^{\mathsf T}\mathbf C$, never $\mathbf C$ itself, and its residuals are $\mathbf M^{-1}$-orthogonal. For orbital-response equations the orbital-energy-difference diagonal is the natural $\mathbf M$. For the CPHF equations of water (RHF/cc-pVDZ) it lowers $\kappa$ from 69.4 to 3.3 and the number of CG iterations from 24–34 to 11–12, and the polarizability matches the finite-field value to all printed digits. The first search direction must be $-\mathbf M^{-1}\mathbf r_0$; starting from $-\mathbf r_0$ costs several times as many iterations.
+
+**How this note gets there.** It derives the preconditioned algorithm, discusses choices of $\mathbf M$, and solves the CPHF equations for water.
 
 ## Change of variables
 
-**Transformation (N&W Eqs. (5.36)-(5.37)).** With a nonsingular $\mathbf C$ set $\hat{\mathbf x} = \mathbf C\mathbf x$. Then $\phi(\mathbf x) = \frac12\mathbf x^{\mathsf T}\mathbf A\mathbf x-\mathbf b^{\mathsf T}\mathbf x$ becomes
+**Transformation.** With a nonsingular $\mathbf C$ set $\hat{\mathbf x} = \mathbf C\mathbf x$. Then $\phi(\mathbf x) = \frac12\mathbf x^{\mathsf T}\mathbf A\mathbf x-\mathbf b^{\mathsf T}\mathbf x$ becomes
 
 $$
 \hat\phi(\hat{\mathbf x}) = \tfrac12\hat{\mathbf x}^{\mathsf T}(\mathbf C^{-\mathsf T}\mathbf A\mathbf C^{-1})\hat{\mathbf x}-(\mathbf C^{-\mathsf T}\mathbf b)^{\mathsf T}\hat{\mathbf x},
@@ -43,15 +49,15 @@ $$
 \label{pcg}
 $$
 
-$\mathbf M = \mathbf1$ recovers plain CG. The residuals now satisfy $\mathbf r_i^{\mathsf T}\mathbf M^{-1}\mathbf r_j = 0$ for $i\ne j$ (N&W Eq. (5.39)), and $\mathbf x_k$ minimizes $\|\mathbf x-\mathbf x^*\|_{\mathbf A}$ over $\mathbf x_0+\mathcal K_k(\mathbf M^{-1}\mathbf A,\mathbf M^{-1}\mathbf r_0)$. The extra cost per step is one solve $\mathbf M\mathbf y = \mathbf r$. $\mathbf M$ must be SPD.
+$\mathbf M = \mathbf1$ recovers plain CG. The residuals now satisfy $\mathbf r_i^{\mathsf T}\mathbf M^{-1}\mathbf r_j = 0$ for $i\ne j$, and $\mathbf x_k$ minimizes $\|\mathbf x-\mathbf x^*\|_{\mathbf A}$ over $\mathbf x_0+\mathcal K_k(\mathbf M^{-1}\mathbf A,\mathbf M^{-1}\mathbf r_0)$. The extra cost per step is one solve $\mathbf M\mathbf y = \mathbf r$. $\mathbf M$ must be SPD.
 
-**Printed start.** N&W's Algorithm 5.3 (1st ed., p. 118) sets $\mathbf p_0 = -\mathbf r_0$. The transformed CG starts with $\hat{\mathbf p}_0 = -\hat{\mathbf r}_0 = -\mathbf C^{-\mathsf T}\mathbf r_0$, i.e. $\mathbf p_0 = \mathbf C^{-1}\hat{\mathbf p}_0 = -\mathbf M^{-1}\mathbf r_0 = -\mathbf y_0$. With $\mathbf p_0 = -\mathbf r_0$ the later directions are no longer conjugate to the first, and the iteration degrades badly (example below).
+**The starting direction.** A published version of the algorithm sets $\mathbf p_0 = -\mathbf r_0$. The transformed CG starts with $\hat{\mathbf p}_0 = -\hat{\mathbf r}_0 = -\mathbf C^{-\mathsf T}\mathbf r_0$, i.e. $\mathbf p_0 = \mathbf C^{-1}\hat{\mathbf p}_0 = -\mathbf M^{-1}\mathbf r_0 = -\mathbf y_0$. With $\mathbf p_0 = -\mathbf r_0$ the later directions are no longer conjugate to the first, and the iteration degrades badly (example below).
 
 ## Choosing M
 
-**Requirements (N&W p. 119).** $\mathbf M^{-1}\mathbf A$ should have a favorable spectrum; $\mathbf M$ should be cheap to build and store; $\mathbf M\mathbf y = \mathbf r$ should be cheap to solve. No preconditioner is best for all matrices: the good ones use the structure and origin of the problem.
+**Requirements.** $\mathbf M^{-1}\mathbf A$ should have a favorable spectrum; $\mathbf M$ should be cheap to build and store; $\mathbf M\mathbf y = \mathbf r$ should be cheap to solve. No preconditioner is best for all matrices: the good ones use the structure and origin of the problem.
 
-**General-purpose choices (N&W pp. 119-120).**
+**General-purpose choices.**
 
 - **Diagonal (Jacobi).** $\mathbf M = \mathrm{diag}(\mathbf A)$.
 - **Symmetric successive overrelaxation (SSOR)** and **banded** preconditioners.
@@ -71,7 +77,7 @@ $$
 
 and the polarizability is $\alpha_{cd} = 4\sum_{ai}b^c_{ai}\,(\mathbf M^{-1}\mathbf b^d)_{ai}$. $\mathbf M$ is SPD at a stable RHF solution. The products $\mathbf M\mathbf u$ are built from AO Fock-like contractions (PySCF `gen_response`); $\mathbf M$ itself is never needed, but here it was also formed to inspect its spectrum.
 
-!!! example "Water RHF/cc-pVDZ at the HJO reference geometry (computed for this note)"
+!!! example "Water RHF/cc-pVDZ at the standard geometry"
 
     5 occupied, 19 virtual orbitals: 95 unknowns. The molecule lies in the $xz$ plane with the $C_2$ axis along $z$.
 
@@ -92,8 +98,12 @@ and the polarizability is $\alpha_{cd} = 4\sum_{ai}b^c_{ai}\,(\mathbf M^{-1}\mat
 
 ## Checks
 
-`Claude outputs/part7_ch3_iterative_solvers.py`, section D: symmetry and spectrum of $\mathbf M$, iteration counts with and without the preconditioner, the printed Algorithm 5.3, the polarizability against finite field. The same system solved by a diagonal fixed-point iteration with DIIS is compared in [[diis-extrapolation]].
+`Claude outputs/part7_ch3_iterative_solvers.py`, section D: symmetry and spectrum of $\mathbf M$, iteration counts with and without the preconditioner, the published starting direction, the polarizability against finite field. The same system solved by a diagonal fixed-point iteration with DIIS is compared in [[diis-extrapolation]].
 
 ## Source
 
 Nocedal and Wright, *Numerical Optimization* (Springer, New York, 1999), Ch. 5, Sec. 5.1 (Preconditioning; Practical Preconditioners), pp. 117-120, Eqs. (5.36)-(5.39), Algorithm 5.3. The CPHF equations are those of [[cphf-closed-shell]]; the calculations (PySCF 2.15 for integrals and response products, my own PCG) were done for this note.
+
+Book items referred to in the text (Nocedal and Wright): Eqs. (5.36)-(5.37); Eq. (5.39); p. 118; p. 119; pp. 119-120.
+
+The algorithm with the starting direction corrected here is Nocedal and Wright's Algorithm 5.3 (first edition); the water geometry is HJO's reference geometry.

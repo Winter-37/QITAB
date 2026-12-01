@@ -43,6 +43,6 @@ When two systems A and B are combined, the state space of the whole is the tenso
 
 **Needs.** Chapter 1 (Dirac notation, the spectral theorem, the singular value decomposition, change of basis).
 
-**Leads to.** Many-particle wave functions (Part 2, Chapter 5), reduced density matrices (Part 4, Chapter 6), integral factorization (Part 4, Chapter 4), multi-qubit states (Part 5), isotropic spectroscopic invariants (Part 4, Chapter 16), and tensor-network methods (Part 4, Chapter 20).
+**Leads to.** Many-particle wave functions (Part 2, Chapter 5), reduced density matrices (Part 4, Chapter 6), integral factorization (Part 4, Chapter 4), multi-qubit states (Part 5), isotropic spectroscopic invariants (Part 4, Chapter 17), and tensor-network methods (Part 4, Chapter 20).
 
 **Planned sections:** Index notation, contractions and contraction order.

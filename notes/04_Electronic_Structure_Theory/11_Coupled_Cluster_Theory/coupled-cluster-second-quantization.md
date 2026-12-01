@@ -13,6 +13,16 @@ order: 40
 date: 2026-11-03
 ---
 
+## Introduction
+
+The exponential ansatz $e^{\hat T}|0\rangle$ is the core of coupled-cluster theory. Second quantization makes its structure explicit: what each excitation level contains, why the equations terminate, and how coupled cluster relates to perturbation theory.
+
+**The familiar picture.** For noninteracting fragments the exact wave function is a product, and the exponential of a sum of fragment operators is a product of exponentials. Coupled cluster is built to inherit this.
+
+**The result.** Acting on a determinant, $e^{\hat T}$ with $\hat T = \hat T_1 + \hat T_2 + \cdots$ generates every excitation level as a sum of **connected** clusters plus **disconnected** products: the effective quadruples, for example, are $\hat T_4 + \tfrac12\hat T_2^2 + \hat T_1\hat T_3 + \cdots$. Projecting $e^{-\hat T}\hat He^{\hat T}|0\rangle = E|0\rangle$ onto the reference and the excited determinants gives the energy and the amplitude equations. These terminate after four nested commutators, because the Hamiltonian has at most two-electron terms. With Hartree–Fock orbitals and doubles only, iterating the equations reproduces MP2, then MP2+MP3, then the fourth-order quadruples.
+
+**How this note gets there.** It motivates the exponential, analyses its excitation content, derives and solves the equations perturbatively and by Newton's method, and works minimal-basis HeH⁺.
+
 ## Why an exponential
 
 **The problem with CI.** A truncated CI or MCSCF function contains a fixed, finite number of electron-pair interactions. For a large system it becomes a vanishing part of the exact wave function ([[size-consistency]]). Perturbation theory helps but assumes the fluctuation potential is small.
@@ -31,7 +41,7 @@ $$
 \hat T_2 = \sum_{i>j}\sum_{a>b}t_{ij}^{ab}\,a_a^\dagger a_b^\dagger a_j a_i,\ \ldots
 $$
 
-where $i,j,\ldots$ are spin orbitals occupied in the reference determinant $|0^\circ\rangle$ and $a,b,\ldots$ are unoccupied (J-S write Greek letters for occupied and $r,s$ or $m,n$ for unoccupied orbitals). Almost all applications use a single-determinant reference.
+where $i,j,\ldots$ are spin orbitals occupied in the reference determinant $|0^\circ\rangle$ and $a,b,\ldots$ are unoccupied (Jørgensen and Simons write Greek letters for occupied and $r,s$ or $m,n$ for unoccupied orbitals). Almost all applications use a single-determinant reference.
 
 **Disjoint clusters.** All the excitation operators commute (they contain only particle creators and hole annihilators). A product such as $\hat T_2\hat T_2$ vanishes whenever the two clusters share a hole or a particle index, so it describes **disjoint** pairs only. Even with $\hat T$ truncated at $\hat T_2$, the wave function contains $\tfrac1{2!}\hat T_2^2$, $\tfrac1{3!}\hat T_2^3,\ldots$ up to $N/2$ disjoint pairs, which is what size consistency needs.
 
@@ -76,7 +86,7 @@ $$
 
 ## Doubles only, Hartree-Fock orbitals
 
-**Why $\hat T\approx\hat T_2$.** With Hartree-Fock orbitals, Brillouin's theorem suggests that $\hat T_1$, which mainly relaxes orbitals, is less important than $\hat T_2$. J-S add that a balanced treatment includes both (CCSD).
+**Why $\hat T\approx\hat T_2$.** With Hartree-Fock orbitals, Brillouin's theorem suggests that $\hat T_1$, which mainly relaxes orbitals, is less important than $\hat T_2$. A balanced treatment includes both (CCSD).
 
 **Energy.** Partition $\hat H = \hat H^\circ + \hat U$ with $\hat H^\circ = \sum_p\varepsilon_p a_p^\dagger a_p$. Projecting on $\langle0^\circ|$ and using $\langle0^\circ|\hat T_2 = 0$ and that $\hat T_2^2|0^\circ\rangle$ (quadruples) cannot reach $\langle0^\circ|$ through $\hat H$:
 
@@ -90,7 +100,7 @@ $$
 (\varepsilon_i + \varepsilon_j - \varepsilon_a - \varepsilon_b)\,t_{ij}^{ab} = \langle ab||ij\rangle + (\text{terms linear in } t) + (\text{terms quadratic in } t),
 $$
 
-J-S Eq. (4.19), equivalent to the CCD equations of [[coupled-cluster-doubles]] and Szabo's CCA ([[coupled-pair-approximations]]).
+the doubles equation, equivalent to the CCD equations of [[coupled-cluster-doubles]] and to CCA ([[coupled-pair-approximations]]).
 
 ## Perturbative solution: iterations generate MPn
 
@@ -103,7 +113,7 @@ J-S Eq. (4.19), equivalent to the CCD equations of [[coupled-cluster-doubles]] a
 
 **Missing pieces at fourth order.** Singles and triples also contribute at fourth order, so a complete fourth order needs $\hat T_1$ and $\hat T_3$. The connected quadruples $\hat T_4$ first enter at **fifth** order: true four-body correlation is much less important than pair correlation.
 
-!!! example "Water, STO-3G, Szabo geometry (computed for this note)"
+!!! example "Water, STO-3G, standard geometry (computed for this note)"
     | Step | Correlation energy (hartree) |
     |---|---:|
     | Iteration 1 | −0.0354993056 (= MP2) |
@@ -123,7 +133,7 @@ $$
 \qquad \mathbf t_0\to\mathbf t_0 + \Delta\mathbf t .
 $$
 
-The first molecular CC calculations used it; J-S note that the large linear systems led later work to prefer the perturbative iteration with convergence acceleration (reduced linear equations, as in Davidson's method).
+The first molecular CC calculations used it; the large linear systems led later work to prefer the perturbative iteration with convergence acceleration (reduced linear equations, as in Davidson's method).
 
 **First step from zero is linear CCD.** At $\mathbf t_0 = 0$ the Jacobian is $\mathbf b$, so the first Newton step solves $\mathbf a + \mathbf b\mathbf t = 0$: L-CCD (D-MBPT(∞)).
 
@@ -140,9 +150,9 @@ The first molecular CC calculations used it; J-S note that the large linear syst
     - **Quadratic convergence**: the residual goes 4.4e−3 → 1.1e−6 → 7.8e−14.
     - The cost is the Jacobian: here 270 × 270, in general (number of amplitudes)², which is why iterative perturbative solvers with acceleration are used in practice.
 
-## Minimal-basis HeH⁺ (J-S Problem 4.1)
+## Minimal-basis HeH⁺
 
-**One amplitude.** In J-S's two-orbital HeH⁺ ([[heh-plus-minimal-basis-model]]) the only double excitation is $1\sigma^2\to2\sigma^2$, with amplitude $t$. With $K = \langle11|22\rangle$ and $\Delta = \langle2\sigma^2|H|2\sigma^2\rangle - \langle1\sigma^2|H|1\sigma^2\rangle = 2(\varepsilon_2 - \varepsilon_1) + J_{11} + J_{22} - 4J_{12} + 2K_{12}$, the CCD equations are
+**One amplitude.** In the two-orbital HeH⁺ ([[heh-plus-minimal-basis-model]]) the only double excitation is $1\sigma^2\to2\sigma^2$, with amplitude $t$. With $K = \langle11|22\rangle$ and $\Delta = \langle2\sigma^2|H|2\sigma^2\rangle - \langle1\sigma^2|H|1\sigma^2\rangle = 2(\varepsilon_2 - \varepsilon_1) + J_{11} + J_{22} - 4J_{12} + 2K_{12}$, the CCD equations are
 
 $$
 E_{\text{corr}} = Kt,\qquad 0 = K + \Delta\,t - K\,t^2 .
@@ -152,27 +162,27 @@ The quadratic term comes from $-t\langle D|H|0\rangle t$ (the $-\hat T_2\hat H\h
 
 **Equivalence with CI for two electrons.** Projecting $(1 - \hat T_2)H(1 + \hat T_2)|0^\circ\rangle = E|0^\circ\rangle$ on $\langle0^\circ|$ and $\langle D|$ and eliminating $E$ gives exactly the 2×2 CI eigenvalue problem in intermediate normalization $(1, t)$. Both roots of the quadratic are therefore CI eigenvalues: the physical root is the ground state, and the other is the doubly excited state.
 
-!!! example "HeH⁺ coupled cluster (computed for this note; J-S in parentheses; electronic energies)"
+!!! example "HeH⁺ coupled cluster (computed for this note; published values in parentheses; electronic energies)"
     $K = 0.1262$, $\Delta = 2.2573$, $E_{\text{HF}} = -4.272099$.
 
     | Method | $t$ | $E_{\text{corr}}$ | $E$ |
     |---|---:|---:|---:|
-    | MP2 + MP3 (perturbative CC, Problem 3.2) | | −0.006743 (−0.0066/−0.0067) | |
+    | MP2 + MP3 (perturbative CC) | | −0.006743 (−0.0066/−0.0067) | |
     | Linear CCD, $t = -K/\Delta$ | −0.0559 (0.0559) | −0.007052 (−0.0070) | |
     | CCD, physical root | −0.0557 (0.0560) | −0.007030 (−0.0071) | −4.279130 (−4.2791) |
     | CCD, second root | 17.9466 (−17.8432) | 2.264329 (2.2500) | −2.007770 (−2.0220) |
     | 2×2 CI eigenvalues | | | −4.279130, −2.007770 (−4.2790, −2.0079) |
 
-    - **Sign of $t$.** J-S's amplitudes have the opposite sign: they write the energy with $\langle ji||ab\rangle = -\langle11|22\rangle$. The energies are unaffected.
-    - **CC = CI exactly.** Both CCD roots equal the CI eigenvalues to all printed digits. J-S's second root (−2.0220) differs from their CI value (−2.0079) by 0.014, which they attribute to four-digit integrals. Since CCD and CI are the same equations here, rounding cannot separate them; the difference must be arithmetic.
+    - **Sign of $t$.** The published amplitudes have the opposite sign: the energy is written there with $\langle ji||ab\rangle = -\langle11|22\rangle$. The energies are unaffected.
+    - **CC = CI exactly.** Both CCD roots equal the CI eigenvalues to all printed digits. The published second root (−2.0220) differs from their CI value (−2.0079) by 0.014, which they attribute to four-digit integrals. Since CCD and CI are the same equations here, rounding cannot separate them; the difference must be arithmetic.
     - **Linear CC is not third-order MBPT.** Both use the linear equation, but MBPT inserts perturbative amplitudes while L-CCD solves the equation exactly. The energies differ: −0.006743 against −0.007052.
     - **n separated ions.** Integrals between ions vanish, so iterating the equations never creates amplitudes coupling different ions. Every iteration, and therefore the converged CCD energy, is $n$ times the monomer value. Doubles CI gives the $\sqrt n$ failure of [[size-consistency]].
 
 ## Where this fits
 
-- **From Szabo's side** ([[coupled-pair-approximations]], [[coupled-cluster-doubles]]): CCD arises by approximating quadruple CI coefficients as products of doubles; the exponential is a compact way to say the same thing.
-- **From J-S's side:** the exponential is the starting point, the similarity transform gives terminating equations, and the hierarchy L-CCD → CCD → CCSD → … and the MPn connection follow from the commutator structure.
-- **J-S's 1981 outlook (Sec. G).** The nonlinear equations, of very large dimension and with multiple solutions (two even in the HeH⁺ example), were then the main obstacle. J-S point to the analysis of how CC solutions relate to CI eigenproblems (Monkhorst and Živković, 1978, as cited) and to the need for open-shell and multiconfigurational references.
+- **From the CI side** ([[coupled-pair-approximations]], [[coupled-cluster-doubles]]): CCD arises by approximating quadruple CI coefficients as products of doubles; the exponential is a compact way to say the same thing.
+- **From the exponential side:** the exponential is the starting point, the similarity transform gives terminating equations, and the hierarchy L-CCD → CCD → CCSD → … and the MPn connection follow from the commutator structure.
+- **The 1981 outlook (Sec. G).** The nonlinear equations, of very large dimension and with multiple solutions (two even in the HeH⁺ example), were then the main obstacle. It pointed to the analysis of how CC solutions relate to CI eigenproblems (Monkhorst and Živković, 1978, as cited) and to the need for open-shell and multiconfigurational references.
 - **Orbitals and singles:** $e^{\hat T_1}$ plays the role of an orbital rotation, so CCSD is relatively insensitive to the choice of reference orbitals.
 
 ## Code
@@ -193,3 +203,7 @@ t3 = d.R_ccd(t2) / d.D                      # iteration 3 with quadratic terms
 ## Source
 
 Jørgensen and Simons, *Second Quantization-Based Methods in Quantum Chemistry* (Academic Press, New York, 1981), Ch. 4, pp. 90-98: form of the wave function (4.1)-(4.10), amplitude equations and termination (4.11)-(4.13), Hartree-Fock orbitals and $T\approx T_2$ (4.14)-(4.19), perturbative solution (4.20)-(4.21), Newton-Raphson (4.22)-(4.24), summary (Sec. G); Problem 4.1 with Solution, pp. 98-102. Numerical demonstrations computed for this note with PySCF 2.14 integrals.
+
+Book items referred to in the text (J-S): Problem 4.1 (Minimal-basis HeH⁺); Problem 3.2 (HeH⁺ coupled cluster (computed for this note; J-S in parentheses; electronic energies)).
+
+The equations, the HeH⁺ example (their Problem 4.1, values in parentheses) and the 1981 outlook (Sec. G) follow Jørgensen and Simons, Ch. 4; the doubles equation is their Eq. (4.19). The CI-side view is Szabo and Ostlund's Ch. 5, and the water geometry is their Table 3.10.

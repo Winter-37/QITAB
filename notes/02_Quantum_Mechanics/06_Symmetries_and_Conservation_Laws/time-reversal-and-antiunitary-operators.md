@@ -12,6 +12,14 @@ order: 45
 date: 2026-11-15
 ---
 
+## Introduction
+
+Film a planet orbiting the Sun and run the film backwards: the result is also a possible orbit. The equations of motion do not prefer a direction of time. Quantum mechanics has the same symmetry, but implementing it is subtle, because reversing the motion means taking the complex conjugate of the wave function, an operation that is not linear.
+
+**Why it matters.** Time-reversal symmetry makes the wave functions of nondegenerate states of spinless systems real, which is why quantum chemistry can work with real orbitals. It restricts the permanent moments a state can have. And it guarantees **Kramers degeneracy**: in the absence of a magnetic field, every level of a system with an odd number of electrons is at least doubly degenerate.
+
+**How this note gets there.** It explains what time reversal means and why its operator must be antiunitary, finds how operators transform, constructs the operator for spin and general angular momentum, and derives the consequences.
+
 ## What time reversal means
 
 Classically, if $\mathbf x(t)$ solves Newton's equations in a potential, so does $\mathbf x(-t)$: the film run backwards is also a possible motion, with every velocity reversed. In a magnetic field this fails, because the Lorentz force is odd in the velocity, unless the field is reversed too. "Time reversal" in quantum mechanics is the corresponding operation on states: **reversal of motion**, not a backward running of time.
@@ -80,7 +88,7 @@ $$
 \Theta|j,m\rangle = \eta\,(-1)^{j-m}\,|j,-m\rangle .
 $$
 
-The phase $\eta$ is conventional. For integer $j$, $\eta = (-1)^j$ gives $\Theta|j,m\rangle = (-1)^m|j,-m\rangle$, matching the orbital case. For spin $\tfrac12$ with $\eta = 1$, $\Theta = -i\sigma_yK$, which maps $(c_+,c_-)$ to $(-c_-^*,\ c_+^*)$, Griffiths' convention.
+The phase $\eta$ is conventional. For integer $j$, $\eta = (-1)^j$ gives $\Theta|j,m\rangle = (-1)^m|j,-m\rangle$, matching the orbital case. For spin $\tfrac12$ with $\eta = 1$, $\Theta = -i\sigma_yK$, which maps $(c_+,c_-)$ to $(-c_-^*,\ c_+^*)$, the convention of [[symmetry-conservation-and-degeneracy]].
 
 **$\Theta^2$.** Applying $\Theta$ twice, $\Theta^2 = |\eta|^2e^{-2\pi iJ_y/\hbar}$ on states of angular momentum $j$, which is $(-1)^{2j}$:
 

@@ -13,9 +13,15 @@ order: 80
 date: 2026-11-21
 ---
 
-## Overview
+## Introduction
 
-BFGS stores an $n\times n$ matrix and spends $O(n^2)$ work per iteration. That is fine for the $3N$ Cartesian coordinates of a small molecule. It becomes the bottleneck for thousands of variables: large-molecule geometries, orbital-rotation parameters, or the many parameters of a variational circuit. L-BFGS keeps the curvature information of only the $m$ most recent steps, in $2mn$ numbers, and applies the implied inverse Hessian implicitly.
+BFGS stores an $n\times n$ matrix and spends $O(n^2)$ work per iteration. That is fine for the Cartesian coordinates of a small molecule, but it becomes the bottleneck for thousands of variables: large-molecule geometries, orbital-rotation parameters, or the parameters of a variational circuit.
+
+**The familiar picture.** The BFGS inverse-Hessian update ([[bfgs-method]]), which builds curvature information from all previous steps.
+
+**The result.** **L-BFGS** keeps only the last $m$ pairs $(\mathbf s_i,\mathbf y_i)$, in $2mn$ numbers. Unrolling the BFGS update writes $\mathbf H_k$ as a product formula, and the **two-loop recursion** computes $\mathbf H_k\mathbf g$ in $4mn$ multiplications without ever forming a matrix. The initial matrix $\gamma_k\mathbf 1$, with $\gamma_k=\mathbf s^{\mathsf T}\mathbf y/\mathbf y^{\mathsf T}\mathbf y$, is chosen afresh at every iteration. Values of $m$ between 3 and 20 usually suffice. Convergence is only linear in theory but fast in practice.
+
+**How this note gets there.** It unrolls the update, derives the two-loop recursion and the initial scaling, discusses practice, and checks L-BFGS against the explicit BFGS matrix and on a coupled Rosenbrock function with up to 10 000 variables.
 
 ## Unrolling the update
 
@@ -26,7 +32,7 @@ $$
 \mathbf V_k = \mathbf 1-\rho_k\mathbf y_k\mathbf s_k^{\mathsf T},\quad \rho_k = \frac1{\mathbf y_k^{\mathsf T}\mathbf s_k}.
 $$
 
-Start each iteration from a simple $\mathbf H_k^0$ and apply only the last $m$ updates (N&W Eq. (9.5)):
+Start each iteration from a simple $\mathbf H_k^0$ and apply only the last $m$ updates:
 
 $$
 \begin{aligned}
@@ -36,9 +42,9 @@ $$
 \end{aligned}
 $$
 
-## The two-loop recursion (Algorithm 9.1)
+## The two-loop recursion
 
-Products $\mathbf V_i\mathbf q = \mathbf q-\rho_i\mathbf y_i(\mathbf s_i^{\mathsf T}\mathbf q)$ cost one inner product and one vector update. Evaluating Eq. (9.5) applied to $\mathbf g_k$ from the inside out gives:
+Products $\mathbf V_i\mathbf q = \mathbf q-\rho_i\mathbf y_i(\mathbf s_i^{\mathsf T}\mathbf q)$ cost one inner product and one vector update. Evaluating this product applied to $\mathbf g_k$ from the inside out gives:
 
 1. $\mathbf q\leftarrow\mathbf g_k$.
 2. For $i = k-1,\dots,k-m$: $\ \alpha_i\leftarrow\rho_i\mathbf s_i^{\mathsf T}\mathbf q$, $\ \mathbf q\leftarrow\mathbf q-\alpha_i\mathbf y_i$.
@@ -50,7 +56,7 @@ The first loop applies the $\mathbf V_i$ from the right; the $\alpha_i$ it store
 
 The cost is $4mn$ multiplications, plus $n$ if $\mathbf H_k^0$ is diagonal. Because $\mathbf H_k^0$ enters only in step 3, it can be any matrix that is cheap to apply. It can even be given implicitly, through a solve with a cheap $\mathbf B_k^0$, such as a model Hessian built from force constants.
 
-**Initial matrix** (Eq. (9.6)):
+**Initial matrix**:
 
 $$
 \mathbf H_k^0 = \gamma_k\mathbf 1,\qquad \gamma_k = \frac{\mathbf s_{k-1}^{\mathsf T}\mathbf y_{k-1}}{\mathbf y_{k-1}^{\mathsf T}\mathbf y_{k-1}} .
@@ -59,7 +65,7 @@ $$
 
 This is the same curvature estimate as the BFGS initial scaling, renewed at every step. It keeps $\mathbf p_k$ well scaled, so that $\alpha = 1$ is usually accepted. As for BFGS, the line search must satisfy the Wolfe conditions, so that $\mathbf y^{\mathsf T}\mathbf s>0$ ([[line-searches-and-wolfe-conditions]]).
 
-## The algorithm (Algorithm 9.2) and practice
+## The algorithm and practice
 
 Each iteration:
 
@@ -69,12 +75,12 @@ Each iteration:
 
 For the first $m$ iterations it is identical to BFGS started from the same $\mathbf H_0$.
 
-- **Memory.** N&W report that $m$ between 3 and 20 usually works. Larger $m$ reduces evaluations, but each iteration costs more, so the fastest wall time is often at small $m$ (their Table 9.1). The best $m$ is problem dependent.
+- **Memory.** Values of $m$ between 3 and 20 usually work. Larger $m$ reduces evaluations, but each iteration costs more, so the fastest wall time is often at small $m$. The best $m$ is problem dependent.
 - **When to use it.** It is the method of choice for large problems whose Hessian is not sparse. It can beat Hessian-free Newton–CG ([[inexact-newton-and-newton-cg]]). Its weakness is slow convergence on ill-conditioned problems, where $m$ pairs cannot capture the spread of curvatures.
-- **Relation to CG** (Sec. 9.1). The memoryless BFGS method resets $\mathbf H_k = \mathbf 1$ before every update. With exact line searches its direction is
+- **Relation to CG**. The memoryless BFGS method resets $\mathbf H_k = \mathbf 1$ before every update. With exact line searches its direction is
   $$\mathbf p_{k+1} = -\mathbf g_{k+1}+\frac{\mathbf g_{k+1}^{\mathsf T}\mathbf y_k}{\mathbf y_k^{\mathsf T}\mathbf p_k}\mathbf p_k ,$$
   which is the Hestenes–Stiefel conjugate-gradient method. That reduces to Polak–Ribière when $\mathbf g_{k+1}^{\mathsf T}\mathbf p_k = 0$ ([[nonlinear-conjugate-gradient]]). L-BFGS extends this with $m$ stored pairs. Storage is $2mn+4n$ numbers, against $3n$ for Fletcher–Reeves and $4n$ for Polak–Ribière.
-- **Compact representation.** N&W Sec. 9.2 writes the limited-memory matrices as $\mathbf B_k = \gamma\mathbf 1-[\ldots]\mathbf M_k^{-1}[\ldots]^{\mathsf T}$, with $n\times2m$ factors. This is what bound-constrained variants (L-BFGS-B, SciPy's `method="L-BFGS-B"`) and trust-region versions need.
+- **Compact representation.** The limited-memory matrices can be written as $\mathbf B_k = \gamma\mathbf 1-[\ldots]\mathbf M_k^{-1}[\ldots]^{\mathsf T}$, with $n\times2m$ factors. This is what bound-constrained variants (L-BFGS-B, SciPy's `method="L-BFGS-B"`) and trust-region versions need.
 
 !!! example "Worked examples"
     **Exactness.** With $m = 4$ stored pairs in $n = 6$ and $\mathbf H^0 = 0.7\,\mathbf 1$, the two-loop result equals the explicitly updated BFGS matrix times $\mathbf g$ to $5\times10^{-16}$. The cost is $4mn = 96$ multiplications instead of the 36 of a dense product, plus the $O(n^2)$ updates that are no longer needed.
@@ -98,3 +104,7 @@ For the first $m$ iterations it is identical to BFGS started from the same $\mat
 Nocedal and Wright, *Numerical Optimization* (Springer, New York, 1999), Ch. 9, Secs. 9.1-9.2, pp. 222-233, Algorithms 9.1-9.2, Table 9.1, Eqs. (9.1)-(9.6).
 
 Numbers: `Claude outputs/part7_ch2_numerical_optimization.py`, section H.
+
+Book items referred to in the text (Nocedal and Wright): Eq. (9.5); Algorithm 9.1; Eq. (9.6); Algorithm 9.2; Sec. 9.1.
+
+The range of $m$ and the wall-time observation are Nocedal and Wright's (Table 9.1); the compact representation is their Sec. 9.2.

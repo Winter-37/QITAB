@@ -13,6 +13,18 @@ order: 110
 date: 2026-11-25
 ---
 
+## Introduction
+
+Electromagnetic quantities come with confusing units: SI, Gaussian (esu), and the atomic units of quantum chemistry are all in use, and published polarizabilities or hyperpolarizabilities are routinely converted between them. This note gives a single method that settles every conversion.
+
+**The idea.** Start from two laws, the Lorentz force and Maxwell's equations, and express every quantity's dimensions in terms of mass, charge, length and time. Once the dimensions are known, the atomic unit of any quantity follows by inserting the atomic units of those four, and the conversion to SI or to esu is mechanical.
+
+**The result.** A table of the dimensions of fields, potentials, polarization, multipoles and response properties, their atomic units, and their conversions, with the sizes that matter in practice: the atomic unit of electric field is the field felt by the electron in hydrogen at one Bohr radius, about $5\times10^{11}$ V/m.
+
+**How this note gets there.** It derives the dimensions, builds the atomic units of electromagnetic quantities, and gives the conversions to Gaussian units.
+
+## Units and notation
+
 This note bridges two unit systems: SI, and SI-based (Hartree) atomic units with $4\pi\varepsilon_0 = 1$. Equations of this chapter are in SI. Dimensions are written in mass M, charge Q, length L, time T. $[X]$ denotes the dimension of $X$.
 
 ## Dimensions
@@ -23,7 +35,7 @@ $$
 [\mathbf E] = \mathrm{M\,Q^{-1}L\,T^{-2}},\qquad [\mathbf B] = \mathrm{M\,Q^{-1}T^{-1}}.
 $$
 
-**Constants and auxiliary fields.** The inhomogeneous Maxwell equations, with $[\rho] = \mathrm{Q\,L^{-3}}$ and $[\mathbf j] = \mathrm{Q\,L^{-2}T^{-1}}$, then fix the rest (NRS Sec. 3.5.6):
+**Constants and auxiliary fields.** The inhomogeneous Maxwell equations, with $[\rho] = \mathrm{Q\,L^{-3}}$ and $[\mathbf j] = \mathrm{Q\,L^{-2}T^{-1}}$, then fix the rest:
 
 | quantity | dimension | SI unit | how it follows |
 |---|---|---|---|
@@ -58,9 +70,9 @@ The magnetic dipole ($n = 1$) has dimension Q L² T⁻¹, i.e. A m² = J T⁻¹,
 
 The pattern for response properties: a property $X$ defined by $\mu = XF^k$ has atomic unit $(ea_0)(ea_0/E_h)^k$. Each power of the field brings one factor $ea_0/E_h$.
 
-**A slip in NRS.** NRS Sec. 3.5.6 writes the field unit as $\hbar/(ea_0)$. That combination has dimension T m, not T: its value is $1.244\times10^{-5}$ T m. The correct unit is $\hbar/(ea_0^2)$, which does give the quoted $2.3505\times10^5$ T.
+**The magnetic-field unit.** The atomic unit of magnetic flux density is $\hbar/(ea_0^2) = 2.3505\times10^5$ T. The similar-looking $\hbar/(ea_0)$ has dimension T m, not T.
 
-**Magnitudes.** The field felt by the electron at the Bohr radius in hydrogen is the atomic unit. Compare (NRS Sec. 3.5.6):
+**Magnitudes.** The field felt by the electron at the Bohr radius in hydrogen is the atomic unit. Compare:
 
 | field | value | in atomic units |
 |---|---|---:|
@@ -105,3 +117,7 @@ These are the values commonly quoted.
 ## Source
 
 Norman, Ruud and Saue, *Principles and Practices of Molecular Properties: Theory, Modeling, and Simulations* (Wiley, 2018), Sec. 3.5.6. The table of atomic units, the esu factors, the expansion-convention remark and the intensity are standard material computed from CODATA 2022 constants (`scipy.constants`), not taken from NRS. NRS cite D. H. Whiffen, Pure Appl. Chem. 50, 75 (1978) for SI-based atomic units (to verify, not consulted). The calculations are in `Claude outputs/part1_fields_batchD.py`, section I.
+
+A slip in NRS: Sec. 3.5.6 writes the field unit as $\hbar/(ea_0)$, which has dimension T m (value $1.244\times10^{-5}$ T m); the correct $\hbar/(ea_0^2)$ gives the quoted $2.3505\times10^5$ T.
+
+Book items referred to in the text (NRS): Sec. 3.5.6 (Dimensions); Sec. 3.5.6 (Atomic units of electromagnetic quantities).

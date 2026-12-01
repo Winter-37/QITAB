@@ -1,7 +1,7 @@
 ---
 id: mcscf-parametrization-gradient-and-hessian
 title: The MCSCF wave function - exp(−κ̂)(|0⟩ + P̂|c⟩) parametrization, gradient and Hessian blocks, redundant rotations in CAS and RAS, stationary points and root flipping, and the structure of the Hessian
-summary: HJO combine the Hartree-Fock orbital rotation and the projected CI parametrization into one MCSCF state. The resulting gradient has a CI part 2⟨i|P̂Ĥ|0⟩ and an orbital part ⟨0|[E⁻pq, Ĥ]|0⟩, and the Hessian has four blocks with rank-1 gradient terms. The parametrization is redundant only along the reference vector. All intraspace rotations are redundant in CASSCF and RASSCF. The orbital gradient comes from the inactive and active Fock matrices and the Q matrix, and Hessian-vector products from transition densities and one-index-transformed integrals. HJO's H₂/cc-pVDZ CASSCF Hessian (Table 12.1) is reproduced exactly: eigenvalues 0.000, 0.064, 0.189, 2.960, 3.611, 8.599 E_h, E = −1.14690814 E_h, occupations 1.976/0.024.
+summary: Combine the Hartree-Fock orbital rotation and the projected CI parametrization into one MCSCF state. The resulting gradient has a CI part 2⟨i|P̂Ĥ|0⟩ and an orbital part ⟨0|[E⁻pq, Ĥ]|0⟩, and the Hessian has four blocks with rank-1 gradient terms. The parametrization is redundant only along the reference vector. All intraspace rotations are redundant in CASSCF and RASSCF. The orbital gradient comes from the inactive and active Fock matrices and the Q matrix, and Hessian-vector products from transition densities and one-index-transformed integrals. The published H₂/cc-pVDZ CASSCF Hessian is reproduced exactly: eigenvalues 0.000, 0.064, 0.189, 2.960, 3.611, 8.599 E_h, E = −1.14690814 E_h, occupations 1.976/0.024.
 status: in-progress
 kind: theory
 level: advanced
@@ -12,9 +12,19 @@ order: 30
 date: 2026-11-04
 ---
 
+## Introduction
+
+A practical MCSCF program needs the gradient and Hessian of the energy with respect to all parameters, written in a form that can be computed efficiently. Combining the exponential orbital parametrization with the projected CI parametrization gives exactly that.
+
+**The setting.** The orbital-rotation and CI-correction parametrizations of the earlier chapters each handle one kind of variable. MCSCF needs both at once.
+
+**The result.** The gradient has a CI part, $2\langle i|\hat P\hat H|0\rangle$, and an orbital part, $\langle0|[\hat E^-_{pq}, \hat H]|0\rangle$. The Hessian has four blocks: orbital–orbital, orbital–CI, CI–orbital and CI–CI. The parametrization is redundant only along the reference vector, but in CASSCF and RASSCF all rotations within the active space are also redundant. The orbital gradient comes from the inactive and active Fock matrices and a small $\mathbf Q$ matrix. Hessian–vector products come from transition densities and one-index-transformed integrals, so the Hessian never has to be formed. Root flipping, where the optimized state changes character, is a characteristic difficulty.
+
+**How this note gets there.** It sets up the model, derives the gradient and Hessian, identifies redundant rotations, discusses stationary points and root flipping, and shows the Hessian structure for H₂ in cc-pVDZ.
+
 ## The model
 
-**Wave function (HJO Sec. 12.1).** A CI expansion whose orbitals are optimized at the same time as its coefficients:
+**Wave function.** A CI expansion whose orbitals are optimized at the same time as its coefficients:
 
 $$
 |\boldsymbol\kappa,\mathbf c\rangle = \exp(-\hat\kappa)\,\frac{|0\rangle + \hat P|c\rangle}{\sqrt{1 + \langle c|\hat P|c\rangle}},\qquad \hat P = 1 - |0\rangle\langle0|,\qquad \hat\kappa = \sum_{p>q}\kappa_{pq}\hat E^-_{pq}.
@@ -27,25 +37,25 @@ This is HF's orbital parametrization ([[hartree-fock-csf-parametrization-and-can
 - **CAS.** Inactive orbitals doubly occupied, active orbitals free, secondary orbitals empty.
 - **RAS.** RAS1 has a hole limit, RAS2 is free, RAS3 has an electron limit.
 
-**What is routine (as of HJO's writing).** Several hundred orbitals, of which 50-100 inactive and 10-20 active. CAS spaces up to about 12-14 electrons in as many orbitals (millions of determinants), and larger active spaces with RAS restrictions.
+**What is routine (as of the published writing).** Several hundred orbitals, of which 50-100 inactive and 10-20 active. CAS spaces up to about 12-14 electrons in as many orbitals (millions of determinants), and larger active spaces with RAS restrictions.
 
 **Practical caveats.**
 
-- **Not black-box.** Optimization is harder than for any other model in HJO: the problem is strongly nonlinear, has many local solutions, and couples orbitals strongly to configurations. The converged state must always be inspected.
+- **Not black-box.** Optimization is harder than for any other standard model: the problem is strongly nonlinear, has many local solutions, and couples orbitals strongly to configurations. The converged state must always be inspected.
 - **Static correlation only.** MCSCF captures static correlation. Dynamical correlation needs a subsequent multireference treatment.
 
 ## Gradient and Hessian
 
 **Energy.** With $\boldsymbol\lambda = (\mathbf c,\boldsymbol\kappa)$, the energy is $E = W(\mathbf c,\boldsymbol\kappa)/S(\mathbf c)$. Here $S = 1 + \langle c|\hat P|c\rangle$ does not depend on $\boldsymbol\kappa$. The orbitals and integrals are re-transformed every iteration so that the expansion point is always $\boldsymbol\lambda = 0$.
 
-**Gradient (HJO 12.2.26-12.2.27).**
+**Gradient.**
 
 $$
 {}^cE^{(1)}_i = 2\langle i|\hat P\hat H|0\rangle = 2\langle i|\hat H|0\rangle - 2c_i^{(0)}E^{(0)},\qquad
 {}^oE^{(1)}_{pq} = \langle0|[\hat E^-_{pq},\hat H]|0\rangle .
 $$
 
-**Hessian (HJO 12.2.28-12.2.30).**
+**Hessian.**
 
 $$
 {}^{cc}E^{(2)}_{ij} = 2\langle i|\hat P(\hat H - E^{(0)})\hat P|j\rangle,\qquad
@@ -63,7 +73,7 @@ $$
 
 ## Redundant orbital rotations
 
-**A practical test (HJO Sec. 12.2.6).** Exact redundancy criteria for a nonlinear parametrization are awkward. To first order, $\hat E^-_{pq}$ is redundant if
+**A practical test.** Exact redundancy criteria for a nonlinear parametrization are awkward. To first order, $\hat E^-_{pq}$ is redundant if
 
 $$
 \hat E^-_{pq}|0\rangle = \sum_ic_i|i\rangle + \sum_{rs\ne pq}\kappa_{rs}\hat E^-_{rs}|0\rangle .
@@ -75,7 +85,7 @@ It usually suffices to check whether $\hat E^-_{pq}|0\rangle$ lies in the CI spa
 
 - **CASSCF.** Inactive-inactive and secondary-secondary rotations are redundant. So are active-active rotations: $\hat E^-_{vw}|0\rangle$ stays inside the CAS.
 - **RASSCF.** Every intraspace rotation (RAS1-RAS1, RAS2-RAS2, RAS3-RAS3) is redundant.
-- **Interspace rotations.** These are (presumably) needed; exceptions arise only from special symmetry (HJO Exercise 12.1).
+- **Interspace rotations.** These are (presumably) needed; exceptions arise only from special symmetry.
 - **The two-electron open shells revisited.** The open-shell triplet is a CAS(2,2) wave function of triplet symmetry, so its active-active rotation is redundant. The open-shell singlet is not a CAS (a singlet CAS(2,2) has three configurations), so its rotation is needed.
 
 ## Stationary points and root flipping
@@ -91,28 +101,28 @@ It usually suffices to check whether $\hat E^-_{pq}|0\rangle$ lies in the CI spa
 
 ## Gradient and Hessian-vector products in practice
 
-**Orbital gradient (HJO Sec. 12.5.1).** $2(F_{mn} - F_{nm})$, with the generalized Fock matrix assembled from ${}^{\text I}\mathbf F$, ${}^{\text A}\mathbf F$ and $\mathbf Q$ ([[generalized-fock-matrix-and-orbital-hessian]]). Only active-only two-electron densities are needed.
+**Orbital gradient.** $2(F_{mn} - F_{nm})$, with the generalized Fock matrix assembled from ${}^{\text I}\mathbf F$, ${}^{\text A}\mathbf F$ and $\mathbf Q$ ([[generalized-fock-matrix-and-orbital-hessian]]). Only active-only two-electron densities are needed.
 
 **Configuration gradient.** A direct CI step in the active space, using ${}^{\text I}\mathbf F$ and the inactive energy $E_I = \sum_i(h_{ii} + {}^{\text I}F_{ii})$.
 
-**Hessian times a trial vector $(\mathbf c,\boldsymbol\kappa)$ (HJO Sec. 12.5.2).** Each block reduces to a known operation:
+**Hessian times a trial vector $(\mathbf c,\boldsymbol\kappa)$.** Each block reduces to a known operation:
 
 - **CI-CI:** a CI σ, $2\langle i|\hat H - E^{(0)}|c\rangle$;
 - **CI-orbital:** a CI σ with the one-index-transformed Hamiltonian, $2\langle i|\hat H^\kappa|0\rangle$, where $\hat H^\kappa = [\hat\kappa,\hat H]$;
 - **orbital-CI:** an orbital gradient built from symmetrized transition densities $\langle0|\hat E_{pq}|c\rangle + \langle c|\hat E_{pq}|0\rangle$;
 - **orbital-orbital:** an orbital gradient with $\hat H^\kappa$, plus a small commutator correction.
 
-**Inner iterations (HJO Sec. 12.5.3).**
+**Inner iterations.**
 
 - **Accuracy.** In the local region the linear-equation residual must be $\lesssim$ (gradient)² to preserve quadratic convergence. In the global region about 0.1 × gradient is enough.
 - **Trial vectors.** Pure-CI and pure-orbital trial vectors are generated separately, mostly orbital ones, since the orbitals are harder to converge.
 
 ## The structure of the Hessian: H₂
 
-!!! example "HJO Table 12.1 recomputed: CASSCF(2,2)/cc-pVDZ, H₂ at 1.40 bohr (computed for this note)"
-    **Wave function.** Active $1\sigma_g$, $1\sigma_u$. Configurations $|1\sigma_g^2\rangle$, $|1\sigma_u^2\rangle$ with coefficients 0.99405 and −0.10890. Nonredundant totally symmetric rotations: $1\sigma_g\to2\sigma_g, 3\sigma_g$ and $1\sigma_u\to2\sigma_u, 3\sigma_u$. Orbitals canonicalized (PySCF's diagonalization of the Fock blocks, as HJO recommend for diagonal dominance).
+!!! example "CASSCF(2,2)/cc-pVDZ, H₂ at 1.40 bohr (computed for this note)"
+    **Wave function.** Active $1\sigma_g$, $1\sigma_u$. Configurations $|1\sigma_g^2\rangle$, $|1\sigma_u^2\rangle$ with coefficients 0.99405 and −0.10890. Nonredundant totally symmetric rotations: $1\sigma_g\to2\sigma_g, 3\sigma_g$ and $1\sigma_u\to2\sigma_u, 3\sigma_u$. Orbitals canonicalized (PySCF's diagonalization of the Fock blocks, as recommended for diagonal dominance).
 
-    **Hessian.** Built by finite differences of $E(\mathbf c,\boldsymbol\kappa)$ in exactly HJO's parametrization ($E_h$):
+    **Hessian.** Built by finite differences of $E(\mathbf c,\boldsymbol\kappa)$ in exactly the published parametrization ($E_h$):
 
     | | $c_{g^2}$ | $c_{u^2}$ | $g\to2g$ | $g\to3g$ | $u\to2u$ | $u\to3u$ |
     |---|---:|---:|---:|---:|---:|---:|
@@ -123,11 +133,11 @@ It usually suffices to check whether $\hat E^-_{pq}|0\rangle$ lies in the CI spa
     | $1\sigma_u\to2\sigma_u$ | | | | | 0.072 | 0.007 |
     | $1\sigma_u\to3\sigma_u$ | | | | | | 0.194 |
 
-    - **Agreement.** The eigenvalues are 0.000, 0.064, 0.189, 2.960, 3.611 and 8.599, all equal to HJO's. The energy is −1.14690814 $E_h$ and the natural occupations are 1.976/0.024.
-    - **Signs.** The coupling elements match HJO's (−0.026, −0.050, −0.015, 0.013; −0.240, −0.455, −0.136, 0.119) up to the sign of each $\sigma_g$ rotation, which depends on orbital phase.
-    - **CI block.** Its diagonal is 0.037 and 3.075 (HJO: 3.08), and its nonzero eigenvalue 3.112 (HJO: 3.11). It suggests a $1\sigma_g^2\to1\sigma_u^2$ excitation energy of about 1.55 $E_h$.
+    - **Agreement.** The eigenvalues are 0.000, 0.064, 0.189, 2.960, 3.611 and 8.599, all equal to the published ones. The energy is −1.14690814 $E_h$ and the natural occupations are 1.976/0.024.
+    - **Signs.** The coupling elements match the published ones (−0.026, −0.050, −0.015, 0.013; −0.240, −0.455, −0.136, 0.119) up to the sign of each $\sigma_g$ rotation, which depends on orbital phase.
+    - **CI block.** Its diagonal is 0.037 and 3.075 (published 3.08), and its nonzero eigenvalue 3.112 (published 3.11). It suggests a $1\sigma_g^2\to1\sigma_u^2$ excitation energy of about 1.55 $E_h$.
 
-**How to read the Hessian (HJO).**
+**How to read the Hessian.**
 
 - **CI block.** It is roughly $2(\mathbf H - E^{(0)})$, with a near-zero element for the dominant configuration.
 - **Orbital rotations** between orbitals of very different occupation ($1\sigma_g$ to secondary) are stiff. Those between similar occupations ($1\sigma_u$, occupation 0.024, to secondary) are soft. Softness here does not mean a low-lying state.
@@ -136,3 +146,7 @@ It usually suffices to check whether $\hat E^-_{pq}|0\rangle$ lies in the CI spa
 ## Source
 
 Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, Chichester, 2000), Secs. 12.1-12.2 and 12.5.1-12.5.4, pp. 598-610 and 621-628, Eqs. (12.1.1)-(12.2.61) and (12.5.1)-(12.5.36), Table 12.1. Recomputed for this note with PySCF 2.14 and my own finite-difference Hessian in HJO's parametrization (`hjo/c12/h2cas.py`).
+
+Book items referred to in the text (HJO): Sec. 12.1 (The model); Sec. 12.2.6 (Redundant orbital rotations); Exercise 12.1 (Redundant orbital rotations); Sec. 12.5.1 (Gradient and Hessian-vector products in practice); Sec. 12.5.2 (Gradient and Hessian-vector products in practice); Sec. 12.5.3 (Gradient and Hessian-vector products in practice).
+
+Follows Helgaker, Jørgensen and Olsen, Ch. 12: the gradient and Hessian are their Eqs. (12.2.26)-(12.2.30), the routine-size estimates are theirs, and the H₂ example recomputes their Table 12.1.

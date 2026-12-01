@@ -12,9 +12,19 @@ order: 30
 date: 2026-11-03
 ---
 
+## Introduction
+
+The full molecular Hamiltonian couples the motion of every electron to the motion of every nucleus, and solving it as it stands is hopeless even for small molecules. The **Born–Oppenheimer approximation** splits it into two easier problems, and it is the reason chemists can talk about molecular geometries at all.
+
+**The familiar picture.** A molecule has a shape: water is bent, CO₂ is linear, and a reaction moves atoms over a barrier. All of this presumes that the nuclei sit at definite positions with the electrons arranged around them.
+
+**The result.** A proton is about 1836 times heavier than an electron, so the electrons adjust almost instantly to wherever the nuclei are. First solve for the electrons with the nuclei clamped at fixed positions. The electronic energy, plus the repulsion of the nuclei, then serves as the **potential energy surface** on which the nuclei move in a second, separate Schrödinger equation. The wave function becomes a product of an electronic and a nuclear factor. What is dropped are the small terms in which the nuclear kinetic energy acts on the electronic wave function. They matter when two electronic states come close in energy.
+
+**How this note gets there.** It states the idea, solves the electronic problem at clamped nuclei, sets up nuclear motion on the resulting surface, and names the neglected terms.
+
 ## Idea
 
-A proton is about 1836 electron masses, so nuclei move far more slowly than electrons. To a good approximation the electrons adjust instantly to the current nuclear positions. Szabo treats this qualitatively, and this note does the same. The neglected terms are named at the end.
+A proton is about 1836 electron masses, so nuclei move far more slowly than electrons. To a good approximation the electrons adjust instantly to the current nuclear positions. The treatment here is qualitative, and the neglected terms are named at the end.
 
 ## Step 1: the electronic problem
 

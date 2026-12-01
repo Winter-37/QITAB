@@ -1,7 +1,7 @@
 ---
 id: trust-region-methods
 title: Trust-region methods - the ratio test, the Cauchy point and the dogleg step
-summary: Minimize a quadratic model inside a ball of radius Δ, then accept or reject the step and resize the ball from the ratio ρ of actual to predicted reduction (Algorithm 4.1). Any step that does at least a fixed fraction as well as the Cauchy point (the model minimizer along −g) gives global convergence. The dogleg path for positive definite models, two-dimensional subspace minimization for indefinite ones, and Steihaug's truncated CG for large problems. Traced on Rosenbrock.
+summary: Minimize a quadratic model inside a ball of radius Δ, then accept or reject the step and resize the ball from the ratio ρ of actual to predicted reduction. Any step that does at least a fixed fraction as well as the Cauchy point (the model minimizer along −g) gives global convergence. The dogleg path for positive definite models, two-dimensional subspace minimization for indefinite ones, and Steihaug's truncated CG for large problems. Traced on Rosenbrock.
 status: in-progress
 kind: algorithm
 level: intermediate
@@ -13,9 +13,15 @@ order: 40
 date: 2026-11-21
 ---
 
-## Overview
+## Introduction
 
-A line search fixes a direction and then chooses a distance. A trust-region method fixes a distance and then chooses the best step within it. This is the natural framework when the model Hessian may be indefinite, as for exact Hessians far from a minimum or SR1 updates. The same framework appears in electronic-structure theory as the trust-region and level-shifted Newton methods for MCSCF and SCF ([[mcscf-trust-region-and-augmented-hessian]], [[scf-convergence-diis-and-newton]]). Levine describes the cruder geometry-optimization version: scale a step down when it exceeds a "trust radius".
+A line search fixes a direction and then chooses a distance. A trust-region method fixes a distance and then chooses the best step within it. This is the natural framework when the model Hessian may be indefinite, and it appears in electronic-structure theory as the trust-region and level-shifted Newton methods for SCF and MCSCF ([[mcscf-trust-region-and-augmented-hessian]]).
+
+**The familiar picture.** In geometry optimization, a step that is too long is scaled down to a maximum allowed length, a "trust radius".
+
+**The result.** Minimize a quadratic model inside a ball of radius $\Delta$, then accept or reject the step and resize the ball from the ratio $\rho$ of actual to predicted reduction. The model need not be minimized exactly: any step that does at least a fixed fraction as well as the **Cauchy point**, the model minimizer along $-\mathbf g$, gives global convergence. Cheap approximate steps are the **dogleg** path for positive definite models, minimization over a two-dimensional subspace for indefinite ones, and **Steihaug's truncated CG** for large problems.
+
+**How this note gets there.** It states the algorithm and the radius update, derives the Cauchy point and the convergence result, constructs the approximate steps, and traces the method on Rosenbrock.
 
 ## The subproblem and the ratio test
 
@@ -35,7 +41,7 @@ $$
 
 The denominator is never negative, because $\mathbf p = 0$ is feasible.
 
-**Algorithm 4.1** (with $\bar\Delta$ the maximum radius and $\eta\in[0,\tfrac14)$):
+**The algorithm** (with $\bar\Delta$ the maximum radius and $\eta\in[0,\tfrac14)$):
 
 1. If $\rho_k<\tfrac14$, shrink: $\Delta_{k+1} = \tfrac14\|\mathbf p_k\|$.
 2. Else, if $\rho_k>\tfrac34$ and $\|\mathbf p_k\| = \Delta_k$, expand: $\Delta_{k+1} = \min(2\Delta_k,\bar\Delta)$.
@@ -46,7 +52,7 @@ The radius grows only when the step actually hits the boundary. A step strictly 
 
 ## The Cauchy point
 
-The Cauchy point is the minimizer of $m_k$ along $-\mathbf g_k$ within the trust region (Algorithm 4.2):
+The Cauchy point is the minimizer of $m_k$ along $-\mathbf g_k$ within the trust region:
 
 $$
 \mathbf p_k^C = -\tau_k\frac{\Delta_k}{\|\mathbf g_k\|}\mathbf g_k,\qquad
@@ -55,7 +61,7 @@ $$
 \label{cauchy}
 $$
 
-It is cheap and it guarantees a decrease (Lemma 4.5):
+It is cheap and it guarantees a decrease:
 
 $$
 m_k(\mathbf 0)-m_k(\mathbf p_k^C)\ge\tfrac12\|\mathbf g_k\|\min\Big(\Delta_k,\frac{\|\mathbf g_k\|}{\|\mathbf B_k\|}\Big).
@@ -66,10 +72,10 @@ The proof considers the three cases of Eq. [[#cauchy]] in turn: $\tau = 1$ with 
 
 **Global convergence.** Suppose every step achieves a fixed fraction of the Cauchy decrease, $m_k(\mathbf 0)-m_k(\mathbf p_k)\ge c_1\|\mathbf g_k\|\min(\Delta_k,\|\mathbf g_k\|/\|\mathbf B_k\|)$, with $\|\mathbf B_k\|$ bounded and $\|\mathbf p_k\|\le\gamma\Delta_k$. Then:
 
-- $\liminf\|\mathbf g_k\| = 0$ for $\eta = 0$ (Thm. 4.7);
-- $\lim\|\mathbf g_k\| = 0$ for $\eta\in(0,\tfrac14)$ when $\mathbf g$ is Lipschitz (Thm. 4.8).
+- $\liminf\|\mathbf g_k\| = 0$ for $\eta = 0$;
+- $\lim\|\mathbf g_k\| = 0$ for $\eta\in(0,\tfrac14)$ when $\mathbf g$ is Lipschitz.
 
-The exact solution of Eq. [[#trs]] achieves $c_1 = \tfrac12$ (Thm. 4.6), and so do all the methods below, since each does at least as well as $\mathbf p^C$. Using the Cauchy point alone is steepest descent with a step-length rule, and just as slow (worked example). The point of the better methods is the fast local rate.
+The exact solution of Eq. [[#trs]] achieves $c_1 = \tfrac12$, and so do all the methods below, since each does at least as well as $\mathbf p^C$. Using the Cauchy point alone is steepest descent with a step-length rule, and just as slow (worked example). The point of the better methods is the fast local rate.
 
 ## The dogleg method (B positive definite)
 
@@ -85,7 +91,7 @@ $$
 \label{dogleg}
 $$
 
-By Lemma 4.1, along this path $\|\tilde{\mathbf p}(\tau)\|$ increases and $m(\tilde{\mathbf p}(\tau))$ decreases. So the best point on the path within the ball is either:
+By a short lemma, along this path $\|\tilde{\mathbf p}(\tau)\|$ increases and $m(\tilde{\mathbf p}(\tau))$ decreases. So the best point on the path within the ball is either:
 
 - $\mathbf p^B$, if it lies inside;
 - or the unique crossing of the boundary, found from the scalar quadratic $\|\mathbf p^U+(\tau-1)(\mathbf p^B-\mathbf p^U)\|^2 = \Delta^2$;
@@ -93,15 +99,15 @@ By Lemma 4.1, along this path $\|\tilde{\mathbf p}(\tau)\|$ increases and $m(\ti
 
 ## Indefinite and large problems
 
-**Two-dimensional subspace minimization.** Minimize $m$ exactly over the ball intersected with $\operatorname{span}\{\mathbf g,\mathbf B^{-1}\mathbf g\}$ (Eq. (4.14)). This is at least as good as the dogleg. If $\mathbf B$ is indefinite, replace $\mathbf B^{-1}\mathbf g$ by $(\mathbf B+\alpha\mathbf 1)^{-1}\mathbf g$ with $\alpha\in(-\lambda_1,-2\lambda_1]$, where $\lambda_1<0$ is the most negative eigenvalue. If necessary, add a component along a direction of negative curvature (Eqs. (4.15)-(4.16)).
+**Two-dimensional subspace minimization.** Minimize $m$ exactly over the ball intersected with $\operatorname{span}\{\mathbf g,\mathbf B^{-1}\mathbf g\}$. This is at least as good as the dogleg. If $\mathbf B$ is indefinite, replace $\mathbf B^{-1}\mathbf g$ by $(\mathbf B+\alpha\mathbf 1)^{-1}\mathbf g$ with $\alpha\in(-\lambda_1,-2\lambda_1]$, where $\lambda_1<0$ is the most negative eigenvalue. If necessary, add a component along a direction of negative curvature.
 
-**Steihaug's truncated CG** (Algorithm 4.3). Run linear conjugate gradients on $\mathbf B\mathbf p = -\mathbf g$ from $\mathbf p = 0$, using only products $\mathbf B\mathbf v$. Stop when:
+**Steihaug's truncated CG**. Run linear conjugate gradients on $\mathbf B\mathbf p = -\mathbf g$ from $\mathbf p = 0$, using only products $\mathbf B\mathbf v$. Stop when:
 
 - the residual is small;
 - a direction of negative curvature appears (then go along it to the boundary);
 - or an iterate leaves the ball (then stop on the boundary).
 
-The first iterate is the Cauchy point, and $\|\mathbf p_j\|$ increases monotonically (Thm. 4.2). This makes trust-region Newton practical without forming or factorizing $\mathbf B$ ([[inexact-newton-and-newton-cg]]).
+The first iterate is the Cauchy point, and $\|\mathbf p_j\|$ increases monotonically. This makes trust-region Newton practical without forming or factorizing $\mathbf B$ ([[inexact-newton-and-newton-cg]]).
 
 **Nearly exact solutions** of Eq. [[#trs]], with their characterization $(\mathbf B+\lambda\mathbf 1)\mathbf p = -\mathbf g$, are in [[exact-trust-region-step-and-hessian-modification]].
 
@@ -114,9 +120,9 @@ The first iterate is the Cauchy point, and $\|\mathbf p_j\|$ increases monotonic
     | 0.20 | 0.1548 | $-18.022$ | dogleg crossing | $-18.832$ | $-18.846$ | 18.00 |
     | 0.50 | 0.1548 | $-18.022$ | full step | $-19.414$ | $-19.414$ | 18.00 |
 
-    The dogleg is within 0.1 % of the exact subproblem value at $\Delta = 0.2$. Along the path, $\|\tilde{\mathbf p}\|$ increases and $m$ decreases, as Lemma 4.1 states.
+    The dogleg is within 0.1 % of the exact subproblem value at $\Delta = 0.2$. Along the path, $\|\tilde{\mathbf p}\|$ increases and $m$ decreases, as the lemma states.
 
-    **Algorithm 4.1 with dogleg steps** ($\Delta_0 = 1$, $\bar\Delta = 10$, $\eta = 0.15$) converges in 25 iterations and 26 function evaluations to $\|\mathbf g\|<10^{-8}$. The start of the trace:
+    **The algorithm with dogleg steps** ($\Delta_0 = 1$, $\bar\Delta = 10$, $\eta = 0.15$) converges in 25 iterations and 26 function evaluations to $\|\mathbf g\|<10^{-8}$. The start of the trace:
 
     | it | $f$ | $\Delta$ | $\|\mathbf p\|$ | $\rho$ | action |
     |---:|---:|---:|---:|---:|---|
@@ -135,3 +141,7 @@ The first iterate is the Cauchy point, and $\|\mathbf p_j\|$ increases monotonic
 Nocedal and Wright, *Numerical Optimization* (Springer, New York, 1999), Ch. 4, pp. 64-77, 87-93, Algorithms 4.1-4.3, Lemmas 4.1, 4.5, Thms. 4.2, 4.6-4.8, Eqs. (4.1)-(4.16), (4.34)-(4.47). Levine, *Quantum Chemistry* (7th ed., Pearson, 2014), Sec. 15.10, p. 488 (trust radius in geometry optimization).
 
 Numbers: `Claude outputs/part7_ch2_numerical_optimization.py`, section D.
+
+Book items referred to in the text (Nocedal and Wright): Algorithm 4.2; Lemma 4.5; Thm. 4.7; Thm. 4.8; Thm. 4.6; Eq. (4.14); Eqs. (4.15)-(4.16); Algorithm 4.3; Thm. 4.2.
+
+The algorithm and the dogleg lemma are Nocedal and Wright's Algorithm 4.1 and Lemma 4.1.

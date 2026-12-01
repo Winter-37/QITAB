@@ -12,6 +12,16 @@ order: 30
 date: 2026-11-18
 ---
 
+## Introduction
+
+Most bonds join different atoms. When the two nuclei differ, the molecular orbitals are no longer shared equally, and the asymmetry is what gives bonds their polarity, their dipole moments and much of their chemistry. CO, HF and LiH are the standard examples.
+
+**The familiar picture.** Electronegativity says that the electrons of a polar bond are pulled toward the more electronegative atom: in HF the fluorine end is negative. CO is isoelectronic with N₂, and one might expect its orbitals to look the same.
+
+**The result.** In the simplest model, one atomic orbital on each atom, the secular equation always gives one molecular orbital below both atomic levels and one above both. The bonding orbital has more weight on the more electronegative atom (the one with the lower atomic level), and the antibonding orbital has more on the other. Which atomic orbitals mix depends on how close their energies are, so CO, N₂ and BF differ in detail. In CO the highest occupied orbital is mostly a lone pair on *carbon*, which is why CO binds to metals through carbon. Hartree–Fock dipole moments are good for very polar molecules such as LiH but give CO the wrong sign; electron correlation is needed to reverse it.
+
+**How this note gets there.** It relabels the orbitals without inversion symmetry, solves the two-orbital model, works through HF in a minimal basis, and compares computed dipole moments with experiment.
+
 ## Labels without inversion symmetry
 
 When the nuclei differ, $\hat H$ no longer commutes with inversion and the g/u label disappears. The MOs of each $\lambda$ are numbered in order of energy. For CO, isoelectronic with N₂, the correspondence is
@@ -78,14 +88,14 @@ The ionic structure H⁺F⁻ is $\Phi_{\text{ion}} = |\cdots 2p\sigma_\text{F}\o
 One-electron properties such as the dipole moment are usually good at the Hartree–Fock limit (typical error about 0.2 D) but fail when the moment is small.
 
 !!! example "LiH and CO dipoles"
-    | | HF/aug-cc-pVQZ | Levine (near-HF) | CCSD(T)/aug-cc-pVTZ (finite field) | Experiment (Levine) |
+    | | HF/aug-cc-pVQZ | near-HF (quoted) | CCSD(T)/aug-cc-pVTZ (finite field) | Experiment |
     |---|---:|---:|---:|---:|
     | LiH (R = 1.5949 Å) | 6.00 D, Li⁺H⁻ | 6.00 D | | 5.83 D |
     | CO (R = 1.1283 Å) | 0.27 D, **C⁺O⁻** | 0.27 D, C⁺O⁻ | 0.13 D, C⁻O⁺ | 0.11 D, C⁻O⁺ |
 
-    The near-HF CO moment points the wrong way, and correlation is needed to reverse it. Levine quotes a CI value of 0.12 D with the correct polarity. Here the finite-field CCSD(T) dipole is $-\partial E/\partial F$ from $\pm 5\times10^{-4}$ au fields. HF/aug-cc-pVTZ gives 0.267 D, C⁺O⁻, on the same footing (0.266 D with aug-cc-pVQZ), so the basis is converged for HF.
+    The near-HF CO moment points the wrong way, and correlation is needed to reverse it. A CI calculation gives 0.12 D with the correct polarity. Here the finite-field CCSD(T) dipole is $-\partial E/\partial F$ from $\pm 5\times10^{-4}$ au fields. HF/aug-cc-pVTZ gives 0.267 D, C⁺O⁻, on the same footing (0.266 D with aug-cc-pVQZ), so the basis is converged for HF.
 
-Hartree–Fock dissociation energies are far worse: about 5.3 eV for N₂ against 9.9 eV (Levine).
+Hartree–Fock dissociation energies are far worse: about 5.3 eV for N₂ against the experimental 9.9 eV.
 
 ## Valence-electron approximation
 
@@ -94,3 +104,5 @@ For heavy molecules one treats only the valence electrons. The core is replaced 
 ## Source
 
 Levine, *Quantum Chemistry* (7th ed., Pearson, 2014), Sec. 13.14, pp. 390-393 (minimal and extended STO bases, orthogonalized 2s, Eq. (13.124); dipole accuracy, LiH 6.00/5.83 D, CO 0.27 D C⁺O⁻ versus 0.11 D C⁻O⁺ and CI 0.12 D; N₂ HF $D_e$); Sec. 13.15, pp. 393-396 (N₂/CO correspondence, Ransil's CO, BF and HF minimal-basis MOs, two-AO secular equation (13.125) and Fig. 13.22); Sec. 13.16, p. 396 (VB of HF, Eqs. (13.126)-(13.127), NaCl and CsCl dissociation); Sec. 13.17, pp. 396-397 (valence-electron approximation). Calculations in `part3_batchC.py`, section C (PySCF 2.15.1).
+
+The near-HF and experimental dipole moments, the CI value of 0.12 D and the N₂ dissociation energies are those quoted in Sec. 13.14.

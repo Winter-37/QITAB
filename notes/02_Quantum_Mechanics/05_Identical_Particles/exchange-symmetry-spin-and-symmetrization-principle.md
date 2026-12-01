@@ -12,6 +12,16 @@ order: 30
 date: 2026-11-05
 ---
 
+## Introduction
+
+Electrons have spin, so an electron's full state has a spatial part and a spin part, and the antisymmetry rule of [[bosons-fermions-and-exchange-forces]] applies to the whole. This has a striking consequence: the spatial wave function of two electrons is tied to their spins.
+
+**The result.** If the two spins form a singlet (total spin 0, antisymmetric under interchange), the spatial part must be symmetric. If they form a triplet (total spin 1, symmetric), the spatial part must be antisymmetric. So the spins, which hardly appear in the Hamiltonian, decide how close the electrons can come and therefore how strongly they repel. That is why singlet and triplet states of the same configuration have different energies, and why the ground state of H₂ is a singlet.
+
+**For many particles.** The rule generalizes: the total state must change sign when any two electrons are interchanged. For non-interacting electrons such a state is a **Slater determinant**, the starting point of Hartree–Fock theory and of nearly all of quantum chemistry.
+
+**How this note gets there.** It adds spin to the symmetry requirement, works two-particle spectra with spin, shows that exchange symmetry is conserved in time, extends the rule to $N$ particles, and counts states, including cases where no antisymmetric spin state exists at all.
+
 ## Spin enters the symmetry requirement
 
 **Total state.** The complete one-electron state is $\psi(\mathbf r)\chi$. For two particles, the *whole* state $\psi(\mathbf r_1,\mathbf r_2)\chi(1,2)$ must be antisymmetric for fermions:
@@ -28,7 +38,7 @@ $$
 
 Two electrons *can* share a spatial orbital, but only in the singlet: Pauli forbids same orbital and same spin. This is the spin-orbital form of the Pauli principle used in quantum chemistry ([[spin-orbitals-and-antisymmetry]]).
 
-## Spectra with spin (Griffiths Problem 5.9)
+## Spectra with spin
 
 **Setup.** Two non-interacting particles in an infinite well, energies $E = (n_1^2+n_2^2)K$. Count the allowed (space $\times$ spin) states.
 
@@ -65,7 +75,7 @@ with $+$ for bosons and $-$ for fermions.
 
 **Construction.** For non-interacting fermions the antisymmetric product is a **Slater determinant**, with rows indexed by particle and columns by orbital (Problem 5.8, [[slater-determinants]]).
 
-**Beyond one determinant.** Interacting systems generally need sums of determinants. Griffiths's example (Problem 5.11) is the Laughlin wave function of the fractional quantum Hall effect:
+**Beyond one determinant.** Interacting systems generally need sums of determinants. An example is the Laughlin wave function of the fractional quantum Hall effect:
 
 $$
 \psi = A\prod_{j<k}(z_j-z_k)^q\exp\!\left(-\tfrac12\sum_k|z_k|^2\right),\qquad q\ \text{odd}.
@@ -78,17 +88,17 @@ This is the configuration-interaction picture of correlation ([[electron-correla
 
 ## Counting and impossibility results
 
-**Three particles in three states** (Problem 5.29). Distinguishable: 27 states. Bosons: 10, the multisets. Fermions: 1, the single determinant.
+**Three particles in three states**. Distinguishable: 27 states. Bosons: 10, the multisets. Fermions: 1, the single determinant.
 
-**No totally antisymmetric spin state for three spin-½ particles** (Problem 5.10). By "bulldozer" algebra, antisymmetry under $1\leftrightarrow2$ and $2\leftrightarrow3$ forces every coefficient to vanish.
+**No totally antisymmetric spin state for three spin-½ particles**. By "bulldozer" algebra, antisymmetry under $1\leftrightarrow2$ and $2\leftrightarrow3$ forces every coefficient to vanish.
 
 - Numerically, the antisymmetrizer $\mathcal A = \frac{1}{3!}\sum_\pi(-1)^\pi\hat\pi$ on $(\mathbb C^2)^{\otimes3}$ has trace 0, so the antisymmetric subspace has dimension 0.
 - With three internal states it has dimension 1, as for spin 1.
 - In general, $n$ fermions need at least $n$ one-particle states to be antisymmetrized, as the determinant formula shows.
 
-**Consequence for atoms** (Problem 5.12). For $Z>2$ electrons a totally antisymmetric *spin* function is impossible. So no atom with $Z>2$ can have a totally symmetric spatial function: not all electrons can sit in the 1s orbital. This is the root of shell structure ([[periodic-table-and-term-symbols]]).
+**Consequence for atoms**. For $Z>2$ electrons a totally antisymmetric *spin* function is impossible. So no atom with $Z>2$ can have a totally symmetric spatial function: not all electrons can sit in the 1s orbital. This is the root of shell structure ([[periodic-table-and-term-symbols]]).
 
-!!! example "Three electrons in a box (Griffiths Problem 5.10b-c)"
+!!! example "Three electrons in a box"
     **Configuration.** The ground state puts two electrons in $\psi_1$ and one in $\psi_2$, with energy $(1+1+4)K = 6K$.
 
     **Construction.** A Slater determinant built from the spin-orbitals $\psi_1\!\uparrow$, $\psi_1\!\downarrow$, $\psi_2\!\uparrow$ is
@@ -106,3 +116,7 @@ This is the configuration-interaction picture of correlation ([[electron-correla
 Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Secs. 5.1.3-5.1.4, Eqs. (5.27)-(5.35); Problems 5.8-5.12, 5.29; footnotes 6-13. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The tables and antisymmetrizer ranks are computed in `griffiths/ch05_identical.py` (section C).
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Sec. 10.3, pp. 268-271 (the spin–statistics theorem).
+
+The Laughlin example is Problem 5.11.
+
+Book items referred to in the text (Griffiths): Problem 5.9 (Spectra with spin); Problem 5.29 (Counting and impossibility results); Problem 5.10 (Counting and impossibility results); Problem 5.12 (Counting and impossibility results); Problem 5.10b-c (Three electrons in a box).

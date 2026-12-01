@@ -13,7 +13,19 @@ order: 10
 date: 2026-11-08
 ---
 
-Notation: $M$ spin orbitals, labelled $j = 0,\dots,M-1$; qubit $j$ stores the occupation of spin orbital $j$. $X_j, Y_j, Z_j$ are Pauli matrices on qubit $j$; $\sigma^\pm_j = (X_j \mp iY_j)/2$ with $\sigma^-_j|1\rangle = |0\rangle$. Occupation-number vectors $|n_0 n_1\cdots n_{M-1}\rangle$ follow [[creation-and-annihilation-operators]].
+## Introduction
+
+A quantum computer manipulates qubits, whose operators on different qubits commute, while electrons are fermions, whose operators anticommute. Every quantum algorithm for chemistry needs a mapping between the two, and the simplest is Jordan–Wigner.
+
+**The familiar picture.** In second quantization a determinant is an occupation-number vector, and an annihilation operator picks up a sign $(-1)^{\sum_{k<j}n_k}$ from the occupied orbitals below it ([[creation-and-annihilation-operators]]).
+
+**The result.** **Jordan–Wigner** stores the occupation of spin orbital $j$ in qubit $j$ and writes the fermionic sign as a string of $Z$ operators on all lower qubits. This reproduces the anticommutation relations exactly. Every Slater determinant becomes a computational-basis state, so measuring the register samples determinants. The molecular Hamiltonian becomes a weighted sum of $O(M^4)$ Pauli strings; for minimal-basis H₂ there are 15, and the lowest two-electron eigenvalue is the FCI energy.
+
+**How this note gets there.** It derives the mapping and its properties, writes the qubit Hamiltonian and its symmetries, and builds the H₂ example explicitly.
+
+## Notation
+
+$M$ spin orbitals, labelled $j = 0,\dots,M-1$; qubit $j$ stores the occupation of spin orbital $j$. $X_j, Y_j, Z_j$ are Pauli matrices on qubit $j$; $\sigma^\pm_j = (X_j \mp iY_j)/2$ with $\sigma^-_j|1\rangle = |0\rangle$. Occupation-number vectors $|n_0 n_1\cdots n_{M-1}\rangle$ follow [[creation-and-annihilation-operators]].
 
 ## The mapping
 

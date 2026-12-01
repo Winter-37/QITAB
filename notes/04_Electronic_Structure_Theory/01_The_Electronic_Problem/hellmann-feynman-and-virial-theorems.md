@@ -12,6 +12,16 @@ order: 40
 date: 2026-11-04
 ---
 
+## Introduction
+
+Two exact theorems connect the energy of a molecule to its other properties. The **Hellmann–Feynman theorem** says how the energy changes when a parameter in the Hamiltonian changes: a nuclear position, an external field. The **virial theorem** fixes the balance between kinetic and potential energy. Both are used constantly, and both have conditions that are easy to forget.
+
+**The familiar picture.** In classical mechanics the force on a body is minus the slope of its potential energy. For a planet in a circular orbit the kinetic energy is minus half the potential energy. The quantum theorems are the analogues of these statements.
+
+**The result.** For an exact eigenstate, the derivative of the energy with respect to a parameter is just the expectation value of the derivative of the Hamiltonian. The force on a nucleus is then the classical electrostatic force of the electron density. An approximate wave function obeys the theorem only if it is fully optimized with respect to every change the parameter causes, and atom-centred basis functions that move with the nuclei break this. The molecular virial theorem, $2\langle T\rangle + \langle V\rangle = -R\,\mathrm dE/\mathrm dR$, follows from optimizing a wave function under uniform scaling of all coordinates. At an equilibrium geometry it reduces to the atomic form $E = -\langle T\rangle$.
+
+**How this note gets there.** It derives both theorems from the stationarity of the energy, states when approximate wave functions satisfy them, and gives the diatomic form of the virial theorem.
+
 ## Hellmann-Feynman
 
 **Exact states.** For $\hat H(\alpha) = \hat H + \alpha\hat V$ with normalized eigenstates $|\Psi_\alpha\rangle$,
@@ -26,7 +36,7 @@ because the terms from $\mathrm d\Psi/\mathrm d\alpha$ vanish by stationarity. F
 
 **The basis-set catch.** Atom-centred basis functions move with the nuclei. A wave function optimized at one geometry cannot be expanded in the basis of a displaced geometry, so it is **not** variational with respect to the displacement, even when it is fully optimized within its basis at every geometry. Hellmann-Feynman forces then miss the basis-function (Pulay) terms ([[analytic-gradients-and-force-constants]]).
 
-**Second-quantization view (HJO).** The basis enters only through the integrals in the Hamiltonian, not through the state. A geometry change can therefore be regarded as a change of the operator alone, and Hellmann-Feynman holds formally. This saves no work, since the Hamiltonian derivative now contains the integral derivatives, but it lets fixed and moving bases be treated on the same footing. (This is the operator-level analogue of the HJO remark that second-quantized operators carry the basis; [[second-quantization-in-a-finite-basis]].)
+**Second-quantization view.** The basis enters only through the integrals in the Hamiltonian, not through the state. A geometry change can therefore be regarded as a change of the operator alone, and Hellmann-Feynman holds formally. This saves no work, since the Hamiltonian derivative now contains the integral derivatives, but it lets fixed and moving bases be treated on the same footing. (This is the operator-level form of the statement that second-quantized operators carry the basis; [[second-quantization-in-a-finite-basis]].)
 
 ## The molecular electronic virial theorem
 
@@ -38,7 +48,7 @@ $$
 
 since a Coulomb potential scales as $1/r$ only when the nuclear positions are scaled along with the electrons.
 
-**Stationarity in $a$ at $a = 1$ (HJO Eq. 4.2.64).**
+**Stationarity in $a$ at $a = 1$.**
 
 $$
 2\langle\Psi|\hat T|\Psi\rangle + \langle\Psi|\hat V(\mathbf R)|\Psi\rangle = -\Big\langle\Psi\Big|\frac{\mathrm d\hat V(a\mathbf R)}{\mathrm da}\Big|_{a=1}\Big|\Psi\Big\rangle .
@@ -91,3 +101,7 @@ Hence no stationary point can have positive energy relative to separated particl
 ## Source
 
 Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, Chichester, 2000), Secs. 4.2.6-4.2.7, pp. 119-123, Eqs. (4.2.52)-(4.2.74); Exercise 4.3. Equations read from the page images. The scale-factor demonstration is my own construction, computed with PySCF 2.14.
+
+Book items referred to in the text (HJO): Eq. 4.2.64 (The molecular electronic virial theorem).
+
+The second-quantization view follows Helgaker, Jørgensen and Olsen.

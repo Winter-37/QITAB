@@ -13,6 +13,16 @@ order: 50
 date: 2026-11-26
 ---
 
+## Introduction
+
+Quantum-chemical energies depend on matrices: orbital coefficients, density matrices, overlap matrices. Analytic gradients, the forces used in geometry optimization, need derivatives of traces, inverses and determinants of matrices with respect to matrix elements. Doing this element by element is tedious and error-prone.
+
+**The idea.** Work with **differentials** instead. Write the first-order change of an expression when the matrix changes by a small $d\mathbf X$, using the ordinary product rule but keeping the factors in order, since matrices do not commute. The gradient is then read off from $df=\mathrm{tr}(\mathbf G^{\mathsf T}d\mathbf X)$. A few rules, such as $d(\mathbf X^{-1})=-\mathbf X^{-1}\,d\mathbf X\,\mathbf X^{-1}$, cover almost everything.
+
+**How this note gets there.** It sets up the differential approach, derives the rules for traces, inverses and determinants, treats matrix square roots and Löwdin orthogonalization, then exponentials and general matrix functions, and works an example.
+
+## Units and notation
+
 $\mathbf X$, $\mathbf A$, $\mathbf B$ are square matrices (real unless stated); $d\mathbf X$ is an arbitrary small change and $d(\cdot)$ the first-order change it causes. $\mathbf S$ is symmetric positive definite with eigenvalues $s_i$ and eigenvectors in $\mathbf U$. A tilde marks a matrix in that eigenbasis, $\tilde{\mathbf M} = \mathbf U^{\rm T}\mathbf M\mathbf U$. The gradient of a scalar $f(\mathbf X)$ is the matrix $\partial f/\partial\mathbf X$ with elements $\partial f/\partial X_{ij}$.
 
 The formulas are collected as a lookup table in [[matrix-differentiation-identities]] (Part 9).
@@ -97,7 +107,7 @@ $$
 
 The commutator series follows from the integral by Baker–Campbell–Hausdorff ([[baker-campbell-hausdorff]]).
 
-**Orbital rotations.** In the exponential parametrization $\mathbf U = e^{-\boldsymbol\kappa}$ with antisymmetric $\boldsymbol\kappa$ ([[unitary-matrices-exponential-logarithm]]), derivatives are always taken at $\boldsymbol\kappa = 0$. There Eq. [[#expderiv]] collapses to $d\mathbf U = -d\boldsymbol\kappa$, and the second derivative is $\tfrac12(d\boldsymbol\kappa_1d\boldsymbol\kappa_2 + d\boldsymbol\kappa_2d\boldsymbol\kappa_1)$. This is why orbital gradients and Hessians come out as simple commutators, the strategy of HJO Ch. 3 and Sec. 10.8.
+**Orbital rotations.** In the exponential parametrization $\mathbf U = e^{-\boldsymbol\kappa}$ with antisymmetric $\boldsymbol\kappa$ ([[unitary-matrices-exponential-logarithm]]), derivatives are always taken at $\boldsymbol\kappa = 0$. There Eq. [[#expderiv]] collapses to $d\mathbf U = -d\boldsymbol\kappa$, and the second derivative is $\tfrac12(d\boldsymbol\kappa_1d\boldsymbol\kappa_2 + d\boldsymbol\kappa_2d\boldsymbol\kappa_1)$. This is why orbital gradients and Hessians come out as simple commutators.
 
 **General functions of a symmetric matrix (Daleckii–Krein).** For $f(\mathbf S) = \mathbf U f(\mathbf s)\mathbf U^{\rm T}$ ([[functions-of-matrices]]) and symmetric $d\mathbf S$:
 
@@ -138,3 +148,5 @@ The trace needs only the diagonal: $d\,\mathrm{tr}f(\mathbf S) = \mathrm{tr}[f'(
 ## Source
 
 Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, 2000), Sec. 3.1 (matrix exponentials and their evaluation), Sec. 10.8 (gradients and Hessians from the exponential parametrization at $\boldsymbol\kappa = 0$). The differential rules, Jacobi's formula, the Sylvester-equation solution and the Daleckii–Krein formula are standard matrix analysis; they are stated and proved here and checked numerically, not taken from a cited page. Calculations in `Claude outputs/part0_math_batchF.py`, section A.
+
+Getting gradients and Hessians as commutators is the strategy of HJO Ch. 3 and Sec. 10.8.

@@ -12,6 +12,16 @@ order: 30
 date: 2026-11-04
 ---
 
+## Introduction
+
+For small stretches, a chemical bond behaves like a spring. Pull the two atoms slightly apart and a force pulls them back; push them together and a force pushes them apart. The **harmonic oscillator** is the quantum-mechanical version of a mass on a spring. It is the starting model for molecular vibrations, infrared spectra and zero-point energy, and it is one of the few problems that can be solved exactly, so later approximate methods are tested on it.
+
+**The classical picture.** A particle of mass $m$ feels a force proportional to its displacement and directed back toward the origin, $F=-kx$. The *force constant* $k$ measures the stiffness. Newton's law $m\ddot x=-kx$ gives a sinusoidal oscillation with angular frequency $\omega=\sqrt{k/m}$, the same for any amplitude. The potential energy is the parabola $V=\tfrac12kx^2$. Classically every energy $E\ge 0$ is allowed, and at $E=0$ the particle sits at rest at the bottom.
+
+**What quantum mechanics changes.** The allowed energies become discrete and equally spaced by $\hbar\omega$. The lowest one is $\tfrac12\hbar\omega$, not zero, so the particle is never at rest.
+
+**How this note gets there.** It does not solve a differential equation. Instead it builds two operators, $a_+$ and $a_-$, that turn one solution into the next one up or down a ladder of energies. Once the bottom rung is found, every other state follows by repeated steps up. The method needs only one property of operators, that position and momentum do not commute, and that is derived first. [[harmonic-oscillator-analytic-solution]] solves the same problem the traditional way, by power series.
+
 ## Why the oscillator
 
 Expanding any smooth potential about a minimum $x_0$, with $V'(x_0)=0$ and the additive constant dropped:
@@ -95,7 +105,7 @@ $$
 
 The spectrum is evenly spaced, and the zero-point energy is $\tfrac12\hbar\omega$.
 
-**No other states** (Griffiths footnote 28). Any other solution would generate its own ladder. That ladder's bottom rung would also satisfy $\hat a_-\psi = 0$, whose only normalizable solution is $\psi_0$, so the second ladder is the same as the first.
+**No other states.** Any other solution would generate its own ladder. That ladder's bottom rung would also satisfy $\hat a_-\psi = 0$, whose only normalizable solution is $\psi_0$, so the second ladder is the same as the first.
 
 ## Normalization, conjugacy, orthonormality
 
@@ -165,7 +175,7 @@ Similarly, $\langle p^2\rangle_n = \tfrac12\hbar m\omega(2n+1)$ and $\langle x\r
 
     Symbolically (SymPy), $(\hat a_+)^n\psi_0/\sqrt{n!}$ equals the Hermite form of [[harmonic-oscillator-analytic-solution]] for $n = 0,\ldots,6$.
 
-!!! example "Superposition $\Psi(x,0) = A[3\psi_0+4\psi_1]$ (Griffiths Problem 2.13)"
+!!! example "Superposition $\Psi(x,0) = A[3\psi_0+4\psi_1]$"
     **Normalization and energies.** $A = 1/5$. The energy is $\tfrac12\hbar\omega$ with probability $9/25$ and $\tfrac32\hbar\omega$ with probability $16/25$, so $\langle H\rangle = 1.14\,\hbar\omega$.
 
     **Position.** Only the cross term survives:
@@ -182,4 +192,4 @@ Similarly, $\langle p^2\rangle_n = \tfrac12\hbar m\omega(2n+1)$ and $\langle x\r
 
 ## Source
 
-Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Secs. 2.3-2.3.1, Eqs. (2.42)-(2.70), Examples 2.4, 2.5; Problems 2.10-2.13. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The trace argument for why finite matrices cannot satisfy $[x,p]=i\hbar$ is mine. Numbers recomputed with `griffiths/ch02_tise.py` (section C).
+Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Secs. 2.3-2.3.1, Eqs. (2.42)-(2.70), Examples 2.4, 2.5; Problems 2.10-2.13. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The trace argument for why finite matrices cannot satisfy $[x,p]=i\hbar$ is mine. Numbers recomputed with `griffiths/ch02_tise.py` (section C). The no-other-states argument is footnote 28; the superposition example is Problem 2.13.

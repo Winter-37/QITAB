@@ -13,6 +13,16 @@ order: 50
 date: 2026-11-03
 ---
 
+## Introduction
+
+Full CI is exact in the basis but far too expensive for all but small systems. The natural approximation keeps only the determinants that matter most. Since the correlation energy depends directly only on doubles, the first choice is **CI with double excitations** (DCI), or singles and doubles (CISD).
+
+**The familiar picture.** Most of the correlation energy comes from pairs of electrons avoiding each other. A double excitation moves exactly one pair.
+
+**The result.** CISD gives a variational energy from a matrix eigenvalue problem over the reference, singles and doubles. For small molecules near equilibrium it recovers about 93–98% of the basis-set correlation energy. Singles have almost no direct effect on the energy (Brillouin's theorem) but matter for properties such as dipole moments. Perturbative estimates give the correlation as a sum of **pair contributions**. The **Davidson correction**, $\Delta E_Q \approx (1 - c_0^2)E_{\text{CISD}}$, estimates the missing effect of quadruple excitations. It is needed because CISD is not size-consistent: the fraction of correlation it recovers falls as the molecule grows.
+
+**How this note gets there.** It truncates the expansion, writes the DCI equations in matrix form, derives the perturbative and pair estimates and the Davidson correction, and summarizes what calculations show about singles, geometries, ionization potentials and dipoles.
+
 ## Truncating the expansion
 
 Full CI is out of reach except for tiny systems ([[full-ci]]). The systematic truncation keeps configurations that differ from $|\Psi_0\rangle$ by at most $m$ spin orbitals:
@@ -77,7 +87,7 @@ $$
 E_{\text{corr}} \approx \sum_{\substack{i<j\\ a<b}}\frac{|\langle\Psi_0|\hat H|\Psi_{ij}^{ab}\rangle|^2}{\langle\Psi_0|\hat H|\Psi_0\rangle - \langle\Psi_{ij}^{ab}|\hat H|\Psi_{ij}^{ab}\rangle} = \sum_{\substack{i<j\\ a<b}}e_{ij}^{ab}.
 $$
 
-Each term $e_{ij}^{ab}$ estimates one double's contribution. These estimates are cheap and are used to **select** the important configurations before a large CI. Replacing the diagonal elements of $\mathbf D$ by orbital-energy differences gives second-order perturbation theory (Szabo Ch. 6).
+Each term $e_{ij}^{ab}$ estimates one double's contribution. These estimates are cheap and are used to **select** the important configurations before a large CI. Replacing the diagonal elements of $\mathbf D$ by orbital-energy differences gives second-order perturbation theory.
 
 ## The Davidson correction
 
@@ -91,13 +101,13 @@ $$
 
 where $c_0$ is the Hartree-Fock coefficient of the **normalized** SDCI wave function. It costs nothing extra.
 
-**Why it works (Szabo Ex. 4.14).** For $N$ independent H$_2$ molecules ([[size-consistency]]):
+**Why it works.** For $N$ independent H$_2$ molecules ([[size-consistency]]):
 
 - Expanding the DCI energy gives the exact $N$-linear term plus a spurious term $+N^2K_{12}^4/(8\Delta^3)$.
 - $\Delta E_{\text{Davidson}}$ to leading order is $-N^2K_{12}^4/(8\Delta^3)$, which cancels it.
 - Higher spurious powers remain. Also, for $N = 1$ DCI is already exact but the correction is not zero.
 
-!!! example "H₂O, 6-31G, all electrons correlated (geometry of Szabo Table 3.10)"
+!!! example "H₂O, 6-31G, all electrons correlated (standard geometry)"
     PySCF 2.14: `ci.CISD` and `fci.FCI`; 13 basis functions, 10 electrons. Correlation energies in hartree:
 
     | Method | $E_{\text{corr}}$ | % of full CI |
@@ -106,11 +116,11 @@ where $c_0$ is the Hartree-Fock coefficient of the **normalized** SDCI wave func
     | CISD + Davidson ($c_0 = 0.98013$) | −0.135185 | 98.8 |
     | Full CI | −0.136848 | 100 |
 
-    $E_{\text{HF}} = -75.983996$ hartree. With all electrons correlated, singles and doubles miss 5% of the basis-set correlation energy, and the Davidson estimate of the quadruples recovers most of it. This is a small-basis analogue of the Saxe-Schaefer-Handy double-zeta water benchmark that Szabo discusses; it is not the same calculation.
+    $E_{\text{HF}} = -75.983996$ hartree. With all electrons correlated, singles and doubles miss 5% of the basis-set correlation energy, and the Davidson estimate of the quadruples recovers most of it. This is a small-basis analogue of the Saxe-Schaefer-Handy double-zeta water benchmark; it is not the same calculation.
 
-## What the illustrative calculations show (Szabo Sec. 4.3)
+## What the illustrative calculations show
 
-Szabo's Tables 4.2-4.11 collect CI results from the literature. The points they make:
+Published CI results from the literature make these points:
 
 - **H₂ (Tables 4.2-4.3).** SDCI is full CI for two electrons, and singles change the correlation energy by at most 0.15 mHa. The full CI bond lengths are longer than the SCF ones and closer to the exact 1.401 bohr. The 6-31G** SDCI value, −0.03387 hartree, agrees with the −0.033869 hartree computed in [[electron-correlation]].
 - **BeH₂ (Tables 4.4-4.5).** Singles and doubles give about 98% of the full CI correlation energy for this six-electron molecule. In the double-zeta basis quadruples contribute more than triples.
@@ -125,3 +135,7 @@ Szabo's Tables 4.2-4.11 collect CI results from the literature. The points they 
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 4.2-4.3, pp. 242-252, Eqs. (4.25)-(4.32), Tables 4.2-4.11; Ex. 4.14. Water numbers computed for this note.
+
+Book items referred to in the text (Szabo): Ch. 6 (Perturbative estimates and pair contributions); Ex. 4.14 (The Davidson correction); Sec. 4.3 (What the illustrative calculations show).
+
+The water geometry is Szabo and Ostlund's Table 3.10; the literature results summarized are their Tables 4.2-4.11, including the Saxe-Schaefer-Handy benchmark.

@@ -12,6 +12,16 @@ order: 70
 date: 2026-11-15
 ---
 
+## Introduction
+
+In classical mechanics a particle travelling between two points takes a single path, the one that makes the *action*, the time integral of kinetic minus potential energy, stationary. Feynman found a reformulation of quantum mechanics in which the particle, in a sense, takes every path at once.
+
+**The idea.** The amplitude to go from $x_0$ to $x$ in time $t$ is a sum over all paths, each contributing a phase $e^{iS/\hbar}$, where $S$ is that path's classical action. Paths far from the classical one have rapidly varying phases and cancel; paths near it add up. When $S$ is large compared with $\hbar$, only the neighbourhood of the classical path survives, and classical mechanics is recovered.
+
+**Why it matters.** The path integral gives the same results as the Schrödinger equation, but it is the natural language of field theory, and in imaginary time it computes thermal properties. Path-integral methods are how quantum effects of nuclear motion are included in molecular simulations.
+
+**How this note gets there.** It defines the propagator as a transition amplitude, builds the path integral from short time steps, shows that it reproduces the Schrödinger equation and the classical limit, and evaluates a discretized imaginary-time path integral for the oscillator.
+
 ## The propagator
 
 For a time-independent Hamiltonian with eigenstates $|a'\rangle$, a state evolves as $|\alpha,t\rangle = \sum_{a'}|a'\rangle\langle a'|\alpha,t_0\rangle e^{-iE_{a'}(t-t_0)/\hbar}$. In the position representation

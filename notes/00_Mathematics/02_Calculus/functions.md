@@ -12,6 +12,18 @@ order: 10
 date: 2026-11-25
 ---
 
+## Introduction
+
+Almost everything in physics is a relation between quantities: the energy of a molecule as a function of its bond length, the probability of finding an electron as a function of position. The mathematical name for such a relation is a **function**, and this note fixes the vocabulary used throughout the notebook.
+
+**The familiar picture.** A vending machine: press a button (the input) and exactly one item comes out (the output). Different buttons may give the same item, but one button never gives two different items. A function is any rule with this property, $x\mapsto f(x)$.
+
+**What matters in practice.** Which inputs are allowed (the **domain**) and which outputs occur (the **range**); whether the rule can be undone (an **inverse** exists only if no two inputs give the same output); and symmetry. **Even** and **odd** functions, $f(-x)=\pm f(x)$, lie behind the selection rules of spectroscopy, and **periodic** functions describe waves and crystals.
+
+**How this note gets there.** It defines functions and their vocabulary, treats parity and periodicity, reviews the elementary functions (powers, exponentials, logarithms, trigonometric and hyperbolic functions), extends the idea to several variables, and works an example.
+
+## Units and notation
+
 Real variables unless stated otherwise. $\mathbb R$ is the real line; $f: A\to B$ means $f$ takes values in $B$ for arguments in $A$.
 
 ## Definition and vocabulary

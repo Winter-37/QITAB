@@ -13,6 +13,16 @@ date: 2026-11-03
 conventions: [ia-letters]
 ---
 
+## Introduction
+
+Atom-centred basis functions overlap, so the Roothaan equations contain an overlap matrix and are a generalized eigenvalue problem. Before diagonalizing, it is convenient to transform to an orthonormal basis. How that transformation is chosen also decides what to do when the basis is nearly linearly dependent, which large basis sets often are.
+
+**The familiar picture.** Gram–Schmidt orthogonalization turns any set of independent vectors into an orthonormal set, but the result depends on the order in which the vectors are taken.
+
+**The result.** Any matrix $\mathbf X$ with $\mathbf X^\dagger\mathbf S\mathbf X = \mathbf 1$ converts $\mathbf{FC} = \mathbf{SC}\boldsymbol\varepsilon$ into an ordinary eigenvalue problem. The overlap matrix is positive definite, so such matrices exist. **Symmetric (Löwdin) orthogonalization**, $\mathbf X = \mathbf S^{-1/2}$, treats every basis function alike and gives orthonormal functions as close as possible to the originals. **Canonical orthogonalization**, built from the eigenvectors of $\mathbf S$ scaled by the inverse square roots of its eigenvalues, makes it possible to drop the combinations with very small eigenvalues. This removes near-linear dependence and the numerical instability it causes.
+
+**How this note gets there.** It transforms the Roothaan equations, proves that $\mathbf S$ is positive definite, and constructs both orthogonalizations.
+
 ## Why orthogonalize
 
 The Roothaan equations $\mathbf{FC} = \mathbf{SC}\boldsymbol\varepsilon$ ([[rhf]]) are a generalized eigenvalue problem because atom-centred basis functions overlap. Look for a transformation
@@ -35,11 +45,11 @@ $$
 \mathbf F'\mathbf C' = \mathbf C'\boldsymbol\varepsilon .
 $$
 
-Diagonalize $\mathbf F'$ ([[matrix-eigenvalue-problem]]) and back-transform, $\mathbf C = \mathbf X\mathbf C'$. Szabo Ex. 3.16 checks that this reproduces the original equations.
+Diagonalize $\mathbf F'$ ([[matrix-eigenvalue-problem]]) and back-transform, $\mathbf C = \mathbf X\mathbf C'$. Substituting back reproduces the original equations.
 
 ## The overlap matrix is positive definite
 
-Diagonalize $\mathbf S$: $\mathbf U^\dagger\mathbf{SU} = \mathbf s$. For eigenvector $\mathbf c^p$ (column $p$ of $\mathbf U$), Szabo Ex. 3.15 gives
+Diagonalize $\mathbf S$: $\mathbf U^\dagger\mathbf{SU} = \mathbf s$. For eigenvector $\mathbf c^p$ (column $p$ of $\mathbf U$),
 
 $$
 s_p = \sum_{\mu\nu}c_\mu^{p*}S_{\mu\nu}c_\nu^p = \int\mathrm d\mathbf r\ \Big|\sum_\mu c_\mu^p\phi_\mu(\mathbf r)\Big|^2 > 0 .
@@ -91,8 +101,10 @@ Each new function is an eigenvector of $\mathbf S$ scaled by $1/\sqrt{s_p}$.
     $$
     Each orthonormal function remains centred mainly on its own atom.
 
-    Szabo's numbers for HeH$^+$ ($S = 0.4508$) follow from the same formulas with $s_{1,2} = 1\pm S = 1.4508,\ 0.5492$.
+    The standard numbers for HeH$^+$ ($S = 0.4508$) follow from the same formulas with $s_{1,2} = 1\pm S = 1.4508,\ 0.5492$.
 
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 3.4.5, pp. 142-145, Eqs. (3.158)-(3.180), Ex. 3.15-3.16; Sec. 3.5.3, p. 170, Ex. 3.28.
+
+Szabo and Ostlund, Exercises 3.15 (eigenvalues of $\mathbf S$) and 3.16 (back-transformation), and their HeH⁺ numbers.

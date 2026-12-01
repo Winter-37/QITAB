@@ -13,6 +13,16 @@ order: 20
 date: 2026-11-03
 ---
 
+## Introduction
+
+DCI, CCD, linearized CCD and CEPA are often presented as different methods. They all start from the same exact equation for the double-excitation coefficients and differ only in how they approximate its quadruples term. Seeing them side by side explains their different size consistency and accuracy.
+
+**The familiar picture.** The full CI equations form a hierarchy: doubles couple to quadruples, quadruples to hextuples, and so on. Any practical method has to cut the hierarchy somewhere.
+
+**The result.** Setting the quadruples to zero gives DCI, which is not size-consistent. Approximating them by products of doubles gives CCD (also called CCA), which is. Dropping the product term after its cancellation with the energy gives linear CCD, identical to infinite-order doubles perturbation theory. Keeping only the part of it that belongs to the same pair gives the **coupled electron pair approximation** (CEPA). All four can be written as one doubles equation with a different term on the right-hand side. They differ in size consistency, in invariance to orbital rotations, and in the quality of the energy.
+
+**How this note gets there.** It writes the hierarchy, derives each closure in turn, puts them in one equation, and compares them for the H₂ dimer and for water.
+
 ## The full CI hierarchy
 
 Ignore singles, triples and other odd excitations for simplicity. Inserting the intermediate-normalized full CI wave function
@@ -39,7 +49,7 @@ The doubles equation contains the quadruples, the quadruples equation contains t
 
 **Motivation.** For two infinitely separated H$_2$ molecules the exact quadruple coefficient is the product of the doubles coefficients ([[size-consistency]]). For a real system pairs are not independent, but IEPA works reasonably ([[iepa]]), which suggests approximating every quadruple coefficient by products of doubles.
 
-**Sign bookkeeping.** The same quadruple $ijkl\to abcd$ can be built from two disjoint double excitations in 18 distinct ways (which hole pairs and which particle pairs are combined). Each product carries the sign of the permutation that brings the determinant to the standard order. Szabo writes the sum as
+**Sign bookkeeping.** The same quadruple $ijkl\to abcd$ can be built from two disjoint double excitations in 18 distinct ways (which hole pairs and which particle pairs are combined). Each product carries the sign of the permutation that brings the determinant to the standard order. The sum can be written as
 
 $$
 c_{ijkl}^{abcd} \approx c_{ij}^{ab}*c_{kl}^{cd}
@@ -80,7 +90,7 @@ $$
 
 **Not an approximation to DCI.** The two formulas look alike: L-CCA is DCI with $E_{\text{corr}}$ set to zero in the denominator. But dropping the products *before* the cancellation would have given DCI. The term $-E_{\text{corr}}c_{ij}^{ab}$ in DCI is exactly the unlinked piece that destroys size consistency, so L-CCA is size consistent and DCI is not.
 
-**Other names.** L-CCA is the same as linearized CCD (L-CCD), and the same as the doubles-only infinite-order many-body perturbation theory D-MBPT(∞) of Bartlett and coworkers, obtained by summing all doubles diagrams ([[linked-cluster-theorem]]). It is exact through third order ([[mp3]]). Replacing $\mathbf D$ by its diagonal gives Epstein-Nesbet pairs (Szabo Ex. 5.12a). L-CCA is invariant to unitary transformations of degenerate orbitals (Ex. 5.12b).
+**Other names.** L-CCA is the same as linearized CCD (L-CCD), and the same as the doubles-only infinite-order many-body perturbation theory D-MBPT(∞) of Bartlett and coworkers, obtained by summing all doubles diagrams ([[linked-cluster-theorem]]). It is exact through third order ([[mp3]]). Replacing $\mathbf D$ by its diagonal gives Epstein-Nesbet pairs. L-CCA is invariant to unitary transformations of degenerate orbitals.
 
 ## Closure 4: CEPA
 
@@ -93,7 +103,7 @@ $$
 
 **Relation to IEPA and DCI.** Replacing $e_{ij}$ by $E_{\text{corr}}$ gives DCI. Restricting the sum to $kl = ij$ gives IEPA. CEPA couples pairs and stays size consistent, and is computationally as simple as DCI. It is not exactly invariant, but much closer to invariant than IEPA.
 
-**Caution on the name.** Several CEPA variants exist in the literature, differing in which pair energies are subtracted. Szabo's form, with the pair's own energy $e_{ij}$, is the one usually labelled CEPA(2) (general knowledge, not from Szabo).
+**Caution on the name.** Several CEPA variants exist in the literature, differing in which pair energies are subtracted. The form with the pair's own energy $e_{ij}$ is the one usually labelled CEPA(2).
 
 ## One equation, four methods
 
@@ -107,7 +117,7 @@ $$
 \langle\Psi_{ij}^{ab}|H|\Psi_0\rangle + \sum_{k<l,\,c<d}\langle\Psi_{ij}^{ab}|H - E_0|\Psi_{kl}^{cd}\rangle c_{kl}^{cd} = X ,
 $$
 
-and differ only in $X$ (Szabo Table 5.2):
+and differ only in $X$:
 
 | Method | $X$ | Variational | Size consistent | Invariant |
 |---|---|---|---|---|
@@ -116,11 +126,11 @@ and differ only in $X$ (Szabo Table 5.2):
 | CEPA | $e_{ij}\,c_{ij}^{ab}$ | no | yes | nearly |
 | CCA (CCD) | $\sum_{k<l,c<d}\langle\Psi_0|H|\Psi_{kl}^{cd}\rangle\langle c_{ij}^{ab}*c_{kl}^{cd}\rangle$ | no | yes | yes |
 
-The last three columns are from Szabo's discussion; IEPA (not in the table) is size consistent and not invariant. That one method follows from another by setting something to zero says nothing about which is more accurate.
+The last three columns follow the published discussion; IEPA (not in the table) is size consistent and not invariant. That one method follows from another by setting something to zero says nothing about which is more accurate.
 
 ## H₂ dimer: CEPA in delocalized orbitals
 
-**Analytic result (Szabo Eqs. 5.69-5.71).** In delocalized orbitals the dimer DCI matrix of Ex. 5.7 has four equal pair energies $e$. Replacing $E_{\text{corr}}$ by $e$ gives $e^2 - 2\Delta e - K_{12}^2/2 = 0$ and
+**Analytic result.** In delocalized orbitals the dimer DCI matrix of Ex. 5.7 has four equal pair energies $e$. Replacing $E_{\text{corr}}$ by $e$ gives $e^2 - 2\Delta e - K_{12}^2/2 = 0$ and
 
 $$
 {}^2E_{\text{corr}}(\text{CEPA, delocalized}) = 4\Big(\Delta - \big(\Delta^2 + K_{12}^2/2\big)^{1/2}\Big),
@@ -139,7 +149,7 @@ against the exact $2\big(\Delta - (\Delta^2 + K_{12}^2)^{1/2}\big)$. In localize
     | CCD | −0.04112 | −0.04112 |
     | IEPA | −0.04112 | −0.02763 |
 
-    - **CEPA** changes by only 0.27 mHa between bases (Szabo: −0.0414 delocalized). The analytic formula above with $\Delta = 0.788645$, $K_{12} = 0.181258$ gives −0.041389, matching the iterative code.
+    - **CEPA** changes by only 0.27 mHa between bases (published: −0.0414 delocalized). The analytic formula above with $\Delta = 0.788645$, $K_{12} = 0.181258$ gives −0.041389, matching the iterative code.
     - **CCD** is exact and basis independent.
     - **L-CCD** is basis independent but overshoots; for the dimer it equals the localized Epstein-Nesbet value $-K_{12}^2/\Delta$.
     - **DCI** is invariant but not size consistent.
@@ -165,7 +175,7 @@ against the exact $2\big(\Delta - (\Delta^2 + K_{12}^2)^{1/2}\big)$. In localize
 
     **Pattern.** The three coupled-pair methods agree to within 0.4 mHa in 6-31G and recover about 98.4% of full CI. DCI recovers 94.6%. The uncoupled pair theories (IEPA, EN) overshoot badly once the basis has more than a minimal virtual space.
 
-**Szabo's large-basis results (Tables 5.3-5.4, H₂O, 39-STO basis; literature values checked against the page images).** SDCI −0.2756, L-CCA −0.2908, CCA −0.2862 against estimated full CI −0.296 hartree. Equilibrium bond length (bohr) and angle: SCF 1.776, 106.1°; SDCI 1.800, 104.9°; L-CCA 1.810, 104.6°; CCA 1.806, 104.7°; experiment 1.809, 104.5°. L-CCA is closer to experiment than CCA here; Szabo warns that this may reflect cancellation with the missing singles and triples rather than a better theory.
+**Large-basis results (Tables 5.3-5.4, H₂O, 39-STO basis; literature values checked against the page images).** SDCI −0.2756, L-CCA −0.2908, CCA −0.2862 against estimated full CI −0.296 hartree. Equilibrium bond length (bohr) and angle: SCF 1.776, 106.1°; SDCI 1.800, 104.9°; L-CCA 1.810, 104.6°; CCA 1.806, 104.7°; experiment 1.809, 104.5°. L-CCA is closer to experiment than CCA here; this may reflect cancellation with the missing singles and triples rather than a better theory.
 
 ## Code
 
@@ -183,3 +193,7 @@ def residual(d, t, kind):
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 5.2, pp. 286-297, Eqs. (5.47)-(5.71), Table 5.2 (p. 295), Tables 5.3-5.4 (pp. 296-297), Ex. 5.12. All tables except the 39-STO literature values computed for this note with PySCF 2.14; CCD checked against PySCF's CCD (−0.049122 for STO-3G water).
+
+Book items referred to in the text (Szabo): Ex. 5.12a (Closure 3: linear CCA); Ex. 5.12b (Closure 3: linear CCA); Table 5.2 (One equation, four methods); Eqs. 5.69-5.71 (H₂ dimer: CEPA in delocalized orbitals).
+
+The closures, the comparison columns and the large-basis results follow Szabo and Ostlund, Ch. 5; the CEPA(2) label is general knowledge, not from that book.

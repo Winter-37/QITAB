@@ -1,7 +1,7 @@
 ---
 id: bond-orders-and-atomic-charges
 title: Bond orders, atomic charges and the molecular electrostatic potential
-summary: Reading bonding from an SCF density matrix. Covers Mulliken net, overlap and gross populations, overlap populations as a bonding/antibonding test, and Mayer bond orders. Also the molecular electrostatic potential (MEP) and charge schemes beyond Mulliken - ESP-fitted, Hirshfeld, NPA, AIM, CM5. Checked - Levine's (CCCBDB) table of Mulliken H charges in CH₄, NH₃, H₂O and HF is reproduced for four basis sets. HF/6-31G* Mayer bond orders are 2.80 (N₂), 1.98 (C₂H₄), 1.45 (benzene) and 0.97 (C₂H₆). For water from STO-3G to aug-cc-pVTZ, Mulliken and Löwdin O charges wander by 0.4-1.8 e, ESP charges by 0.08 e and Hirshfeld charges by 0.015 e.
+summary: Reading bonding from an SCF density matrix. Covers Mulliken net, overlap and gross populations, overlap populations as a bonding/antibonding test, and Mayer bond orders. Also the molecular electrostatic potential (MEP) and charge schemes beyond Mulliken - ESP-fitted, Hirshfeld, NPA, AIM, CM5. Checked - the CCCBDB table of Mulliken H charges in CH₄, NH₃, H₂O and HF is reproduced for four basis sets. HF/6-31G* Mayer bond orders are 2.80 (N₂), 1.98 (C₂H₄), 1.45 (benzene) and 0.97 (C₂H₆). For water from STO-3G to aug-cc-pVTZ, Mulliken and Löwdin O charges wander by 0.4-1.8 e, ESP charges by 0.08 e and Hirshfeld charges by 0.015 e.
 status: in-progress
 kind: theory
 level: intermediate
@@ -11,6 +11,18 @@ related: [localized-molecular-orbitals, huckel-molecular-orbital-theory, one-par
 order: 40
 date: 2026-11-18
 ---
+
+## Introduction
+
+Chemists describe molecules with bonds of order 1, 2 or 3 and with partial charges on atoms. A wave function contains neither: it gives orbitals and a density spread over the whole molecule. This note shows how these familiar quantities are recovered from an SCF calculation, and how far they can be trusted.
+
+**The familiar picture.** Lewis structures give ethylene a double bond and nitrogen a triple bond, and electronegativity says the oxygen in water carries a partial negative charge and the hydrogens a partial positive one.
+
+**The result.** Expanding the density in atomic orbitals splits it into parts on single atoms and parts shared between pairs of atoms (**Mulliken populations**). The shared part of an MO, its **overlap population**, is positive for bonding, negative for antibonding and near zero for nonbonding orbitals. The **Mayer bond order**, built from the density and overlap matrices, comes out close to the Lewis value. Atomic charges are different: they are not observables, and there is no unique way to divide a continuous density among atoms. Mulliken charges change a great deal with the basis set, while charges fitted to the electrostatic potential, or defined by the Hirshfeld partition, are much more stable.
+
+**How this note gets there.** It applies populations as a bonding test, defines the Mayer bond order with numerical examples, introduces the molecular electrostatic potential, and compares five charge schemes for water from minimal to large basis sets.
+
+## Notation
 
 Closed-shell SCF, real orbitals $\phi_i = \sum_r c_{ri}\chi_r$ with occupations $n_i$. $\mathbf P$ is the AO density matrix, $P_{rs} = \sum_i n_ic_{ri}c_{si}$, $\mathbf S$ the overlap matrix and $A, B$ atoms. The definitions of net, overlap and gross Mulliken populations and of Löwdin populations are in [[population-analysis]]; here they are used to read bonding.
 
@@ -60,7 +72,7 @@ There is no operator for "the charge on an atom", so every scheme is a conventio
     | 6-31G* | 0.17 | 0.33 | 0.43 | 0.52 |
     | 6-31G** | 0.12 | 0.26 | 0.34 | 0.39 |
 
-    This reproduces Levine's CCCBDB table to 0.01. The single difference is CH₄ at 6-31G* (0.17 against 0.16). The match needs Cartesian (6d) $d$ functions for the 6-31G* sets; spherical $d$ shifts the polar molecules' charges by up to 0.02. Within one basis the ordering follows electronegativity (C < N < O < F). Across bases, the C–H bond at 3-21G looks more polar than the F–H bond at STO-3G.
+    This reproduces the CCCBDB table to 0.01. The single difference is CH₄ at 6-31G* (0.17 against 0.16). The match needs Cartesian (6d) $d$ functions for the 6-31G* sets; spherical $d$ shifts the polar molecules' charges by up to 0.02. Within one basis the ordering follows electronegativity (C < N < O < F). Across bases, the C–H bond at 3-21G looks more polar than the F–H bond at STO-3G.
 
 **The molecular electrostatic potential** is a genuine observable:
 
@@ -74,7 +86,7 @@ $$
 - **Sign.** It is positive inside a molecule (the nuclei dominate). It is negative outside lone pairs and $\pi$ clouds, which is where electrophiles attack, ignoring polarization.
 - **Surfaces.** Mapped onto an isodensity surface ($\rho$ = 0.001 or 0.002 e/bohr³, comparable in area to the van der Waals surface), it is the molecular surface electrostatic potential used in modelling intermolecular interactions.
 
-**Other charge schemes** (Levine Secs. 15.6-15.7):
+**Other charge schemes:**
 
 - **ESP charges** (Merz–Singh–Kollman, CHELPG, RESP). Point charges on the nuclei, fitted by constrained least squares to $\phi$ on points outside the van der Waals surface. Charges of buried atoms are poorly determined.
 - **Hirshfeld.** $\rho_A(\mathbf r) = \rho_{\text{mol}}(\mathbf r)\,\rho_A^0(\mathbf r)/\sum_B\rho_B^0(\mathbf r)$, sharing the density in proportion to free-atom densities placed at the nuclei. Iterative Hirshfeld-I improves it.
@@ -106,3 +118,5 @@ $$
 ## Source
 
 Levine, *Quantum Chemistry* (7th ed., Pearson, 2014), Sec. 15.6, pp. 456-460 (Mulliken net, overlap and gross populations, Eqs. (15.24)-(15.25); the bonding test and the water overlap populations; Pitzer–Merrifield charges; the CCCBDB table of H charges; NPA and Löwdin; Mayer bond order, Eq. (15.26)); Sec. 15.7, pp. 460-464 (MEP, Eq. (15.28); isodensity and van der Waals surfaces; ESP, AIM, CM1-CM5 and Hirshfeld charges). Calculations in `part3_batchC.py`, section I (PySCF 2.15.1; geomeTRIC optimizations; own ESP fit and Hirshfeld partition).
+
+The CCCBDB table of H charges is the one reproduced in Levine, Sec. 15.6.

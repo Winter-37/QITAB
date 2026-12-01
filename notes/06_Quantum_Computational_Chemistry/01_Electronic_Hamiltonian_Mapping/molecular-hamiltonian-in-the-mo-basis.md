@@ -1,7 +1,7 @@
 ---
 id: molecular-hamiltonian-in-the-mo-basis
 title: The molecular Hamiltonian in the MO basis - integral transformation, spin orbitals and notation
-summary: Every quantum algorithm for chemistry starts from H = E_nuc + Σ h_pq a†_p a_q + ½ Σ (pq|rs) a†_p a†_r a_s a_q in an orthonormal orbital basis. This note covers how to get there. AO integrals are transformed to MOs by four quarter transformations, O(n⁵) instead of O(n⁸), checked against PySCF for H₂O/6-31G. Real orbitals give 8-fold permutational symmetry, 4186 unique integrals instead of 28,561 for 13 MOs. The spatial integrals are expanded to interleaved spin orbitals, and the note converts between chemists', physicists' and antisymmetrized notation. Checks: the HF energy from MO integrals matches PySCF to 10⁻¹⁰ (H₂O/6-31G); Szabo's six minimal-basis H₂ integrals are reproduced at R = 1.4 bohr; the 12-qubit LiH Hamiltonian gives the FCI energy. The spectrum is orbital-invariant, but the qubit Hamiltonian is not. For an H₄ chain a rotation doubles the Pauli term count (185 → 361) and raises λ from 7.14 to 7.82–8.91 Eh; for N₂ even the arbitrary choice within the degenerate π pair shifts λ by about 2 Eh.
+summary: Every quantum algorithm for chemistry starts from H = E_nuc + Σ h_pq a†_p a_q + ½ Σ (pq|rs) a†_p a†_r a_s a_q in an orthonormal orbital basis. This note covers how to get there. AO integrals are transformed to MOs by four quarter transformations, O(n⁵) instead of O(n⁸), checked against PySCF for H₂O/6-31G. Real orbitals give 8-fold permutational symmetry, 4186 unique integrals instead of 28,561 for 13 MOs. The spatial integrals are expanded to interleaved spin orbitals, and the note converts between chemists', physicists' and antisymmetrized notation. Checks: the HF energy from MO integrals matches PySCF to 10⁻¹⁰ (H₂O/6-31G); the six published minimal-basis H₂ integrals are reproduced at R = 1.4 bohr; the 12-qubit LiH Hamiltonian gives the FCI energy. The spectrum is orbital-invariant, but the qubit Hamiltonian is not. For an H₄ chain a rotation doubles the Pauli term count (185 → 361) and raises λ from 7.14 to 7.82–8.91 Eh; for N₂ even the arbitrary choice within the degenerate π pair shifts λ by about 2 Eh.
 status: in-progress
 kind: theory
 level: intermediate
@@ -13,9 +13,15 @@ order: 10
 date: 2026-11-17
 ---
 
-## Overview
+## Introduction
 
-Quantum algorithms for chemistry (VQE, SQD, QPE) all take as input the second-quantized electronic Hamiltonian in a finite orthonormal orbital basis. This note goes from a Hartree–Fock calculation to that operator, ready for a fermion-to-qubit mapping ([[jordan-wigner-mapping]]). Each step is routine in a quantum chemistry code, and each hides a convention that has to match on the quantum side: integral ordering, spin-orbital ordering, factors of ½, and the constant term.
+Every quantum algorithm for chemistry (VQE, SQD, QPE) takes as input the second-quantized electronic Hamiltonian in a finite orthonormal orbital basis. Getting from a Hartree–Fock calculation to that operator is routine in a quantum chemistry code, but each step hides a convention that has to match on the quantum side.
+
+**The familiar picture.** Hartree–Fock and CI codes work with one- and two-electron integrals over molecular orbitals, and the Slater–Condon rules turn them into energies ([[slater-condon-rules]]).
+
+**The result.** The target is $\hat H=E_{\rm nuc}+\sum h_{pq}a_p^\dagger a_q+\tfrac12\sum(pq|rs)\,a_p^\dagger a_r^\dagger a_sa_q$. The AO integrals are transformed to MOs by four **quarter transformations**, at $O(n^5)$ cost instead of $O(n^8)$, and real orbitals give eightfold permutational symmetry. The spatial integrals are then expanded to spin orbitals in a fixed order. Two checks catch almost every convention error: the Hartree–Fock basis state must give $E_{\rm RHF}$, and the lowest $N$-electron eigenvalue must be the FCI energy. The spectrum does not depend on the orbitals, but the qubit Hamiltonian does: rotating them changes the number of Pauli terms and the 1-norm $\lambda$.
+
+**How this note gets there.** It writes the target operator in three notations, transforms the integrals for water, expands them to spin orbitals, checks LiH and minimal-basis H₂, and measures how the choice of orbitals changes the qubit Hamiltonian of an H₄ chain and N₂.
 
 ## The target operator
 
@@ -92,10 +98,10 @@ Mapping $a_p$ to Pauli strings ([[jordan-wigner-mapping]]) gives $\hat H=\sum_kc
 1. **Hartree–Fock.** The basis state with the lowest $N_e$ spin orbitals occupied must give $\langle\text{HF}|\hat H|\text{HF}\rangle=E_{\text{RHF}}$. It does.
 2. **FCI.** The lowest eigenvalue in the $N_e$-electron sector must equal the FCI energy. For LiH it is $-7.8823243789$, matching PySCF FCI to $10^{-10}$.
 
-!!! example "Minimal-basis H₂ at $R=1.4$ bohr (Szabo–Ostlund)"
-    The MO integrals in $E_h$, compared with Szabo–Ostlund's four-decimal values. $h_{11}$ and $h_{22}$ are confirmed in [[rhf]] (Ex. 3.23). The four Coulomb and exchange values are recalled from Szabo's minimal-basis H₂ treatment and still need checking against the book:
+!!! example "Minimal-basis H₂ at $R=1.4$ bohr"
+    The MO integrals in $E_h$, compared with published four-decimal values. $h_{11}$ and $h_{22}$ are confirmed in [[rhf]]. The four published Coulomb and exchange values are recalled and still need checking (to verify):
 
-    | | value | Szabo |
+    | | value | published |
     |---|---:|---:|
     | $h_{11}$ | −1.252797 | −1.2528 |
     | $h_{22}$ | −0.475602 | −0.4756 |
@@ -129,3 +135,5 @@ Rotating the orbitals by a unitary $U$ changes every integral but not the spectr
 - The Hamiltonian and notation: Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996), Chs. 2–3. In this notebook: [[second-quantized-operators]], [[integral-notation]], [[minimal-basis-h2-model]]. The $J$ and $K$ reference values for H₂ at 1.4 bohr are recalled, not read from the book: to verify (the computed values are authoritative here).
 - Quarter transformations and the $O(n^5)$ cost are standard; see Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, 2000), Ch. 9 (to verify the exact section).
 - All numbers are computed with PySCF in `qcchem/part6_ch1_hamiltonian.py` (sections A–C), using the Jordan–Wigner tools in `qcchem/qchem_qubit_tools.py`.
+
+The published values in the H₂ table are Szabo and Ostlund's; $h_{11}$ and $h_{22}$ are checked against their Exercise 3.23.

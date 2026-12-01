@@ -12,6 +12,14 @@ order: 18
 date: 2026-11-14
 ---
 
+## Introduction
+
+The proton is a magnet too, about 660 times weaker than the electron, and its interaction with the electron's spin splits the hydrogen ground state into two very close levels. The transition between them emits radiation at 1420 MHz, the **21 cm line** that radio astronomers use to map hydrogen across the galaxy. The same kind of interaction produces the hyperfine structure of ESR spectra.
+
+**The result.** For the 1s state only the contact part of the magnetic interaction survives, the part that depends on the electron density at the nucleus. The good states are those of definite total spin $F$ of electron and proton: a triplet ($F=1$) above a singlet ($F=0$), separated by $5.88\times10^{-6}$ eV.
+
+**How this note gets there.** It writes the magnetic interaction between the two spins, evaluates it in first order for an $l=0$ state, finds the good states and the splitting, and refines the number to within 0.006% of the measured frequency.
+
 ## The interaction
 
 The proton is a magnetic dipole,
@@ -111,7 +119,7 @@ It is of the same order in $\alpha$ as fine structure and smaller by $m_e/m_p$. 
     | muonium ($e^-\mu^+$) | $1.842\times10^{-5}$ | 4453.8 MHz |
     | positronium ($e^-e^+$) | $4.830\times10^{-4}$ | 116.8 GHz |
 
-    These are lowest-order values with $g = 2$ for the muon and positron. For positronium the result is known to be far from experiment, because virtual pair annihilation adds a contribution of the same order that the formula does not contain (Griffiths makes this point in the corresponding problem).
+    These are lowest-order values with $g = 2$ for the muon and positron. For positronium the result is known to be far from experiment, because virtual pair annihilation adds a contribution of the same order that the formula does not contain.
 
 ## Source
 
@@ -120,3 +128,5 @@ Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge
 Sakurai's Sec. 5.3 treats fine structure and the Zeeman effect; the hyperfine splitting is not derived there, so this note rests on Griffiths alone.
 
 All numbers, including the reduced-mass and $g$-factor steps and the muonium and positronium values, are computed in `griffiths/ch07_perturbation.py` (sections D and D2) with SciPy CODATA constants; the correction steps are my own bookkeeping, not taken from the book.
+
+The positronium caveat is made by Griffiths in the corresponding problem.

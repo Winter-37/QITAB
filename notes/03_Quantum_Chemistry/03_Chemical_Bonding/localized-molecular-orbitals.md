@@ -13,6 +13,16 @@ order: 30
 date: 2026-11-18
 ---
 
+## Introduction
+
+A Hartree–Fock calculation of methane does not give four equivalent C–H bond orbitals. It gives one orbital of $a_1$ symmetry and three degenerate $t_2$ orbitals, each spread over all four hydrogens. Yet chemists think of methane as four C–H bonds. Both descriptions turn out to be correct, and this note explains why.
+
+**The familiar picture.** Lewis structures and hybridization ($sp^3$ carbon) assign each electron pair to a bond, a lone pair or a core. The orbitals from a calculation, called **canonical MOs**, are instead delocalized and classified by symmetry.
+
+**The result.** A closed-shell Slater determinant does not change, apart from a phase, when its occupied orbitals are mixed by any unitary transformation. The canonical MOs are just one choice among infinitely many equivalent sets, all with the same wave function, energy and density. A **localization criterion** picks the set most concentrated in space: the Edmiston–Ruedenberg, Foster–Boys and Pipek–Mezey criteria are the usual ones. The resulting **localized MOs** look like bonds, lone pairs and cores, and their atomic-orbital coefficients give hybridization directly (about $sp^{2.6}$ for methane). Double and triple bonds come out as two or three equivalent "banana" bonds rather than as $\sigma$ plus $\pi$.
+
+**How this note gets there.** It proves the invariance, defines the three criteria, reads hybrids from localized orbitals, and works through water, methane, ethylene and N₂.
+
 ## The freedom in a closed-shell determinant
 
 Let $\phi_1, \ldots, \phi_N$ be the doubly occupied orbitals of a closed-shell determinant, and let $\boldsymbol\phi' = \boldsymbol\phi\,\mathbf U$ with $\mathbf U$ unitary (applied to the $\alpha$ and $\beta$ columns alike). Then
@@ -21,7 +31,7 @@ $$
 |\phi'_1\bar\phi'_1\cdots\phi'_N\bar\phi'_N| = (\det\mathbf U)^2\,|\phi_1\bar\phi_1\cdots\phi_N\bar\phi_N| ,
 $$
 
-a phase factor. The wave function, the density, the energy and every one-determinant property are unchanged. Levine shows the same thing by elementary column operations, which add multiples of one occupied orbital to another.
+a phase factor. The wave function, the density, the energy and every one-determinant property are unchanged. The same follows from elementary column operations, which add multiples of one occupied orbital to another.
 
 - **Canonical MOs.** Among all these equivalent sets, the canonical MOs are singled out by diagonalizing the matrix of Lagrange multipliers in $\hat F\phi_i = \sum_j \lambda_{ji}\phi_j$. They are eigenfunctions of $\hat F$, transform as symmetry species, and are delocalized ([[molecular-orbitals-of-polyatomic-molecules]]).
 - **Localized MOs (LMOs).** Any other choice still satisfies the general HF equations. A localization criterion picks a set concentrated in bonds, lone pairs and cores.
@@ -55,8 +65,8 @@ $$
 
     - **Mixing.** The $1b_1$ lone pair and the bonding $1b_2$ are each split equally ($0.71 = 2^{-1/2}$). The bonding $2a_1$ also feeds the lone pairs, and the mostly lone-pair $3a_1$ also feeds the bonds.
     - **The bond LMO.** In AOs, $b(\text{OH}_1)$ = 0.52 H$_1$ − 0.11 H$_2$ + 0.24 O2s$^\#$ + 0.40 O2p$_z$ + 0.43 O2p$_y$ (Liang–Taylor: 0.50, −0.10, 0.25, 0.407, 0.441). It is mostly an O–H bond with a small tail toward H$_2$.
-    - **Hybrid angles.** The O 2p hybrid in each bond LMO makes $\arctan(0.43/0.40)$ with the axis, so the two bond hybrids are 94° apart (Levine: 95°). The lone-pair hybrids are 123° apart (122°), above and below the molecular plane.
-    - **Extended basis.** With cc-pVTZ, ER and Boys both put the bond-LMO centroids 101° apart as seen from O (HOH = 104.5°) and the lone-pair centroids 123° apart. Levine quotes von Niessen's extended-basis ER values of 103° and 114°. Those are defined by the line of maximum density rather than by centroids, so the definitions differ.
+    - **Hybrid angles.** The O 2p hybrid in each bond LMO makes $\arctan(0.43/0.40)$ with the axis, so the two bond hybrids are 94° apart (Liang–Taylor: 95°). The lone-pair hybrids are 123° apart (122°), above and below the molecular plane.
+    - **Extended basis.** With cc-pVTZ, ER and Boys both put the bond-LMO centroids 101° apart as seen from O (HOH = 104.5°) and the lone-pair centroids 123° apart. Von Niessen's extended-basis ER values are 103° and 114°. Those are defined by the line of maximum density rather than by centroids, so the definitions differ.
 
 !!! example "Methane: equivalent sp³-like bonds"
     By symmetry each equivalent C–H LMO has the form $a(1a_1) + b(2a_1) + c\,3^{-1/2}(\pm1t_{2x}\pm1t_{2y}\pm1t_{2z})$ with $c = \tfrac12\sqrt3$. ER localization of the RHF/STO-3G determinant gives $|a| = 0.054$ and $|b| = 0.497$, with the $t_2$ weights summing to $c^2 = 0.750$. Pitzer's values are 0.055, 0.497 and $\tfrac12$ per $t_2$ component.
@@ -69,7 +79,7 @@ $$
     **Ethylene.** RHF/STO-3G, molecule in the $xy$ plane; $\langle\phi|\hat\sigma_h|\phi\rangle$ is $+1$ for $\sigma$, $-1$ for $\pi$ and 0 for a banana bond.
 
     - **ER and Boys** give two C–C LMOs with $\langle\hat\sigma_h\rangle = 0$, i.e. two equivalent banana bonds, as Kaldor found.
-    - **Pipek–Mezey** is exactly indifferent: the PM functional is 2.990180 for pure $\sigma + \pi$, for the 45° banana pair, and for the mixture actually returned. Its value changes by less than $10^{-11}$ along the whole $\sigma$–$\pi$ rotation. The $\sigma$ + $\pi$ answer Levine attributes to PM is one member of a degenerate family here, and which one a program returns depends on its starting orbitals.
+    - **Pipek–Mezey** is exactly indifferent: the PM functional is 2.990180 for pure $\sigma + \pi$, for the 45° banana pair, and for the mixture actually returned. Its value changes by less than $10^{-11}$ along the whole $\sigma$–$\pi$ rotation. The $\sigma$ + $\pi$ answer reported for PM is one member of a degenerate family here, and which one a program returns depends on its starting orbitals.
 
     **N₂.** RHF/STO-3G, ER and Boys. Besides two 1s cores and two lone pairs, there are three bond LMOs whose centroids sit 0.56 bohr off the axis at the bond midpoint, 120.0° apart in azimuth. They are three equivalent banana bonds rather than one $\sigma$ and two $\pi$, as Edmiston and Ruedenberg found.
 

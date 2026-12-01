@@ -12,6 +12,16 @@ order: 70
 date: 2026-11-04
 ---
 
+## Introduction
+
+Chemistry is full of molecules in electric and magnetic fields: NMR, the Zeeman effect, magnetic susceptibility. To describe them the Schrödinger equation must include the electromagnetic field. The difficulty is that the magnetic force $q\mathbf v\times\mathbf B$ depends on velocity and is not the gradient of any potential energy, so it cannot simply be added as a $V(\mathbf r)$.
+
+**The idea.** Classical mechanics already has the remedy: write the Hamiltonian with the scalar and vector potentials, replacing the momentum $\mathbf p$ by $\mathbf p-q\mathbf A$. Quantum mechanics takes over this **minimal coupling** directly.
+
+**The result.** The potentials are not unique. Changing them (a gauge transformation) changes the wave function only by a local phase, so no prediction changes. Yet the potentials are more than bookkeeping. In the **Aharonov–Bohm effect** an electron travelling around a long solenoid meets no magnetic field anywhere on its path, but its energy levels and its interference pattern still depend on the magnetic flux inside.
+
+**How this note gets there.** It writes the coupled Hamiltonian, recovers the Lorentz force from Ehrenfest's theorem, finds the Landau levels, proves gauge invariance, and works through the Aharonov–Bohm effect for a bead on a ring.
+
 ## Minimal coupling
 
 **Why potentials are needed.** The Lorentz force $\mathbf F = q(\mathbf E+\mathbf v\times\mathbf B)$ is velocity dependent and is not the gradient of a potential energy. The Schrödinger equation $i\hbar\,\partial_t\Psi = \hat H\Psi$ therefore needs the Hamiltonian form, with the scalar potential $\varphi$ and the vector potential $\mathbf A$, where $\mathbf E = -\nabla\varphi-\partial_t\mathbf A$ and $\mathbf B = \nabla\times\mathbf A$:
@@ -26,7 +36,7 @@ This is the **minimal coupling** rule, $\mathbf p\to\mathbf p-q\mathbf A$.
 
 **Two momenta.** The canonical momentum $\hat{\mathbf p} = -i\hbar\nabla$ and the kinetic momentum $m\mathbf v = \mathbf p-q\mathbf A$ now differ.
 
-**Ehrenfest** (Problem 4.42):
+**Ehrenfest**:
 
 $$
 \frac{d\langle\mathbf r\rangle}{dt} = \frac1m\langle\mathbf p-q\mathbf A\rangle .
@@ -40,7 +50,7 @@ $$
 
 the Lorentz force law on average.
 
-**Landau levels** (Problem 4.43). Take $\mathbf A = \tfrac{B_0}{2}(x\hat\jmath - y\hat\imath)$, giving a uniform $\mathbf B = B_0\hat k$, and $\varphi = Kz^2$:
+**Landau levels**. Take $\mathbf A = \tfrac{B_0}{2}(x\hat\jmath - y\hat\imath)$, giving a uniform $\mathbf B = B_0\hat k$, and $\varphi = Kz^2$:
 
 $$
 E = \left(n_1+\tfrac12\right)\hbar\omega_1+\left(n_2+\tfrac12\right)\hbar\omega_2,\qquad
@@ -67,13 +77,13 @@ $$
 \Psi' = e^{iq\Lambda/\hbar}\,\Psi
 $$
 
-solves it with $(\varphi',\mathbf A')$ (Problem 4.44). A position-dependent phase is not a global phase, but here it is exactly compensated by the change of potentials. All densities, currents and expectation values of gauge-invariant operators are unchanged, so the theory is gauge invariant.
+solves it with $(\varphi',\mathbf A')$. A position-dependent phase is not a global phase, but here it is exactly compensated by the change of potentials. All densities, currents and expectation values of gauge-invariant operators are unchanged, so the theory is gauge invariant.
 
 ## The Aharonov–Bohm effect
 
 The potentials enter the Schrödinger equation directly, so they can matter even where $\mathbf E = \mathbf B = 0$.
 
-**Bead on a ring around a solenoid** (Example 4.6).
+**Bead on a ring around a solenoid**.
 
 - **Geometry.** A charge $q$ moves on a ring of radius $b$. A long solenoid of radius $a<b$ on the axis carries flux $\Phi = \pi a^2B$.
 - **Potentials on the ring.** $\mathbf B = 0$, but in Coulomb gauge $\mathbf A = \frac{\Phi}{2\pi r}\hat\phi$.
@@ -94,7 +104,7 @@ $$
 \text{phase difference} = \frac{q\Phi}{\hbar}.
 $$
 
-This shift of the interference fringes has been observed experimentally, first by Chambers and then in later experiments (Griffiths footnote 68). It does not make $\mathbf A$ itself measurable: only the gauge-invariant enclosed flux, $\oint\mathbf A\cdot d\mathbf r = \Phi$, enters.
+This shift of the interference fringes has been observed experimentally, first by Chambers and then in later experiments. It does not make $\mathbf A$ itself measurable: only the gauge-invariant enclosed flux, $\oint\mathbf A\cdot d\mathbf r = \Phi$, enters.
 
 !!! example "Lattice check with a Peierls phase ($\hbar = m = b = q = 1$)"
     **Model.** Discretize the ring into $N = 400$ sites. The vector potential enters as a phase $e^{i\theta}$ on each hopping term, with $\theta = 2\pi\beta/N$ and $\beta \equiv q\Phi/2\pi\hbar$. This is the lattice form of $\exp[\frac{iq}{\hbar}\int\mathbf A\cdot d\mathbf r]$, the **Peierls substitution**.
@@ -111,8 +121,10 @@ This shift of the interference fringes has been observed experimentally, first b
 
 ## Connection forward
 
-The Aharonov–Bohm phase is the prototype of a **geometric (Berry) phase**: a phase acquired by transport around a loop, fixed by the flux of a "field" through the loop rather than by the time taken. Griffiths treats the adiabatic theorem in Ch. 11 of the 3rd edition. In molecules, the analogous phase around a conical intersection is the molecular Aharonov–Bohm effect, a planned topic for the nonadiabatic notes.
+The Aharonov–Bohm phase is the prototype of a **geometric (Berry) phase**: a phase acquired by transport around a loop, fixed by the flux of a "field" through the loop rather than by the time taken. The general theory is in [[berry-phase]]. In molecules, the analogous phase around a conical intersection is the molecular Aharonov–Bohm effect, a planned topic for the nonadiabatic notes.
 
 ## Source
 
 Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 4.5, Eqs. (4.186)-(4.214), Example 4.6, Figs. 4.16-4.17 (described); Problems 4.42-4.45. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The flux-periodicity remark, the Peierls lattice check and the Berry-phase connection are additions. The experiment is cited as Griffiths cites it ("Chambers and others", his footnote 68); the original reference was not checked here and should be verified before quoting. Numbers from `griffiths/ch04_3d.py` (section G).
+
+Book items referred to in the text (Griffiths): footnote 68 (The Aharonov–Bohm effect); Problem 4.42 (Minimal coupling); Problem 4.43 (Minimal coupling); Problem 4.44 (Gauge invariance); Example 4.6 (The Aharonov–Bohm effect).

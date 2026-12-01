@@ -12,6 +12,16 @@ order: 20
 date: 2026-11-17
 ---
 
+## Introduction
+
+On a quantum computer, an energy is not computed but estimated: the circuit is run many times ("shots") and the measured outcomes are averaged. How many shots are needed for a given accuracy? The answer comes from **concentration inequalities**, which bound how far an average of random samples can stray from its expectation.
+
+**The familiar picture.** Polls of a thousand voters predict an election to within a few percent, and quadrupling the sample halves the error. Averages of independent samples concentrate around the true value, with an error that shrinks as one over the square root of the number of samples.
+
+**The result.** Chebyshev's inequality and the law of large numbers make this precise, and the Chernoff bound shows that the probability of a large deviation falls exponentially with the number of samples. For estimating the expectation value of a Pauli operator, this sets the familiar shot-count scaling of $1/\varepsilon^2$.
+
+**How this note gets there.** It states the question, proves Chebyshev's inequality and the law of large numbers, derives the Chernoff bound, and applies them to estimating an expectation value from shots.
+
 ## The question
 
 Quantum mechanics predicts probabilities, and an experiment or a quantum computer delivers samples. If each run returns $X_i$, independently, with the same distribution as $X$, the natural estimator of $E(X)$ is the sample mean

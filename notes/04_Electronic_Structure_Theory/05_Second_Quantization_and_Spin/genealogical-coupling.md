@@ -1,7 +1,7 @@
 ---
 id: genealogical-coupling
 title: Spin of determinants and configuration state functions - counting CSFs and the genealogical coupling scheme
-summary: Determinants are always S_z eigenfunctions but S² eigenfunctions only for closed shells and high-spin cases, because spin-orbital occupation operators do not commute with S². Orbital occupation operators do, so spin eigenfunctions (CSFs) are combinations of the determinants of one orbital configuration. For N open shells there are C(N, N/2−S) − C(N, N/2−S−1) CSFs of spin S, and S_high+1 determinants per singlet CSF. The genealogical scheme couples electrons one at a time; each determinant coefficient is a product of Clebsch-Gordan-type factors. HJO's three-electron example reproduced, and orthonormality, S² and counts checked for up to eight open shells.
+summary: Determinants are always S_z eigenfunctions but S² eigenfunctions only for closed shells and high-spin cases, because spin-orbital occupation operators do not commute with S². Orbital occupation operators do, so spin eigenfunctions (CSFs) are combinations of the determinants of one orbital configuration. For N open shells there are C(N, N/2−S) − C(N, N/2−S−1) CSFs of spin S, and S_high+1 determinants per singlet CSF. The genealogical scheme couples electrons one at a time; each determinant coefficient is a product of Clebsch-Gordan-type factors. A three-electron example reproduced, and orthonormality, S² and counts checked for up to eight open shells.
 status: in-progress
 kind: derivation
 level: intermediate
@@ -11,6 +11,16 @@ related: [slater-determinants, full-ci, ci-in-practice, uhf, density-matrices-se
 order: 50
 date: 2026-11-04
 ---
+
+## Introduction
+
+A determinant has definite $M_S$ but usually not definite total spin $S$. Wave functions of definite spin are combinations of determinants, called **configuration state functions** (CSFs). Building them systematically for many open shells needs a scheme, and the genealogical one is the most widely used.
+
+**The familiar picture.** Two open-shell electrons give one singlet and one triplet. Each further electron added to $S$ gives $S\pm\tfrac12$, like adding angular momenta.
+
+**The result.** Occupation operators of spatial orbitals commute with $\hat S^2$, so CSFs can always be built from the determinants of one **orbital configuration** (which spatial orbitals are singly or doubly occupied). For $N$ open shells the number of CSFs with spin $S$ is $\binom{N}{N/2-S} - \binom{N}{N/2-S-1}$. The **genealogical scheme** couples the open-shell electrons one at a time, following a path of intermediate spins. Each determinant coefficient is then a product of Clebsch–Gordan-type factors, one per electron.
+
+**How this note gets there.** It shows which determinants are spin eigenfunctions, defines CSFs and counts them, and builds them genealogically, with a three-electron example and numerical checks up to eight open shells.
 
 ## Spin properties of determinants
 
@@ -23,7 +33,7 @@ date: 2026-11-04
 - **closed shells**, where both open strings are empty: $S = 0$;
 - **high spin**, where all unpaired spins are parallel: $S = |M| = n_{\text{open}}/2$.
 
-(Detailed algebra: HJO Eqs. 2.4.13-2.4.39; see also [[spin-adapted-configurations]].)
+(See also [[spin-adapted-configurations]].)
 
 ## Configuration state functions
 
@@ -65,7 +75,7 @@ $$
 \hat O_N^{S,M}(\mathbf t) = \sum_{\sigma=\pm1/2}C_{t_N,\sigma}^{S,M}\,a_{N\sigma}^\dagger\,\hat O_{N-1}^{S - t_N,\,M - \sigma}(\mathbf t),
 $$
 
-where $t_N = T_N - T_{N-1} = \pm\tfrac12$. The coupling coefficients are Clebsch-Gordan coefficients for coupling spin $S - t_N$ with $\tfrac12$ (HJO Eqs. 2.6.5-2.6.6):
+where $t_N = T_N - T_{N-1} = \pm\tfrac12$. The coupling coefficients are Clebsch-Gordan coefficients for coupling spin $S - t_N$ with $\tfrac12$:
 
 $$
 C_{1/2,\sigma}^{S,M} = \sqrt{\frac{S + 2\sigma M}{2S}},\qquad
@@ -74,7 +84,7 @@ $$
 
 They do not depend on the number of electrons.
 
-**Coefficient of a determinant.** Projecting onto a determinant, the creator $a_{N\sigma}^\dagger$ must match spin orbital $N$ of the determinant, which fixes $\sigma = p_N$. Repeating $N$ times gives (HJO Eq. 2.6.10)
+**Coefficient of a determinant.** Projecting onto a determinant, the creator $a_{N\sigma}^\dagger$ must match spin orbital $N$ of the determinant, which fixes $\sigma = p_N$. Repeating $N$ times gives
 
 $$
 {}^{\mathrm d}\langle\mathbf p|\mathbf t\rangle^{\mathrm c} = \prod_{n=1}^NC_{t_n,p_n}^{T_n,P_n},
@@ -82,7 +92,7 @@ $$
 
 with the rule that the coefficient vanishes unless $|P_n|\le T_n$ at every step.
 
-!!! example "Three electrons in three orbitals, $M = \tfrac12$ (HJO Sec. 2.6.4; computed for this note)"
+!!! example "Three electrons in three orbitals, $M = \tfrac12$ (computed for this note)"
     Determinants with $M = \tfrac12$: $|{+}{+}{-}\rangle$, $|{+}{-}{+}\rangle$, $|{-}{+}{+}\rangle$.
 
     | CSF | $|{+}{+}{-}\rangle$ | $|{+}{-}{+}\rangle$ | $|{-}{+}{+}\rangle$ |
@@ -93,12 +103,12 @@ with the rule that the coefficient vanishes unless $|P_n|\le T_n$ at every step.
 
     - **First doublet.** For example, $\langle{+}{+}{-}|\tfrac12,1,\tfrac12\rangle = C_{1/2,1/2}^{1/2,1/2}C_{1/2,1/2}^{1,1}C_{-1/2,-1/2}^{1/2,1/2} = 1\times1\times\sqrt{2/3}$.
     - **Second doublet.** $|{+}{+}{-}\rangle$ cannot contribute: after two electrons the projection 1 would exceed the intermediate spin 0.
-    - **Agreement.** Both doublets agree with HJO Eqs. (2.6.14)-(2.6.15).
+    - **Agreement.** Both doublets agree with the published ones.
 
-**Completeness and orthonormality.** The genealogical CSFs of a configuration form a complete orthonormal set: their number equals $N_{\text{CSF}}$, and orthonormality follows by induction on $N$ (HJO Sec. 2.6.5).
+**Completeness and orthonormality.** The genealogical CSFs of a configuration form a complete orthonormal set: their number equals $N_{\text{CSF}}$, and orthonormality follows by induction on $N$.
 
 !!! example "Genealogical CSFs for up to eight open shells (computed for this note)"
-    For every $N\le8$ and every allowed $S$, I built all genealogical CSFs from the product formula (with $M = S$) and checked them against explicit $\hat S^2$ and $\hat S_z$ matrices on the $2^N$ spin strings.
+    For every $N\le8$ and every allowed $S$, all genealogical CSFs were built from the product formula (with $M = S$) and checked against explicit $\hat S^2$ and $\hat S_z$ matrices on the $2^N$ spin strings.
 
     - **Counts** equal $N_{\text{CSF}}(N, S)$ in every case, e.g. 14, 28, 20, 7, 1 for $N = 8$ and $S = 0, \ldots, 4$.
     - **Orthonormality** holds to $2\times10^{-15}$.
@@ -109,3 +119,7 @@ with the rule that the coefficient vanishes unless $|P_n|\le T_n$ at every step.
 ## Source
 
 Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, Chichester, 2000), Secs. 2.4-2.6, pp. 46-61, Eqs. (2.4.1)-(2.6.16), Fig. 2.1. The coupling coefficients and the three-electron expansions were read from the page images. All numbers computed for this note.
+
+Book items referred to in the text (HJO): Eqs. 2.6.5-2.6.6 (The genealogical coupling scheme); Eq. 2.6.10 (The genealogical coupling scheme); Sec. 2.6.5 (Three electrons in three orbitals, … (HJO Sec. 2.6.4; computed for this note)).
+
+The detailed algebra is Helgaker, Jørgensen and Olsen, Eqs. (2.4.13)-(2.4.39); the three-electron example is their Sec. 2.6.4, and the published doublets are their Eqs. (2.6.14)-(2.6.15).

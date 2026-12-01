@@ -12,6 +12,14 @@ order: 20
 date: 2026-11-15
 ---
 
+## Introduction
+
+When a Hamiltonian is a solvable part plus a time-dependent perturbation, $H=H_0+V(t)$, most of the time evolution is the known, trivial motion under $H_0$. The **interaction picture** takes that part out, so that the state changes only because of $V$; it is like watching from a frame that rotates along with the unperturbed motion.
+
+**The result.** In this picture the evolution operator obeys an integral equation, and iterating it gives the **Dyson series**, an expansion in powers of $V$ in which each term is ordered in time. Its matrix elements between eigenstates of $H_0$ are the transition amplitudes of time-dependent perturbation theory, to all orders.
+
+**How this note gets there.** It states the problem, defines the interaction picture as a middle way between the Schrödinger and Heisenberg pictures, derives the integral equation and the Dyson series, and checks the series order by order on a three-level system.
+
 ## The problem
 
 Let $H = H_0 + V(t)$, where $H_0$ is time-independent with known eigenstates, $H_0|n\rangle = E_n|n\rangle$, and $V(t)$ may depend on time explicitly. Because $H$ depends on time there are no stationary states; the question is how an initial eigenstate $|i\rangle$ of $H_0$ spreads into the others. The evolution under $H_0$ alone is known and uninteresting, so it pays to remove it.

@@ -13,6 +13,20 @@ order: 20
 date: 2026-11-26
 ---
 
+## Introduction
+
+Most integrals in quantum chemistry cannot be done in closed form and must be computed numerically, by adding up the integrand at chosen points with chosen weights. How the points are chosen makes an enormous difference to the accuracy.
+
+**The familiar picture.** The trapezoid rule joins equally spaced points with straight lines, and Simpson's rule with parabolas. Both fix the points first and then choose the weights.
+
+**The idea.** Let the points move too. Choosing both the points and the weights optimally doubles the accuracy for the same number of function evaluations: an $n$-point **Gaussian quadrature** integrates every polynomial up to degree $2n-1$ exactly. The best points turn out to be the zeros of orthogonal polynomials, which is why Legendre, Laguerre and Hermite polynomials appear here.
+
+**Where it is used.** Rys quadrature for electron-repulsion integrals, and the radial and angular grids on which DFT exchange-correlation energies are evaluated.
+
+**How this note gets there.** It reviews Newton–Cotes rules, derives Gaussian quadrature, lists the standard rules, explains Rys quadrature, describes integration over the sphere and over space, and works examples.
+
+## Units and notation
+
 $\int_a^bf(x)W(x)\,dx\approx\sum_{i=1}^nw_if(x_i)$, with nodes (abscissae) $x_i$ and weights $w_i$. $W(x) > 0$ is a weight function. $P_n$ is the degree-$n$ polynomial orthogonal with respect to $W$ on $[a, b]$ ([[classical-orthogonal-polynomials]]). "Exact to degree $d$" means exact for every polynomial of degree $\le d$.
 
 ## Newton–Cotes rules
@@ -36,14 +50,14 @@ $$
 w_i = \int_a^bW(x)\prod_{j\ne i}\frac{x - x_j}{x_i - x_j}\,dx ,
 $$
 
-the rule $\sum_iw_if(x_i)$ integrates every polynomial of degree $\le2n - 1$ exactly (HJO Eqs. 9.6.14–9.6.15):
+the rule $\sum_iw_if(x_i)$ integrates every polynomial of degree $\le2n - 1$ exactly:
 
 $$
 \int_a^bf(x)\,W(x)\,dx = \sum_{i=1}^nw_i\,f(x_i)\qquad(\deg f\le2n - 1).
 \label{gauss}
 $$
 
-**Proof** (HJO Sec. 9.6.3). Divide: $f = QP_n + R$ with $\deg Q$, $\deg R < n$.
+**Proof**. Divide: $f = QP_n + R$ with $\deg Q$, $\deg R < n$.
 
 - $\int QP_nW = 0$ by orthogonality.
 - $\int RW$ is reproduced exactly because $R$ equals its Lagrange interpolant through the $n$ nodes.
@@ -53,7 +67,7 @@ The $2n$ free parameters ($n$ nodes and $n$ weights) buy exactness for $2n$ mono
 
 **Error.** For smooth $f$ the error is proportional to $f^{(2n)}(\xi)/(2n)!$. For analytic integrands it falls exponentially with $n$, at a rate set by the distance of the nearest complex singularity from the interval, as for power series ([[power-series-and-radius-of-convergence]]). Kinks, cusps and endpoint singularities give only algebraic convergence. That is why molecular integration grids split space around each nucleus, so that each cusp sits at a grid origin rather than inside a cell.
 
-**Golub–Welsch.** Monic orthogonal polynomials satisfy $p_{k+1} = (x - \alpha_k)p_k - \beta_kp_{k-1}$ (HJO Eqs. 9.6.6–9.6.9 give the classical cases). Build the symmetric tridiagonal Jacobi matrix
+**Golub–Welsch.** Monic orthogonal polynomials satisfy $p_{k+1} = (x - \alpha_k)p_k - \beta_kp_{k-1}$. Build the symmetric tridiagonal Jacobi matrix
 
 $$
 \mathbf J_n = \begin{pmatrix}\alpha_0&\sqrt{\beta_1}\\\sqrt{\beta_1}&\alpha_1&\ddots\\&\ddots&\ddots&\sqrt{\beta_{n-1}}\\&&\sqrt{\beta_{n-1}}&\alpha_{n-1}\end{pmatrix}.
@@ -74,7 +88,7 @@ Its eigenvalues are the nodes. The weights are $w_i = \mu_0v_{1i}^2$, where $v_{
 
 ## Gaussian quadrature for Coulomb integrals: Rys quadrature
 
-**The idea.** A Coulomb integral over Gaussians with total angular momentum $L$ is a combination of Boys functions $F_n(x) = \int_0^1t^{2n}e^{-xt^2}dt$ with $n\le L$. It is therefore the integral of a polynomial of degree $L$ in $u = t^2$ against the weight $e^{-xt^2}$ (HJO Sec. 9.11).
+**The idea.** A Coulomb integral over Gaussians with total angular momentum $L$ is a combination of Boys functions $F_n(x) = \int_0^1t^{2n}e^{-xt^2}dt$ with $n\le L$. It is therefore the integral of a polynomial of degree $L$ in $u = t^2$ against the weight $e^{-xt^2}$.
 
 **The rule.** Gaussian quadrature for that weight, the Rys polynomials, is exact with $N = \lfloor L/2\rfloor + 1$ points, and it bypasses the Boys function. The details are in [[electron-repulsion-integrals-md-os-rys]]: the Boys function's series, asymptotic and recursive evaluation, and the Rys roots from the Boys moments, with an implementation checked against libcint.
 
@@ -117,3 +131,5 @@ Its eigenvalues are the nodes. The weights are $w_i = \mu_0v_{1i}^2$, where $v_{
 ## Source
 
 Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, 2000), Sec. 9.6 (orthogonal polynomials and their recurrences, Eqs. 9.6.1–9.6.11; Gaussian quadrature, Eqs. 9.6.12–9.6.15; proof, Sec. 9.6.3), Sec. 9.11 (Rys quadrature for Coulomb integrals). The Newton–Cotes error terms, the Golub–Welsch algorithm and the Lebedev point counts are standard numerical analysis, not from HJO. Lebedev rules are taken from `scipy.integrate.lebedev_rule`. Molecular grid partitioning is described only qualitatively here (to be sourced with the DFT chapter). Calculations in `Claude outputs/part0_math_batchG.py`, sections A and B.
+
+Book items referred to in the text (HJO): Eqs. 9.6.14–9.6.15 (Gaussian quadrature); Sec. 9.6.3 (Gaussian quadrature); Eqs. 9.6.6–9.6.9 give the classical cases (Gaussian quadrature); Sec. 9.11 (Gaussian quadrature for Coulomb integrals: Rys quadrature).

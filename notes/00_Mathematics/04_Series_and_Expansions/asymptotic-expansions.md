@@ -13,6 +13,18 @@ order: 70
 date: 2026-11-25
 ---
 
+## Introduction
+
+Some series are useful even though they diverge. An **asymptotic series** gives better and better approximations as a variable grows large (or a parameter grows small), provided only a few terms are kept; adding more terms eventually makes things worse.
+
+**The familiar picture.** Stirling's formula $n!\approx\sqrt{2\pi n}\,(n/e)^n$ is already within 1% for $n=10$, and its corrections improve it further. Yet the full series of corrections diverges for every $n$.
+
+**Why it matters.** Perturbation series in quantum chemistry, including the Møller–Plesset series, are often asymptotic rather than convergent: low orders help, high orders can wander off. Knowing where to stop (near the smallest term) and how to resum a series (Padé approximants) is practical knowledge.
+
+**How this note gets there.** It defines asymptotic series, works standard examples (Stirling's series, the error function, the exponential integral), introduces Padé resummation, and works examples.
+
+## Units and notation
+
 $x\to\infty$ along the real axis unless stated. $f\sim g$ means $f/g\to1$ ([[limits-and-continuity]]). $B_{2n}$ are the Bernoulli numbers, $B_2 = \tfrac16$, $B_4 = -\tfrac1{30}$, $B_6 = \tfrac1{42}$.
 
 ## Asymptotic series
@@ -23,7 +35,7 @@ $$
 x^N\Big[f(x) - \sum_{n=0}^Na_nx^{-n}\Big]\to0\qquad(x\to\infty).
 $$
 
-The truncation error at fixed $N$ vanishes faster than the last term kept (Arfken Sec. 5.10).
+The truncation error at fixed $N$ vanishes faster than the last term kept.
 
 **Two different limits.** For a convergent series, adding terms at fixed $x$ improves the result without limit. For an asymptotic series, increasing $x$ at fixed $N$ improves it; at fixed $x$ the terms first shrink and then grow, and the series usually diverges. The two notions are independent: many asymptotic series have zero radius of convergence.
 
@@ -33,7 +45,7 @@ The truncation error at fixed $N$ vanishes faster than the last term kept (Arfke
 
 ## Standard examples
 
-**Stirling's series.** From the Euler–Maclaurin formula (Arfken Sec. 8.3, Eqs. 8.45–8.47):
+**Stirling's series.** From the Euler–Maclaurin formula:
 
 $$
 \ln\Gamma(z + 1)\sim\big(z + \tfrac12\big)\ln z - z + \tfrac12\ln2\pi + \sum_{n=1}^\infty\frac{B_{2n}}{2n(2n - 1)z^{2n-1}},\qquad
@@ -57,9 +69,9 @@ $$
 \int e^{Ng(t)}h(t)\,dt\sim h(t_0)\,e^{Ng(t_0)}\sqrt{\frac{2\pi}{N|g''(t_0)|}} .
 $$
 
-The integrand is replaced by a Gaussian at its peak, using the second-order Taylor expansion of $g$. Corrections come in powers of $1/N$. With $\int_0^\infty t^ne^{-t}dt$ written as $\int e^{n\ln t - t}dt$, it gives the leading Stirling formula. Its extension to the complex plane is the method of steepest descents (Arfken Sec. 7.3). Saddle-point approximations in statistical mechanics, semiclassical propagators and the large-$N$ limits of path integrals all rest on it.
+The integrand is replaced by a Gaussian at its peak, using the second-order Taylor expansion of $g$. Corrections come in powers of $1/N$. With $\int_0^\infty t^ne^{-t}dt$ written as $\int e^{n\ln t - t}dt$, it gives the leading Stirling formula. Its extension to the complex plane is the method of steepest descents. Saddle-point approximations in statistical mechanics, semiclassical propagators and the large-$N$ limits of path integrals all rest on it.
 
-**Euler–Maclaurin.** A sum of a smooth function is an integral plus corrections at the ends (Arfken Sec. 5.9):
+**Euler–Maclaurin.** A sum of a smooth function is an integral plus corrections at the ends:
 
 $$
 \sum_{k=0}^nf(k) = \int_0^nf(x)\,dx + \tfrac12[f(0) + f(n)] + \sum_{p\ge1}\frac{B_{2p}}{(2p)!}\big[f^{(2p-1)}(n) - f^{(2p-1)}(0)\big] .
@@ -73,11 +85,11 @@ The series is usually asymptotic. It gives the trapezoid rule and its error (the
 
 **What it does.** A rational function can have poles, so it can mimic the singularity that limits a power series' radius of convergence ([[power-series-and-radius-of-convergence]]). Padé approximants often converge well beyond the radius, and sometimes for divergent asymptotic series. Borel summation is the other standard resummation, for factorially divergent series.
 
-**Perturbation series.** Rayleigh–Schrödinger and Møller–Plesset series can converge, diverge or oscillate, depending on singularities in the complex coupling plane. Padé or quadratic approximants of the $E^{(n)}$ are a standard diagnostic (general knowledge; not in Arfken).
+**Perturbation series.** Rayleigh–Schrödinger and Møller–Plesset series can converge, diverge or oscillate, depending on singularities in the complex coupling plane. Padé or quadratic approximants of the $E^{(n)}$ are a standard diagnostic.
 
 ## Worked examples
 
-!!! example "Stirling, erfc, Laplace and Padé in numbers (computed for this note)"
+!!! example "Stirling, erfc, Laplace and Padé in numbers "
     **Stirling.** Ratio $n!/[\sqrt{2\pi n}(n/e)^n]$ against the first corrections of Eq. [[#stirling]]:
 
     | $n$ | ratio | $1 + \frac1{12n}$ | $+ \frac1{288n^2}$ |
@@ -98,3 +110,7 @@ The series is usually asymptotic. It gives the trapezoid rule and its error (the
 ## Source
 
 Arfken and Weber, *Mathematical Methods for Physicists* (Elsevier, 2005), Sec. 5.9 (Bernoulli numbers, Euler–Maclaurin formula), Sec. 5.10 (asymptotic series, including the incomplete Gamma function and erfc-type integrals), Sec. 7.3 (method of steepest descents), Sec. 8.3 (Stirling's series, Eqs. 8.45–8.47). Padé approximants and the perturbation-theory remarks are general knowledge, not from Arfken. Calculations in `Claude outputs/part0_math_batchE.py`, section C.
+
+Book items referred to in the text (Arfken): Sec. 5.10 (Asymptotic series); Sec. 8.3, Eqs. 8.45–8.47 (Standard examples); Sec. 7.3 (Standard examples); Sec. 5.9 (Standard examples).
+
+The Padé diagnostic for perturbation series is general knowledge, not in Arfken; the worked numbers are computed for this note.

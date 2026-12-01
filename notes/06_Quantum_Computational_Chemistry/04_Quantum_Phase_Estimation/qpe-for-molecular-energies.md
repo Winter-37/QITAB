@@ -12,17 +12,19 @@ order: 10
 date: 2026-11-17
 ---
 
-## Overview
+## Introduction
 
-[[quantum-phase-estimation]] measures an eigenphase of a unitary. For chemistry the unitary is time evolution under the qubit Hamiltonian of a molecule ([[jordan-wigner-mapping]]), and the eigenphases encode energies. This note covers the set-up that turns the generic algorithm into an energy measurement:
+Phase estimation measures an eigenphase of a unitary ([[quantum-phase-estimation]]). For chemistry the unitary is time evolution under the molecule's qubit Hamiltonian, and the eigenphases encode energies. Turning the generic algorithm into an energy measurement needs a few choices.
 
-- how to choose the evolution time $\tau$ and a reference energy;
-- what the readout grid is;
-- what the output distribution looks like for a realistic, non-eigenstate input.
+**The familiar picture.** A spectrometer maps frequencies onto a detector: its range must cover the lines of interest, and its resolution is set by the number of channels.
 
-The worked example is a full classical simulation for H₂/STO-3G.
+**The result.** Run phase estimation on $U=e^{-i(H-E_{\rm ref})\tau}$, with $E_{\rm ref}$ and $\tau$ chosen so that the relevant spectrum maps one-to-one onto phases in $[0,1)$. A safe window uses the Pauli 1-norm $\lambda$, which gives $\tau=\pi/\lambda$ and a readout grid of $2\lambda/2^t$ for $t$ bits. A run returns eigenvalue $E_u$ with probability $|\langle u|\Phi\rangle|^2$ for input $|\Phi\rangle$: it is an energy measurement, not a variational estimate. For H₂ with the Hartree–Fock input, the ground state is found about 99% of the time at equilibrium but only about 71% at 2.0 Å.
 
-**Conventions.** Atomic units, $\hbar=1$. $H=\sum_kc_kP_k$ is the Jordan–Wigner Hamiltonian, with identity coefficient $c_I$ and Pauli 1-norm $\lambda=\sum_{P_k\ne I}|c_k|$. $|u\rangle$, $E_u$ are its eigenpairs in the $N$-electron sector, $E_0$ the ground state. $|\Phi\rangle$ is the input state, with $c_u=\langle u|\Phi\rangle$.
+**How this note gets there.** It sets up the energy window and the readout grid, then simulates the full output distribution for H₂ at two bond lengths.
+
+## Notation
+
+Atomic units, $\hbar=1$. $H=\sum_kc_kP_k$ is the Jordan–Wigner Hamiltonian, with identity coefficient $c_I$ and Pauli 1-norm $\lambda=\sum_{P_k\ne I}|c_k|$. $|u\rangle$, $E_u$ are its eigenpairs in the $N$-electron sector, $E_0$ the ground state. $|\Phi\rangle$ is the input state, with $c_u=\langle u|\Phi\rangle$.
 
 ## From energies to phases
 

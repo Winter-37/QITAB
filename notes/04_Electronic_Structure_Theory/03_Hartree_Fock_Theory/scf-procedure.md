@@ -1,7 +1,7 @@
 ---
 id: scf-procedure
 title: The SCF procedure, with a worked STO-3G HeH+ calculation
-summary: The Roothaan self-consistent field algorithm step by step (integrals, orthogonalization, guess, build F(P), diagonalize, new P, convergence), the variational energy at each iteration, and Szabo's HeH+ example reproduced iteration by iteration with a short Python implementation.
+summary: The Roothaan self-consistent field algorithm step by step (integrals, orthogonalization, guess, build F(P), diagonalize, new P, convergence), the variational energy at each iteration, and the standard STO-3G HeH+ example reproduced iteration by iteration with a short Python implementation.
 status: in-progress
 kind: algorithm
 level: intermediate
@@ -12,6 +12,16 @@ order: 70
 date: 2026-11-03
 conventions: [ia-letters, chemists-integrals]
 ---
+
+## Introduction
+
+The Roothaan equations are nonlinear: the Fock matrix depends on the orbitals that are its own eigenvectors. They are solved by iteration until the orbitals that build the field are the same as the orbitals the field produces. That is the meaning of **self-consistent field** (SCF).
+
+**The familiar picture.** Many problems are solved by guess and refine. Guess a solution, compute what it implies, use that as the next guess, and stop when nothing changes.
+
+**The result.** The procedure computes all integrals once, orthogonalizes the basis, and guesses a density matrix. It then repeats three steps: build the Fock matrix from the current density, diagonalize it, and form a new density from the lowest orbitals. It stops when the density and energy no longer change. The energy at each iteration is an expectation value over a single determinant, so the converged energy is a variational upper bound. HeH⁺ in the STO-3G basis converges in a few iterations, and a complete restricted SCF program fits in about 30 lines of Python.
+
+**How this note gets there.** It lists the algorithm step by step, follows the HeH⁺ example iteration by iteration, and gives a short implementation that uses PySCF only for the integrals.
 
 ## Algorithm
 
@@ -31,7 +41,7 @@ The Roothaan equations $\mathbf F(\mathbf P)\mathbf C = \mathbf{SC}\boldsymbol\v
 
 After convergence, $\mathbf C$, $\boldsymbol\varepsilon$ and $\mathbf P$ give properties: the energy, Koopmans IPs ([[koopmans-theorem]]), populations and dipole moments ([[population-analysis]]).
 
-**Variational energy at each step (Szabo Eq. 3.274).** $E_0$ from step 6 is the expectation value of $\hat H$ for the determinant that produced $\mathbf P$. It is therefore an upper bound at every iteration and usually converges monotonically from above. If $E_0$ is instead evaluated with the new $\mathbf P$ and the old $\mathbf F$, it is no longer a variational quantity.
+**Variational energy at each step.** $E_0$ from step 6 is the expectation value of $\hat H$ for the determinant that produced $\mathbf P$. It is therefore an upper bound at every iteration and usually converges monotonically from above. If $E_0$ is instead evaluated with the new $\mathbf P$ and the old $\mathbf F$, it is no longer a variational quantity.
 
 **Practice.** Plain iteration can oscillate or diverge. Production codes add:
 
@@ -42,7 +52,7 @@ After convergence, $\mathbf C$, $\boldsymbol\varepsilon$ and $\mathbf P$ give pr
 
 Convergence to the aufbau solution does not guarantee a minimum. Check stability (see [[h2-dissociation-rhf-uhf]]).
 
-## Worked example: STO-3G HeH⁺ (Szabo Sec. 3.5.3)
+## Worked example: STO-3G HeH⁺
 
 **System.** He ($\zeta = 2.0925$) at the origin, H ($\zeta = 1.24$) at $R = 1.4632$ bohr, two electrons, one STO-3G 1s function per atom (contractions in [[gaussian-basis-functions]]). Both atoms are scaled 1s STO-3G functions, unlike the standard He basis.
 
@@ -92,16 +102,16 @@ $$
 - HeH$^+\to$ He + H$^+$: 0.2168 hartree (5.90 eV). The exact value is 2.04 eV; the He exponent 2.0925 suits the molecule, not the free atom (optimum 1.6875).
 - HeH$^+\to$ He$^+$ + H: 0.4186 hartree.
 
-The closed-shell products are correctly predicted to be lower. As $R\to\infty$ the RHF energy goes to that of He, $2(T_{11}+V_{11}) + (11|11)$ (Szabo Ex. 3.29), because both electrons end up on He.
+The closed-shell products are correctly predicted to be lower. As $R\to\infty$ the RHF energy goes to that of He, $2(T_{11}+V_{11}) + (11|11)$, because both electrons end up on He.
 
-!!! note "Agreement with Szabo"
-    PySCF integrals reproduce every printed density matrix element and Szabo's $R_e$. The energies differ by about $3\times10^{-6}$ hartree (Szabo: −4.227529 and −2.860662) because of integral precision in the 1980s program.
+!!! note "Agreement with the published example"
+    PySCF integrals reproduce every printed density matrix element and the published $R_e$. The energies differ by about $3\times10^{-6}$ hartree (published: −4.227529 and −2.860662) because of integral precision in the 1980s program.
 
-    Eq. (3.279) in the book prints 0.4168 hartree for HeH$^+\to$ He$^+$ + H. Szabo's own Table 3.6 energies give $-1.975514 - 0.466582 + 2.860662 = 0.4186$, so the printed value has transposed digits.
+    The published dissociation energy is 0.4168 hartree for HeH$^+\to$ He$^+$ + H, but the published table energies give $-1.975514 - 0.466582 + 2.860662 = 0.4186$, so the printed value has transposed digits.
 
 ## Implementation
 
-A complete restricted SCF in about 30 lines, using PySCF only for integrals. It is Szabo's Appendix B program in NumPy.
+A complete restricted SCF in about 30 lines, using PySCF only for integrals. It follows the structure of the classic Fortran program for this example.
 
 ```python
 import numpy as np
@@ -140,3 +150,7 @@ The index pattern implements $G_{\mu\nu} = \sum_{\lambda\sigma}P_{\lambda\sigma}
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 3.4.6, pp. 145-149, Eqs. (3.181)-(3.185), Ex. 3.17; Sec. 3.5.3, pp. 168-180, Table 3.5-3.6, Eqs. (3.268)-(3.281), Ex. 3.28-3.29; Appendix B. All numbers recomputed for this note.
+
+Book items referred to in the text (Szabo): Eq. 3.274 (Algorithm); Sec. 3.5.3 (Worked example: STO-3G HeH⁺); Ex. 3.29 (Worked example: STO-3G HeH⁺).
+
+The HeH⁺ example is Szabo and Ostlund, Sec. 3.5.3; the misprinted value is their Eq. (3.279), checked against their Table 3.6; the program follows their Appendix B.

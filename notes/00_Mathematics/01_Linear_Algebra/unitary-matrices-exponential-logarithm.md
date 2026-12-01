@@ -12,6 +12,14 @@ order: 70
 date: 2026-11-04
 ---
 
+## Introduction
+
+Many quantum-chemical methods optimize orbitals, searching for the best orthonormal set. Mixing orthonormal orbitals is done by a unitary matrix, so the search is over unitary matrices. But the elements of a unitary matrix are not independent, since its columns must stay orthonormal, and that makes them awkward variables for an optimizer.
+
+**The idea.** Every unitary matrix can be written as $\mathbf U=e^{\mathbf X}$ with $\mathbf X$ anti-Hermitian ($\mathbf X^\dagger=-\mathbf X$), and every such exponential is unitary. The elements of $\mathbf X$ can be chosen freely, so they make ideal optimization variables: any step in $\mathbf X$ keeps the orbitals orthonormal automatically. For real orbitals $\mathbf X$ is real and antisymmetric, like the generator of an ordinary rotation.
+
+**How this note gets there.** It states what a good parametrization needs, defines matrix exponentials, proves that unitary matrices are exponentials of anti-Hermitian ones, shows how to evaluate them, generalizes to transformations that preserve other metrics, and defines the matrix logarithm.
+
 ## What a good parametrization of unitary matrices needs
 
 Optimizing orbitals means searching over unitary matrices $\mathbf U^\dagger\mathbf U = \mathbf 1$. A parametrization should (i) generate every unitary matrix, (ii) generate only unitary matrices, and (iii) use independent parameters. The elements of $\mathbf U$ fail (iii): they are coupled by $\mathbf U^\dagger\mathbf U = \mathbf 1$. The exponential satisfies all three.
@@ -43,7 +51,7 @@ Optimizing orbitals means searching over unitary matrices $\mathbf U^\dagger\mat
 
 - **Series.** Converges quickly when $\lVert\mathbf X\rVert$ is small.
 - **Diagonalization.** $\mathbf X = i\mathbf V\boldsymbol\delta\mathbf V^\dagger\Rightarrow\exp\mathbf X = \mathbf V\exp(i\boldsymbol\delta)\mathbf V^\dagger$. For a real antisymmetric matrix this needs complex arithmetic.
-- **Real arithmetic for real antisymmetric $\mathbf K$ (HJO Eq. 3.1.31).** $\mathbf K^2$ is real symmetric with nonpositive eigenvalues, $\mathbf K^2 = -\mathbf W\boldsymbol\tau^2\mathbf W^{\mathsf T}$. Splitting the series into even and odd powers,
+- **Real arithmetic for real antisymmetric $\mathbf K$.** $\mathbf K^2$ is real symmetric with nonpositive eigenvalues, $\mathbf K^2 = -\mathbf W\boldsymbol\tau^2\mathbf W^{\mathsf T}$. Splitting the series into even and odd powers,
 
 $$
 \exp\mathbf K = \mathbf W\cos(\boldsymbol\tau)\mathbf W^{\mathsf T} + \mathbf W\boldsymbol\tau^{-1}\sin(\boldsymbol\tau)\mathbf W^{\mathsf T}\mathbf K,
@@ -66,7 +74,7 @@ $$
 \exp(-\mathbf X\mathbf S)\,\mathbf A\exp(\mathbf S\mathbf X) = \mathbf A + [\mathbf A,\mathbf X]_{\mathrm S} + \tfrac12[[\mathbf A,\mathbf X]_{\mathrm S},\mathbf X]_{\mathrm S} + \cdots,
 $$
 
-an ordinary BCH series with $\mathbf S$ inserted between adjacent factors (HJO Eq. 3.1.47).
+an ordinary BCH series with $\mathbf S$ inserted between adjacent factors.
 
 ## The matrix logarithm
 
@@ -107,3 +115,5 @@ The logarithm maps unitary matrices to anti-Hermitian ones. This is how one reco
 ## Source
 
 Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, Chichester, 2000), Sec. 3.1, pp. 80-86, Eqs. (3.1.1)-(3.1.50); Sec. 3.4, pp. 93-95, Eqs. (3.4.1)-(3.4.16); Exercises 3.1-3.3. Equations taken from the page images. Numerical checks computed for this note (NumPy, SciPy).
+
+Book items referred to in the text (HJO): Eq. 3.1.31 (Evaluating the exponential); Eq. 3.1.47 (Transformations that preserve a metric).

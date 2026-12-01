@@ -12,6 +12,16 @@ order: 80
 date: 2026-11-04
 ---
 
+## Introduction
+
+The previous notes solved scattering one potential at a time, a delta spike and a square well. Each time the work was the same: write plane waves on both sides, match $\psi$ and $\psi'$ at every edge, and solve for the reflected and transmitted amplitudes. This note organizes that work once, for any potential that is nonzero only over a finite region. Scattering is how quantum systems are probed in experiments, and tunnelling through barriers governs the scanning tunnelling microscope, electron transfer and proton transfer.
+
+**The idea in words.** Far from the potential, on either side, the particle is free, and its wave function is a mix of a right-moving and a left-moving plane wave. Everything the potential does is summarized by how the amplitudes on one side are related to those on the other, and two $2\times2$ matrices express this. The **scattering matrix** gives the outgoing waves in terms of the incoming ones; conservation of probability makes it unitary, so reflection and transmission always add up to one. The **transfer matrix** carries the amplitudes from the left of the region to the right, and the transfer matrix of two regions in a row is simply the product of their matrices.
+
+**The result.** Any potential can be cut into thin slices of constant height, each with a simple transfer matrix, and the matrices multiplied together. This gives reflection and transmission for an arbitrary barrier in a few lines of code.
+
+**How this note gets there.** It defines the two matrices and relates them, handles potentials that differ on the two sides, works the standard examples (a step, a cliff, a rectangular barrier, a reflectionless well), and gives the slicing algorithm.
+
 ## Setup and the S-matrix
 
 **Geometry.** $V$ is nonzero only in a finite region II. On either side ($k = \sqrt{2mE}/\hbar$):
@@ -95,7 +105,7 @@ $$
 
 ## Worked examples
 
-!!! example "Potential step $V = V_0\,\theta(x)$ (Griffiths Problem 2.34)"
+!!! example "Potential step $V = V_0\,\theta(x)$"
     **Below the step** ($E<V_0$). The right-hand solution decays and carries no current, so $R=1$ (numerically 1.0000000000 at $E=V_0/2$). There is still a nonzero density under the step.
 
     **Above the step** ($E>V_0$), with $l = \sqrt{2m(E-V_0)}/\hbar$:
@@ -111,14 +121,14 @@ $$
 
     The naive ratio exceeds 1. The flux factor is essential.
 
-!!! example "Cliff: a sudden drop $-V_0$ (Griffiths Problem 2.35)"
+!!! example "Cliff: a sudden drop $-V_0$"
     **Reflection.** The same formula holds with $l = \sqrt{2m(E+V_0)}/\hbar$. At $E = V_0/3$, $l = 2k$ and $R = (1/3)^2 = 1/9$.
 
     **Neutron entering a nucleus** ($E = 4$ MeV, drop $12$ MeV). Again $l = 2k$, so $R = 1/9$ and the probability of entering (and possibly inducing fission) is $T = 8/9 = 0.889$.
 
     **Why a falling car does not reflect.** A falling car sees a gradual drop over many wavelengths. Reflection from a step is a sudden-change effect, so the step model does not describe a cliff.
 
-!!! example "Rectangular barrier: tunnelling (Griffiths Problem 2.33)"
+!!! example "Rectangular barrier: tunnelling"
     **Potential.** $V = +V_0$ for $|x|<a$.
 
     **Transmission in the three regimes.**
@@ -131,7 +141,7 @@ $$
     \end{cases}
     $$
 
-    Griffiths gives the first line as a partial answer. The second and third are derived here, and all three are checked numerically.
+    All three lines are checked numerically.
 
     **Check** ($\hbar=m=V_0=a=1$):
 
@@ -142,7 +152,7 @@ $$
 
     **Opaque limit.** For a thick barrier, $\sinh^2\approx\tfrac14e^{2\kappa(2a)}$, so $T\propto e^{-2\kappa\cdot\text{width}}$ with $\kappa = \sqrt{2m(V_0-E)}/\hbar$. This is the exponential sensitivity behind tunnelling microscopy, and the WKB tunnelling formula generalizes it.
 
-!!! example "Reflectionless potential $V = -(\hbar^2a^2/m)\,\mathrm{sech}^2(ax)$ (Griffiths Problem 2.52)"
+!!! example "Reflectionless potential $V = -(\hbar^2a^2/m)\,\mathrm{sech}^2(ax)$"
     **Bound state.** $\psi_0 = \sqrt{a/2}\,\mathrm{sech}(ax)$ is the single bound state, with $E_0 = -\hbar^2a^2/2m$ (checked symbolically: $\hat H\psi_0/\psi_0 = -\tfrac12$ for $\hbar=m=a=1$).
 
     **Scattering states.** For every $E>0$,
@@ -181,6 +191,6 @@ Smooth potentials are handled by fine slicing; the sech² check above used this.
 
 ## Source
 
-Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Further Problems on Ch. 2: Problems 2.33-2.35 (Eq. 2.175), 2.52, 2.53 (Eqs. 2.178-2.182), 2.54 (Eqs. 2.183-2.184), Figs. 2.19, 2.21, 2.22 (described). Page numbers are not given because the PDF used is an e-book rendering without print pagination. The $\mathsf M$–$\mathsf S$ relations, the $E\ge V_0$ barrier formulas, the delta $\mathsf M$-matrix and the algorithm section are worked solutions or standard methods written for this note, not quoted, and are all checked numerically. Recomputed with `griffiths/ch02_tise.py` (sections F and H).
+Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Further Problems on Ch. 2: Problems 2.33-2.35 (Eq. 2.175), 2.52, 2.53 (Eqs. 2.178-2.182), 2.54 (Eqs. 2.183-2.184), Figs. 2.19, 2.21, 2.22 (described). Page numbers are not given because the PDF used is an e-book rendering without print pagination. The $\mathsf M$–$\mathsf S$ relations, the $E\ge V_0$ barrier formulas, the delta $\mathsf M$-matrix and the algorithm section are worked solutions or standard methods written for this note, not quoted, and are all checked numerically. Recomputed with `griffiths/ch02_tise.py` (sections F and H). Worked examples: step Problem 2.34, cliff Problem 2.35, rectangular barrier Problem 2.33 (Griffiths gives the $E<V_0$ line as a partial answer; the other two are derived here), reflectionless potential Problem 2.52.
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Sec. 2.5, pp. 30-31 (tunneling).

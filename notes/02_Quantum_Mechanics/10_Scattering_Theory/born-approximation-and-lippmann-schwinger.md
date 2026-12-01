@@ -12,6 +12,16 @@ order: 30
 date: 2026-11-15
 ---
 
+## Introduction
+
+Partial waves ([[partial-wave-analysis-and-phase-shifts]]) work best at low energy and for central potentials. For fast particles, or for potentials without symmetry, a different approximation is better: treat the potential as a weak disturbance of the incoming wave.
+
+**The idea in words.** Rewrite the Schrödinger equation as an integral equation: the full wave is the incoming wave plus waves radiated from every point of the potential, each weighted by the wave at that point. If the potential is weak, the wave inside it is nearly the incoming wave, and using that on the right-hand side gives the **first Born approximation**.
+
+**The result.** The scattering amplitude is then simply the Fourier transform of the potential, evaluated at the momentum transferred in the collision. This is why diffraction experiments with fast electrons measure the structure of molecules. Repeating the substitution generates the **Born series**.
+
+**How this note gets there.** It writes the integral form of the Schrödinger equation with the outgoing Green's function (also as the Lippmann–Schwinger equation), extracts the scattering amplitude, derives the first Born approximation, applies it to the soft sphere and the Yukawa and Coulomb potentials, and discusses the Born series and when the approximation is valid.
+
 ## Integral form of the Schrödinger equation
 
 Write the time-independent Schrödinger equation as an inhomogeneous Helmholtz equation,
@@ -139,7 +149,7 @@ $$
 \frac{m|V_0|a^2}{\hbar^2}\ll1\quad\text{(any energy)} ,\qquad\text{or}\qquad \frac{|V_0|a}{\hbar v}\ll1\quad\text{(high energy, } ka\gg1) .
 $$
 
-The first says the potential is too weak to come near binding a state. The second says a fast particle spends too little time in the potential to be much affected, however strong it is. (For the Yukawa potential Sakurai's high-energy condition carries an extra factor $\ln ka$, from the slowly decaying tail.)
+The first says the potential is too weak to come near binding a state. The second says a fast particle spends too little time in the potential to be much affected, however strong it is. (For the Yukawa potential the high-energy condition carries an extra factor $\ln ka$, from the slowly decaying tail.)
 
 !!! example "Attractive well: Born against exact"
 
@@ -174,3 +184,5 @@ Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge
 Sakurai and Napolitano, *Modern Quantum Mechanics* (3rd ed., Cambridge University Press, 2021), Sec. 6.1, pp. 371-376 (transition operator and the Lippmann-Schwinger equation (6.29)); Sec. 6.2, pp. 376-381 (Green's function of the Helmholtz equation (6.48)); Sec. 6.3, pp. 384-388 (Born approximation, Yukawa amplitude (6.78), validity conditions (6.84)-(6.85), second order (6.86)).
 
 Naming: Griffiths calls the incident wave vector $\mathbf k'$ and the scattered one $\mathbf k$, the reverse of the naming used here (which follows Sakurai); the expressions are otherwise the same, and for spherically symmetric potentials only $|\mathbf k' - \mathbf k|$ matters. The Born phase-shift formula is a standard result that is not derived in either book; it is verified numerically here. Tables are computed in `griffiths/ch10_scattering.py` (sections B, C and E).
+
+The extra $\ln ka$ in the high-energy validity condition for the Yukawa potential is Sakurai's.

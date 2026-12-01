@@ -1,4 +1,4 @@
-Rayleigh–Schrödinger perturbation theory and the single-particle Green's function: the two general tools that return as Møller–Plesset theory (Part 4, Chapter 10) and as propagators (Part 4, Chapter 17).
+Rayleigh–Schrödinger perturbation theory and the single-particle Green's function: the two general tools that return as Møller–Plesset theory (Part 4, Chapter 10) and as propagators (Part 4, Chapter 16).
 
 ## What this chapter is about
 
@@ -31,8 +31,8 @@ The chapter ends with Green's functions, the resolvent $(E-\hat H)^{-1}$. It sol
 
 - [[mp2|MP2]] and [[perturbation-theory-second-quantization|perturbation theory in second quantization]] (Part 4, Chapter 10).
 - [[rspt-wigner-rule-and-hylleraas-functional|The $2n+1$ rule and the Hylleraas functional]] (Part 4).
-- [[molecular-properties-and-response|Molecular properties as energy derivatives]] (Part 4, Chapter 16).
-- [[one-particle-greens-function|The one-particle Green's function]] (Part 4, Chapter 17).
+- [[molecular-properties-and-response|Molecular properties as energy derivatives]] (Part 4, Chapter 17).
+- [[one-particle-greens-function|The one-particle Green's function]] (Part 4, Chapter 16).
 - Time-dependent perturbation theory (Chapter 11) and the Born series (Chapter 10).
 
 ## The main ideas, in order

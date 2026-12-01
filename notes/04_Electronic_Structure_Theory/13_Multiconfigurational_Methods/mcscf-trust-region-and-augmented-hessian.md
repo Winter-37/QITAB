@@ -1,7 +1,7 @@
 ---
 id: mcscf-trust-region-and-augmented-hessian
 title: MCSCF step control - the level-shifted Newton step, Levenberg-Marquardt trajectories, trust-radius updates, the Newton eigenvector method (NEO) and the augmented-Hessian method
-summary: HJO restrict each MCSCF Newton step to a trust region ‖Pλ‖ ≤ h. Steps to the boundary are level-shifted Newton steps (E⁽²⁾ − μ)Pλ = −E⁽¹⁾. For a minimum take μ ≤ min(ε₁, 0); for the Kth state take the branch between the (K−1)th and Kth Hessian eigenvalues. The trust radius follows the ratio r of actual to predicted energy change. The same steps come from the eigenvectors of an augmented Hessian. The Kth eigenvector gives the Kth-state step, and α = 1 (the augmented-Hessian method) reduces to the CI eigenproblem. Recomputed: HJO's Fig. 12.1 model (Newton step 18.03, boundary solutions for h = 8, 16.13, 24) and the H₂/cc-pVDZ convergence from Hartree-Fock orbitals (Table 12.3). Unrestricted Newton lands on a saddle point 17.78 mE_h too high; the trust-region augmented Hessian reaches the minimum.
+summary: Restrict each MCSCF Newton step to a trust region ‖Pλ‖ ≤ h. Steps to the boundary are level-shifted Newton steps (E⁽²⁾ − μ)Pλ = −E⁽¹⁾. For a minimum take μ ≤ min(ε₁, 0); for the Kth state take the branch between the (K−1)th and Kth Hessian eigenvalues. The trust radius follows the ratio r of actual to predicted energy change. The same steps come from the eigenvectors of an augmented Hessian. The Kth eigenvector gives the Kth-state step, and α = 1 (the augmented-Hessian method) reduces to the CI eigenproblem. Recomputed: the published Fig. 12.1 model (Newton step 18.03, boundary solutions for h = 8, 16.13, 24) and the H₂/cc-pVDZ convergence from Hartree-Fock orbitals (Table 12.3). Unrestricted Newton lands on a saddle point 17.78 mE_h too high; the trust-region augmented Hessian reaches the minimum.
 status: in-progress
 kind: algorithm
 level: advanced
@@ -13,9 +13,19 @@ order: 40
 date: 2026-11-04
 ---
 
+## Introduction
+
+Newton's method converges quadratically near a solution, but far from it the step can be too long or point toward the wrong kind of stationary point. For MCSCF, where an excited state is a saddle point of the energy, controlling the step is essential.
+
+**The familiar picture.** A Newton step trusts a quadratic model of the energy. The model is accurate only nearby, so a cautious optimizer restricts steps to the region where it can be trusted.
+
+**The result.** Each step is restricted to a **trust region** of radius $h$. A step to the boundary is a **level-shifted** Newton step, $(\mathbf E^{(2)} - \mu)\mathbf P\boldsymbol\lambda = -\mathbf E^{(1)}$. For a minimum, the shift is chosen below the lowest Hessian eigenvalue. For the $K$th excited state, it is chosen between the $(K-1)$th and $K$th eigenvalues. The radius is updated from the ratio of actual to predicted energy change. The same steps come from the eigenvectors of an **augmented Hessian**, whose $K$th eigenvector gives the step for the $K$th state.
+
+**How this note gets there.** It explains why steps must be restricted, derives the level-shifted step and the choice of shift, develops the augmented-Hessian method, and shows convergence for H₂.
+
 ## Why restrict the Newton step
 
-**The local model (HJO Sec. 12.3.1).** Each iteration expands the energy to second order:
+**The local model.** Each iteration expands the energy to second order:
 
 $$
 Q(\boldsymbol\lambda) = E^{(0)} + \mathbf E^{(1)\mathsf T}\boldsymbol\lambda + \tfrac12\boldsymbol\lambda^{\mathsf T}\mathbf E^{(2)}\boldsymbol\lambda .
@@ -27,7 +37,7 @@ The Newton step $\mathbf E^{(2)}\boldsymbol\lambda = -\mathbf E^{(1)}$ is define
 
 ## The level-shifted Newton step
 
-**Trust region (HJO Sec. 12.3.2).** Optimize $Q$ only inside $\|\mathbf P\boldsymbol\lambda\|\le h$.
+**Trust region.** Optimize $Q$ only inside $\|\mathbf P\boldsymbol\lambda\|\le h$.
 
 - **Newton step inside the region.** If it is shorter than $h$, take it. Always try it first, to keep quadratic convergence.
 - **Otherwise go to the boundary.** For a minimum, go to the minimizer on the boundary. For an excited state, go to a suitable saddle point on it.
@@ -41,17 +51,17 @@ $$
 
 where $\varepsilon_i$ and $\phi_i$ are the Hessian eigenvalues and the gradient in the Hessian eigenbasis (the redundant zero eigenvalue omitted). The diagonalization is for analysis only; in practice the equations are solved iteratively.
 
-**The step-length function (HJO Sec. 12.3.3).**
+**The step-length function.**
 
 - **Shape.** It has $k+1$ branches separated by poles at the $k$ distinct eigenvalues, and tends to zero as $\mu\to\pm\infty$.
 - **Number of boundary solutions.** At most $2k$: always one with $\mu<\varepsilon_1$ and one with $\mu>\varepsilon_k$, plus zero, one or two in each inner branch.
 - **Levenberg-Marquardt trajectories.** The curves $\boldsymbol\lambda(\mu)$ traced as $\mu$ runs over each branch.
 - **A too-long Newton step always has a solution with $\mu<0$.** If $\varepsilon_1<0$ this is the leftmost branch. If $\varepsilon_1>0$, lowering $\mu$ below zero shortens the step continuously.
 
-!!! example "HJO Fig. 12.1 recomputed: $f = x^2 + 10y^2$ expanded at $(-15, 10)$ (computed for this note)"
+!!! example "$f = x^2 + 10y^2$ expanded at $(-15, 10)$ (computed for this note)"
     **Model.** Hessian eigenvalues 2 and 20; gradient $(-30, 200)$. The Newton step $(15, -10)$ has length 18.03.
 
-    The middle branch $2<\mu<20$ has its minimum step length 16.13 at $\mu = 5.963$. That is why HJO chose $h = 16.13$: the trust circle there touches the middle branch at exactly one point.
+    The middle branch $2<\mu<20$ has its minimum step length 16.13 at $\mu = 5.963$. That is why $h = 16.13$ is chosen: the trust circle there touches the middle branch at exactly one point.
 
     | Trust radius $h$ | Boundary solutions $\mu$ |
     |---:|---|
@@ -64,15 +74,15 @@ where $\varepsilon_i$ and $\phi_i$ are the Hessian eigenvalues and the gradient 
 
 ## Choosing the level shift
 
-**Ground states (HJO Sec. 12.3.4).** Require every mode to lower the energy. The rule is $\mu\le\min(\varepsilon_1, 0)$. Its solution is unique, though not guaranteed to be the global minimum on the boundary.
+**Ground states.** Require every mode to lower the energy. The rule is $\mu\le\min(\varepsilon_1, 0)$. Its solution is unique, though not guaranteed to be the global minimum on the boundary.
 
-**Excited states (HJO Sec. 12.3.5).** For the first excited state:
+**Excited states.** For the first excited state:
 
 - **Rule.** Raise the energy along the lowest mode and lower it along the others. The first-order condition is $\varepsilon_1<\mu<\varepsilon_2$; the second-order condition is $\varepsilon_1<2\mu<\varepsilon_2$.
 - **When no solution exists.** Sometimes none satisfies both (in the model with $h = 8$, the branch $2<\mu<20$ is empty). Then take the solution for a larger radius and scale the step down.
 - **Reliability.** Excited-state optimization is less robust. It may converge to a spurious state with misplaced negative eigenvalues, so always inspect the result.
 
-**Updating the trust radius (HJO Sec. 12.3.6).** Compare the actual with the predicted energy change:
+**Updating the trust radius.** Compare the actual with the predicted energy change:
 
 $$
 r = \frac{E^{(0)}_{n+1} - E^{(0)}_n}{Q_n(\boldsymbol\lambda_n) - E^{(0)}_n} = 1 + O(\lambda_n).
@@ -89,7 +99,7 @@ The scheme is not sensitive to these constants. What matters is that $h$ adapts.
 
 ## The Newton eigenvector method
 
-**An eigenvalue problem (HJO Sec. 12.4.1).** Write the step in intermediate normalization, $\boldsymbol\Lambda = \boldsymbol\xi^{(0)} + \mathbf P\boldsymbol\lambda$. The model becomes a pure quadratic form, $Q = E^{(0)} + \tfrac12\boldsymbol\Lambda^{\mathsf T}\mathbf G\boldsymbol\Lambda$, with
+**An eigenvalue problem.** Write the step in intermediate normalization, $\boldsymbol\Lambda = \boldsymbol\xi^{(0)} + \mathbf P\boldsymbol\lambda$. The model becomes a pure quadratic form, $Q = E^{(0)} + \tfrac12\boldsymbol\Lambda^{\mathsf T}\mathbf G\boldsymbol\Lambda$, with
 
 $$
 \mathbf G = \mathbf E^{(2)} + \boldsymbol\xi^{(0)}\mathbf E^{(1)\mathsf T} + \mathbf E^{(1)}\boldsymbol\xi^{(0)\mathsf T}.
@@ -103,7 +113,7 @@ $$
 
 Projecting with $\mathbf P$ recovers the level-shifted Newton equations with $\mu = \nu\alpha^2$.
 
-**Symmetric form (HJO Sec. 12.4.2).** $\mathbf T^{\pm1/2}(\alpha) = \mathbf O + \alpha^{\pm1}\mathbf P$, since $\mathbf O$ and $\mathbf P$ are complementary projectors. Multiplying by $\alpha^2\mathbf T^{-1/2}$ on both sides turns the problem into an ordinary eigenproblem, $\mathbf G(\alpha)\boldsymbol\Lambda(\alpha) = \mu\boldsymbol\Lambda(\alpha)$ with $\boldsymbol\Lambda(\alpha) = \mathbf T^{1/2}\boldsymbol\Lambda$, of the "gradient-scaled" augmented Hessian
+**Symmetric form.** $\mathbf T^{\pm1/2}(\alpha) = \mathbf O + \alpha^{\pm1}\mathbf P$, since $\mathbf O$ and $\mathbf P$ are complementary projectors. Multiplying by $\alpha^2\mathbf T^{-1/2}$ on both sides turns the problem into an ordinary eigenproblem, $\mathbf G(\alpha)\boldsymbol\Lambda(\alpha) = \mu\boldsymbol\Lambda(\alpha)$ with $\boldsymbol\Lambda(\alpha) = \mathbf T^{1/2}\boldsymbol\Lambda$, of the "gradient-scaled" augmented Hessian
 
 $$
 \mathbf G(\alpha) = \mathbf E^{(2)} + \alpha\big(\boldsymbol\xi^{(0)}\mathbf E^{(1)\mathsf T} + \mathbf E^{(1)}\boldsymbol\xi^{(0)\mathsf T}\big).
@@ -113,7 +123,7 @@ $$
 - **Step.** It is $\boldsymbol\Lambda = \boldsymbol\xi^{(0)} + \alpha^{-1}\mathbf P\boldsymbol\Lambda(\alpha)$.
 - **Step length.** $\alpha$ sets it: a larger $\alpha$ gives a shorter step.
 
-**Choosing the eigenvector (NEO, HJO Sec. 12.4.3).** $\mathbf P\mathbf G(\alpha)\mathbf P = \mathbf E^{(2)}$. By the interlacing theorem ([[upper-bounds-and-interlacing]]), the eigenvalues of $\mathbf G(\alpha)$ interlace those of $\mathbf E^{(2)}$. So the $K$th eigenvector of $\mathbf G(\alpha)$ gives a step obeying the first-order rule for the $K$th state:
+**Choosing the eigenvector (NEO).** $\mathbf P\mathbf G(\alpha)\mathbf P = \mathbf E^{(2)}$. By the interlacing theorem ([[upper-bounds-and-interlacing]]), the eigenvalues of $\mathbf G(\alpha)$ interlace those of $\mathbf E^{(2)}$. So the $K$th eigenvector of $\mathbf G(\alpha)$ gives a step obeying the first-order rule for the $K$th state:
 
 - the lowest eigenvector for the ground state;
 - the second for the first excited state, and so on.
@@ -125,7 +135,7 @@ No separate search for the right $\mu$ interval is needed.
 - **$\alpha\to0$.** The method becomes numerically unstable as the gradient vanishes, so switch to the plain Newton step in the local region. For excited states the plain Newton step is always preferable there, since NEO would need all lower eigenvectors.
 - **$\alpha\to\infty$.** Two eigenvalues, approximately $\pm\alpha\|\mathbf E^{(1)}\|$, run off to infinity. Their steps are infinitesimal steepest-descent and steepest-ascent steps, the $\mu\to\pm\infty$ ends of the level-shift picture.
 
-**The augmented-Hessian method (HJO Sec. 12.4.4).** Fix $\alpha = 1$ and control the step length by scaling the eigenvector. Then
+**The augmented-Hessian method.** Fix $\alpha = 1$ and control the step length by scaling the eigenvector. Then
 
 $$
 {}^{cc}\mathbf G(1) = 2(\mathbf H - E^{(0)}\mathbf 1).
@@ -135,29 +145,29 @@ With no orbital parameters, the method is exactly the CI eigenvalue problem, so 
 
 ## Convergence in practice: H₂
 
-!!! example "HJO Tables 12.2-12.3 revisited: CASSCF(2,2)/cc-pVDZ, H₂ at 1.40 bohr (energy error / gradient norm per iteration; computed for this note)"
-    **Setup.** My own one-step second-order optimizer in HJO's parametrization. Starting CI vector from the CAS diagonalization in the starting orbitals. Augmented-Hessian steps with $\alpha = 1$, trust radius 0.7, and the update rules above.
+!!! example "CASSCF(2,2)/cc-pVDZ, H₂ at 1.40 bohr (energy error / gradient norm per iteration; computed for this note)"
+    **Setup.** A one-step second-order optimizer written for this note, in the published parametrization. Starting CI vector from the CAS diagonalization in the starting orbitals. Augmented-Hessian steps with $\alpha = 1$, trust radius 0.7, and the update rules above.
 
     | Start / method | It. 1 | It. 2 | It. 3 | It. 4 | It. 5 | Final |
     |---|---|---|---|---|---|---|
     | HF orbitals, augmented Hessian | 1.55e-2 / 1.8e-2 | 2.97e-3 / 1.2e-1 | 7.1e-5 / 7.1e-3 | 2.8e-7 / 1.0e-3 | 3e-12 / 1.4e-6 | minimum |
-    | HJO Table 12.3 | 1.546e-2 / 1.83e-2 | 3.36e-3 / 1.05e-1 | 1.38e-4 / 1.38e-2 | 4.6e-7 / 1.42e-3 | 0 / 1.7e-6 | minimum |
+    | Published, HF start | 1.546e-2 / 1.83e-2 | 3.36e-3 / 1.05e-1 | 1.38e-4 / 1.38e-2 | 4.6e-7 / 1.42e-3 | 0 / 1.7e-6 | minimum |
     | HF orbitals, unrestricted Newton | 1.55e-2 / 1.8e-2 | 1.77e-2 / 2.4e-2 | 1.78e-2 / 2.6e-2 | 1.78e-2 / 2.2e-3 | 1.78e-2 / 3.2e-4 | saddle, +17.78 m$E_h$ |
     | MP2 natural orbitals, Newton | 2.77e-4 / 5.5e-2 | 1.0e-7 / 1.8e-4 | 0 / 6.1e-7 | | | minimum |
-    | HJO Table 12.2 | 1.126e-4 / 3.31e-2 | 4e-8 / 3.0e-4 | 0 / 3.7e-7 | | | minimum |
+    | Published, MP2 start | 1.126e-4 / 3.31e-2 | 4e-8 / 3.0e-4 | 0 / 3.7e-7 | | | minimum |
 
-    - **Hartree-Fock start.** It agrees with HJO's: error 0.01546 and gradient norm 0.0183. The first Hessian has one negative eigenvalue. The lowest augmented-Hessian eigenvector still steers into the local region, after which convergence is quadratic. My later iterations are close to, but not identical with, HJO's; the details of their NEO step control are not given.
-    - **Unrestricted Newton.** It converges quadratically to a stationary point at $E_{\text{conv}} + 0.017780\,E_h$ with CI vector $(0.99996, -0.00938)$ and $1\sigma_u$ occupation 0.0002. These are HJO's "−1.129128 $E_h$, 18 m$E_h$ above the minimum, occupations 1.9998 and 0.0002". That point has one negative Hessian eigenvalue. It describes neither the ground nor the first excited state.
-    - **MP2 natural orbitals.** They start in the local region, and three Newton steps converge. My starting error, 2.8e-4, is larger than HJO's 1.1e-4. I diagonalized the *unrelaxed* MP2 density; HJO do not say which density they used.
+    - **Hartree-Fock start.** It agrees with the published run: error 0.01546 and gradient norm 0.0183. The first Hessian has one negative eigenvalue. The lowest augmented-Hessian eigenvector still steers into the local region, after which convergence is quadratic. The later iterations here are close to, but not identical with, the published ones; the details of their NEO step control are not given.
+    - **Unrestricted Newton.** It converges quadratically to a stationary point at $E_{\text{conv}} + 0.017780\,E_h$ with CI vector $(0.99996, -0.00938)$ and $1\sigma_u$ occupation 0.0002. These match the published "−1.129128 $E_h$, 18 m$E_h$ above the minimum, occupations 1.9998 and 0.0002". That point has one negative Hessian eigenvalue. It describes neither the ground nor the first excited state.
+    - **MP2 natural orbitals.** They start in the local region, and three Newton steps converge. The starting error here, 2.8e-4, is larger than the published 1.1e-4. The *unrelaxed* MP2 density was diagonalized here; the published text does not say which density was used.
 
-**Water (HJO Table 12.4).** The table caption says cc-pVDZ, but the text and the energy say cc-pVQZ. My valence CASSCF energies at the reference geometry:
+**Water.** The table caption says cc-pVDZ, but the text and the energy say cc-pVQZ. The valence CASSCF energies here at the reference geometry:
 
-- cc-pVQZ: −76.11653168 $E_h$ (HJO −76.11653159);
+- cc-pVQZ: −76.11653168 $E_h$ (published −76.11653159);
 - cc-pVDZ: −76.07783559 $E_h$.
 
-So the caption is a misprint. I did not reproduce the iteration history. HJO's first step (length 0.71) was rejected with $r = -0.73$ and retried with a radius of 0.47. After that came five Newton iterations: two or three global iterations followed by quadratic convergence, which they call typical.
+So the caption is a misprint. The iteration history was not reproduced. The published first step (length 0.71) was rejected with $r = -0.73$ and retried with a radius of 0.47. After that came five Newton iterations: two or three global iterations followed by quadratic convergence, which they call typical.
 
-**Lessons (HJO).**
+**Lessons.**
 
 - **Starting orbitals.** MP2 natural orbitals usually beat canonical HF orbitals, whose low virtuals are too diffuse for correlation.
 - **Step control.** It is not optional. An unrestricted Newton optimization can converge, quadratically and convincingly, to the wrong kind of stationary point.
@@ -165,3 +175,7 @@ So the caption is a misprint. I did not reproduce the iteration history. HJO's f
 ## Source
 
 Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, Chichester, 2000), Secs. 12.3-12.4 and 12.5.5, pp. 610-621 and 628-630, Eqs. (12.3.1)-(12.4.30), Fig. 12.1, Tables 12.2-12.4. Recomputed for this note with PySCF 2.14 integrals and my own trust-region/augmented-Hessian driver (`hjo/c12/h2newton.py`, `hjo/c12/watcas.py`).
+
+Book items referred to in the text (HJO): Sec. 12.3.1 (Why restrict the Newton step); Sec. 12.3.2 (The level-shifted Newton step); Sec. 12.3.3 (The level-shifted Newton step); Sec. 12.3.4 (Choosing the level shift); Sec. 12.3.5 (Choosing the level shift); Sec. 12.3.6 (Choosing the level shift); Sec. 12.4.1 (The Newton eigenvector method); Sec. 12.4.2 (The Newton eigenvector method); Sec. 12.4.3 (The Newton eigenvector method); Sec. 12.4.4 (The Newton eigenvector method); Table 12.4 (HJO Tables 12.2-12.3 revisited: CASSCF(2,2)/cc-pVDZ, H₂ at 1.40 bohr (energy error / gradient norm per iteration; computed for this note)).
+
+The model is their Fig. 12.1, the H₂ histories their Tables 12.2-12.3, and the misprinted caption is in their water example.

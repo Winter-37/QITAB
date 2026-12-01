@@ -12,7 +12,19 @@ order: 20
 date: 2026-11-08
 ---
 
-Notation: $N_{\rm MO}$ spatial orbitals; $\hat n_{p\sigma}$ number operators; $\hat K = \sum_{pq,\sigma}K_{pq}a^\dagger_{p\sigma}a_{q\sigma}$ an anti-Hermitian one-body operator (real $K$ antisymmetric), so $e^{\hat K}$ is an orbital rotation ([[orbital-rotations]]).
+## Introduction
+
+SQD needs a circuit whose samples land on the important determinants and that is shallow enough for current hardware. The local unitary cluster Jastrow (LUCJ) ansatz is built for this.
+
+**The familiar picture.** Coupled cluster correlates electrons through excitation amplitudes; a Jastrow factor does it through products of occupation numbers.
+
+**The result.** A **unitary cluster Jastrow** operator is a product of layers $e^{\hat K_k}e^{i\hat J_k}e^{-\hat K_k}$: orbital rotations around diagonal number–number phases. Its parameters can come from a double factorization of the CCSD $t_2$ amplitudes, so no optimization is needed. The **local** version keeps only the $J$ couplings between qubits adjacent on the device, which makes each layer shallow. For water, this locality cut leaves the state 99.6% Hartree–Fock and spreads the samples over few strings. Keeping all couplings and more layers samples a much better SQD subspace, although the state remains a poor variational wave function.
+
+**How this note gets there.** It defines the ansatz and its CCSD initialization, describes the locality approximation and its known weakness, and measures what the cut costs on water.
+
+## Notation
+
+$N_{\rm MO}$ spatial orbitals; $\hat n_{p\sigma}$ number operators; $\hat K = \sum_{pq,\sigma}K_{pq}a^\dagger_{p\sigma}a_{q\sigma}$ an anti-Hermitian one-body operator (real $K$ antisymmetric), so $e^{\hat K}$ is an orbital rotation ([[orbital-rotations]]).
 
 ## The ansatz
 
@@ -65,5 +77,5 @@ The rest of $J_k$ is set to zero. Robledo-Moreno et al. also used a truncated ci
 ## Source
 
 - J. Robledo-Moreno et al., *Sci. Adv.* **11**, eadu9991 (2025), doi:10.1126/sciadv.adu9991. Eq. 5 and Fig. 3 (LUCJ, heavy-hex compilation, truncated circuit); Results (initialization from CCSD, over-concentration near HF); Discussion and Fig. 5 (optimized LUCJ for [2Fe-2S]).
-- The original LUCJ paper, cited as their ref. 34, was not read for this note; to verify before citing: M. Motta et al., *Chem. Sci.* (2023).
+- The original LUCJ paper (Robledo-Moreno et al., ref. 34), not read for this note: M. Motta, K. J. Sung, K. B. Whaley, M. Head-Gordon and J. Shee, "Bridging physical intuition and hardware efficiency for correlated electronic states: the local unitary cluster Jastrow ansatz for electronic structure", *Chem. Sci.* **14**, 11213 (2023), doi:10.1039/d3sc02516k.
 - ffsim 0.0.86 documentation of `UCJOpSpinBalanced` and `from_t_amplitudes` (double factorization of $t_2$).

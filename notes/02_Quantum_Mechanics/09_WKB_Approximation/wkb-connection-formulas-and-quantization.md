@@ -12,6 +12,16 @@ order: 20
 date: 2026-11-15
 ---
 
+## Introduction
+
+The WKB approximation ([[wkb-approximation]]) breaks down exactly where it is most needed, at the **turning points** where a classical particle stops and turns back ($E=V$). There the local wavelength becomes infinite, and the oscillating solution inside the well has to be joined somehow to the decaying solution outside.
+
+**The idea.** Near a turning point any smooth potential looks like a straight line. The Schrödinger equation for a linear potential can be solved exactly, with **Airy functions**, and these bridge the gap: far to one side they look like the oscillating WKB solution, far to the other like the decaying one. Matching gives the **connection formulas**, with a characteristic phase of $\pi/4$.
+
+**The result.** Bound-state energies follow from a simple rule, $\int p\,dx=(n-\tfrac12)\pi\hbar$ between two smooth turning points. It is exact for the harmonic oscillator and accurate for many other wells, and it is the quantum correction to the old Bohr–Sommerfeld quantization.
+
+**How this note gets there.** It explains the trouble at a turning point, patches with Airy functions, derives the connection formulas and the quantization rules, tests them on the oscillator, the bouncing ball, a quartic well and hydrogen, and introduces the Langer correction for radial problems.
+
 ## The problem at a turning point
 
 The WKB functions of [[wkb-approximation]] hold on either side of a turning point but diverge like $1/\sqrt{p}$ at the point itself. A bound state needs the oscillating solution inside the well tied to the decaying solution outside, so the two sides must be connected through a region where neither is valid. The cure is to solve the Schrödinger equation near the turning point with the potential replaced by its tangent line, and to use that "patching" function as a bridge.
@@ -82,7 +92,7 @@ Three remarks.
 - From the $\mathrm{Bi}$ row, the growing exponential $|p|^{-1/2}e^{+\frac1\hbar\int|p|}$ connects to $p^{-1/2}\cos[\frac1\hbar\int p + \frac\pi4]$, with no factor of 2. This is needed for tunnelling through a barrier with sloping walls.
 - The formulas should be used in the direction in which they were derived: from the decaying solution into the classical region. Going the other way, an undetectably small admixture of the growing solution would be missed.
 
-Sakurai writes the same formulas with $\cos[\,\cdot - \pi/4]$, which equals $\sin[\,\cdot + \pi/4]$.
+Some texts write the same formulas with $\cos[\,\cdot - \pi/4]$, which equals $\sin[\,\cdot + \pi/4]$.
 
 ## Quantization rules
 
@@ -145,7 +155,7 @@ Each wall costs a phase $\pi$ per reflection and each soft turning point $\pi/2$
     | 5 | 7.9425 | 7.9441 | $-0.02\%$ |
     | 10 | 12.8281 | 12.8288 | $-0.005\%$ |
 
-    These agree with Sakurai's Table 2.2. The rule with $n - \tfrac12$ (wrong for a wall) would put the ground state at 1.77, 24 percent low.
+    These agree with tabulated values (see Source). The rule with $n - \tfrac12$ (wrong for a wall) would put the ground state at 1.77, 24 percent low.
 
 !!! example "Power-law wells and the quartic oscillator"
 
@@ -206,3 +216,5 @@ Sakurai and Napolitano, *Modern Quantum Mechanics* (3rd ed., Cambridge Universit
 The Langer correction is not in either book. Original paper, quoted from memory and to verify: R. E. Langer, Phys. Rev. 51, 669 (1937).
 
 All tables are computed in `griffiths/ch09_wkb.py` (sections A, B and F).
+
+Sakurai writes the connection formulas with $\cos[\,\cdot - \pi/4]$; the bouncing-ball energies agree with his Table 2.2.

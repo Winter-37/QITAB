@@ -13,11 +13,23 @@ order: 70
 date: 2026-11-26
 ---
 
-$y(x)$ on $[x_1, x_2]$, $y' = dy/dx$, and $f(y, y', x)$ is a smooth integrand. $\delta y(x) = \epsilon\eta(x)$ is a small admissible change; $\eta$ vanishes at fixed endpoints. Notation follows Arfken Ch. 17, which writes $y_x$ for $y'$.
+## Introduction
+
+Ordinary calculus finds the point where a function is smallest. Many problems in physics ask for more: the whole *function* that makes some quantity smallest. Which path between two points is shortest? What shape does a hanging chain take? Which wave function gives the lowest energy? The tool for such problems is the **calculus of variations**.
+
+**The familiar picture.** Light passing from air into water bends, because among all possible paths it takes the one of least travel time (Fermat's principle). The answer is a path, not a number.
+
+**The result.** A **functional** assigns a number to a function, such as the length of a path or the energy of a wave function. It is stationary when a small change of the function changes that number only to second order. This condition becomes a differential equation, the **Euler–Lagrange equation**. Newton's laws, the Schrödinger equation and the Hartree–Fock equations all arise this way, the last two with constraints handled by Lagrange multipliers.
+
+**How this note gets there.** It defines functionals and their variation, derives the Euler–Lagrange equation and its first integral, extends it to several functions and several variables, adds constraints, introduces the Rayleigh–Ritz method, and works examples.
+
+## Notation
+
+$y(x)$ on $[x_1, x_2]$, $y' = dy/dx$, and $f(y, y', x)$ is a smooth integrand. $\delta y(x) = \epsilon\eta(x)$ is a small admissible change; $\eta$ vanishes at fixed endpoints.
 
 ## Functionals and their variation
 
-**Functionals.** A functional maps a function to a number (Arfken Eq. 17.1):
+**Functionals.** A functional maps a function to a number:
 
 $$
 J[y] = \int_{x_1}^{x_2}f\big(y(x), y'(x), x\big)\,dx .
@@ -38,13 +50,13 @@ $$
 = \Big[\frac{\partial f}{\partial y'}\eta\Big]_{x_1}^{x_2} + \int_{x_1}^{x_2}\Big(\frac{\partial f}{\partial y} - \frac{d}{dx}\frac{\partial f}{\partial y'}\Big)\eta\,dx
 $$
 
-(Arfken Eqs. 17.6–17.13). The second form comes from integrating the $\eta'$ term by parts.
+The second form comes from integrating the $\eta'$ term by parts.
 
 **Stationarity.** $y$ makes $J$ stationary if this vanishes for every admissible $\eta$. That is the function-space version of $\nabla f = 0$. With fixed endpoints the boundary term is zero.
 
 ## The Euler–Lagrange equation
 
-**Statement.** Since $\eta$ is arbitrary inside the interval, the bracket must vanish pointwise (the fundamental lemma of the calculus of variations). That gives the Euler–Lagrange equation (Arfken Eq. 17.15):
+**Statement.** Since $\eta$ is arbitrary inside the interval, the bracket must vanish pointwise (the fundamental lemma of the calculus of variations). That gives the Euler–Lagrange equation:
 
 $$
 \frac{\partial f}{\partial y} - \frac{d}{dx}\frac{\partial f}{\partial y'} = 0 .
@@ -53,9 +65,9 @@ $$
 
 It is a second-order ODE for $y$, with the two endpoint values as boundary conditions ([[second-order-linear-differential-equations]]).
 
-**What it does and does not guarantee.** Eq. [[#el]] is necessary for a smooth stationary path. It does not by itself say whether the path is a minimum, a maximum or a saddle, and solutions that are not twice differentiable can be missed. Arfken's examples include a great circle that is a saddle and Goldschmidt's discontinuous soap-film solution.
+**What it does and does not guarantee.** Eq. [[#el]] is necessary for a smooth stationary path. It does not by itself say whether the path is a minimum, a maximum or a saddle, and solutions that are not twice differentiable can be missed. Examples include a great circle that is a saddle and Goldschmidt's discontinuous soap-film solution.
 
-**The Beltrami identity.** If $f$ does not depend explicitly on $x$, multiply Eq. [[#el]] by $y'$ to get a first integral (Arfken Eqs. 17.16–17.18):
+**The Beltrami identity.** If $f$ does not depend explicitly on $x$, multiply Eq. [[#el]] by $y'$ to get a first integral:
 
 $$
 f - y'\frac{\partial f}{\partial y'} = \text{constant} .
@@ -66,7 +78,7 @@ It is the analogue of energy conservation when the Lagrangian has no explicit ti
 
 **Natural boundary conditions.** If $y(x_2)$ is free, the boundary term must vanish on its own, giving $\partial f/\partial y' = 0$ at $x_2$. Free-end problems in mechanics and Neumann conditions in field theory come from this.
 
-**Standard examples** (Arfken Sec. 17.2):
+**Standard examples**:
 
 | problem | integrand $f$ | solution |
 |---|---|---|
@@ -76,23 +88,23 @@ It is the analogue of energy conservation when the Lagrangian has no explicit ti
 
 ## More functions, more variables
 
-**Several dependent variables** (Arfken Sec. 17.3). For $J = \int f(y_1,\dots,y_n, y_1',\dots,y_n', x)\,dx$ one gets an Euler–Lagrange equation for each $y_i$.
+**Several dependent variables**. For $J = \int f(y_1,\dots,y_n, y_1',\dots,y_n', x)\,dx$ one gets an Euler–Lagrange equation for each $y_i$.
 
 **Hamilton's principle.** With $x\to t$, $y_i\to q_i$ and $f\to L = T - V$, these are Lagrange's equations of motion, $\partial L/\partial q_i - \frac{d}{dt}\partial L/\partial\dot q_i = 0$. For $L = \tfrac12m\dot q^2 - \tfrac12kq^2$ this gives $m\ddot q = -kq$. Classical mechanics, the time-dependent variational principle of quantum dynamics, and Hartree–Fock's derivation from $\langle\Phi|\hat H|\Phi\rangle$ all have this form.
 
-**Several independent variables** (Arfken Sec. 17.4). For $J = \int f(u, \partial_xu, \partial_yu, \partial_zu, x, y, z)\,d\tau$ the Euler–Lagrange equation becomes a PDE:
+**Several independent variables**. For $J = \int f(u, \partial_xu, \partial_yu, \partial_zu, x, y, z)\,d\tau$ the Euler–Lagrange equation becomes a PDE:
 
 $$
 \frac{\partial f}{\partial u} - \sum_k\frac{\partial}{\partial x_k}\frac{\partial f}{\partial(\partial_ku)} = 0 .
 $$
 
-The Dirichlet integral $\int|\nabla u|^2d\tau$ gives Laplace's equation (Arfken Example 17.4.1). Gradient-dependent density functionals give the functional derivative $\partial f/\partial\rho - \nabla\cdot\partial f/\partial\nabla\rho$ ([[functional-derivatives]]).
+The Dirichlet integral $\int|\nabla u|^2d\tau$ gives Laplace's equation. Gradient-dependent density functionals give the functional derivative $\partial f/\partial\rho - \nabla\cdot\partial f/\partial\nabla\rho$ ([[functional-derivatives]]).
 
 ## Constraints
 
-**Integral constraints.** To make $J[y]$ stationary subject to $K[y] = \int g(y, y', x)\,dx = $ const (fixed length, fixed area, normalization), make $J - \lambda K$ stationary and determine the constant $\lambda$ from the constraint (Arfken Secs. 17.6–17.7). The Euler–Lagrange equation applies to $f - \lambda g$. The multiplier is the sensitivity $dJ^*/dK$, as in finite dimensions ([[lagrange-multipliers-and-kkt-conditions]]).
+**Integral constraints.** To make $J[y]$ stationary subject to $K[y] = \int g(y, y', x)\,dx = $ const (fixed length, fixed area, normalization), make $J - \lambda K$ stationary and determine the constant $\lambda$ from the constraint. The Euler–Lagrange equation applies to $f - \lambda g$. The multiplier is the sensitivity $dJ^*/dK$, as in finite dimensions ([[lagrange-multipliers-and-kkt-conditions]]).
 
-**The Schrödinger equation as a constrained variation.** Make $\int\big(\frac{\hbar^2}{2m}|\nabla\psi|^2 + V|\psi|^2\big)d\tau$ stationary subject to $\int|\psi|^2d\tau = 1$ (Arfken Example 17.7.3). The Euler–Lagrange equation of the integrand minus $E|\psi|^2$ is
+**The Schrödinger equation as a constrained variation.** Make $\int\big(\frac{\hbar^2}{2m}|\nabla\psi|^2 + V|\psi|^2\big)d\tau$ stationary subject to $\int|\psi|^2d\tau = 1$. The Euler–Lagrange equation of the integrand minus $E|\psi|^2$ is
 
 $$
 -\frac{\hbar^2}{2m}\nabla^2\psi + V\psi = E\psi .
@@ -100,11 +112,11 @@ $$
 
 The multiplier is the energy eigenvalue, and the stationary functions are the eigenfunctions ([[variational-principle]]). The same argument for $\int(p|y'|^2 - q|y|^2)$ with weight $w$ gives the Sturm–Liouville equation ([[sturm-liouville-theory]]).
 
-**Pointwise constraints.** A constraint at every point, $g(y_1, y_2, x) = 0$, needs a multiplier function $\lambda(x)$. In mechanics, $\lambda(t)$ is the constraint force (Arfken Sec. 17.7).
+**Pointwise constraints.** A constraint at every point, $g(y_1, y_2, x) = 0$, needs a multiplier function $\lambda(x)$. In mechanics, $\lambda(t)$ is the constraint force.
 
 ## The Rayleigh–Ritz method
 
-**The method.** Restrict $y$ to a family of trial functions $y(x;\mathbf c)$ with a finite number of parameters. The functional becomes an ordinary function $J(\mathbf c)$, which is minimized by setting $\partial J/\partial c_i = 0$ (Arfken Sec. 17.8).
+**The method.** Restrict $y$ to a family of trial functions $y(x;\mathbf c)$ with a finite number of parameters. The functional becomes an ordinary function $J(\mathbf c)$, which is minimized by setting $\partial J/\partial c_i = 0$.
 
 **Why it works well.** For an eigenvalue problem the minimum of the Rayleigh quotient is an upper bound to the lowest eigenvalue. Because the quotient is stationary, an error $\delta y$ in the trial function gives an error $O(\delta y^2)$ in the eigenvalue.
 
@@ -131,7 +143,7 @@ The multiplier is the energy eigenvalue, and the stationary functions are the ei
 
     The optimized polygon lies within 0.024 m of the cycloid everywhere, although nothing told the optimizer about cycloids.
 
-    **Ritz, vibrating string or particle in a box** (Arfken Example 17.8.1). The lowest eigenvalue of $-y'' = \lambda y$ on $[0, 1]$ is $\pi^2 = 9.869604$.
+    **Ritz, vibrating string or particle in a box**. The lowest eigenvalue of $-y'' = \lambda y$ on $[0, 1]$ is $\pi^2 = 9.869604$.
 
     - The trial $x(1 - x)$ gives $\int y'^2/\int y^2 = 10$, 1.3% high.
     - Adding a parameter, $x(1 - x)[1 + c\,x(1 - x)]$, gives $c = 1.1331$ and $\lambda = 9.869750$, a relative error of $1.5\times10^{-5}$.
@@ -141,3 +153,7 @@ The multiplier is the energy eigenvalue, and the stationary functions are the ei
 ## Source
 
 Arfken and Weber, *Mathematical Methods for Physicists* (Elsevier, 2005), Sec. 17.1 (one dependent and one independent variable, Eqs. 17.1–17.18), Sec. 17.2 (applications: straight line, soap film), Sec. 17.3 (several dependent variables, Hamilton's principle), Sec. 17.4 (several independent variables, Example 17.4.1), Secs. 17.6–17.7 (Lagrangian multipliers, variation with constraints, Example 17.7.3), Sec. 17.8 (Rayleigh–Ritz technique, Example 17.8.1). The brachistochrone and Gaussian-hydrogen numbers are computed here. Calculations in `Claude outputs/part0_math_batchF.py`, section E.
+
+The notation follows Arfken Ch. 17, which writes $y_x$ for $y'$; the great-circle and Goldschmidt examples are Arfken's.
+
+Book items referred to in the text (Arfken): Eq. 17.1 (Functionals and their variation); Eqs. 17.6–17.13 (Functionals and their variation); Eq. 17.15 (The Euler–Lagrange equation); Eqs. 17.16–17.18 (The Euler–Lagrange equation); Sec. 17.2 (The Euler–Lagrange equation); Sec. 17.3 (More functions, more variables); Sec. 17.4 (More functions, more variables); Example 17.4.1 (More functions, more variables); Secs. 17.6–17.7 (Constraints); Example 17.7.3 (Constraints); Sec. 17.7 (Constraints); Sec. 17.8 (The Rayleigh–Ritz method); Example 17.8.1 (Euler–Lagrange solutions and Ritz estimates (computed for this note)).

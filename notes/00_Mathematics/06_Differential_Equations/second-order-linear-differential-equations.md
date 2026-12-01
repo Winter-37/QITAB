@@ -13,6 +13,18 @@ order: 20
 date: 2026-11-25
 ---
 
+## Introduction
+
+Newton's law involves acceleration, a second derivative, and so does the Schrödinger equation through its kinetic-energy term. Second-order linear equations are therefore everywhere in physics: the oscillator, the particle in a box, the radial equation of the hydrogen atom.
+
+**The familiar picture.** A mass on a spring, possibly with friction and a driving force: depending on the friction it oscillates, creeps back, or does something in between, and a periodic push can drive it into resonance.
+
+**The result.** Linearity gives the structure of every solution: any particular solution plus a combination of two independent solutions of the equation without the driving term. The **Wronskian** tests whether two solutions are independent. With constant coefficients the solutions are exponentials, possibly complex. A driving term is handled by a particular solution or, more generally, by a **Green's function**.
+
+**How this note gets there.** It develops the general theory, solves the constant-coefficient case, finds particular solutions, introduces Green's functions, and works examples.
+
+## Units and notation
+
 $y'' + p(x)y' + q(x)y = f(x)$ is the standard form (leading coefficient divided out). For the oscillator, $t$ is time, $\omega_0$ the natural frequency and $\gamma$ the damping rate, with the equation $\ddot y + 2\gamma\dot y + \omega_0^2y = F_0\cos\omega t$.
 
 ## General theory
@@ -25,13 +37,13 @@ $$
 
 with $y_p$ any one particular solution: two solutions of the full equation differ by a homogeneous solution.
 
-**The Wronskian.** $W(y_1, y_2) = y_1y_2' - y_1'y_2$. If $W\ne0$ at a point, the solutions are independent (Arfken Sec. 9.6). For two solutions of the same equation, Abel's formula gives
+**The Wronskian.** $W(y_1, y_2) = y_1y_2' - y_1'y_2$. If $W\ne0$ at a point, the solutions are independent. For two solutions of the same equation, Abel's formula gives
 
 $$
 W(x) = W(x_0)\exp\Big(-\int_{x_0}^xp(t)\,dt\Big),
 $$
 
-so $W$ is either never zero or always zero. Abel's formula also gives a second solution from a first one, $y_2 = y_1\int W/y_1^2\,dx$ (Arfken Sec. 9.6).
+so $W$ is either never zero or always zero. Abel's formula also gives a second solution from a first one, $y_2 = y_1\int W/y_1^2\,dx$.
 
 **Initial and boundary conditions.** An initial value problem fixes $y$ and $y'$ at one point; its solution is unique. A boundary value problem fixes conditions at two points, such as $y(0) = y(L) = 0$. It may have no solution, one, or infinitely many. In the homogeneous case it has nonzero solutions only for special parameter values: the eigenvalue problems of [[sturm-liouville-theory]], where energy quantization comes from.
 
@@ -78,7 +90,7 @@ It needs no guess, only the homogeneous solutions.
 
 ## Green's functions
 
-**Definition.** The Green's function $G(x, s)$ solves the equation with a point source and the homogeneous boundary conditions: $\mathcal LG(x, s) = \delta(x - s)$. Superposing point sources then solves the equation for any source (Arfken Sec. 9.7):
+**Definition.** The Green's function $G(x, s)$ solves the equation with a point source and the homogeneous boundary conditions: $\mathcal LG(x, s) = \delta(x - s)$. Superposing point sources then solves the equation for any source:
 
 $$
 y(x) = \int G(x, s)\,f(s)\,ds .
@@ -110,3 +122,5 @@ The same construction with the Laplacian gives $1/(4\pi|\mathbf r - \mathbf r'|)
 ## Source
 
 Arfken and Weber, *Mathematical Methods for Physicists* (Elsevier, 2005), Sec. 9.6 (a second solution, the Wronskian, linear independence), Sec. 9.7 (nonhomogeneous equations, Green's function). The characteristic equation, undetermined coefficients, variation of parameters and the driven oscillator are standard material, written for this note. Calculations in `Claude outputs/part0_math_batchE.py`, section E.
+
+Book items referred to in the text (Arfken): Sec. 9.6 (General theory); Sec. 9.6 (General theory); Sec. 9.7 (Green's functions).

@@ -12,6 +12,16 @@ order: 60
 date: 2026-11-05
 ---
 
+## Introduction
+
+So far the state has carried all the time dependence: $\Psi$ evolves while operators such as $\hat x$ stay fixed. That is one way to describe motion, the **Schrödinger picture**, but not the only one.
+
+**The familiar picture.** A clock can be read with hands moving over a fixed dial, or with a fixed hand over a dial turning the other way; the time read off is the same. In quantum mechanics what is measured are expectation values, and they can be computed with moving states and fixed operators, or with fixed states and moving operators: the **Heisenberg picture**.
+
+**Why it helps.** In the Heisenberg picture the operators obey equations of motion that look like the classical ones, so the link to classical mechanics is direct. The evolution itself is done by the operator $\hat U(t)=e^{-it\hat H/\hbar}$, which *generates translations in time*, just as momentum generates translations in space, and invariance under time shifts gives energy conservation.
+
+**How this note gets there.** It builds the time-evolution operator, sets up the Heisenberg picture and solves the oscillator and the free particle in it, links time-translation invariance with energy conservation, and introduces the propagator and Galilean boosts.
+
 ## The time-evolution operator
 
 **Definition.** $\hat U(t)\Psi(x,0) = \Psi(x,t)$.
@@ -24,7 +34,7 @@ $$
 
 The Hamiltonian is the **generator of translations in time**. $\hat U$ is unitary, and on stationary states it is just the phase $e^{-iE_nt/\hbar}$. So $\Psi(x,t) = \sum_nc_ne^{-iE_nt/\hbar}\psi_n(x)$ is the operator statement of "expand in stationary states and attach the wiggle factors" ([[stationary-states]]).
 
-**When the series fails.** The Taylor argument assumes $\Psi$ is analytic in $t$, which can fail. Griffiths notes a counterexample (Holstein and Swift, Am. J. Phys. 40, 829, 1989; cited from the book, not checked here). The result survives if the exponential is defined spectrally, as for translations ([[translation-operator-and-translational-symmetry]]).
+**When the series fails.** The Taylor argument assumes $\Psi$ is analytic in $t$, which can fail. Counterexamples exist (see Source). The result survives if the exponential is defined spectrally, as for translations ([[translation-operator-and-translational-symmetry]]).
 
 **Time-dependent $\hat H$.** Only the infinitesimal step survives:
 
@@ -40,9 +50,9 @@ $$
 \hat Q_H(t) = \hat U^\dagger(t)\,\hat Q\,\hat U(t),\qquad \Psi_H = \Psi(x,0).
 $$
 
-**Equivalence.** $\langle\Psi(t)|\hat Q|\Psi(t)\rangle = \langle\Psi_H|\hat Q_H(t)|\Psi_H\rangle$, so the two pictures give identical predictions. Griffiths' analogy: moving hands on a fixed dial versus a fixed hand on a counter-rotating dial.
+**Equivalence.** $\langle\Psi(t)|\hat Q|\Psi(t)\rangle = \langle\Psi_H|\hat Q_H(t)|\Psi_H\rangle$, so the two pictures give identical predictions.
 
-**Equation of motion.** For $\hat Q$ and $\hat H$ without explicit time dependence, differentiating the definition gives (Problem 6.29)
+**Equation of motion.** For $\hat Q$ and $\hat H$ without explicit time dependence, differentiating the definition gives
 
 $$
 i\hbar\frac{d\hat Q_H}{dt} = [\hat Q_H,\hat H].
@@ -56,7 +66,7 @@ $$
 
 which are Hamilton's equations, now as operator identities. Taking expectation values gives Ehrenfest's theorem ([[momentum-operator-and-ehrenfest-theorem]]).
 
-**Infinitesimal step (Example 6.6).**
+**Infinitesimal step.**
 
 $$
 \hat x_H(\delta)\approx\hat x+\frac{i\delta}{\hbar}[\hat H,\hat x] = \hat x+\frac{\hat p}{m}\delta,
@@ -66,7 +76,7 @@ the quantum version of $x(\delta) = x(0)+v\delta$.
 
 ## Exactly solvable cases
 
-**Oscillator (Example 6.7, Problem 6.26).** Acting on $\psi_n$ with $\hat x = \sqrt{\hbar/2m\omega}\,(\hat a_++\hat a_-)$ and replacing $e^{\pm i\hat Ht/\hbar}$ by its eigenvalue on each side:
+**Oscillator.** Acting on $\psi_n$ with $\hat x = \sqrt{\hbar/2m\omega}\,(\hat a_++\hat a_-)$ and replacing $e^{\pm i\hat Ht/\hbar}$ by its eigenvalue on each side:
 
 $$
 \hat x_H(t) = \sqrt{\frac{\hbar}{2m\omega}}\left(e^{i\omega t}\hat a_++e^{-i\omega t}\hat a_-\right) = \hat x\cos\omega t+\frac{\hat p}{m\omega}\sin\omega t,
@@ -78,7 +88,7 @@ $$
 
 These are exactly the classical spring solutions.
 
-**Free particle (Problem 6.27).** $[\hat x,\hat H^n] = n(i\hbar/m)\hat p\hat H^{n-1}$ gives $[\hat x,\hat U] = (t/m)\hat p\hat U$, so
+**Free particle.** $[\hat x,\hat H^n] = n(i\hbar/m)\hat p\hat H^{n-1}$ gives $[\hat x,\hat U] = (t/m)\hat p\hat U$, so
 
 $$
 \hat x_H(t) = \hat x+\frac{\hat p}{m}t,\qquad \hat p_H(t) = \hat p .
@@ -103,7 +113,7 @@ $$
 
 Energy conservation follows from time-translation invariance. This completes the table in [[symmetry-conservation-and-degeneracy]].
 
-## Propagators (Problem 6.30)
+## Propagators
 
 **Kernel.** Inserting $\sum_n|\psi_n\rangle\langle\psi_n|$:
 
@@ -145,7 +155,7 @@ $$
 
     **Free particle.** Starting from $(2a/\pi)^{1/4}e^{-ax^2}$, $K$ gives $(2a/\pi)^{1/4}e^{-ax^2/(1+2i\hbar at/m)}/\sqrt{1+2i\hbar at/m}$, the result of Problem 2.21, to $2\times10^{-16}$.
 
-## Galilean boosts (Problem 6.35)
+## Galilean boosts
 
 **Operator.** A boost to a frame moving with velocity $-v$ is carried out at time $t$ by
 
@@ -176,3 +186,7 @@ $$
 ## Source
 
 Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 6.8 (6.8.1–6.8.2), Eqs. (6.67)–(6.79) (Eq. 6.70 sits in a footnote), Examples 6.6–6.7; Problems 6.26–6.30, 6.35. Page numbers are not given because the PDF used is an e-book rendering without print pagination. All numbers are computed in `griffiths/ch06_symmetry.py` (sections H and I). The Holstein–Swift reference is quoted from Griffiths' footnote and not checked. The closed form for $\sigma^2(t)$ and the late-time spreading remark are additions.
+
+Griffiths cites a counterexample to the Taylor argument by Holstein and Swift in *Am. J. Phys.* vol. 40, p. 829 (to verify: this note previously gave the year as 1989, but volume 40 of that journal is from 1972). The clock analogy is Griffiths's.
+
+Book items referred to in the text (Griffiths): Problem 6.29 (The Heisenberg picture); Example 6.6 (The Heisenberg picture); Problem 6.26 (Exactly solvable cases); Example 6.7 (Exactly solvable cases); Problem 6.27 (Exactly solvable cases); Problem 6.30 (Propagators); Problem 6.35 (Galilean boosts).

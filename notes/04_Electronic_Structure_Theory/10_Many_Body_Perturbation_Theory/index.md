@@ -22,7 +22,7 @@ The chapter derives MP2 and MP3 and recasts the theory in second quantization wi
 - [[coupled-cluster-doubles|Coupled cluster]] (Chapter 11), which sums MP-type terms to infinite order.
 - [[moller-plesset-and-coupled-cluster-perturbation-theory|Coupled-cluster perturbation theory]] and [[mp-convergence-intruders-analytic-continuation|convergence of the MP series]] (Chapter 12).
 - [[caspt2-and-caspt-series|CASPT2]] (Chapter 13), which applies the same idea to a multiconfigurational reference.
-- [[ionization-potentials-second-order-self-energy|Second-order self-energy]] (Chapter 17).
+- [[ionization-potentials-second-order-self-energy|Second-order self-energy]] (Chapter 16).
 
 ## The main ideas, in order
 

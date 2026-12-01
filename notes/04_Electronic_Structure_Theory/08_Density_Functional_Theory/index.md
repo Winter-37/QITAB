@@ -13,7 +13,7 @@ Hartree–Fock approximates the wave function. Density functional theory works w
 ## Where it is used later
 
 - [[electronic-structure-methods-at-a-glance|The overview of methods]] (Chapter 14) places DFT alongside the wave-function methods.
-- Geometry optimization and vibrational analysis (Chapter 16) work the same way with KS energies and analytic gradients.
+- Geometry optimization and vibrational analysis (Chapter 17) work the same way with KS energies and analytic gradients.
 - Exchange–correlation potentials built from the uniform electron gas connect to [[free-electron-gas|the free electron gas]] (Part 2).
 
 ## The main ideas, in order
@@ -29,7 +29,7 @@ Hartree–Fock approximates the wave function. Density functional theory works w
 
 **Needs.** Chapter 3 (the Fock operator, the Roothaan equations and UHF), Chapter 4 (basis sets), the variational principle and the free electron gas (Part 2). MP2 (Chapter 10) is needed only for the paragraph on double hybrids.
 
-**Leads to.** Chapter 14 (comparing methods), Chapter 16 (geometries and frequencies), and the planned excited-states chapter (Chapter 18) through time-dependent DFT.
+**Leads to.** Chapter 14 (comparing methods), Chapter 17 (geometries and frequencies), and the planned excited-states chapter (Chapter 18) through time-dependent DFT.
 
 **Core (first pass).** [[kohn-sham-dft]], [[exchange-correlation-functionals]], [[dft-versus-hartree-fock]].
 

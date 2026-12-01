@@ -1,7 +1,7 @@
 ---
 id: electron-repulsion-integrals-md-os-rys
 title: Coulomb and electron-repulsion integrals over Gaussians - the Boys function, McMurchie-Davidson Hermite integrals, Obara-Saika recurrences and Rys quadrature
-summary: All Coulomb integrals over Gaussians reduce to the Boys function F_n(T). Evaluating it needs a Taylor expansion about tabulated points, downward recursion and the asymptotic formula; I implemented this to 3×10⁻¹⁵. Three schemes turn F_n into integrals over Cartesian Gaussians: McMurchie-Davidson (Hermite integrals R_tuv by recursion, then an E-coefficient transformation), Obara-Saika (vertical, electron-transfer and horizontal recurrences) and Rys quadrature (Gauss-Rys roots and weights from the Boys moments). I implemented all three; they agree with libcint to 1.1×10⁻¹⁴ over 153 random quartets with l ≤ 2. The note also covers the electrostatics of spherical Gaussians and HJO's cost comparison.
+summary: All Coulomb integrals over Gaussians reduce to the Boys function F_n(T). Evaluating it needs a Taylor expansion about tabulated points, downward recursion and the asymptotic formula; an implementation here reaches 3×10⁻¹⁵. Three schemes turn F_n into integrals over Cartesian Gaussians: McMurchie-Davidson (Hermite integrals R_tuv by recursion, then an E-coefficient transformation), Obara-Saika (vertical, electron-transfer and horizontal recurrences) and Rys quadrature (Gauss-Rys roots and weights from the Boys moments). Independent implementations of all three agree with libcint to 1.1×10⁻¹⁴ over 153 random quartets with l ≤ 2. The note also covers the electrostatics of spherical Gaussians and a comparison of costs.
 status: in-progress
 kind: algorithm
 level: advanced
@@ -13,9 +13,19 @@ order: 80
 date: 2026-11-04
 ---
 
+## Introduction
+
+The two-electron repulsion integrals are the most numerous and most expensive quantities in a calculation: there are about $n^4/8$ of them for $n$ basis functions. Fast, accurate algorithms for them are what make Gaussian basis sets practical.
+
+**The familiar picture.** The electrostatic repulsion of two spherical charge clouds is that of two point charges when they do not overlap, and smaller when they do. For Gaussian clouds the correction has a closed form involving the error function.
+
+**The result.** Every Coulomb integral over Gaussians reduces to the **Boys function** $F_n(T)$, a one-dimensional integral evaluated by Taylor expansion, downward recursion and an asymptotic formula. Three schemes turn it into integrals over Cartesian Gaussians of any angular momentum. **McMurchie–Davidson** builds Hermite Coulomb integrals by recursion and transforms them. **Obara–Saika** uses vertical, electron-transfer and horizontal recurrences. **Rys quadrature** uses Gaussian quadrature with roots and weights derived from the Boys function. All three give the same integrals; they differ in cost for different angular momenta and contraction lengths.
+
+**How this note gets there.** It starts from the electrostatics of spherical Gaussians, treats the Boys function, develops each scheme, checks independent implementations against libcint, and compares the costs.
+
 ## Coulomb interactions of spherical Gaussians
 
-**The basic charge distribution (HJO Sec. 9.7).** It is the normalized spherical Gaussian $\rho_p(\mathbf r) = (p/\pi)^{3/2}e^{-pr_P^2}$, the $s$-type overlap distribution of [[gaussian-overlap-distributions-and-one-electron-integrals]].
+**The basic charge distribution.** It is the normalized spherical Gaussian $\rho_p(\mathbf r) = (p/\pi)^{3/2}e^{-pr_P^2}$, the $s$-type overlap distribution of [[gaussian-overlap-distributions-and-one-electron-integrals]].
 
 **Its potential and the repulsion of two such charges.**
 
@@ -28,12 +38,12 @@ $$
 
 **Checks.**
 
-- **Potential.** I compared it with radial quadrature at $r$ = 0.3, 1.0 and 2.5; it agrees to $10^{-10}$.
-- **Repulsion.** For $p = 1.2$, $q = 0.5$ and $R = 1.7$ my MD code gives 0.498111972812, identical to the erf formula.
+- **Potential.** Compared with radial quadrature at $r$ = 0.3, 1.0 and 2.5; it agrees to $10^{-10}$.
+- **Repulsion.** For $p = 1.2$, $q = 0.5$ and $R = 1.7$ the McMurchie-Davidson code here gives 0.498111972812, identical to the erf formula.
 
 ## The Boys function
 
-**Definition and properties (HJO Eqs. 9.8.1-9.8.14).**
+**Definition and properties.**
 
 $$
 F_n(x) = \int_0^1e^{-xt^2}t^{2n}\,\mathrm dt,\qquad
@@ -52,7 +62,7 @@ $$
 
 Upward recursion subtracts nearly equal numbers at small $x$, so downward recursion is the stable choice. In terms of the incomplete gamma function, $F_n(x) = \gamma(n+\tfrac12, x)/(2x^{n+1/2})$.
 
-**HJO's evaluation recipe (Sec. 9.8.2).**
+**A standard evaluation recipe.**
 
 - **Simple approximations fall short.** The asymptotic formula and a Taylor series about 0 each reach $10^{-10}$ only for $x>19.35$ and $x<0.18$ respectively.
 - **What to use instead.**
@@ -62,14 +72,14 @@ Upward recursion subtracts nearly equal numbers at small $x$, so downward recurs
   4. For large $x$, use the asymptotic formula.
 
 !!! example "Boys-function checks (computed for this note)"
-    - **Thresholds.** The asymptotic $F_0$ has an error of $10^{-10}$ exactly at $x = 19.35$. The Taylor series about 0 through $k = 6$ reaches $10^{-10}$ at $x = 0.186$. Both are HJO's numbers.
-    - **Asymptotics depend on $n$.** The relative error of the asymptotic $F_8$ is 0.38 at $x = 10$, $10^{-3}$ at 20 and $10^{-6}$ at 30. A switch-over point must depend on $n$ or be large. I used $x\ge30$ with upward recursion from the asymptotic $F_0$, where the neglected $e^{-x}$ terms are $<10^{-13}$.
-    - **Accuracy of my implementation** (`boys_hjo`: grid 0-30, six Taylor terms, downward recursion): maximum absolute deviation from the incomplete-gamma value $3.2\times10^{-15}$ for $0\le x\le45$, $n\le12$.
+    - **Thresholds.** The asymptotic $F_0$ has an error of $10^{-10}$ exactly at $x = 19.35$. The Taylor series about 0 through $k = 6$ reaches $10^{-10}$ at $x = 0.186$. Both match the published thresholds.
+    - **Asymptotics depend on $n$.** The relative error of the asymptotic $F_8$ is 0.38 at $x = 10$, $10^{-3}$ at 20 and $10^{-6}$ at 30. A switch-over point must depend on $n$ or be large. The code here uses $x\ge30$ with upward recursion from the asymptotic $F_0$, where the neglected $e^{-x}$ terms are $<10^{-13}$.
+    - **Accuracy of the implementation** (`boys_hjo`: grid 0-30, six Taylor terms, downward recursion): maximum absolute deviation from the incomplete-gamma value $3.2\times10^{-15}$ for $0\le x\le45$, $n\le12$.
     - **Identities.** The downward recursion, $F_0$ = erf form and $\mathrm dF_n/\mathrm dx = -F_{n+1}$ hold to $10^{-16}$, $2\times10^{-16}$ and $10^{-10}$ (finite differences).
 
 ## McMurchie-Davidson: Hermite Coulomb integrals
 
-**Hermite Coulomb integrals (HJO Eqs. 9.9.9-9.9.20).**
+**Hermite Coulomb integrals.**
 
 $$
 R_{tuv}(p,\mathbf R_{PC}) = \Big(\frac\partial{\partial P_x}\Big)^t\Big(\frac\partial{\partial P_y}\Big)^u\Big(\frac\partial{\partial P_z}\Big)^vF_0(pR_{PC}^2).
@@ -94,11 +104,11 @@ $$
 
 with $E_{tuv} = E_tE_uE_v$ the products of the 1D Hermite coefficients.
 
-**Where the time goes.** The Hermite-to-Cartesian transformation is the expensive step. HJO split it into two half-transformations (9.9.44-9.9.47) and do the second after contraction.
+**Where the time goes.** The Hermite-to-Cartesian transformation is the expensive step. It can be split into two half-transformations, with the second done after contraction.
 
 ## Obara-Saika: vertical, electron-transfer and horizontal recurrences
 
-**Vertical recurrence (HJO 9.10.24-9.10.25).** Write $\Theta^N_{ijkl}$ for the $x$-dependent part of the auxiliary integrals, with $W = (p\mathbf P + q\mathbf Q)/(p+q)$, so that $W_x - P_x = -(\alpha/p)X_{PQ}$:
+**Vertical recurrence.** Write $\Theta^N_{ijkl}$ for the $x$-dependent part of the auxiliary integrals, with $W = (p\mathbf P + q\mathbf Q)/(p+q)$, so that $W_x - P_x = -(\alpha/p)X_{PQ}$:
 
 $$
 \Theta^N_{i+1,j,k,l} = X_{PA}\Theta^N_{ijkl} - \frac\alpha pX_{PQ}\Theta^{N+1}_{ijkl}
@@ -128,7 +138,7 @@ The horizontal step contains no exponents, so it is done **after contraction**. 
 
 ## Rys quadrature
 
-**Idea (HJO Sec. 9.11).** Substitute the Boys integral into $R_{tuv}$:
+**Idea.** Substitute the Boys integral into $R_{tuv}$:
 
 $$
 R_{tuv} = \int_0^1\bar H_t(s^2)\bar H_u(s^2)\bar H_v(s^2)\,e^{-pR_{PC}^2s^2}\,\mathrm ds .
@@ -149,9 +159,9 @@ $$
 \int_0^1x^ke^{-Tx}\,\mathrm ds = F_k(T).
 $$
 
-I built the three-term recurrence of the orthogonal polynomials from a Cholesky factorization of the Hankel moment matrix (Golub-Welsch), then diagonalized the Jacobi matrix. This is numerically fine for the few roots needed here. Production codes use fitted polynomials instead.
+The code here builds the three-term recurrence of the orthogonal polynomials from a Cholesky factorization of the Hankel moment matrix (Golub-Welsch), then diagonalizes the Jacobi matrix. This is numerically fine for the few roots needed here. Production codes use fitted polynomials instead.
 
-## Checks of my implementation
+## Checks of the implementations
 
 !!! example "Own ERI code versus libcint (computed for this note)"
     **Test set.** The 13 Cartesian functions of the one-electron test ($s$, $p$, $d$, $p$ on four non-symmetric centres), with 153 quartets ($ab|cd$) (150 random plus three chosen ones), compared with PySCF `int2e_cart` after per-function rescaling:
@@ -162,7 +172,7 @@ I built the three-term recurrence of the orthogonal polynomials from a Cholesky 
     | Obara-Saika (vertical + horizontal, memoized) | $1.1\times10^{-14}$ |
     | Rys quadrature for $R_{tuv}$ inside MD | $1.1\times10^{-14}$ |
 
-    - **Recurrence checks.** I verified the electron-transfer relation (9.10.27) to $2\times10^{-16}$ on $(i0|k0)$ $x$-integrals with $i, k\le2$. Both horizontal relations (9.10.28-9.10.29) are exact (zero difference).
+    - **Recurrence checks.** The electron-transfer relation (9.10.27) to $2\times10^{-16}$ on $(i0|k0)$ $x$-integrals with $i, k\le2$ holds to that accuracy. Both horizontal relations (9.10.28-9.10.29) are exact (zero difference).
     - **Rys roots at $T = 2.5$, three points.** $s_k^2$ = 0.040626, 0.347820, 0.815246 with weights 0.362303, 0.153765, 0.030224. They reproduce $F_0,\dots,F_5$ exactly, as a three-point rule must.
 
 ```python
@@ -179,9 +189,9 @@ def R_herm(tmax, p, PC):            # Hermite Coulomb integrals R^0_tuv, HJO (9.
     return r
 ```
 
-## Which scheme? (HJO Secs. 9.9.6, 9.10.4 and 9.11.7, quoted)
+## Which scheme?
 
-**Notation.** HJO tabulate costs in terms of $L$ (angular momentum) and $p$ (primitives per contracted function).
+**Notation.** Costs are tabulated in terms of $L$ (angular momentum) and $p$ (primitives per contracted function).
 
 - **Variants with electron transfer.** MD1, OS1 and R1 scale alike: dominated by the transfer step ($L^6p^4$) and the horizontal step ($L^9$). They are preferred for high angular momentum, OS in particular because it has fewer steps.
 - **Vertical-horizontal variants.** MD2, OS2 and R2 perform similarly.
@@ -191,3 +201,7 @@ def R_herm(tmax, p, PC):            # Hermite Coulomb integrals R^0_tuv, HJO (9.
 ## Source
 
 Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, Chichester, 2000), Secs. 9.7-9.11, pp. 361-398, Eqs. (9.7.1)-(9.11.65), Tables 9.2-9.6. Equations read from the text extraction and page images. Implementation (`ints.py`: `boys_hjo`, `R_herm`, `eri_md`, `eri_os`, `rys_roots`, `R_rys`) and all checks against PySCF 2.14/libcint done for this note. The cost scalings are quoted from HJO.
+
+Book items referred to in the text (HJO): Sec. 9.7 (Coulomb interactions of spherical Gaussians); Eqs. 9.8.1-9.8.14 (The Boys function); Eqs. 9.9.9-9.9.20 (McMurchie-Davidson: Hermite Coulomb integrals); Sec. 9.11 (Rys quadrature); Secs. 9.9.6, 9.10.4 and 9.11.7, quoted (Which scheme?).
+
+The evaluation recipe is Helgaker, Jørgensen and Olsen, Sec. 9.8.2, and the thresholds 19.35 and 0.186 are theirs. The half-transformations are their Eqs. (9.9.44)-(9.9.47); the vertical recurrence is their Eqs. (9.10.24)-(9.10.25); the cost tables use their notation.

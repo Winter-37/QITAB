@@ -12,6 +12,16 @@ order: 50
 date: 2026-11-05
 ---
 
+## Introduction
+
+Spectroscopy depends on matrix elements such as $\langle f|\hat{\mathbf r}|i\rangle$: when one vanishes, the transition is forbidden. For atoms there are many of them, one for every pair of $m$ values, yet most are either zero or simply related to one another. Rotational symmetry explains why.
+
+**The idea.** How an operator behaves under rotation (as a scalar, a vector, and so on) decides which changes of angular momentum it can cause. A scalar such as the distance $r$ cannot change $\ell$ or $m$ at all. A vector such as the position $\hat{\mathbf r}$, which drives electric dipole transitions, can change $\ell$ and $m$ by at most one.
+
+**The result.** For a vector operator, all the matrix elements between two multiplets are fixed by one number, the **reduced matrix element**, times Clebsch–Gordan coefficients that depend only on geometry. This is the simplest case of the **Wigner–Eckart theorem**, and it gives the selection rules $\Delta\ell=0,\pm1$, $\Delta m=0,\pm1$.
+
+**How this note gets there.** It sets up the states, derives the rules for scalar operators and then for vector operators, and checks all 45 dipole matrix elements between hydrogen's 2p and 3d states against a single integral.
+
 ## Setting
 
 **States.** $|n\ell m\rangle$ is any state with $\hat L^2|n\ell m\rangle = \ell(\ell+1)\hbar^2|n\ell m\rangle$ and $\hat L_z|n\ell m\rangle = m\hbar|n\ell m\rangle$. The label $n$ stands for everything else; the states need not be eigenstates of any Hamiltonian. The ladder coefficients are
@@ -44,7 +54,7 @@ $$
 B^{m'}_{\ell'}\langle n'\ell'(m'-1)|\hat f|n\ell m\rangle - A^m_\ell\langle n'\ell'm'|\hat f|n\ell(m+1)\rangle = 0 .
 $$
 
-Both terms are zero unless $m' = m+1$ and $\ell' = \ell$, and then $B^{m+1}_\ell = A^m_\ell\neq0$. Hence $\langle n'\ell m|\hat f|n\ell m\rangle = \langle n'\ell(m+1)|\hat f|n\ell(m+1)\rangle$. The $\hat L_-$ commutator gives the same rule (Problem 6.20). Summary:
+Both terms are zero unless $m' = m+1$ and $\ell' = \ell$, and then $B^{m+1}_\ell = A^m_\ell\neq0$. Hence $\langle n'\ell m|\hat f|n\ell m\rangle = \langle n'\ell(m+1)|\hat f|n\ell(m+1)\rangle$. The $\hat L_-$ commutator gives the same rule. Summary:
 
 $$
 \langle n'\ell'm'|\hat f|n\ell m\rangle = \delta_{\ell\ell'}\,\delta_{mm'}\,\langle n'\ell\|f\|n\ell\rangle .
@@ -52,7 +62,7 @@ $$
 
 The double-bar **reduced matrix element** depends on $n$, $n'$, $\ell$ but not on $m$.
 
-!!! example "Expectation values of r² and r in hydrogen n = 2 (Example 6.4, Problem 6.21)"
+!!! example "Expectation values of r² and r in hydrogen n = 2"
     **Units.** Exact SymPy integrals, $a$ = Bohr radius.
 
     **$\langle r^2\rangle$.** One integral per $\ell$ suffices:
@@ -92,7 +102,7 @@ $$
 
 $\hat V_x$ and $\hat V_y$ are half-sums and half-differences of $\hat V_\pm$, so they connect $m'=m\pm1$ only.
 
-**Full result (Wigner–Eckart for rank 1).** The remaining commutators fix the relative sizes of all nonzero elements (Problem 6.24). They are proportional to Clebsch–Gordan coefficients $C^{j_1j_2J}_{m_1m_2M} = \langle j_1m_1;j_2m_2|JM\rangle$ ([[addition-of-angular-momenta]]):
+**Full result (Wigner–Eckart for rank 1).** The remaining commutators fix the relative sizes of all nonzero elements. They are proportional to Clebsch–Gordan coefficients $C^{j_1j_2J}_{m_1m_2M} = \langle j_1m_1;j_2m_2|JM\rangle$ ([[addition-of-angular-momenta]]):
 
 $$
 \langle n'\ell'm'|\hat V_+|n\ell m\rangle = -\sqrt2\,C^{\ell1\ell'}_{m\,1\,m'}\langle n'\ell'\|V\|n\ell\rangle,
@@ -124,7 +134,7 @@ A scalar is the rank-0 case, and the hierarchy continues to rank-2 tensors (quad
 
 **Conventions.** Griffiths' reduced matrix element absorbs all normalization. Other texts (Sakurai, for instance) divide by $\sqrt{2\ell'+1}$ or $\sqrt{2\ell+1}$ and use $\langle\ell m;1q|\ell'm'\rangle$ in the same role. The selection rules are identical, but the numerical values of reduced elements differ between books; check the convention before mixing tables. Note also that the scalar $\hat r$ and the vector $\hat{\mathbf r}$ have different reduced elements despite the shared symbol.
 
-!!! example "All 45 elements ⟨32m'|r_i|21m⟩ in hydrogen (Example 6.5)"
+!!! example "All 45 elements ⟨32m'|r_i|21m⟩ in hydrogen"
     **One integral.** The angular part reduces to $\int Y_2^{0*}\cos\theta\,Y_1^0\,d\Omega$:
 
     $$
@@ -151,8 +161,12 @@ A scalar is the rank-0 case, and the hierarchy continues to rank-2 tensors (quad
     | $\langle320\lvert V_-\rvert211\rangle$ | $R/\sqrt3$ | | $\langle320\lvert V_z\rvert210\rangle$ | $\sqrt{2/3}\,R$ |
     | | | | $\langle32,-1\lvert V_z\rvert21,-1\rangle$ | $R/\sqrt2$ |
 
-    **Check.** All $3\times5\times3 = 45$ matrix elements of $V_+$, $V_-$, $V_z$ (with $\hat{\mathbf V} = \hat{\mathbf r}$) were integrated exactly with SymPy and compared with the formulas above, using `sympy.physics.quantum.cg`. There are exactly 9 nonzero elements and 0 mismatches. The value of $\langle320|z|210\rangle$ and the reduced element both agree with Griffiths in closed form.
+    **Check.** All $3\times5\times3 = 45$ matrix elements of $V_+$, $V_-$, $V_z$ (with $\hat{\mathbf V} = \hat{\mathbf r}$) were integrated exactly with SymPy and compared with the formulas above, using `sympy.physics.quantum.cg`. There are exactly 9 nonzero elements and 0 mismatches.
 
 ## Source
 
 Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 6.7 (6.7.1–6.7.2), Eqs. (6.40)–(6.66), Examples 6.4–6.5, Fig. 6.8 (the $1\otimes1$ Clebsch–Gordan table, used via SymPy); Problems 6.20–6.24. Page numbers are not given because the PDF used is an e-book rendering without print pagination. All integrals and the 45-element comparison are computed in `griffiths/ch06_symmetry.py` (section F). The spherical-component form is from Griffiths' footnotes. The remark on other books' normalizations of the reduced element is from memory of the standard convention and should be checked against Sakurai before use (to verify).
+
+The closed forms of $\langle320|z|210\rangle$ and of the reduced element agree with Griffiths.
+
+Book items referred to in the text (Griffiths): Problem 6.20 (Scalar operators); Example 6.4, Problem 6.21 (Expectation values of r² and r in hydrogen n = 2); Problem 6.24 (Vector operators); Example 6.5 (All 45 elements ⟨32m'|r_i|21m⟩ in hydrogen).

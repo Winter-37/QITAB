@@ -13,20 +13,32 @@ order: 40
 date: 2026-11-25
 ---
 
+## Introduction
+
+Some vector fields circulate: water swirling round a drain, the magnetic field around a current-carrying wire. The **curl** measures how much a field swirls around each point; it is the second way, after the divergence, in which a vector field can vary.
+
+**The familiar picture.** Put a tiny paddle wheel in a stream. If it spins, the flow has curl there, and the axis and rate of spin give its direction and size. A fluid rotating rigidly has the same curl everywhere, twice its angular velocity.
+
+**The result.** The curl $\nabla\times\mathbf V$ is the circulation of the field around a small loop, per unit area. **Stokes's theorem** adds the small loops up: the circulation around the edge of a surface equals the flux of the curl through the surface. A field with zero curl everywhere (an **irrotational** field) is, in a region without holes, the gradient of a potential. Magnetic fields are curls of the vector potential, which is how they enter quantum mechanics.
+
+**How this note gets there.** It defines circulation and the curl, proves Stokes's theorem, relates irrotational fields to potentials and shows when topology matters, and works examples.
+
+## Units and notation
+
 Cartesian coordinates in a right-handed frame. $d\boldsymbol\lambda$ (or $d\mathbf r$) is the line element of a curve. The orientation of a surface and of its boundary curve are tied by the right-hand rule: with the thumb along $\hat{\mathbf n}$, the fingers follow the boundary.
 
 ## Circulation and the curl
 
 **Circulation.** The circulation of $\mathbf V$ around a closed curve $C$ is $\oint_C\mathbf V\cdot d\boldsymbol\lambda$. For a fluid it measures how much the flow goes around the loop.
 
-**Definition of the curl.** Take a small loop of area $\Delta\sigma$ with normal $\hat{\mathbf n}$. Then (Arfken Sec. 1.8)
+**Definition of the curl.** Take a small loop of area $\Delta\sigma$ with normal $\hat{\mathbf n}$. Then
 
 $$
 \hat{\mathbf n}\cdot(\nabla\times\mathbf V) = \lim_{\Delta\sigma\to0}\frac1{\Delta\sigma}\oint_C\mathbf V\cdot d\boldsymbol\lambda .
 \label{curldef}
 $$
 
-For a small rectangle in the $xy$ plane, Arfken's count of the four sides gives $(\partial V_y/\partial x - \partial V_x/\partial y)\,dx\,dy$ (Eq. 1.76). In full:
+For a small rectangle in the $xy$ plane, counting the four sides gives $(\partial V_y/\partial x - \partial V_x/\partial y)\,dx\,dy$ (Eq. 1.76). In full:
 
 $$
 \nabla\times\mathbf V = \begin{vmatrix}\hat{\mathbf x}&\hat{\mathbf y}&\hat{\mathbf z}\\\partial_x&\partial_y&\partial_z\\V_x&V_y&V_z\end{vmatrix},\qquad (\nabla\times\mathbf V)_i = \epsilon_{ijk}\,\partial_jV_k .
@@ -37,8 +49,8 @@ The determinant is mnemonic only: the second row acts on the third. The Levi-Civ
 **Properties.**
 
 - **Type.** The curl of a polar vector field is a pseudovector field. The magnetic field $\mathbf B = \nabla\times\mathbf A$ is the standard example.
-- **Product rule.** $\nabla\times(f\mathbf V) = f\,\nabla\times\mathbf V + \nabla f\times\mathbf V$ (Arfken Eq. 1.70).
-- **Radial fields.** Every central field $f(r)\mathbf r$ has zero curl (Arfken Example 1.8.2).
+- **Product rule.** $\nabla\times(f\mathbf V) = f\,\nabla\times\mathbf V + \nabla f\times\mathbf V$.
+- **Radial fields.** Every central field $f(r)\mathbf r$ has zero curl.
 
 **Rigid rotation.** For $\mathbf v = \boldsymbol\omega\times\mathbf r$ with constant $\boldsymbol\omega$, BAC–CAB with $\nabla$ in place of the first vector gives
 
@@ -47,13 +59,13 @@ $$
 \label{rigid}
 $$
 
-The curl is twice the local angular velocity. The same calculation shows that $\mathbf A = \tfrac12\mathbf B\times\mathbf r$ is a vector potential of a uniform field: $\nabla\times\mathbf A = \mathbf B$ (Arfken Example 1.8.1). This is the symmetric gauge of molecular magnetic properties, and $\mathbf r$ is measured from the gauge origin.
+The curl is twice the local angular velocity. The same calculation shows that $\mathbf A = \tfrac12\mathbf B\times\mathbf r$ is a vector potential of a uniform field: $\nabla\times\mathbf A = \mathbf B$. This is the symmetric gauge of molecular magnetic properties, and $\mathbf r$ is measured from the gauge origin.
 
 **Irrotational fields.** $\nabla\times\mathbf V = 0$. Every gradient is irrotational, since $\nabla\times\nabla\varphi = 0$ ([[vector-identities-and-the-laplacian]]). The converse requires a simply connected region (below).
 
 ## Stokes's theorem
 
-**Statement.** For a surface $S$ bounded by the closed curve $\partial S$, oriented by the right-hand rule (Arfken Eq. 1.111 and Sec. 1.12),
+**Statement.** For a surface $S$ bounded by the closed curve $\partial S$, oriented by the right-hand rule,
 
 $$
 \oint_{\partial S}\mathbf V\cdot d\boldsymbol\lambda = \int_S(\nabla\times\mathbf V)\cdot d\boldsymbol\sigma .
@@ -64,7 +76,7 @@ $$
 
 **Any surface will do.** The right side is the same for every surface with the same boundary. This follows from $\nabla\cdot(\nabla\times\mathbf V) = 0$ and Gauss's theorem applied to the volume between two such surfaces.
 
-**Other forms.** With a constant vector one finds $\oint\varphi\,d\boldsymbol\lambda = \int d\boldsymbol\sigma\times\nabla\varphi$ (Arfken Eq. 1.113).
+**Other forms.** With a constant vector one finds $\oint\varphi\,d\boldsymbol\lambda = \int d\boldsymbol\sigma\times\nabla\varphi$.
 
 **Gauss and Stokes together.** Both say that the integral of a derivative over a region equals the integral of the function over its boundary. In one dimension this is the fundamental theorem of calculus ([[integral-calculus]]). In two, with $\mathbf V = (P, Q, 0)$, Stokes reduces to Green's theorem in the plane, $\oint(P\,dx + Q\,dy) = \iint(\partial_xQ - \partial_yP)\,dx\,dy$.
 
@@ -93,3 +105,5 @@ $$
 ## Source
 
 Arfken and Weber, *Mathematical Methods for Physicists* (Elsevier, 2005), Sec. 1.8 (curl, Eqs. 1.70 and 1.76, Examples 1.8.1–1.8.2), Sec. 1.12 (Stokes's theorem, Eqs. 1.111 and 1.113), Sec. 1.13 (potential theory). The Aharonov–Bohm remark is general knowledge. Calculations in `Claude outputs/part0_math_batchE.py`, section B.
+
+Book items referred to in the text (Arfken): Sec. 1.8 (Circulation and the curl); Eq. 1.70 (Circulation and the curl); Example 1.8.2 (Circulation and the curl); Example 1.8.1 (Circulation and the curl); Eq. 1.111 and Sec. 1.12 (Stokes's theorem); Eq. 1.113 (Stokes's theorem).

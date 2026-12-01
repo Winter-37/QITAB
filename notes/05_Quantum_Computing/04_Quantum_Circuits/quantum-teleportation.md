@@ -12,9 +12,15 @@ order: 20
 date: 2026-11-17
 ---
 
-## Overview
+## Introduction
 
-Alice holds a qubit in an unknown state $|\psi\rangle=\alpha|0\rangle+\beta|1\rangle$ and must deliver it to Bob, but she can send only classical bits. Measuring $|\psi\rangle$ would destroy it and reveal almost nothing. Describing it exactly would take infinitely many bits. Teleportation solves the problem with **one shared Bell pair and two classical bits**. It is superdense coding run in reverse ([[multi-qubit-states-and-bell-states]]), and the first example of entanglement used as a consumable resource.
+Alice holds a qubit in an unknown state and must deliver it to Bob, but she can send only classical bits. Measuring the state would destroy it and reveal almost nothing, and describing it exactly would take infinitely many bits.
+
+**The familiar picture.** Superdense coding uses one shared Bell pair to send two classical bits in one qubit ([[multi-qubit-states-and-bell-states]]).
+
+**The result.** **Teleportation** runs superdense coding in reverse: one shared Bell pair and two classical bits transmit one qubit. Alice makes a Bell measurement on her qubit and her half of the pair. Each of the four outcomes is equally likely and leaves Bob's qubit in the original state up to a Pauli correction, which the two bits tell him. Nothing travels faster than light, since Bob's qubit is maximally mixed until the bits arrive, and the original is destroyed, as no-cloning requires. With the measurements deferred, the classical corrections become a CNOT and a CZ.
+
+**How this note gets there.** It works through the protocol state by state, discusses what is and is not transmitted, gives the deferred-measurement circuit, and lists uses beyond communication.
 
 ## The protocol
 
@@ -56,7 +62,7 @@ Steps 1–2 followed by a computational-basis measurement are a **Bell measureme
 
 ## Deferred-measurement form
 
-Classically controlled gates can be replaced by quantum-controlled ones, with all measurements moved to the end ([[measurement-in-quantum-circuits]]). Replacing "if $m_2$ then $X$" and "if $m_1$ then $Z$" by a CNOT from qubit 2 to 3 and a CZ from qubit 1 to 3 gives a purely unitary circuit (N&C Figure 4.15). The final state is
+Classically controlled gates can be replaced by quantum-controlled ones, with all measurements moved to the end ([[measurement-in-quantum-circuits]]). Replacing "if $m_2$ then $X$" and "if $m_1$ then $Z$" by a CNOT from qubit 2 to 3 and a CZ from qubit 1 to 3 gives a purely unitary circuit. The final state is
 
 $$
 |{+}\rangle|{+}\rangle|\psi\rangle ,
@@ -78,3 +84,5 @@ Nielsen and Chuang, *Quantum Computation and Quantum Information* (10th annivers
 - Sec. 4.4, pp. 186–187: the deferred-measurement circuit, Figure 4.15.
 
 Page numbers are those printed in the book. The applications in the last section are general knowledge, not from these pages. All checks are in `nielsen_chuang/part5_batch7.py` (section B).
+
+Book items referred to in the text (Nielsen and Chuang): Figure 4.15.

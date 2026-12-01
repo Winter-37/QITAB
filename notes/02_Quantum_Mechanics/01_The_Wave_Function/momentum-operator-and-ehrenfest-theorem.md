@@ -12,6 +12,16 @@ order: 30
 date: 2026-11-04
 ---
 
+## Introduction
+
+In classical mechanics momentum is simply $p = mv$, mass times the rate of change of position. In quantum mechanics this definition cannot be used as it stands: a particle described by a spread-out $\Psi$ has no definite position, so it has no definite velocity either. Yet momentum is the quantity in the kinetic energy $p^2/2m$, and so in the Hamiltonian of every atom and molecule. It needs a quantum definition.
+
+**The way in.** The particle has no single position, but its *average* position $\langle x\rangle$, over many identical measurements, is perfectly well defined, and it changes in time as $\Psi$ evolves. The natural move is to apply the classical rule to averages, $\langle p\rangle = m\,d\langle x\rangle/dt$, and see what that requires.
+
+**The result.** Working out $d\langle x\rangle/dt$ from the Schrödinger equation shows that $\langle p\rangle$ is the expectation value of the *operator* $-i\hbar\,\partial/\partial x$. Momentum in quantum mechanics is a differential operator acting on $\Psi$, and other dynamical quantities are built from $x$ and this operator. With it, averages obey Newton's law, $d\langle p\rangle/dt = \langle -\partial V/\partial x\rangle$. This is **Ehrenfest's theorem**: it shows how classical mechanics reappears for averages, and where it does not.
+
+**How this note gets there.** It computes $d\langle x\rangle/dt$ by two integrations by parts, reads off the momentum operator, states the rule for building other observables, derives Ehrenfest's theorem, and checks what a constant shift of $V$ does to $\Psi$.
+
 ## Expectation value of position
 
 For a particle in state $\Psi$,
@@ -45,11 +55,11 @@ $$
 \frac{d\langle x\rangle}{dt} = -\frac{i\hbar}{m}\int\Psi^*\frac{\partial\Psi}{\partial x}\,dx .
 $$
 
-Note that the time derivative cannot instead be moved onto $x$ in the first expression (Problem 1.6). That would give zero, but the step is illegitimate: $\partial/\partial t$ acts on $|\Psi|^2$, which depends on $t$, and $x$ is an integration variable, not a function of time.
+Note that the time derivative cannot instead be moved onto $x$ in the first expression. That would give zero, but the step is illegitimate: $\partial/\partial t$ acts on $|\Psi|^2$, which depends on $t$, and $x$ is an integration variable, not a function of time.
 
 ## Momentum as an operator
 
-The velocity of a particle that has no definite position is not defined, but the rate of change of $\langle x\rangle$ is. Griffiths postulates $\langle v\rangle \equiv d\langle x\rangle/dt$, which gives
+The velocity of a particle that has no definite position is not defined, but the rate of change of $\langle x\rangle$ is. We therefore *define* $\langle v\rangle \equiv d\langle x\rangle/dt$, which gives
 
 $$
 \langle p\rangle = m\frac{d\langle x\rangle}{dt} = \int\Psi^*\left(-i\hbar\frac{\partial}{\partial x}\right)\Psi\,dx .
@@ -77,9 +87,9 @@ $$
 
 The second form (after one integration by parts) is manifestly non-negative. It is also the safe form when $\Psi$ has a kink, as in [[de-broglie-and-heisenberg-uncertainty]].
 
-Griffiths treats this rule as a working axiom and justifies it in Ch. 3 ([[generalized-statistical-interpretation]]).
+Here the rule is a working axiom; Chapter 3 justifies it ([[generalized-statistical-interpretation]]).
 
-A remark that is not in Griffiths Ch. 1: the substitution is ambiguous for products such as $xp$, because $\hat x\hat p\neq\hat p\hat x$. The usual fix is the Hermitian combination $\tfrac12(\hat x\hat p+\hat p\hat x)$. The ambiguity does not arise for $T+V(x)$.
+The substitution is ambiguous for products such as $xp$, because $\hat x\hat p\neq\hat p\hat x$. The usual fix is the Hermitian combination $\tfrac12(\hat x\hat p+\hat p\hat x)$. The ambiguity does not arise for $T+V(x)$.
 
 ## Ehrenfest's theorem
 
@@ -109,7 +119,7 @@ The centroid of a wave packet therefore follows the classical trajectory only wh
 
 ## Constant potential shift
 
-Replace $V(x)$ by $V(x)+V_0$, with $V_0$ independent of both $x$ and $t$ (Griffiths Problem 1.8). If $\Psi$ solves the original equation, then
+Replace $V(x)$ by $V(x)+V_0$, with $V_0$ independent of both $x$ and $t$. If $\Psi$ solves the original equation, then
 
 $$
 \tilde\Psi = \Psi\,e^{-iV_0t/\hbar}
@@ -133,6 +143,6 @@ solves the shifted one: the time derivative of the phase supplies exactly the ex
 
 ## Source
 
-Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 1.5, Eqs. (1.28)-(1.38), footnotes 16-19; Problems 1.6, 1.7, 1.8. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The remarks on operator ordering and on the expansion of $\langle F\rangle$ are mine, not Griffiths's. Numerical example recomputed with `griffiths/ch01_wave_function.py` (section F).
+Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 1.5, Eqs. (1.28)-(1.38), footnotes 16-19; Problems 1.6, 1.7, 1.8. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The remarks on operator ordering and on the expansion of $\langle F\rangle$ are mine, not Griffiths's. Numerical example recomputed with `griffiths/ch01_wave_function.py` (section F). The moving-the-derivative pitfall is Problem 1.6 and the constant potential shift Problem 1.8. Griffiths postulates $\langle v\rangle = d\langle x\rangle/dt$ and treats the operator-substitution rule as a working axiom until Ch. 3.
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Sec. 3.3, pp. 39-44 (operators and quantum mechanics), and Sec. 3.7, pp. 51-54 (average values).

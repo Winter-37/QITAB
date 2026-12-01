@@ -1,7 +1,7 @@
 ---
 id: heh-plus-minimal-basis-model
 title: Minimal-basis HeH⁺ - Jørgensen-Simons' worked problems, from first-order SCF to MCSCF and size consistency
-summary: HeH⁺ in two Slater 1s functions (ζ = 1.6875, 1.0; R = 1.4 bohr) is the running example of J-S Ch. 2. With their integrals - corrected from the OCR text against the page images - this note reproduces Roothaan SCF (linear convergence), exp(κ) second-order SCF (quadratic), two- and three-configuration CI, the perturbative iterative CI solver, one-step second-order MCSCF (equal to full CI here), and the √n failure of DCI for n separated ions.
+summary: HeH⁺ in two Slater 1s functions (ζ = 1.6875, 1.0; R = 1.4 bohr) is a standard running example for SCF and MCSCF. This note reproduces Roothaan SCF (linear convergence), exp(κ) second-order SCF (quadratic), two- and three-configuration CI, the perturbative iterative CI solver, one-step second-order MCSCF (equal to full CI here), and the √n failure of DCI for n separated ions.
 status: in-progress
 kind: implementation
 level: intermediate
@@ -13,11 +13,21 @@ date: 2026-11-03
 conventions: [ia-letters, physicists-integrals]
 ---
 
+## Introduction
+
+HeH⁺ in a basis of two Slater 1s functions is small enough that every quantity of every method can be written out and checked by hand. It plays for SCF and MCSCF the role minimal-basis H₂ plays for determinants and CI. Here one system is carried through Roothaan SCF, second-order SCF, CI, MCSCF and a size-consistency test, so the methods can be compared on equal terms.
+
+**The setting.** By this point the Roothaan SCF procedure, orbital rotations and configuration interaction have all been introduced. What they lack is a common example small enough to show *how* each method converges and *what* each one adds.
+
+**The result.** Roothaan iterations converge linearly: the error drops by a roughly constant factor per step. A Newton step in the orbital-rotation parameter converges quadratically: the error is squared each step. CI with two or three configurations recovers the small correlation energy. One-step MCSCF here equals full CI. A test with $n$ noninteracting copies of the ion shows that the doubles-CI correlation energy grows only like $\sqrt n$ rather than $n$: truncated CI is not size-consistent.
+
+**How this note gets there.** It sets up the integrals and then works each method in turn, with all numbers recomputed and compared with the published ones.
+
 ## The model
 
 **System.** HeH⁺, two electrons, $R = 1.4$ bohr. Basis: Slater 1s on He ($\zeta = 1.6875$) and on H ($\zeta = 1.0$). Nuclear repulsion $Z_{\text{He}}Z_{\text{H}}/R = 2/1.4 = 1.428571$ hartree.
 
-**Atomic integrals (J-S Problem 2.1, physicists' notation, 1 = 1s$_{\text{He}}$, 2 = 1s$_{\text{H}}$).**
+**Atomic integrals (physicists' notation, 1 = 1s$_{\text{He}}$, 2 = 1s$_{\text{H}}$).**
 
 | Integral | Value | Integral | Value |
 |---|---:|---|---:|
@@ -30,11 +40,11 @@ conventions: [ia-letters, physicists-integrals]
 
 **Checks on the data.** $\langle11|11\rangle = \tfrac58\zeta_{\text{He}} = 1.0547$ and $\langle22|22\rangle = \tfrac58\zeta_{\text{H}} = 0.6250$, the Slater 1s self-repulsions. In chemists' notation $\langle12|12\rangle = (11|22)$ is the Coulomb integral between the two atoms and $\langle22|11\rangle = (21|21)$ the exchange-type one.
 
-**OCR warning.** The extracted text of this page swaps $h_{22}$ and $h_{12}$ and garbles several digits (e.g. the first Fock matrix). The values above were read from the page image and reproduce every number J-S quote.
+These integrals reproduce every published number.
 
-**Precision.** J-S print 4-decimal integrals but quote energies to 8 decimals, so they used more precise integrals. With the printed ones, every energy below lies about $1\times10^{-4}$ hartree below theirs. Orbitals, orbital energies, Fock and Hessian elements agree to the printed digits.
+**Precision.** The published integrals have 4 decimals but the energies 8, so more precise integrals were used for them. With the printed ones, every energy below lies about $1\times10^{-4}$ hartree below theirs. Orbitals, orbital energies, Fock and Hessian elements agree to the printed digits.
 
-## First-order SCF (J-S Problem 2.1)
+## First-order SCF
 
 **Procedure.** Roothaan iterations $\mathbf F\mathbf c = \mathbf S\mathbf c\,\varepsilon$ with $F_{\mu\nu} = h_{\mu\nu} + \sum_{\rho\sigma}P_{\rho\sigma}\big(2\langle\mu\rho|\nu\sigma\rangle - \langle\mu\rho|\sigma\nu\rangle\big)$ and $P_{\rho\sigma} = c_\rho c_\sigma$. Guess $\phi_1 = 1s_{\text{He}}$.
 
@@ -48,7 +58,7 @@ $$
 \phi_1 = 0.9194\,1s_{\text{He}} + 0.1296\,1s_{\text{H}} .
 $$
 
-**Second iteration.** $\varepsilon_1 = -1.6470$, $\varepsilon_2 = -0.2290$, $\phi_1 = 0.9032\,1s_{\text{He}} + 0.1537\,1s_{\text{H}}$. Both match J-S.
+**Second iteration.** $\varepsilon_1 = -1.6470$, $\varepsilon_2 = -0.2290$, $\phi_1 = 0.9032\,1s_{\text{He}} + 0.1537\,1s_{\text{H}}$. Both match the published values.
 
 **Converged.**
 
@@ -58,9 +68,9 @@ $$
 \varepsilon_1 = -1.6563,\ \varepsilon_2 = -0.2289 ,
 $$
 
-$E_{\text{SCF}} = -2.843528$ hartree (J-S −2.843425). The sign of $\phi_2$ is opposite to J-S's; this flips the sign of integrals with an odd number of index 2.
+$E_{\text{SCF}} = -2.843528$ hartree (published −2.843425). The sign of $\phi_2$ is opposite to the published one; this flips the sign of integrals with an odd number of index 2.
 
-**MO integrals at convergence (J-S Q12).**
+**MO integrals at convergence.**
 
 | Integral | Value | Integral | Value |
 |---|---:|---|---:|
@@ -73,23 +83,23 @@ $E_{\text{SCF}} = -2.843528$ hartree (J-S −2.843425). The sign of $\phi_2$ is 
 
 Note $\langle1|h|2\rangle = -\langle11|21\rangle$: the Brillouin condition $f_{12} = h_{12} + \langle11|21\rangle = 0$ at convergence.
 
-**Two energy formulas (J-S Q2-Q6).**
+**Two energy formulas.**
 
 - **Formula (B):** $E = 2\sum_k h_{kk} + \sum_{kl}(2\langle kl|kl\rangle - \langle kl|lk\rangle) + V_{nn}$.
 - **Formula (C):** $E = \sum_k(\varepsilon_k + h_{kk}) + V_{nn}$.
 
-The two agree only at self-consistency, because (C) assumes $F\phi_k = \varepsilon_k\phi_k$ for the orbitals used. During iterations neither is guaranteed to be an upper bound; only the converged expectation value is (J-S Q11).
+The two agree only at self-consistency, because (C) assumes $F\phi_k = \varepsilon_k\phi_k$ for the orbitals used. During iterations neither is guaranteed to be an upper bound; only the converged expectation value is.
 
-**Convergence (J-S Q10).** J-S's listed energies are formula (C), evaluated with the new orbital energy and the new orbital. Recomputed: −2.800603, −2.835736, −2.842255, −2.843324, −2.843495, −2.843523, −2.843527 (J-S −2.8005, −2.8356, −2.842151, −2.843221, −2.843393, −2.843420, −2.843425).
+**Convergence.** The published energies are formula (C), evaluated with the new orbital energy and the new orbital. Recomputed: −2.800603, −2.835736, −2.842255, −2.843324, −2.843495, −2.843523, −2.843527 (published −2.8005, −2.8356, −2.842151, −2.843221, −2.843393, −2.843420, −2.843425).
 
-- **J-S's errors** 0.001274, 0.000204, 0.000032, 0.000005 shrink by a factor of about 6 per step. That is linear (first-order) convergence; a quadratic method would have given $0.001274^2 = 1.6\times10^{-6}$ after the first of these steps.
+- **The published errors** 0.001274, 0.000204, 0.000032, 0.000005 shrink by a factor of about 6 per step. That is linear (first-order) convergence; a quadratic method would have given $0.001274^2 = 1.6\times10^{-6}$ after the first of these steps.
 - **The true expectation value** of each new determinant, formula (B), is lower and converges faster: −2.842197, −2.843492, −2.843527, errors $1.3\times10^{-3}$, $3.6\times10^{-5}$, $1\times10^{-6}$. It is still linear, with a ratio of about 0.03 per iteration for this easy case.
 
-**Dissociation (J-S Q13).** $1\sigma^2$ dissociates correctly to He + H⁺, both electrons on He. Unlike H₂, a closed-shell single determinant is qualitatively right here.
+**Dissociation.** $1\sigma^2$ dissociates correctly to He + H⁺, both electrons on He. Unlike H₂, a closed-shell single determinant is qualitatively right here.
 
-## Second-order SCF with exp(−κ) (J-S Problem 2.2)
+## Second-order SCF with exp(−κ)
 
-**Orthonormal start.** $\phi_1 = 1s_{\text{He}}$, and Schmidt orthogonalization gives $\phi_2 = -0.7090\,1s_{\text{He}} + 1.2259\,1s_{\text{H}}$. Then $E = -2.805129$ (J-S −2.8050), with MO integrals $h_{22} = -1.2870$, $h_{12} = 0.0222$, $\langle11|21\rangle = -0.1663$, $\langle12|12\rangle = 0.5567$, $\langle22|11\rangle = 0.0766$, $\langle22|21\rangle = 0.0170$, $\langle22|22\rangle = 0.6200$.
+**Orthonormal start.** $\phi_1 = 1s_{\text{He}}$, and Schmidt orthogonalization gives $\phi_2 = -0.7090\,1s_{\text{He}} + 1.2259\,1s_{\text{H}}$. Then $E = -2.805129$ (published −2.8050), with MO integrals $h_{22} = -1.2870$, $h_{12} = 0.0222$, $\langle11|21\rangle = -0.1663$, $\langle12|12\rangle = 0.5567$, $\langle22|11\rangle = 0.0766$, $\langle22|21\rangle = 0.0170$, $\langle22|22\rangle = 0.6200$.
 
 **Closed-shell gradient and Hessian.** For a closed shell the density matrices factorize, $\sum_\sigma\langle0|a_{p\sigma}^\dagger a_{q\sigma}|0\rangle = 2\delta_{pq}\nu_p$ and $\sum_{\sigma\sigma'}\langle0|a_{p\sigma}^\dagger a_{q\sigma'}^\dagger a_{r\sigma'}a_{s\sigma}|0\rangle = (4\delta_{ps}\delta_{qr} - 2\delta_{pr}\delta_{qs})\nu_p\nu_q$. The matrices of [[mcscf-second-order-optimization]] become (occupied $i,j,k$; virtual $a,b$; J-S write $\alpha,\beta,\gamma$ and $m,n$):
 
@@ -105,20 +115,20 @@ $$
 
 $W$ is twice the occupied-virtual Fock element: Brillouin's theorem is $W = 0$.
 
-**Numbers.** $A_{11} = 1.8716$, $B_{11} = -0.1532$, $W = -0.2882$ (J-S 1.8713, −0.1530, −0.2880), so $\kappa = W/(A_{11} - B_{11}) = 0.1423$ in magnitude. A finite-difference derivative of the exactly rotated energy gives $dE/d\kappa = -0.5763 = 2W$ and $d^2E/d\kappa^2 = 4.0495 = 2(A_{11} - B_{11})$, confirming the formulas.
+**Numbers.** $A_{11} = 1.8716$, $B_{11} = -0.1532$, $W = -0.2882$ (published 1.8713, −0.1530, −0.2880), so $\kappa = W/(A_{11} - B_{11}) = 0.1423$ in magnitude. A finite-difference derivative of the exactly rotated energy gives $dE/d\kappa = -0.5763 = 2W$ and $d^2E/d\kappa^2 = 4.0495 = 2(A_{11} - B_{11})$, confirming the formulas.
 
 **Iterations.** Rotate with the $2\times2$ $e^{-\boldsymbol\kappa}$ of [[baker-campbell-hausdorff]], re-transform the integrals, repeat:
 
-| Iteration | $E$ (this note) | $E$ (J-S) |
+| Iteration | $E$ (this note) | $E$ (published) |
 |---:|---:|---:|
 | 0 | −2.80512857 | −2.80504513 |
 | 1 | −2.84313838 | −2.84303574 |
 | 2 | −2.84352780 | −2.84342526 |
 | 3 | −2.84352782 | −2.84342527 |
 
-The errors $3.8\times10^{-2}$, $3.9\times10^{-4}$, $2\times10^{-8}$ square at each step: **quadratic** convergence (J-S Q8). Each step costs an integral transformation; Roothaan steps are cheaper but need more of them.
+The errors $3.8\times10^{-2}$, $3.9\times10^{-4}$, $2\times10^{-8}$ square at each step: **quadratic** convergence. Each step costs an integral transformation; Roothaan steps are cheaper but need more of them.
 
-## Configuration interaction (J-S Problems 2.3-2.5)
+## Configuration interaction
 
 **Configurations.** With the converged SCF orbitals: $|1\sigma^2\rangle$, $|2\sigma^2\rangle$ and the singlet $|1\sigma2\sigma\rangle = 2^{-1/2}\big(|1\alpha2\beta| - |1\beta2\alpha|\big)$.
 
@@ -131,31 +141,31 @@ The errors $3.8\times10^{-2}$, $3.9\times10^{-4}$, $2\times10^{-8}$ square at ea
 - $\langle2\sigma^2|H|1\sigma2\sigma\rangle = \sqrt2\,(h_{12} + \langle22|12\rangle) = \mp0.2698$
 - $\langle1\sigma2\sigma|H|1\sigma2\sigma\rangle = h_{11} + h_{22} + \langle12|12\rangle + \langle12|21\rangle = -3.1987$
 
-**Two-configuration CI (Problem 2.3).** $E = -4.2791$ and $-2.0078$, ground vector $(0.9985, -0.0556)$ (J-S −4.2790, (0.9984, −0.0556)). The ground state can be rewritten as a single **two-determinant** configuration with polarized orbitals $a^{1/2}\phi_1\pm b^{1/2}\phi_2$, $a = 0.9984$, $b = 0.0556$: the different-orbitals-for-different-spins form of a two-configuration function.
+**Two-configuration CI.** $E = -4.2791$ and $-2.0078$, ground vector $(0.9985, -0.0556)$ (published −4.2790, (0.9984, −0.0556)). The ground state can be rewritten as a single **two-determinant** configuration with polarized orbitals $a^{1/2}\phi_1\pm b^{1/2}\phi_2$, $a = 0.9984$, $b = 0.0556$: the different-orbitals-for-different-spins form of a two-configuration function.
 
-**Three-configuration (full) CI (Problem 2.4).** Eigenvalues −4.2793, −3.2566, −1.9497 (J-S −4.2792, −3.2567, −1.9497); ground vector $(0.9983, -0.0573, \mp0.0143)$. Total ground energy −2.85077 (J-S −2.8506). The $1\sigma2\sigma$ configuration does not couple to $1\sigma^2$ but enters through $2\sigma^2$.
+**Three-configuration (full) CI.** Eigenvalues −4.2793, −3.2566, −1.9497 (published −4.2792, −3.2567, −1.9497); ground vector $(0.9983, -0.0573, \mp0.0143)$. Total ground energy −2.85077 (published −2.8506). The $1\sigma2\sigma$ configuration does not couple to $1\sigma^2$ but enters through $2\sigma^2$.
 
-**Perturbative iterative solution (Problem 2.5).** $\mathbf H^0$ = diagonal, $\mathbf c^{(k)} = (E - \mathbf H^0)^{-1}\mathbf V\mathbf c^{(k-1)}$ in intermediate normalization, $E = H_{11} + \sum_j V_{1j}c_j$. J-S damp the first step (average with $\mathbf c^0$) because the undamped iterates oscillate. Here: $E = -4.2756$, $-4.2791$, $-4.2792$, $-4.2793$ in iterations 1-4, with the vector converging to the CI eigenvector. The general method is in [[ci-in-practice]].
+**Perturbative iterative solution.** $\mathbf H^0$ = diagonal, $\mathbf c^{(k)} = (E - \mathbf H^0)^{-1}\mathbf V\mathbf c^{(k-1)}$ in intermediate normalization, $E = H_{11} + \sum_j V_{1j}c_j$. The published solution damps the first step (average with $\mathbf c^0$) because the undamped iterates oscillate. Here: $E = -4.2756$, $-4.2791$, $-4.2792$, $-4.2793$ in iterations 1-4, with the vector converging to the CI eigenvector. The general method is in [[ci-in-practice]].
 
-## One-step second-order MCSCF (J-S Problem 2.6)
+## One-step second-order MCSCF
 
 **Setup.** Configurations $1\sigma^2$ and $2\sigma^2$. The parameters are one orbital rotation $\kappa$ ($1\leftrightarrow2$) and one state rotation $P$ between the two CI roots. Start from the SCF orbitals and the two-configuration CI states.
 
-**First iteration (this note vs J-S).**
+**First iteration (this note vs published).**
 
-- **Gradient.** $\partial E/\partial\kappa = 0.0447$ ($= 2|W_{12}|$, J-S $W_{12} = -0.0224$) and $\partial E/\partial P = 0$, since the states come from a CI.
-- **Hessian $(\mathbf A - \mathbf B)$.** Orbital-orbital 2.4009 (J-S $A_{12,21} - B_{12,21} = 2.1606 + 0.2400 = 2.4006$). Orbital-state coupling 0.4215 in magnitude (J-S $0.4020 + 0.0198 = 0.4218$). State-state 2.2714 ($= E_1 - E_0$ of the CI).
-- **Step.** $|\kappa| = 0.0096$, $|P| = 0.0018$ (J-S 0.0097 and 0.0018).
+- **Gradient.** $\partial E/\partial\kappa = 0.0447$ ($= 2|W_{12}|$, published $W_{12} = -0.0224$) and $\partial E/\partial P = 0$, since the states come from a CI.
+- **Hessian $(\mathbf A - \mathbf B)$.** Orbital-orbital 2.4009 (published $A_{12,21} - B_{12,21} = 2.1606 + 0.2400 = 2.4006$). Orbital-state coupling 0.4215 in magnitude (published $0.4020 + 0.0198 = 0.4218$). State-state 2.2714 ($= E_1 - E_0$ of the CI).
+- **Step.** $|\kappa| = 0.0096$, $|P| = 0.0018$ (published 0.0097 and 0.0018).
 
-**Energies.** −2.85055810 → −2.85077291 → −2.85077291 (J-S −2.85044942, −2.85066435, −2.85066436). The first value is the CI with SCF orbitals; one Newton step converges to $10^{-8}$.
+**Energies.** −2.85055810 → −2.85077291 → −2.85077291 (published −2.85044942, −2.85066435, −2.85066436). The first value is the CI with SCF orbitals; one Newton step converges to $10^{-8}$.
 
-**Interpretation (J-S Q5, Q7-Q9).**
+**Interpretation.**
 
 - **Equal to full CI.** The converged two-configuration MCSCF energy equals the three-configuration full CI, −2.85077291. The $1\sigma2\sigma$ configuration is generated by the orbital rotation $\kappa$: two configurations plus one orbital parameter span the full CI space.
 - **Three configurations.** If $1\sigma2\sigma$ is added to the MCSCF, the orbital rotation becomes **redundant**, and MCSCF = CI.
 - **Two-step equivalence.** After the first iteration the one-step and two-step procedures give the same orbitals here, because the start already satisfies $\mathbf V = 0$. Later iterations differ, because the two-step method rediagonalizes the CI.
 
-## n separated HeH⁺ ions (J-S Problem 2.7)
+## n separated HeH⁺ ions
 
 **DCI matrix.** $n$ noninteracting ions, reference $|\text{HF}\rangle$ plus the $n$ local doubles. With $B = \langle11|22\rangle = 0.1262$ and $C = E(2\sigma^2) - E(1\sigma^2) = 2.2573$, the same arrow-shaped matrix as for H₂ ([[size-consistency]]) gives
 
@@ -175,14 +185,14 @@ which grows as $\sqrt n$, not $n$.
     | 100 | −0.564199 | −0.005642 | 80.3 |
     | 1000 | −3.017762 | −0.003018 | 42.9 |
 
-    - **Agreement with J-S.** J-S's solution table: −0.0684, −0.5637 and −3.0156 at n = 10, 100 and 1000, with errors 2.3, 19.5 and 56.9% (they divide by $n\times0.0070$).
+    - **Agreement with the published solution.** Its table: −0.0684, −0.5637 and −3.0156 at n = 10, 100 and 1000, with errors 2.3, 19.5 and 56.9% (they divide by $n\times0.0070$).
     - **Not yet asymptotic.** $n = 100$ is not in the $\sqrt n$ regime: the 100→1000 ratio is 5.35, not $\sqrt{10} = 3.16$.
-    - **Comparison (Bartlett and Purvis, quoted by J-S; literature).** DCI errors for $n$ H₂ molecules: 1.5, 4.8, 12.3, 48.0 and 79.1% for n = 2, 4, 10, 100, 1000. For He atoms: 0.8, 2.4, 6.5, 34.8 and 70.8%.
-    - **Why HeH⁺ looks better (J-S Q5).** The two-function HeH⁺ model has a small correlation energy and a large excitation gap ($C = 2.26$ hartree). It therefore underestimates the size-consistency error that a realistic basis would show.
+    - **Comparison (Bartlett and Purvis).** DCI errors for $n$ H₂ molecules: 1.5, 4.8, 12.3, 48.0 and 79.1% for n = 2, 4, 10, 100, 1000. For He atoms: 0.8, 2.4, 6.5, 34.8 and 70.8%.
+    - **Why HeH⁺ looks better.** The two-function HeH⁺ model has a small correlation energy and a large excitation gap ($C = 2.26$ hartree). It therefore underestimates the size-consistency error that a realistic basis would show.
 
-## Perturbation theory, coupled cluster, properties and propagators (J-S Problems 3.1-3.2, 4.1, 5.1-5.3, 6.1-6.3)
+## Perturbation theory, coupled cluster, properties and propagators
 
-The later J-S chapters reuse this model. The worked results are in the notes on each method (all recomputed; J-S in parentheses):
+Later chapters reuse this model. The worked results are in the notes on each method (all recomputed; published values in parentheses):
 
 | Quantity | Value (a.u.) | Note |
 |---|---|---|
@@ -192,7 +202,7 @@ The later J-S chapters reuse this model. The worked results are in the notes on 
 | Full-CI excitation energies | 1.0227, 2.3297 (1.0225, 2.3295) | [[molecular-properties-and-response]] |
 | Full-CI static polarizability $\alpha_{zz}$ | 1.1223 | [[molecular-properties-and-response]] |
 | CHF polarizability | 0.9876 (0.9878) | [[molecular-properties-and-response]] |
-| CMCHF polarizability | 1.1230 from J-S's matrices (1.1232) | [[molecular-properties-and-response]] |
+| CMCHF polarizability | 1.1230 from the published matrices (1.1232) | [[molecular-properties-and-response]] |
 | TDHF excitation energy, moment | 1.0659, 0.7255 (1.0657, 0.7255) | [[polarization-propagator-rpa]] |
 | IP: Koopmans, second-order $\Sigma$, exact | 1.6563, 1.6351, 1.6348 | [[one-particle-greens-function]] |
 
@@ -200,7 +210,7 @@ The later J-S chapters reuse this model. The worked results are in the notes on 
 
 ```python
 S = np.array([[1, .5784], [.5784, 1]]); h = np.array([[-2.6442, -1.5113], [-1.5113, -1.7201]])
-# chemists' (pq|rs) from J-S physicists' values: <11|11>=(11|11), <11|21>=(12|11), <12|12>=(11|22),
+# chemists' (pq|rs) from the published physicists' values: <11|11>=(11|11), <11|21>=(12|11), <12|12>=(11|22),
 # <22|11>=(21|21), <22|21>=(22|21), <22|22>=(22|22); fill with 8-fold symmetry into G[p,q,r,s]
 def fock(c):
     P = np.outer(c, c)
@@ -217,3 +227,7 @@ for it in range(4):                              # second-order SCF on the singl
 ## Source
 
 Jørgensen and Simons, *Second Quantization-Based Methods in Quantum Chemistry* (Academic Press, New York, 1981), Ch. 2, Problems 2.1-2.7, pp. 48-55, and Solutions, pp. 55-66. Integrals read from the page images (p. 49); all other numbers recomputed for this note and compared with J-S's solutions. Bartlett-Purvis DCI errors are literature values quoted by J-S (p. 55).
+
+Book items referred to in the text (J-S): Problem 2.1 (First-order SCF); Problem 2.2 (Second-order SCF with exp(−κ)); Problems 2.3-2.5 (Configuration interaction); Problem 2.6 (One-step second-order MCSCF); Problem 2.7 (n separated HeH⁺ ions); Problems 3.1-3.2, 4.1, 5.1-5.3, 6.1-6.3 (Perturbation theory, coupled cluster, properties and propagators).
+
+"Published" values throughout are those of the J-S solutions. The questions answered are, for Problem 2.1, Q2-Q6 (two energy formulas), Q10 (convergence), Q11 (upper bound), Q12 (MO integrals) and Q13 (dissociation); for Problem 2.2, Q8 (quadratic convergence); for Problem 2.6, Q5 and Q7-Q9 (interpretation); for Problem 2.7, Q5 (why HeH⁺ looks better). The extracted text of p. 49 swaps $h_{22}$ and $h_{12}$ and garbles several digits (e.g. the first Fock matrix), so the integrals were read from the page image.

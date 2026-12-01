@@ -12,6 +12,16 @@ order: 50
 date: 2026-11-04
 ---
 
+## Introduction
+
+A free particle is one on which no forces act, so its potential energy is constant and can be set to zero. This looks like the easiest problem of all, and classically it is: the particle moves in a straight line at constant speed forever. Quantum mechanically it is subtle, and the subtlety shows how real particles have to be described.
+
+**The puzzle.** With no walls to fit, every positive energy is allowed, and the states of definite energy are plane waves $e^{i(kx-\omega t)}$ with momentum $\hbar k$. But a plane wave fills all of space with constant $|\Psi|^2$, so it cannot be normalized, and its crests move at only half the classical speed. A particle cannot actually be in such a state.
+
+**The resolution.** A real particle, say an electron leaving a source, is localized somewhere. It is described by a **wave packet**: a superposition of plane waves with a spread of momenta, which add up in one region and cancel elsewhere. The packet is normalizable, and as a whole it travels at the **group velocity**, which is exactly the classical speed. Because its components travel at different speeds, the packet also spreads out as time goes on.
+
+**How this note gets there.** It finds the separable solutions and their two problems, builds the general packet as a Fourier integral, shows that the group velocity resolves the speed paradox, follows the spreading of packets in two exactly solvable cases and three worked examples, and computes the probability current.
+
 ## Separable solutions
 
 With $V=0$ the TISE is $\psi'' = -k^2\psi$, $k = \sqrt{2mE}/\hbar$. There are no boundary conditions, so every $E>0$ is allowed. In exponential form, letting $k$ run over both signs:
@@ -50,7 +60,7 @@ $$
 \phi(k) = \frac{1}{\sqrt{2\pi}}\int\Psi(x,0)\,e^{-ikx}dx .
 $$
 
-With the symmetric $1/\sqrt{2\pi}$ convention, $\int|\phi|^2dk = \int|\Psi|^2dx$. Griffiths Problem 2.19 obtains the theorem as the $a\to\infty$ limit of Fourier series on $[-a,a]$. The physical meaning of $\phi$, as the momentum-space wave function, comes in [[generalized-statistical-interpretation]].
+With the symmetric $1/\sqrt{2\pi}$ convention, $\int|\phi|^2dk = \int|\Psi|^2dx$. The theorem can be obtained as the $a\to\infty$ limit of Fourier series on $[-a,a]$. The physical meaning of $\phi$, as the momentum-space wave function, comes in [[generalized-statistical-interpretation]].
 
 ## Group velocity resolves the speed paradox
 
@@ -70,7 +80,7 @@ $$
 
 ## Spreading: two exact cases
 
-!!! example "Square initial packet (Griffiths Example 2.6)"
+!!! example "Square initial packet"
     **State.** $\Psi(x,0) = 1/\sqrt{2a}$ for $|x|<a$, zero otherwise.
 
     **Momentum amplitude.**
@@ -87,9 +97,9 @@ $$
     |---|---|---|---|---|
     | $a\,|\Psi|^2$ | 0.3113 | 0.2211 | 0.0665 | 0.0137 |
 
-    The flat top of height 0.5 has become a rounded peak of about 0.31 with spreading tails, consistent with Griffiths Fig. 2.8.
+    The flat top of height 0.5 has become a rounded peak of about 0.31 with spreading tails.
 
-!!! example "Gaussian packet (Griffiths Problem 2.21)"
+!!! example "Gaussian packet"
     **State.** $\Psi(x,0) = (2a/\pi)^{1/4}e^{-ax^2}$.
 
     **Time evolution.** Completing the square in the $k$ integral gives
@@ -119,7 +129,7 @@ $$
 
     **Moving packet.** Multiplying by $e^{ik_0x}$ with $k_0=3$ gives, at $t=4$, $\langle x\rangle = 12.000000 = (\hbar k_0/m)t$: the packet moves at the group velocity, not the phase velocity, which would give 6.
 
-!!! example "Exponential packet (Griffiths Problem 2.20)"
+!!! example "Exponential packet"
     **State.** $\Psi(x,0) = \sqrt a\,e^{-a|x|}$.
 
     **Momentum amplitude.**
@@ -138,6 +148,6 @@ For $\Psi_k$, $J = (\hbar k/m)|A|^2$, positive for $k>0$: probability flows in t
 
 ## Source
 
-Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 2.4, Eqs. (2.91)-(2.111), Example 2.6, Figs. 2.8-2.10 (described, not reproduced); Problems 2.17-2.21. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The closed forms for $|\Psi|^2$, $\sigma_x$ and $\sigma_x\sigma_p$ are worked answers to Problem 2.21 (Griffiths gives $\gamma$ and the partial answer $\langle p^2\rangle = a\hbar^2$), verified numerically. Numbers recomputed with `griffiths/ch02_tise.py` (section E).
+Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 2.4, Eqs. (2.91)-(2.111), Example 2.6, Figs. 2.8-2.10 (described, not reproduced); Problems 2.17-2.21. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The closed forms for $|\Psi|^2$, $\sigma_x$ and $\sigma_x\sigma_p$ are worked answers to Problem 2.21 (Griffiths gives $\gamma$ and the partial answer $\langle p^2\rangle = a\hbar^2$), verified numerically. Numbers recomputed with `griffiths/ch02_tise.py` (section E). The Fourier-series route to Plancherel's theorem is Problem 2.19. Worked examples: the square packet is Example 2.6 (the computed profile is consistent with Fig. 2.8), the Gaussian Problem 2.21 and the exponential Problem 2.20.
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Sec. 2.3, p. 28 (the free particle in one dimension).

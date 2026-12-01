@@ -12,6 +12,16 @@ order: 12
 date: 2026-11-14
 ---
 
+## Introduction
+
+Second-order perturbation theory divides by energy differences between unperturbed states. When two or more unperturbed states have the *same* energy, those denominators vanish and the formulas break down. This is no rare case: the 2s and 2p states of hydrogen, the three p orbitals of an atom, the $m$ components of any multiplet are all degenerate.
+
+**The idea.** When a perturbation acts on a degenerate level, it picks out by itself which combinations of the degenerate states are the natural ones: those it does not mix with each other. Find them first, by diagonalizing the perturbation within the degenerate set, and the difficulty disappears.
+
+**The result.** The first-order energy shifts are the eigenvalues of the perturbation matrix restricted to the degenerate states, and its eigenvectors are the "good" zeroth-order states. Often symmetry identifies them without any diagonalization: they are the states with definite values of an operator that commutes with both the unperturbed Hamiltonian and the perturbation.
+
+**How this note gets there.** It explains why the nondegenerate formulas fail, solves the twofold case in closed form, sets up the general secular equation, gives the symmetry theorem, goes beyond first order, and works a two-dimensional oscillator with an $xy$ coupling and a cubical box with a delta-function bump.
+
 ## The problem
 
 Split the Hamiltonian as $H = H^0 + \lambda H'$ and let $H^0\psi^0_n = E^0_n\psi^0_n$. Nondegenerate Rayleigh-Schrödinger theory ([[rayleigh-schrodinger-perturbation-theory]]) gives
@@ -63,7 +73,7 @@ $$
 
 The $g$ roots are the first-order corrections, and the eigenvectors are the good states. This is the linear variation method ([[linear-variation-method]]) carried out in the degenerate subspace alone. The trace is invariant, so the mean shift of the level is $\mathrm{tr}\,\mathbf W/g$ in every basis.
 
-Sakurai writes the same result with the projector $P_0$ onto the degenerate subspace: the zeroth-order kets diagonalize $P_0H'P_0$, and its eigenvalues are the first-order shifts.
+The same result can be written with the projector $P_0$ onto the degenerate subspace: the zeroth-order kets diagonalize $P_0H'P_0$, and its eigenvalues are the first-order shifts.
 
 ## Finding the good states by symmetry
 
@@ -135,7 +145,7 @@ The sum runs over states outside $D$, so no denominator vanishes. The coefficien
 
 !!! example "A degeneracy that is only partly lifted"
 
-    Put a delta-function bump $H' = a^3V_0\,\delta(x - \tfrac a4)\,\delta(y - \tfrac a2)\,\delta(z - \tfrac{3a}4)$ in the infinite cubical well of side $a$. The first excited level is triply degenerate, $(n_x,n_y,n_z) = (1,1,2),(1,2,1),(2,1,1)$. Since $W_{ij} = a^3V_0\,\psi_i(\mathbf r_0)\psi_j(\mathbf r_0)$ has rank one, its eigenvalues are $8V_0$, $0$, $0$: one state moves and a two-fold degeneracy survives. The ground state shifts by $2V_0$. Computed here; the setup is Griffiths' Problem 7.11.
+    Put a delta-function bump $H' = a^3V_0\,\delta(x - \tfrac a4)\,\delta(y - \tfrac a2)\,\delta(z - \tfrac{3a}4)$ in the infinite cubical well of side $a$. The first excited level is triply degenerate, $(n_x,n_y,n_z) = (1,1,2),(1,2,1),(2,1,1)$. Since $W_{ij} = a^3V_0\,\psi_i(\mathbf r_0)\psi_j(\mathbf r_0)$ has rank one, its eigenvalues are $8V_0$, $0$, $0$: one state moves and a two-fold degeneracy survives. The ground state shifts by $2V_0$.
 
 ## Source
 
@@ -146,3 +156,5 @@ Sakurai and Napolitano, *Modern Quantum Mechanics* (3rd ed., Cambridge Universit
 The second- and third-order coefficients of the oscillator example, the table and the cubical-well eigenvalues are computed in `griffiths/ch07_perturbation.py` (sections A and A2), not quoted from either book.
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Secs. 9.5-9.6, pp. 245-250 (perturbation theory for a degenerate level; simplification of the secular equation); worked case in [[helium-excited-states-perturbation]].
+
+The projector form is Sakurai's. The cubical-box example is set up as in Griffiths Problem 7.11; the numbers are computed here.

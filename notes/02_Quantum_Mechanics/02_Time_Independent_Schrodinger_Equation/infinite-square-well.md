@@ -12,6 +12,16 @@ order: 20
 date: 2026-11-04
 ---
 
+## Introduction
+
+The simplest problem with quantized energies is a particle trapped in a box. In one dimension the box is a line segment of length $a$: the particle moves freely inside, and infinitely high walls stop it from ever leaving. The model looks artificial but contains real physics. The π electrons of a conjugated chain, such as a polyene or a cyanine dye, move fairly freely along the chain and are confined at its ends, and the box gives a rough estimate of their absorption wavelengths. The box is also the standard first test for any method of solving the Schrödinger equation.
+
+**The classical picture.** A ball bouncing between two walls can have any energy, including zero (at rest). It spends equal time everywhere in the box, so it is equally likely to be found anywhere.
+
+**What quantum mechanics changes.** The wave function must vanish at the walls, and only waves that fit a whole number of half-wavelengths into the box can do that, like the standing waves on a string fixed at both ends. This selects a discrete set of energies, growing as $n^2$, and the lowest is not zero: a confined particle is never at rest. The probability density is not uniform; the $n$th state has $n-1$ nodes inside the box.
+
+**How this note gets there.** It solves the equation with its boundary conditions, lists the properties of the solutions that recur for every potential (nodes, orthogonality, completeness), computes the spreads in position and momentum, and works examples, including the expansion of an initial state in the box eigenfunctions and a numerical solution on a grid.
+
 ## Solution
 
 **Potential.** $V=0$ for $0\le x\le a$ and $V=\infty$ elsewhere.
@@ -44,7 +54,7 @@ The boundary condition at $x=a$ fixes $k$, and hence the energy, not the amplitu
 ## Properties of the $\psi_n$
 
 1. **Parity about the centre.** $\psi_1,\psi_3,\ldots$ are even about $x=a/2$; $\psi_2,\psi_4,\ldots$ are odd. This holds because $V$ is symmetric about the centre.
-2. **Nodes.** $\psi_n$ has $n-1$ interior nodes. This is true for any one-dimensional potential (Griffiths Problem 2.45).
+2. **Nodes.** $\psi_n$ has $n-1$ interior nodes. This is true for any one-dimensional potential.
 3. **Orthonormality.**
 
     $$
@@ -63,7 +73,7 @@ $$
 
 The general solution is therefore $\Psi(x,t) = \sum_n c_n\sqrt{2/a}\,\sin(n\pi x/a)\,e^{-in^2\pi^2\hbar t/2ma^2}$.
 
-## Uncertainty in the $n$th state (Griffiths Problem 2.4)
+## Uncertainty in the $n$th state
 
 **Position.** $\langle x\rangle = a/2$ and
 
@@ -87,7 +97,7 @@ The ground state comes closest to the bound $\hbar/2$.
 
 ## Worked examples
 
-!!! example "Parabolic initial state (Griffiths Example 2.2)"
+!!! example "Parabolic initial state"
     $\Psi(x,0) = Ax(a-x)$ with $A = \sqrt{30/a^5}$.
 
     **Coefficients.** Fourier's trick gives
@@ -107,7 +117,7 @@ The ground state comes closest to the bound $\hbar/2$.
 
     The state is 99.86% ground state, and the small excited admixture raises $\langle H\rangle$ slightly above $E_1$.
 
-!!! example "Triangular initial state and the hidden $\delta$ (Griffiths Problems 2.7 and 2.39)"
+!!! example "Triangular initial state and the hidden $\delta$"
     $\Psi(x,0) = Ax$ for $x\le a/2$ and $A(a-x)$ for $x\ge a/2$, with $A = \sqrt{12/a^3}$.
 
     **Coefficients.**
@@ -132,7 +142,7 @@ The ground state comes closest to the bound $\hbar/2$.
 
     The safe form $\frac{\hbar^2}{2m}\int|\Psi'|^2dx = \frac{\hbar^2}{2m}A^2a$ gives the same value.
 
-!!! example "Finite-difference matrix (Griffiths Problem 2.61)"
+!!! example "Finite-difference matrix"
     Slice $[0,a]$ into $N+1$ intervals, $\Delta x = a/(N+1)$, with $\psi_0 = \psi_{N+1} = 0$. The three-point second derivative turns the TISE into $\mathsf H\boldsymbol\psi = E\boldsymbol\psi$, where $\mathsf H$ is tridiagonal with diagonal $2\lambda + V_j$ and off-diagonal $-\lambda$, and $\lambda = \hbar^2/2m\Delta x^2$.
 
     The eigenvalues of this matrix are known in closed form, $E^{\rm FD}_n = (4\lambda)\sin^2[n\pi/2(N+1)]$, so the ratio to the exact $E_n$ is $(\sin\theta/\theta)^2$ with $\theta = n\pi/2(N+1)$:
@@ -148,6 +158,6 @@ The ground state comes closest to the bound $\hbar/2$.
 
 ## Source
 
-Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 2.2, Eqs. (2.22)-(2.41), Example 2.2; Problems 2.4, 2.7, 2.39, 2.45, 2.61 (Eqs. 2.195-2.201). Page numbers are not given because the PDF used is an e-book rendering without print pagination. The closed form for $E^{\rm FD}_n$ is a standard result for the tridiagonal Toeplitz matrix, stated here and confirmed numerically, not taken from Griffiths. Numbers recomputed with `griffiths/ch02_tise.py` (section B).
+Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 2.2, Eqs. (2.22)-(2.41), Example 2.2; Problems 2.4, 2.7, 2.39, 2.45, 2.61 (Eqs. 2.195-2.201). Page numbers are not given because the PDF used is an e-book rendering without print pagination. The closed form for $E^{\rm FD}_n$ is a standard result for the tridiagonal Toeplitz matrix, stated here and confirmed numerically, not taken from Griffiths. Numbers recomputed with `griffiths/ch02_tise.py` (section B). The node count is Problem 2.45 and the uncertainty in the $n$th state Problem 2.4. Worked examples: parabolic state Example 2.2, triangular state Problems 2.7 and 2.39, finite-difference matrix Problem 2.61.
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Sec. 2.2, pp. 22-28 (particle in a one-dimensional box).

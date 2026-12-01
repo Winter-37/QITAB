@@ -13,6 +13,16 @@ order: 70
 date: 2026-11-03
 ---
 
+## Introduction
+
+The electronic Hamiltonian does not act on spin, so every exact electronic state has a definite total spin: it is a singlet, a doublet, a triplet and so on. Approximate wave functions need not be. Checking spin requires the spin operators for one electron and for many.
+
+**The familiar picture.** Spin is angular momentum: one electron has spin $\tfrac12$, two paired electrons give a singlet ($S = 0$), and two parallel ones a triplet ($S = 1$). Multiplicity $2S+1$ appears in every term symbol.
+
+**The result.** One electron's spin operators act on $\alpha$ and $\beta$ as 2×2 matrices, and the **ladder operators** $\hat s_\pm$ flip one into the other. The total spin operators are sums over electrons, and $\hat S^2$ can be written as $\hat S_-\hat S_+ + \hat S_z + \hat S_z^2$, a form convenient for calculation. Because $\hat S^2$ and $\hat S_z$ commute with the Hamiltonian, exact states can be chosen as eigenfunctions of both. Every Slater determinant is automatically an eigenfunction of $\hat S_z$, with $M_S$ equal to half the number of $\alpha$ minus $\beta$ electrons. It is an eigenfunction of $\hat S^2$ only in special cases.
+
+**How this note gets there.** It sets up the one-electron operators and their matrices, builds the many-electron operators, proves the commutation results, and applies them to determinants.
+
 ## One electron
 
 The spin $\hat{\mathbf s} = \hat s_x\mathbf i + \hat s_y\mathbf j + \hat s_z\mathbf k$ obeys ($\hbar = 1$)
@@ -55,7 +65,7 @@ $$
 \hat s^2 = \hat s_+\hat s_- - \hat s_z + \hat s_z^2 = \hat s_-\hat s_+ + \hat s_z + \hat s_z^2 .
 $$
 
-!!! example "2x2 matrices in the basis {α, β} (Szabo Ex. 2.33)"
+!!! example "2x2 matrices in the basis {α, β}"
     $$
     \mathbf s_z = \tfrac12\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad
     \mathbf s_+ = \begin{pmatrix}0&1\\0&0\end{pmatrix},\quad
@@ -64,7 +74,7 @@ $$
     $$
     Check the identity: $\mathbf s_-\mathbf s_+ = \operatorname{diag}(0,1)$, $\mathbf s_z = \operatorname{diag}(\tfrac12,-\tfrac12)$, $\mathbf s_z^2 = \operatorname{diag}(\tfrac14,\tfrac14)$. The sum is $\operatorname{diag}(\tfrac34,\tfrac34) = \mathbf s^2$. Likewise $\mathbf s_+\mathbf s_- - \mathbf s_z + \mathbf s_z^2 = \operatorname{diag}(1,0) + \operatorname{diag}(-\tfrac12,\tfrac12) + \tfrac14\mathbf 1 = \tfrac34\mathbf 1$.
 
-    $[\hat s^2,\hat s_z] = 0$ (Szabo Ex. 2.34) follows from $[\hat s_x^2,\hat s_z] = \hat s_x[\hat s_x,\hat s_z] + [\hat s_x,\hat s_z]\hat s_x = -\mathrm i(\hat s_x\hat s_y + \hat s_y\hat s_x)$ and $[\hat s_y^2,\hat s_z] = +\mathrm i(\hat s_y\hat s_x + \hat s_x\hat s_y)$, which cancel.
+    $[\hat s^2,\hat s_z] = 0$ follows from $[\hat s_x^2,\hat s_z] = \hat s_x[\hat s_x,\hat s_z] + [\hat s_x,\hat s_z]\hat s_x = -\mathrm i(\hat s_x\hat s_y + \hat s_y\hat s_x)$ and $[\hat s_y^2,\hat s_z] = +\mathrm i(\hat s_y\hat s_x + \hat s_x\hat s_y)$, which cancel.
 
 ## Many electrons
 
@@ -94,8 +104,8 @@ $S = 0,\tfrac12,1,\tfrac32,\dots$ gives multiplicity $2S+1$: singlet, doublet, t
 
 Two general facts behind this:
 
-- **Szabo Ex. 2.35.** If $[\hat{\mathcal A},\hat H] = 0$ and $\hat H|\Phi\rangle = E|\Phi\rangle$, then $\hat H(\hat{\mathcal A}|\Phi\rangle) = E\,\hat{\mathcal A}|\Phi\rangle$. For a nondegenerate $E$ this forces $\hat{\mathcal A}|\Phi\rangle\propto|\Phi\rangle$. With degeneracy, combinations can be chosen that are simultaneous eigenfunctions.
-- **Szabo Ex. 2.36.** If $\hat{\mathcal A}$ is Hermitian, commutes with $\hat H$, and $\hat{\mathcal A}|\Psi_p\rangle = a_p|\Psi_p\rangle$ with $a_1\ne a_2$, then
+- **Commuting operators share eigenfunctions.** If $[\hat{\mathcal A},\hat H] = 0$ and $\hat H|\Phi\rangle = E|\Phi\rangle$, then $\hat H(\hat{\mathcal A}|\Phi\rangle) = E\,\hat{\mathcal A}|\Phi\rangle$. For a nondegenerate $E$ this forces $\hat{\mathcal A}|\Phi\rangle\propto|\Phi\rangle$. With degeneracy, combinations can be chosen that are simultaneous eigenfunctions.
+- **Different eigenvalues give zero matrix elements.** If $\hat{\mathcal A}$ is Hermitian, commutes with $\hat H$, and $\hat{\mathcal A}|\Psi_p\rangle = a_p|\Psi_p\rangle$ with $a_1\ne a_2$, then
 $$
 a_1\langle\Psi_1|\hat H|\Psi_2\rangle = \langle\Psi_1|\hat{\mathcal A}\hat H|\Psi_2\rangle = \langle\Psi_1|\hat H\hat{\mathcal A}|\Psi_2\rangle = a_2\langle\Psi_1|\hat H|\Psi_2\rangle,
 $$
@@ -103,7 +113,7 @@ so $\langle\Psi_1|\hat H|\Psi_2\rangle = 0$. Singlet and triplet configurations 
 
 ## Determinants and spin
 
-**Every determinant is an $\hat{\mathcal S}_z$ eigenfunction (Szabo Ex. 2.37).** $\hat{\mathcal S}_z$ is symmetric in the electron labels, so it commutes with antisymmetrization. On each Hartree product it gives $\tfrac12$ per $\alpha$ and $-\tfrac12$ per $\beta$ spin orbital. With $N^\alpha$ and $N^\beta$ the numbers of $\alpha$ and $\beta$ spin orbitals,
+**Every determinant is an $\hat{\mathcal S}_z$ eigenfunction.** $\hat{\mathcal S}_z$ is symmetric in the electron labels, so it commutes with antisymmetrization. On each Hartree product it gives $\tfrac12$ per $\alpha$ and $-\tfrac12$ per $\beta$ spin orbital. With $N^\alpha$ and $N^\beta$ the numbers of $\alpha$ and $\beta$ spin orbitals,
 
 $$
 \hat{\mathcal S}_z|\chi_p\chi_q\cdots\chi_r\rangle = \tfrac12(N^\alpha - N^\beta)\,|\chi_p\chi_q\cdots\chi_r\rangle = M_S\,|\chi_p\cdots\chi_r\rangle .
@@ -121,8 +131,12 @@ $$
 \hat{\mathcal S}_- = \sum_p a_{p\beta}^\dagger a_{p\alpha}.
 $$
 
-This form (standard, e.g. Helgaker-Jørgensen-Olsen Ch. 2) is what codes use to evaluate $\langle\hat{\mathcal S}^2\rangle$.
+This standard form is what codes use to evaluate $\langle\hat{\mathcal S}^2\rangle$.
 
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 2.5.1, pp. 97-100, Eqs. (2.240)-(2.254), Ex. 2.32-2.37. The second-quantized spin operators are standard results not taken from Szabo.
+
+Book items referred to in the text (Szabo): Ex. 2.33 (2x2 matrices in the basis {α, β}); Ex. 2.34 (2x2 matrices in the basis {α, β}); Ex. 2.37 (Determinants and spin).
+
+The two commutation results are Szabo and Ostlund, Exercises 2.35 and 2.36. The $\langle\hat S^2\rangle$ formula is also in Helgaker, Jørgensen and Olsen, Ch. 2.

@@ -1,7 +1,7 @@
 ---
 id: hjo-calibration-energies-atomization-reactions-barriers
-title: Calibrating the standard models for energetics (HJO 15.6-15.10) - total energies and their contributions, two-point X⁻³ extrapolation, atomization energies, isogyric reaction enthalpies and conformational barriers, with water's atomization energy and barrier to linearity recomputed
-summary: For 20 first-row molecules, HF supplies more than 99% of the total energy. Valence doubles give 70-80% of the correlation energy, core doubles about 20% and triples 2-5%. Correlation converges as X⁻³, so two-point extrapolation E_XY = E_HF + (X³E_X − Y³E_Y)/(X³ − Y³) cuts the basis error about tenfold. Extrapolated CCSD(T) gives atomization energies within 1-2 kJ/mol of experiment, except O₃ (−10.7 kJ/mol, a CCSD(T) failure) and HOF (an experimental error). Isogyric reaction enthalpies reach about 2 kJ/mol without extrapolation, and conformational barriers about 1 kJ/mol. Recomputed for water: the barrier to linearity agrees with HJO Table 15.37 to 0.1 kJ/mol in all 21 entries I ran (HF, MP2, CCSD and CCSD(T) in five basis sets, plus 135.8 kJ/mol at CCSD(T)/cc-pCVQZ). The CCSD(T) atomization energy is 943.3 (cc-pCVTZ), 963.5 (cc-pCVQZ) and 974.7 kJ/mol (TQ-extrapolated), against HJO's pcV(56)Z 975.5 and experiment 975.3.
+title: Calibrating the standard models for energetics - total energies and their contributions, two-point X⁻³ extrapolation, atomization energies, isogyric reaction enthalpies and conformational barriers, with water's atomization energy and barrier to linearity recomputed
+summary: For 20 first-row molecules, HF supplies more than 99% of the total energy. Valence doubles give 70-80% of the correlation energy, core doubles about 20% and triples 2-5%. Correlation converges as X⁻³, so two-point extrapolation E_XY = E_HF + (X³E_X − Y³E_Y)/(X³ − Y³) cuts the basis error about tenfold. Extrapolated CCSD(T) gives atomization energies within 1-2 kJ/mol of experiment, except O₃ (−10.7 kJ/mol, a CCSD(T) failure) and HOF (an experimental error). Isogyric reaction enthalpies reach about 2 kJ/mol without extrapolation, and conformational barriers about 1 kJ/mol. Recomputed for water: the barrier to linearity agrees with the published table to 0.1 kJ/mol in all 21 entries computed (HF, MP2, CCSD and CCSD(T) in five basis sets, plus 135.8 kJ/mol at CCSD(T)/cc-pCVQZ). The CCSD(T) atomization energy is 943.3 (cc-pCVTZ), 963.5 (cc-pCVQZ) and 974.7 kJ/mol (TQ-extrapolated), against the published pcV(56)Z 975.5 and experiment 975.3.
 status: in-progress
 kind: comparison
 level: intermediate
@@ -12,9 +12,19 @@ order: 50
 date: 2026-11-04
 ---
 
+## Introduction
+
+Chemistry is about energy differences: how much energy it takes to break bonds, how much a reaction releases, how high a barrier is. Calibrating the standard methods for these quantities shows which levels of theory reach chemical accuracy, about 4 kJ/mol, and what it costs.
+
+**The familiar picture.** Total energies are enormous compared with chemical energies, so small relative errors in totals can still be large chemically. Cancellation between reactants and products helps, but not equally for all reactions.
+
+**The result.** For 20 first-row molecules, Hartree–Fock supplies more than 99% of the total energy. Valence double excitations give 70–80% of the correlation energy, core correlation about 20%, and triples 2–5%. Correlation converges as $X^{-3}$, so a two-point extrapolation cuts the basis-set error about tenfold. Extrapolated CCSD(T) gives atomization energies within 1–2 kJ/mol of experiment, with O₃ as a known exception. Reaction enthalpies that conserve the number of electron pairs reach about 2 kJ/mol even without extrapolation, and conformational barriers about 1 kJ/mol.
+
+**How this note gets there.** It examines total energies, atomization energies, reaction enthalpies and conformational barriers in turn, and draws the conclusions.
+
 ## Total energies
 
-**Setup (HJO Sec. 15.6.1).** HF, MP2, CCSD and CCSD(T) energies at the CCSD(T)/cc-pCVQZ geometries; UHF-based for the atoms. Valence calculations go up to cc-pV6Z and all-electron ones up to cc-pCV5Z.
+**Setup.** HF, MP2, CCSD and CCSD(T) energies at the CCSD(T)/cc-pCVQZ geometries; UHF-based for the atoms. Valence calculations go up to cc-pV6Z and all-electron ones up to cc-pCV5Z.
 
 - **"cc-pcV6Z".** cc-pV6Z plus a core correction, all-electron cc-pCV5Z minus valence cc-pV5Z.
 - **Remaining errors.** HF at cc-pV6Z is within about 0.1 m$E_h$ of the limit. Correlation at that level is still about 10 m$E_h$ off.
@@ -28,7 +38,7 @@ $$
 - **Accuracy.** cc-pCV(56)Z is within about 1 m$E_h$ of the R12 limit.
 - **Linearity.** The formula is linear in the energies, so it can be applied before or after forming energy differences.
 
-**Contributions (HJO Secs. 15.6.2 and 15.6.7).**
+**Contributions.**
 
 - **Correlation per electron.** About −37 m$E_h$ in the molecules and −30 in the atoms. It ranges from H₂ (−20.4) through CH₄ and CH₂ (−30) to F₂ (−42.0) and O₃ (−44.4).
 - **Atoms versus molecules.** Open-shell atoms are less correlated than the closed-shell molecules: N −26.3 against N₂ −39.2 m$E_h$ per electron.
@@ -39,19 +49,19 @@ $$
   - Scalar relativity (about 0.05%) largely cancels in chemistry.
 
 !!! example "Water, all-electron CCSD(T) at its CCSD(T)/cc-pCVQZ geometry (computed for this note; $E_h$)"
-    | | cc-pCVTZ | cc-pCVQZ | (TQ) extrapolated | HJO cc-pcV(56)Z |
+    | | cc-pCVTZ | cc-pCVQZ | (TQ) extrapolated | cc-pcV(56)Z, published |
     |---|---:|---:|---:|---:|
     | $E_{\text{HF}}$ | −76.057347 | −76.064933 | | −76.0674 (cc-pV6Z) |
     | $E_{\text{cor}}$ | −0.332441 | −0.356035 | −0.373252 | |
     | $E_{\text{CCSD(T)}}$ | −76.389788 | −76.420968 | −76.438185 | −76.439 |
 
-    The TQ extrapolation recovers the cc-pCVQZ shortfall to within about 1 m$E_h$ of HJO's best value.
+    The TQ extrapolation recovers the cc-pCVQZ shortfall to within about 1 m$E_h$ of the published best value.
 
 ## Atomization energies
 
-**Findings (HJO Sec. 15.7).** The errors are dominated by correlation, and HF fails badly: it gives negative atomization energies for F₂ (−155) and O₃ (−238 kJ/mol).
+**Findings.** The errors are dominated by correlation, and HF fails badly: it gives negative atomization energies for F₂ (−155) and O₃ (−238 kJ/mol).
 
-**CCSD(T) errors against experiment** (mean / mean absolute, kJ/mol; HJO Table 15.23):
+**CCSD(T) errors against experiment** (mean / mean absolute, kJ/mol; published):
 
 | Basis | Unextrapolated | Extrapolated |
 |---|---|---|
@@ -61,20 +71,20 @@ $$
 
 - **Best results (Table 15.28).** Extrapolated CCSD(T) is typically within 1-2 kJ/mol of experiment; F₂ is 2.3 kJ/mol off.
 - **O₃.** −10.7 kJ/mol, a genuine CCSD(T) failure from missing connected quadruples in this multiconfigurational case.
-- **HOF.** 662.9 against 674.9(42) kJ/mol; HJO attribute the gap to the experiment.
+- **HOF.** 662.9 against 674.9(42) kJ/mol; The gap is attributed to the experiment.
 - **Core correlation.** It can be estimated from all-electron cc-pCV(X−1)Z calculations.
 
 !!! example "Water atomization energy $D_e$, all-electron CCSD(T), UHF-CCSD(T) atoms (computed for this note; kJ/mol)"
-    | cc-pCVTZ | cc-pCVQZ | cc-pCV(TQ)Z | HJO cc-pcV6Z | HJO cc-pcV(56)Z | Experiment |
+    | cc-pCVTZ | cc-pCVQZ | cc-pCV(TQ)Z | cc-pcV6Z, published | cc-pcV(56)Z, published | Experiment |
     |---:|---:|---:|---:|---:|---:|
     | 943.3 | 963.5 | 974.7 | 972.7 | 975.5 | 975.3(2) |
 
-    - **Without extrapolation.** The errors (−32.0 and −11.8) are close to HJO's sample means for these bases.
-    - **With extrapolation.** A cheap TQ extrapolation (−0.6) beats HJO's unextrapolated sextuple-zeta number.
+    - **Without extrapolation.** The errors (−32.0 and −11.8) are close to the published sample means for these bases.
+    - **With extrapolation.** A cheap TQ extrapolation (−0.6) beats the published unextrapolated sextuple-zeta number.
 
 ## Reaction enthalpies
 
-**Isogyric reactions (HJO Sec. 15.8).** Reactions that conserve the number of unpaired electrons are much easier than atomizations.
+**Isogyric reactions.** Reactions that conserve the number of unpaired electrons are much easier than atomizations.
 
 - **HF level.** Mean absolute error 16%; the order of exothermicity is right for all but two reactions.
 - **Correlated levels.** MP2 and CCSD reduce the error to about 4% (14-15 kJ/mol), and CCSD(T) to about 1% (2 kJ/mol).
@@ -84,14 +94,14 @@ $$
 
 ## Conformational barriers
 
-**Water's barrier to linearity (HJO Sec. 15.9.1).**
+**Water's barrier to linearity.**
 
 - **Experiment.** The electronic part of the barrier is 131.2 kJ/mol.
-- **HJO's estimate.** HF limit 134.5, valence correlation −1.1(2) and core correlation −1.2, giving 132.2(2) kJ/mol, 1 kJ/mol above experiment.
+- **The published estimate.** HF limit 134.5, valence correlation −1.1(2) and core correlation −1.2, giving 132.2(2) kJ/mol, 1 kJ/mol above experiment.
 - **Correlation sign.** The correlation correction changes sign with cardinal number, which makes the basis-set limit hard to pin down.
 
-!!! example "HJO Table 15.37 recomputed: electronic barrier to linearity of water (kJ/mol; computed for this note)"
-    **Geometries.** My CCSD(T)/cc-pCVQZ optimized bent and linear structures (95.71 pm / 104.23° and 93.18 pm). Valence sets correlate the valence electrons only; core-valence sets correlate all electrons.
+!!! example "electronic barrier to linearity of water (kJ/mol; computed for this note)"
+    **Geometries.** The CCSD(T)/cc-pCVQZ optimized bent and linear structures (95.71 pm / 104.23° and 93.18 pm). Valence sets correlate the valence electrons only; core-valence sets correlate all electrons.
 
     | Basis | HF | MP2 | CCSD | CCSD(T) |
     |---|---:|---:|---:|---:|
@@ -102,21 +112,21 @@ $$
     | cc-pCVTZ | 137.8 | 137.9 | 140.2 | 140.9 |
     | cc-pCVQZ | | | | 135.8 |
 
-    - **Agreement.** All 21 numbers equal HJO's to 0.1 kJ/mol.
-    - **Correlation sign.** The correlation correction is positive in small bases and turns negative only from quadruple-zeta onward, as HJO show in Fig. 15.19.
+    - **Agreement.** All 21 numbers equal the published to 0.1 kJ/mol.
+    - **Correlation sign.** The correlation correction is positive in small bases and turns negative only from quadruple-zeta onward, as published
 
-**Other barriers (HJO Secs. 15.9.2-15.9.3, quoted).** NH₃ inversion: calculated 21.1 against experimental 21.2 kJ/mol (electronic). Ethane torsion: 11.5 against 11.4 kJ/mol.
+**Other barriers.** NH₃ inversion: calculated 21.1 against experimental 21.2 kJ/mol (electronic). Ethane torsion: 11.5 against 11.4 kJ/mol.
 
-## HJO's conclusions
+## the published conclusions
 
-**CCSD(T) as a peer of experiment (HJO Sec. 15.10).** For small first-row molecules, CCSD(T) with a large basis matches the best experiments:
+**CCSD(T) as a peer of experiment.** For small first-row molecules, CCSD(T) with a large basis matches the best experiments:
 
 - bond lengths to 0.1-0.2 pm and angles to 0.1-0.2°;
 - equilibrium dipoles to 0.01-0.02 D;
 - atomization energies to 1-2 kJ/mol;
 - reaction enthalpies to about 2 kJ/mol;
 - barriers to about 1 kJ/mol;
-- van der Waals interaction energies within the experimental uncertainty (Ne₂ −132 against −134 µ$E_h$; water dimer −7.9 against −8.6(11) m$E_h$; HJO Sec. 8.5).
+- van der Waals interaction energies within the experimental uncertainty (Ne₂ −132 against −134 µ$E_h$; water dimer −7.9 against −8.6(11) m$E_h$).
 
 It refutes some experiments (H₂O₂ structure, HOF atomization energy) and fails only where static correlation is strong (O₃).
 
@@ -125,3 +135,7 @@ It refutes some experiments (H₂O₂ structure, HOF atomization energy) and fai
 ## Source
 
 Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, Chichester, 2000), Secs. 15.6-15.10, pp. 840-882, Eq. (15.6.3), Tables 15.12-15.39, Figs. 15.9-15.19. Recomputed for this note with PySCF 2.14 (`hjo/c15/water.py`, `hjo/c15/barrier.py`, `hjo/c15/atomz.py`). Experimental values and HJO's statistics are quoted.
+
+Book items referred to in the text (HJO): Sec. 15.6.1 (Total energies); Secs. 15.6.2 and 15.6.7 (Total energies); Sec. 15.7 (Atomization energies); Sec. 15.8 (Reaction enthalpies); Sec. 15.9.1 (Conformational barriers); Secs. 15.9.2-15.9.3, quoted (HJO Table 15.37 recomputed: electronic barrier to linearity of water (kJ/mol; computed for this note)); Sec. 15.10 (HJO's conclusions).
+
+Follows Helgaker, Jørgensen and Olsen, Secs. 15.6-15.10. "Published" and "quoted" values are theirs, including Tables 15.23 and 15.37 and their figures on the barrier to linearity.

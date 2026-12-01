@@ -1,7 +1,7 @@
 ---
 id: state-averaged-mcscf-and-configuration-rotations
 title: Exponential rotations in configuration space, state-averaged MCSCF, and how MCSCF removes RHF instabilities (water dissociation, allyl radical)
-summary: HJO parametrize configuration space without redundancy. One reference state is reached by exp(−R̂)|0⟩ = cos d|0⟩ − (sin d/d)Σ R_K|K⟩, and an orthogonal-complement basis is built cheaply from the reference coefficients. Several reference states use a product of rank-1 Householder-like operators U_ab. This underlies state-averaged MCSCF, which minimizes Σ w_I E_I in one common orbital set. Valence CASSCF removes the RHF triplet instability in water dissociation and the singlet (B₂) instability of the allyl radical. Recomputed: the parametrization formulas, the rank-1 construction, state-specific versus state-averaged water CASSCF, and HJO's allyl π-CASSCF (occupations 1.907/1.000/0.093, a C₂ᵥ minimum along the antisymmetric stretch).
+summary: Configuration space is parametrized without redundancy. One reference state is reached by exp(−R̂)|0⟩ = cos d|0⟩ − (sin d/d)Σ R_K|K⟩, and an orthogonal-complement basis is built cheaply from the reference coefficients. Several reference states use a product of rank-1 Householder-like operators U_ab. This underlies state-averaged MCSCF, which minimizes Σ w_I E_I in one common orbital set. Valence CASSCF removes the RHF triplet instability in water dissociation and the singlet (B₂) instability of the allyl radical. Recomputed: the parametrization formulas, the rank-1 construction, state-specific versus state-averaged water CASSCF, and the published allyl π-CASSCF (occupations 1.907/1.000/0.093, a C₂ᵥ minimum along the antisymmetric stretch).
 status: in-progress
 kind: theory
 level: advanced
@@ -12,9 +12,19 @@ order: 50
 date: 2026-11-04
 ---
 
+## Introduction
+
+Excited states, avoided crossings and photochemistry need several electronic states described in one balanced set of orbitals. **State-averaged MCSCF** optimizes a weighted average of several state energies. It needs a parametrization of configuration space that handles more than one state without redundancy.
+
+**The familiar picture.** Optimizing orbitals for the ground state alone biases them against the excited states. A compromise set of orbitals treats each state fairly.
+
+**The result.** A single reference state is rotated in configuration space by $e^{-\hat R}$, which gives $\cos d\,|0\rangle - (\sin d/d)\sum_K R_K|K\rangle$. A basis for the orthogonal complement can be built cheaply from the reference coefficients. For several reference states, a product of rank-1, Householder-like operators does the same job. On this basis, state-averaged MCSCF minimizes $\sum_I w_I E_I$ with one common set of orbitals. A valence CASSCF also removes the RHF instabilities found earlier: the triplet instability in water dissociation and the singlet instability of the allyl radical.
+
+**How this note gets there.** It develops the exponential configuration rotation for one and several states, defines state averaging, and shows MCSCF removing RHF instabilities, with the formulas checked numerically.
+
 ## Rotating configuration space exponentially
 
-**General rotations (HJO Sec. 12.6.1).** A unitary transformation of the $m$ configuration states can be written
+**General rotations.** A unitary transformation of the $m$ configuration states can be written
 
 $$
 |\tilde P\rangle = \exp(-\hat S)|P\rangle,\qquad \hat S = \sum_{QR}S_{QR}|Q\rangle\langle R|,\qquad \mathbf S^\dagger = -\mathbf S .
@@ -22,13 +32,13 @@ $$
 
 This is the configuration-space analogue of $\exp(-\hat\kappa)$ for orbitals. In practice we only care about rotating one reference state, or a few, and need just *some* convenient basis for the rest.
 
-**A single reference state (HJO Sec. 12.6.2).** Let $\{|0\rangle,|K\rangle\}$ be orthonormal and
+**A single reference state.** Let $\{|0\rangle,|K\rangle\}$ be orthonormal and
 
 $$
 \hat R = \sum_{K\ne0}\big(R_K|K\rangle\langle0| - R_K^*|0\rangle\langle K|\big),\qquad d = \Big(\sum_K|R_K|^2\Big)^{1/2}.
 $$
 
-Then (HJO Exercise 12.3)
+Then
 
 $$
 \exp(-\hat R)|0\rangle = \cos d\,|0\rangle - \frac{\sin d}{d}\sum_{K\ne0}R_K|K\rangle .
@@ -36,7 +46,7 @@ $$
 
 This reaches any normalized state $C_0|0\rangle + \sum_KC_K|K\rangle$ with $C_0 > 0$: set $R_K = -\dfrac{\arccos C_0}{\sqrt{1 - C_0^2}}\,C_K$, so that $d = \arccos C_0\in[0,\pi]$. That needs $m-1$ parameters, one fewer than the dimension, which removes the normalization redundancy of the projected CI parametrization ([[ci-optimization-newton-and-davidson]]).
 
-**An orthogonal-complement basis (HJO Sec. 12.6.3).** Applying $\exp(-\hat R)$ to every $|K\rangle$ would give a basis, but each vector would be a dense combination of all $m$ configurations.
+**An orthogonal-complement basis.** Applying $\exp(-\hat R)$ to every $|K\rangle$ would give a basis, but each vector would be a dense combination of all $m$ configurations.
 
 The cheaper route treats the reference state as a rotation of its leading configuration $|o\rangle$ (largest coefficient, $C_o > 0$). The other configurations then map to
 
@@ -46,7 +56,7 @@ $$
 
 Each vector is fixed by one coefficient of the reference state.
 
-**Several reference states (HJO Sec. 12.6.4).** For real states, use the rank-1 operator
+**Several reference states.** For real states, use the rank-1 operator
 
 $$
 \hat U_{ab} = 1 - \frac{(|a\rangle - |b\rangle)(\langle a| - \langle b|)}{1 - \langle a|b\rangle}.
@@ -64,13 +74,13 @@ $$
 
 ## Several states
 
-**Separate optimizations (HJO Sec. 12.7.1).**
+**Separate optimizations.**
 
 - **Method.** Optimize each state on its own, then diagonalize $\mathbf H$ in the small basis of these nonorthogonal MCSCF states.
-- **Matrix elements.** They come from the biorthogonal-orbital trick of [[determinant-strings-and-direct-ci]] (HJO Sec. 11.9).
+- **Matrix elements.** They come from the biorthogonal-orbital trick of [[determinant-strings-and-direct-ci]].
 - **Quality.** Each state gets the quality of a single-state calculation.
 
-**State-averaged MCSCF (HJO Sec. 12.7.2).** Use one orbital set for all $n$ states and minimize
+**State-averaged MCSCF.** Use one orbital set for all $n$ states and minimize
 
 $$
 E_{\text{av}} = \sum_I w_I\langle I|\hat H|I\rangle,\qquad |I\rangle\to\exp(-\hat\kappa)\exp(-\hat R)|I\rangle ,
@@ -96,7 +106,7 @@ with $\hat R$ the multi-reference rotation above. The weights are fixed, usually
 
 ## MCSCF removes RHF instabilities
 
-**Water dissociation (HJO Sec. 12.8.1).** In the same $C_{2v}$ stretch as the RHF study of [[rhf-instabilities-and-multiple-solutions]]:
+**Water dissociation.** In the same $C_{2v}$ stretch as the RHF study of [[rhf-instabilities-and-multiple-solutions]]:
 
 - **Instabilities.** The valence CASSCF has no triplet instability, and its response excitation energies show no anomalies.
 - **Avoided crossing.** There is one in the lowest excited ¹A₁ state near 3 bohr.
@@ -105,9 +115,9 @@ with $\hat R$ the multi-reference rotation above. The weights are fixed, usually
   - At large separations they come from inactive to nearly doubly occupied rotations.
   - Close-lying triplet spin couplings of the fragments can still give a negative ³A₁ eigenvalue near 4 bohr.
 
-My valence CASSCF ground-state energies (cc-pVDZ) are −76.077836 $E_h$ at $R_{\text{ref}}$ and −75.818097 at $2R_{\text{ref}}$.
+The valence CASSCF ground-state energies here (cc-pVDZ) are −76.077836 $E_h$ at $R_{\text{ref}}$ and −75.818097 at $2R_{\text{ref}}$.
 
-**The allyl radical (HJO Sec. 12.8.2).** The ²A₂ RHF state of C₃H₅ has a singlet (B₂) instability. UHF breaks the symmetry into a $C_s$ structure with unequal CC bonds, and CISD on the RHF reference does not cure this ([[ci-size-extensivity-and-excitation-levels]]).
+**The allyl radical.** The ²A₂ RHF state of C₃H₅ has a singlet (B₂) instability. UHF breaks the symmetry into a $C_s$ structure with unequal CC bonds, and CISD on the RHF reference does not cure this ([[ci-size-extensivity-and-excitation-levels]]).
 
 - **Origin.** The singly occupied nonbonding $1a_2$ orbital gains by polarizing toward one CC bond.
 - **Cure.** Put all three π orbitals ($1b_1$, $1a_2$, $2b_1$) in a CAS(3,3). The wave function now also contains $1b_1^1 1a_2^1 2b_1^1$ and $1a_2^1 2b_1^2$. The lowest Hessian eigenvalue (B₂) stays positive for all symmetric displacements, and the antisymmetric potential has a $C_{2v}$ minimum.
@@ -116,10 +126,14 @@ My valence CASSCF ground-state energies (cc-pVDZ) are −76.077836 $E_h$ at $R_{
 !!! example "Allyl π-CASSCF(3,3)/cc-pVDZ at the RHF equilibrium geometry (computed for this note)"
     **Geometry.** CC 2.5980 bohr, CCC 124.48°.
 
-    - **Energy and occupations.** ²A₂ energy −116.493809 $E_h$; π natural occupations 1.907, 1.000, 0.093, exactly HJO's.
+    - **Energy and occupations.** ²A₂ energy −116.493809 $E_h$; π natural occupations 1.907, 1.000, 0.093, exactly the published.
     - **No symmetry breaking.** Restarting without symmetry constraints returns the same energy.
-    - **Antisymmetric stretch.** At symmetric displacement $\delta = 0.2$: −116.481533 ($\Delta = 0$), −116.480252 ($\Delta = \pm0.1$), −116.475720 ($\Delta = \pm0.2$). The minimum is at $\Delta = 0$, as in HJO Fig. 12.4.
+    - **Antisymmetric stretch.** At symmetric displacement $\delta = 0.2$: −116.481533 ($\Delta = 0$), −116.480252 ($\Delta = \pm0.1$), −116.475720 ($\Delta = \pm0.2$). The minimum is at $\Delta = 0$, as published.
 
 ## Source
 
 Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, Chichester, 2000), Secs. 12.6-12.8, pp. 630-643, Eqs. (12.6.1)-(12.7.13), Figs. 12.2-12.4. Recomputed for this note with PySCF 2.14 (CASSCF, state averaging) and my own scripts (`hjo/c12/sacas.py`, `hjo/c12/allylcas.py`, and an inline check of Eqs. 12.6.14, 12.6.16, 12.6.27 and 12.6.37-12.6.46).
+
+Book items referred to in the text (HJO): Sec. 12.6.1 (Rotating configuration space exponentially); Sec. 12.6.2 (Rotating configuration space exponentially); Exercise 12.3 (Rotating configuration space exponentially); Sec. 12.6.3 (Rotating configuration space exponentially); Sec. 12.6.4 (Rotating configuration space exponentially); Sec. 12.7.1 (Several states); Sec. 11.9 (Several states); Sec. 12.7.2 (Several states); Sec. 12.8.1 (MCSCF removes RHF instabilities); Sec. 12.8.2 (MCSCF removes RHF instabilities).
+
+Follows Helgaker, Jørgensen and Olsen, Ch. 12; the allyl π-CASSCF result is their Fig. 12.4.

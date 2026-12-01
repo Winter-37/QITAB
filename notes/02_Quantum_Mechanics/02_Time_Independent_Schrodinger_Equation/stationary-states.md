@@ -12,6 +12,16 @@ order: 10
 date: 2026-11-04
 ---
 
+## Introduction
+
+The Schrödinger equation of Chapter 1 contains derivatives in both position and time, which makes it hard to solve directly. Fortunately, most of quantum chemistry never needs the time-dependent equation. When nothing outside the system changes with time, so that the potential energy depends on position only, the problem reduces to a simpler equation in position alone.
+
+**The familiar picture.** A guitar string fixed at both ends can vibrate in complicated ways, but every one of them is a combination of a few simple patterns, its *normal modes*. In each mode the shape of the string stays the same and only its amplitude oscillates, at a single frequency. Any motion of the string is a superposition of modes.
+
+**The result.** Quantum mechanics has the same structure. The special solutions $\Psi = \psi(x)e^{-iEt/\hbar}$, the **stationary states**, have a fixed spatial shape $\psi(x)$ and a single energy $E$. Their probability density does not change in time, and neither does any expectation value computed from them. The spatial part obeys the **time-independent Schrödinger equation**, $\hat H\psi = E\psi$, which is the equation quantum chemists solve for the energy levels of atoms and molecules. Every other solution is a superposition of stationary states, and the squared coefficients are the probabilities of measuring each energy.
+
+**How this note gets there.** It separates the variables to obtain the two equations, shows why separable solutions are so important, interprets the coefficients of the general superposition, proves general theorems about the allowed energies, and follows a two-state superposition as it oscillates in a box.
+
 ## Separation of variables
 
 Assume the potential depends on $x$ only. Look for product solutions
@@ -77,7 +87,7 @@ $$
 
 ## Meaning of the coefficients
 
-Griffiths states here, and justifies in Ch. 3 ([[generalized-statistical-interpretation]]):
+Stated here, and justified in Chapter 3 ([[generalized-statistical-interpretation]]):
 
 $$
 |c_n|^2 = \text{probability that an energy measurement gives } E_n,
@@ -97,7 +107,7 @@ and in the same way $\int\Psi^*\hat H\Psi\,dx = \sum_n|c_n|^2E_n$.
 
 **Energy conservation.** The $c_n$ do not depend on $t$, so the energy probabilities, and hence $\langle H\rangle$, are constant in time.
 
-## General theorems (Griffiths Problems 2.1-2.2)
+## General theorems
 
 These hold for normalizable solutions of the TISE with real $V$.
 
@@ -108,7 +118,7 @@ These hold for normalizable solutions of the TISE with real $V$.
 
 ## Worked example
 
-!!! example "Two-state beat in the infinite square well (Griffiths Example 2.1 and Problem 2.5)"
+!!! example "Two-state beat in the infinite square well"
     **State.** Take $\Psi(x,0) = \tfrac{1}{\sqrt2}\left[\psi_1+\psi_2\right]$ in the well of width $a$ ([[infinite-square-well]]). The $\psi_n$ are real and orthonormal, so $A = 1/\sqrt2$. With $\omega \equiv (E_2-E_1)/\hbar = 3\pi^2\hbar/2ma^2$:
 
     $$
@@ -133,6 +143,6 @@ These hold for normalizable solutions of the TISE with real $V$.
 
 ## Source
 
-Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 2.1, Eqs. (2.1)-(2.21), Example 2.1, Problems 2.1, 2.2, 2.5. Page numbers are not given because the PDF used is an e-book rendering without print pagination. Equations were read from the page images. Numbers recomputed with `griffiths/ch02_tise.py` (section A).
+Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 2.1, Eqs. (2.1)-(2.21), Example 2.1, Problems 2.1, 2.2, 2.5. Page numbers are not given because the PDF used is an e-book rendering without print pagination. Equations were read from the page images. Numbers recomputed with `griffiths/ch02_tise.py` (section A). The general theorems are Problems 2.1-2.2 and the two-state example Example 2.1 with Problem 2.5.
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Sec. 1.5, pp. 11-14 (the time-independent Schrödinger equation, stationary states).

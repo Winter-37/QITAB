@@ -14,6 +14,18 @@ order: 100
 date: 2026-11-26
 ---
 
+## Introduction
+
+Even with screening, storing and transforming the two-electron integrals dominates the cost of many calculations. Two closely related techniques compress them into a product of three-index quantities with a controllable error. Nearly every modern program uses one or the other.
+
+**The familiar picture.** A product of two basis functions is a charge distribution. Many such products look alike, so a much smaller set of functions should be able to describe all of them approximately.
+
+**The result.** Viewed as a matrix over pairs of basis functions, the integrals are positive semidefinite and numerically of low rank. A **pivoted Cholesky decomposition** factorizes this matrix into vectors, stopping when the largest remaining diagonal falls below a threshold $\tau$, which also bounds every integral error by $\tau$. For water in cc-pVDZ, $\tau = 10^{-4}$ needs only about five vectors per basis function. **Density fitting** instead expands each product in an atom-centred **auxiliary basis**, fitted in the Coulomb metric. The integral error is then second order in the fitting error. Both approaches turn the four-index integrals into a few three-index tensors, which cuts storage and cost sharply.
+
+**How this note gets there.** It proves that the integral matrix is positive semidefinite, develops the pivoted Cholesky decomposition and density fitting with numerical tests, compares their costs, and shows how they lead to factorized Hamiltonians.
+
+## Notation
+
 $\chi_\mu$ are the $n$ AO basis functions. $\Omega_{\mu\nu}=\chi_\mu\chi_\nu$ is an overlap distribution, and $a=(\mu\nu)$, $\mu\ge\nu$, labels the $n(n+1)/2$ pairs. Two functions interact through
 
 $$
@@ -156,7 +168,7 @@ It brings the $E_J$ error to $-4.9\times10^{-5}$, close to the Coulomb-metric va
 
 ## Factorized Hamiltonians
 
-**Single factorization.** In the MO basis, Eq. [[#factor]] reads $(pq|rs)=\sum_LL^L_{pq}L^L_{rs}$ with $\mathbf L^L$ symmetric $n\times n$ matrices. The spin-free two-electron operator of HJO Eq. (2.2.18) becomes
+**Single factorization.** In the MO basis, Eq. [[#factor]] reads $(pq|rs)=\sum_LL^L_{pq}L^L_{rs}$ with $\mathbf L^L$ symmetric $n\times n$ matrices. The spin-free two-electron operator becomes
 
 $$
 \tfrac12\sum_{pqrs}(pq|rs)\big(E_{pq}E_{rs}-\delta_{qr}E_{ps}\big)=\tfrac12\sum_L\big(\hat L^L\big)^2-\tfrac12\sum_{ps}\Big(\sum_q(pq|qs)\Big)E_{ps},\qquad\hat L^L=\sum_{pq}L^L_{pq}E_{pq} .
@@ -197,3 +209,5 @@ Which statement comes from which paper:
 - **Gradients remark and factorized Hamiltonian.** These are general knowledge.
 
 Every number is computed with PySCF 2.15 in `Claude outputs/part0_math_batchH.py`, section B.
+
+The spin-free two-electron operator in the single-factorization paragraph is Helgaker, Jørgensen and Olsen, Eq. (2.2.18).

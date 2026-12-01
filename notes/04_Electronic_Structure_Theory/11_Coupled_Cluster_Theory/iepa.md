@@ -13,6 +13,16 @@ order: 10
 date: 2026-11-03
 ---
 
+## Introduction
+
+Correlation is mostly a matter of pairs of electrons avoiding each other. The exact correlation energy can be written as a sum of contributions from each pair of occupied spin orbitals. If the pairs were independent, each could be computed separately from a tiny CI. That is the idea of the **independent electron pair approximation** (IEPA), historically the first practical correlated method.
+
+**The familiar picture.** Chemistry already thinks in electron pairs: bonds, lone pairs and cores. One expects most correlation to happen within each pair, with weaker coupling between pairs.
+
+**The result.** In intermediate normalization the exact correlation energy is a sum of **pair energies** $e_{ij}$, each built from the doubles coefficients for that pair. IEPA obtains each $e_{ij}$ from a separate CI that excites only that pair. Neglecting the coupling among a pair's own doubles gives Epstein–Nesbet pairs, and replacing the diagonal energies by orbital-energy differences gives first-order pairs, which sum to MP2. IEPA is size-consistent, because it treats pairs separately. It is not invariant to rotations among degenerate orbitals, so its energy depends on which equivalent orbitals are used.
+
+**How this note gets there.** It derives the pair decomposition, defines IEPA and its approximations, demonstrates the invariance problem, and assesses accuracy on the H₂ dimer and water.
+
 ## Pair decomposition of the exact correlation energy
 
 **Exact statement.** Write the full CI wave function in intermediate normalization, $|\Phi_0\rangle = |\Psi_0\rangle + \sum c_i^a|\Psi_i^a\rangle + \sum_{i<j,\,a<b} c_{ij}^{ab}|\Psi_{ij}^{ab}\rangle + \cdots$. Because $H$ has at most two-body terms and Hartree-Fock orbitals satisfy Brillouin's theorem ([[brillouin-theorem]]), only doubles contribute to the energy expression:
@@ -76,7 +86,7 @@ The sum of first-order pair energies **is** the second-order Møller-Plesset ene
 
 **Hierarchy of denominators.** IEPA → EN → first order is a sequence of cruder denominators. The same EN expression reappears in [[linked-cluster-theorem]] as the infinite-order sum of a class of diagrams.
 
-!!! example "Minimal-basis H₂ (Szabo Ex. 5.1)"
+!!! example "Minimal-basis H₂"
     For a two-electron system IEPA is full CI, so $E_{\text{corr}}(\text{IEPA}) = \Delta - (\Delta^2 + K_{12}^2)^{1/2}$ with $2\Delta = 2(\varepsilon_2-\varepsilon_1) + J_{11} + J_{22} - 4J_{12} + 2K_{12}$ ([[full-ci]]).
 
     - **First-order pairs.** Summing over spin orbitals $i,j = 1,\bar1$ and $a,b = 2,\bar2$ gives $E^{(1)}_{\text{corr}} = K_{12}^2/\big(2(\varepsilon_1 - \varepsilon_2)\big)$.
@@ -87,12 +97,12 @@ The sum of first-order pair energies **is** the second-order Møller-Plesset ene
 
 **Statement.** IEPA (and EN) energies depend on which set of degenerate occupied orbitals is used. Full CI, DCI, MP2 and coupled cluster depend only on the occupied *space*. IEPA does not, because the decomposition into "pairs" changes when the occupied orbitals are mixed.
 
-**Szabo's test case.** Two minimal-basis H$_2$ molecules infinitely far apart. Each monomer has a doubly occupied $1_i$ and an empty $2_i$.
+**The test case.** Two minimal-basis H$_2$ molecules infinitely far apart. Each monomer has a doubly occupied $1_i$ and an empty $2_i$.
 
 - **Localized orbitals** ($1_1, 1_2, 2_1, 2_2$). Of the six spin-orbital pairs only $(1_1\bar1_1)$ and $(1_2\bar1_2)$ have nonzero pair energies. Each equals the exact monomer correlation energy, so IEPA is exact: $2(\Delta - (\Delta^2+K_{12}^2)^{1/2})$.
 - **Delocalized orbitals** $1_\pm = 2^{-1/2}(1_1 \pm 1_2)$, $2_\pm = 2^{-1/2}(2_1 \pm 2_2)$. The Hartree-Fock determinant is identical, but the integrals among the new orbitals are halved and spread over more pairs. Now parallel-spin pairs and cross pairs contribute, and the sum differs from the exact answer.
 
-**Size consistency survives.** For $N$ separated monomers the IEPA energy in delocalized orbitals is not $N$ times the monomer energy, but it still grows linearly in $N$, unlike DCI's $\sqrt N$. Szabo's working definition of size consistency is linear growth with $N$; equality to $N$ times the monomer additionally needs invariance.
+**Size consistency survives.** For $N$ separated monomers the IEPA energy in delocalized orbitals is not $N$ times the monomer energy, but it still grows linearly in $N$, unlike DCI's $\sqrt N$. A working definition of size consistency is linear growth with $N$; equality to $N$ times the monomer additionally needs invariance.
 
 !!! example "H₂ dimer, STO-3G, R = 1.4 bohr, monomers 100 bohr apart"
     Spin-orbital pairs; correlation energies in hartree. Computed for this note with the pair code below; "exact" is twice the monomer full CI, −0.041124.
@@ -105,22 +115,22 @@ The sum of first-order pair energies **is** the second-order Møller-Plesset ene
     | DCI | −0.04061 | −0.04061 |
 
     - **IEPA** is exact in localized orbitals and loses a third of the correlation energy in delocalized ones.
-    - **Tails between the molecules.** The table uses a real dimer 100 bohr apart, so the intermolecular Coulomb tails are not exactly zero. In Szabo's idealized model, where every intermolecular integral is set to zero, delocalized spin-orbital IEPA gives −0.02746 (Szabo −0.0275).
-    - **Spin-adapted pairs (Szabo Eqs. 5.40-5.45).** The aā and bb̄ pairs are already singlets (−0.006865 each). For the ab pair, four singlet functions arise from the ab → rs doubles; only one couples to $|\Psi_0\rangle$ (element $K_{12} = 0.181258$, $2\Delta'' = 2.723161$). The pair energy is −0.012012 with that one function and also with all four. Total spin-adapted IEPA: −0.02574 hartree, against Szabo's −0.0258. The 0.06 mHa difference is at rounding level for his tabulated integrals.
-    - **EN** is likewise noninvariant (Szabo Ex. 5.9). In localized orbitals it equals $-K_{12}^2/\Delta$ for the dimer.
+    - **Tails between the molecules.** The table uses a real dimer 100 bohr apart, so the intermolecular Coulomb tails are not exactly zero. In the idealized model, where every intermolecular integral is set to zero, delocalized spin-orbital IEPA gives −0.02746 (published −0.0275).
+    - **Spin-adapted pairs.** The aā and bb̄ pairs are already singlets (−0.006865 each). For the ab pair, four singlet functions arise from the ab → rs doubles; only one couples to $|\Psi_0\rangle$ (element $K_{12} = 0.181258$, $2\Delta'' = 2.723161$). The pair energy is −0.012012 with that one function and also with all four. Total spin-adapted IEPA: −0.02574 hartree, against the published −0.0258. The 0.06 mHa difference is at rounding level for his tabulated integrals.
+    - **EN** is likewise noninvariant. In localized orbitals it equals $-K_{12}^2/\Delta$ for the dimer.
     - **MP2 and DCI** are invariant: same value in both bases.
 
 ## How good is IEPA?
 
-**Atoms (literature values quoted by Szabo, checked against the page images of Table 5.1 and p. 285).**
+**Atoms (literature values, checked against the page images of Table 5.1 and p. 285).**
 
 - **Be.** Nesbet's large Slater-basis IEPA gives −0.0930 hartree against the exact −0.094, about 99%. The (1s,1s̄) and (2s,2s̄) opposite-spin pairs dominate (−0.0418 and −0.0454); parallel-spin pairs are tiny (−0.0008), because Hartree-Fock already builds in the Fermi hole for parallel spins.
 - **Ne.** About 107% of the exact correlation energy in a large basis, estimated 110% at the basis-set limit.
 - **N₂.** IEPA −0.412 hartree against an estimated full CI −0.35 in the same basis (18% too large); DCI gave −0.324.
 
-**Molecules (Szabo Table 5.3, H₂O, 39-STO basis).** IEPA −0.3274 against the estimated full CI −0.296 ± 0.001 hartree. That is 10.6% too large. Szabo's text says 13%; the table on p. 296 confirms the numbers, so the 13% does not follow from them (it is close to the 12.6% excess over L-CCA, −0.2908). Comparing with the exact correlation energy (−0.37) instead of the basis-set full CI would wrongly suggest that IEPA is the best method.
+**Molecules.** IEPA −0.3274 against the estimated full CI −0.296 ± 0.001 hartree. That is 10.6% too large. The published text says 13%; the table on p. 296 confirms the numbers, so the 13% does not follow from them (it is close to the 12.6% excess over L-CCA, −0.2908). Comparing with the exact correlation energy (−0.37) instead of the basis-set full CI would wrongly suggest that IEPA is the best method.
 
-!!! example "Water, Szabo geometry (R = 1.809 bohr, 104.52°), all electrons correlated"
+!!! example "Water, standard geometry (R = 1.809 bohr, 104.52°), all electrons correlated"
     Computed for this note. "% FCI" is relative to full CI in the same basis.
 
     | Basis | MP2 | EN | IEPA | FCI |
@@ -158,3 +168,7 @@ The code was validated against energies of a determinant-space Hamiltonian built
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 5.1, pp. 272-285, Eqs. (5.1)-(5.19), Ex. 5.1, 5.9; Table 5.1 (Be pair energies, from Nesbet), Table 5.3, p. 296. Numerical tables computed for this note with PySCF 2.14.
+
+Book items referred to in the text (Szabo): Ex. 5.1 (Minimal-basis H₂); Eqs. 5.40-5.45 (H₂ dimer, STO-3G, R = 1.4 bohr, monomers 100 bohr apart); Ex. 5.9 (H₂ dimer, STO-3G, R = 1.4 bohr, monomers 100 bohr apart); Table 5.3, H₂O, 39-STO basis (How good is IEPA?).
+
+The test case, the working definition of size consistency, the published values and the atomic literature values are Szabo and Ostlund's (Ch. 5, Table 5.1, pp. 285 and 296).

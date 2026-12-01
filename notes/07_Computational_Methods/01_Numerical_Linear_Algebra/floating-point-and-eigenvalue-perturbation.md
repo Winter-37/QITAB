@@ -13,9 +13,15 @@ order: 10
 date: 2026-11-21
 ---
 
-## Overview
+## Introduction
 
-An eigensolver cannot return the exact eigenvalues of a matrix stored in floating point. There are two reasons. Every eigensolver has an iterative part that must be stopped, and every intermediate number is rounded. This note fixes what "accurate" can mean for the real symmetric problem $\mathbf A\mathbf q_i = \mathbf q_i\lambda_i$, $\lambda_1\le\dots\le\lambda_n$. Every later note in this chapter is measured against this standard.
+Every quantum chemistry program diagonalizes symmetric matrices: Fock matrices, CI matrices, Hessians. Before comparing eigensolvers, one needs a standard for what "accurate" can mean when every number is stored in floating point.
+
+**The familiar picture.** Eigenvalues are the roots of the characteristic polynomial, and a good algorithm should return them exactly.
+
+**The result.** No algorithm can do that. Every eigensolver has an iterative part that must be stopped, and every intermediate number is rounded. The achievable standard is **backward stability**: the computed eigensystem is the exact one of a nearby matrix $\mathbf A+\Delta\mathbf A$, with $\|\Delta\mathbf A\|_2=O(\varepsilon)\|\mathbf A\|_2$ and $\varepsilon\approx2.2\times10^{-16}$ in double precision. Perturbation bounds then give eigenvalue errors of $O(\varepsilon\|\mathbf A\|_2)$, the same for every eigenvalue, so tiny eigenvalues lose relative accuracy. Eigenvector errors are $O(\varepsilon\|\mathbf A\|_2/\text{gap})$, so the eigenvectors of near-degenerate eigenvalues are poorly determined individually, although the subspace they span is not. The characteristic polynomial is never used, because its roots are far more sensitive than the eigenvalues.
+
+**How this note gets there.** It covers IEEE arithmetic, defines backward stability, proves the eigenvalue bound, illustrates the eigenvector bound on a $2\times2$ matrix, and draws the consequences, with numerical checks.
 
 ## Notation
 
@@ -35,7 +41,7 @@ $$
 
 Two constants are both called "machine epsilon", and they differ by a factor of 2:
 
-- **Lang's ε (NumPy's eps).** Lang quotes the bound as $\varepsilon\approx2.22\times10^{-16}$. That is $2^{-52}$, the gap between 1 and the next larger double, which is also what `numpy.finfo(float).eps` returns.
+- **ε and NumPy's eps.** The bound is often quoted as $\varepsilon\approx2.22\times10^{-16}$. That is $2^{-52}$, the gap between 1 and the next larger double, which is also what `numpy.finfo(float).eps` returns.
 - **Unit roundoff u.** Round-to-nearest gives the sharper bound $u = 2^{-53}\approx1.11\times10^{-16}$.
 
 Either one serves in bounds such as Eq. [[#backward]], where only the order of magnitude matters.
@@ -90,7 +96,7 @@ $$
 \label{evec}
 $$
 
-Lang states Eqs. [[#wh]] and [[#evec]] without proof, citing the literature. The $2\times2$ case shows where the gap comes from. For $\mathbf A = \mathrm{diag}(\lambda,\lambda+g)$ and $\mathbf E = \eta\begin{pmatrix}0&1\\1&0\end{pmatrix}$, the rotation that diagonalizes $\tilde{\mathbf A}$ ([[matrix-eigenvalue-problem]]) has $\tan2\theta = 2\eta/g$. So $\tfrac12\sin2\theta = \eta/\sqrt{g^2+4\eta^2}\le\eta/g$, which is Eq. [[#evec]] with near-equality when $\eta\ll g$.
+Eqs. [[#wh]] and [[#evec]] are standard results, stated here without full proof. The $2\times2$ case shows where the gap comes from. For $\mathbf A = \mathrm{diag}(\lambda,\lambda+g)$ and $\mathbf E = \eta\begin{pmatrix}0&1\\1&0\end{pmatrix}$, the rotation that diagonalizes $\tilde{\mathbf A}$ ([[matrix-eigenvalue-problem]]) has $\tan2\theta = 2\eta/g$. So $\tfrac12\sin2\theta = \eta/\sqrt{g^2+4\eta^2}\le\eta/g$, which is Eq. [[#evec]] with near-equality when $\eta\ll g$.
 
 ## What a stable solver therefore delivers
 
@@ -101,7 +107,7 @@ Combine Eq. [[#backward]] with Eqs. [[#weyl]] and [[#evec]]:
 3. **Eigenvectors** of well-separated eigenvalues carry an error of $O(\varepsilon)\|\mathbf A\|_2/\mathrm{gap}_i$.
 4. **Near-degenerate eigenvalues** ($\mathrm{gap}_i\lesssim\|\mathbf E\|$) have individually meaningless eigenvectors. Only the invariant subspace they span is determined. Any rotation inside it is an equally valid answer. Comparing individual eigenvectors across nearby matrices, for example orbitals along a scan, is then not well posed. Compare the projector onto the subspace instead.
 
-For special classes of matrices (for example graded or diagonally dominant ones), relative perturbations of the entries cause only relative perturbations of the eigenvalues. Suitable algorithms then get even tiny eigenvalues to high relative accuracy (Lang, ref. 4: Barlow and Demmel). Lang notes that a carefully implemented Jacobi method can, in some cases, deliver much more accurate eigensystems than the reduction-based solvers ([[jacobi-eigenvalue-method]]).
+For special classes of matrices (for example graded or diagonally dominant ones), relative perturbations of the entries cause only relative perturbations of the eigenvalues. Suitable algorithms then get even tiny eigenvalues to high relative accuracy (Barlow and Demmel). A carefully implemented Jacobi method can, in some cases, deliver much more accurate eigensystems than the reduction-based solvers ([[jacobi-eigenvalue-method]]).
 
 ## Why the characteristic polynomial is never used
 
@@ -152,4 +158,6 @@ The problem "eigenvalues of a symmetric $\mathbf A$" is well conditioned (Eq. [[
 
 Grotendorst, *Modern Methods and Algorithms of Quantum Chemistry* (NIC Series Vol. 3, 2nd ed., John von Neumann Institute for Computing, Jülich, 2000): chapter by B. Lang, "Direct Solvers for Symmetric Eigenvalue Problems", pp. 231-257, Secs. 1.2, 2.1, 2.2, pp. 232-236, Eqs. (1)-(6).
 
-The proof of Eq. [[#weyl]] from the min–max principle and the $2\times2$ illustration of Eq. [[#evec]] are mine, not Lang's. Numbers: `Claude outputs/part7_ch1_numerical_linear_algebra.py`, section A.
+The proof of Eq. [[#weyl]] from the min–max principle and the $2\times2$ illustration of Eq. [[#evec]] are worked out here; they are not in the source chapter. Numbers: `Claude outputs/part7_ch1_numerical_linear_algebra.py`, section A.
+
+Lang's chapter quotes ε ≈ 2.22×10⁻¹⁶, states the perturbation bounds without proof, and cites Barlow and Demmel (ref. 4) for relative accuracy.

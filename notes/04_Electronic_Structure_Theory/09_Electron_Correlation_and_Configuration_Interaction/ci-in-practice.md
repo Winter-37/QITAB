@@ -1,7 +1,7 @@
 ---
 id: ci-in-practice
 title: The CI method in practice - CI as frozen-orbital MCSCF, choice of orbitals, configuration selection and direct iterative solution
-summary: Jørgensen and Simons' view of configuration interaction. CI is the frozen-orbital limit of MCSCF; linear coefficients make the energy quadratic, so one eigenvalue problem gives every stationary point. Without orbital relaxation many singles are needed, and in full CI all orbital rotations are redundant. Choices of orbitals (canonical HF, MCSCF, iterative natural orbitals), perturbative and energy-based configuration selection, the power method and the perturbative (Jacobi-type) direct-CI iteration with an integral-driven σ = Hc, and the size-consistency problem (Be₂). Computed comparison of solvers for water.
+summary: Configuration interaction in practice. CI is the frozen-orbital limit of MCSCF; linear coefficients make the energy quadratic, so one eigenvalue problem gives every stationary point. Without orbital relaxation many singles are needed, and in full CI all orbital rotations are redundant. Choices of orbitals (canonical HF, MCSCF, iterative natural orbitals), perturbative and energy-based configuration selection, the power method and the perturbative (Jacobi-type) direct-CI iteration with an integral-driven σ = Hc, and the size-consistency problem (Be₂). Computed comparison of solvers for water.
 status: in-progress
 kind: algorithm
 level: intermediate
@@ -11,6 +11,16 @@ related: [natural-orbitals, size-consistency, heh-plus-minimal-basis-model, iepa
 order: 110
 date: 2026-11-03
 ---
+
+## Introduction
+
+Between the CISD truncation and full CI lies a range of practical choices: which orbitals to use, which configurations to keep, and how to solve eigenvalue problems with millions of coefficients. Each choice trades accuracy against cost.
+
+**The familiar picture.** A CI calculation needs orbitals, a list of configurations, and the lowest eigenvalue of a large matrix. Each ingredient can be chosen well or badly.
+
+**The result.** CI is MCSCF with the orbitals frozen. Its energy is quadratic in the coefficients, so one eigenvalue problem gives every stationary point at once. Without orbital relaxation, singles must be included to let the orbitals adjust, and in full CI every orbital rotation is redundant. Orbitals can be canonical Hartree–Fock, MCSCF or iterative natural orbitals. Configurations can be selected by perturbative or energy-based criteria. Large matrices are never stored: **direct CI** builds the product $\sigma = \mathbf H\mathbf c$ from the integrals and feeds it to an iterative eigensolver. Truncated CI still fails the size-consistency test, as Be₂ shows.
+
+**How this note gets there.** It places CI as frozen-orbital MCSCF, discusses orbital choice and configuration selection, develops direct iterative methods, and compares solvers for water.
 
 ## CI as the frozen-orbital limit of MCSCF
 
@@ -71,9 +81,9 @@ $$
 E = E^0 + (\mathbf C^0)^T\mathbf V\mathbf C ,
 $$
 
-in intermediate normalization (component along the reference fixed to 1). Each iteration adds higher-order corrections. The first iteration from the HF vector, with $\mathbf H^0$ the full diagonal, is the Epstein-Nesbet second-order energy ([[iepa]]). Damping may be needed when the first steps oscillate (J-S Problem 2.5).
+in intermediate normalization (component along the reference fixed to 1). Each iteration adds higher-order corrections. The first iteration from the HF vector, with $\mathbf H^0$ the full diagonal, is the Epstein-Nesbet second-order energy ([[iepa]]). Damping may be needed when the first steps oscillate.
 
-**Integral-driven direct CI.** For a reference plus pair excitations, J-S write the elements of $\mathbf V\mathbf C$ as sums of two-electron integrals times coefficients (Eqs. 2.111-2.117). The iteration can then be organized by reading each integral once per iteration and adding its contributions to all affected coefficients, without ever building $\mathbf H$. This is the idea of direct CI; graphical unitary-group (GUGA) programs are organized the same way. Modern codes use the Davidson subspace method on the same $\boldsymbol\sigma = \mathbf H\mathbf c$ products (general knowledge).
+**Integral-driven direct CI.** For a reference plus pair excitations, the elements of $\mathbf V\mathbf C$ can be written as sums of two-electron integrals times coefficients. The iteration can then be organized by reading each integral once per iteration and adding its contributions to all affected coefficients, without ever building $\mathbf H$. This is the idea of direct CI; graphical unitary-group (GUGA) programs are organized the same way. Modern codes use the Davidson subspace method on the same $\boldsymbol\sigma = \mathbf H\mathbf c$ products (general knowledge).
 
 !!! example "Water full CI, STO-3G, 441 determinants (computed for this note)"
     $\boldsymbol\sigma = \mathbf H\mathbf c$ from PySCF's string-driven contraction; $\mathbf H$ is never stored. Errors in the electronic energy relative to full CI:
@@ -95,15 +105,15 @@ in intermediate normalization (component along the reference fixed to 1). Each i
     - **Power method.** Needs hundreds of iterations, because $|E_1 - \text{shift}|/|E_0 - \text{shift}|$ is close to 1.
     - **Davidson.** Builds an optimal subspace from the same diagonal-preconditioned residuals.
 
-    **HeH⁺ (J-S Problem 2.5).** The 3×3 version of the perturbative iteration converges to the full CI root in about 4 iterations ([[heh-plus-minimal-basis-model]]).
+    **HeH⁺.** The 3×3 version of the perturbative iteration converges to the full CI root in about 4 iterations ([[heh-plus-minimal-basis-model]]).
 
 ## Size consistency
 
-**Be₂ (J-S's example).** Suppose $2s^2$ and $2p^2$ ($^1S$) are needed for Be. A balanced Be₂ calculation that dissociates to two such atoms must then contain $2s_A^22s_B^2$, $2s_A^22p_B^2$, $2p_A^22s_B^2$ and $2p_A^22p_B^2$. The last is a **quadruple** excitation relative to $2s_A^22s_B^2$, and Be$_n$ would need $2n$-fold excitations.
+**Be₂.** Suppose $2s^2$ and $2p^2$ ($^1S$) are needed for Be. A balanced Be₂ calculation that dissociates to two such atoms must then contain $2s_A^22s_B^2$, $2s_A^22p_B^2$, $2p_A^22s_B^2$ and $2p_A^22p_B^2$. The last is a **quadruple** excitation relative to $2s_A^22s_B^2$, and Be$_n$ would need $2n$-fold excitations.
 
 **Consequence.** A doubles CI or MCSCF can give a smooth curve that is still unbalanced: it correlates the molecule near equilibrium better than the fragments at dissociation. Reaction and bond energies need a method that is size consistent ([[size-consistency]]). MCSCF with orbital optimization keeps expansions short enough to choose configurations physically, but does not remove the problem. J-S's numerical illustration is $n$ separated HeH⁺ ions ([[heh-plus-minimal-basis-model]]).
 
-**Data handling.** J-S close by noting that the integral-transformation, storage and eigenvalue technology developed for large CI is the same machinery that makes efficient MCSCF, HF, coupled-cluster and Green's-function programs possible.
+**Data handling.** The integral-transformation, storage and eigenvalue technology developed for large CI is the same machinery that makes efficient MCSCF, HF, coupled-cluster and Green's-function programs possible.
 
 ## Code
 
@@ -122,3 +132,7 @@ for it in range(30):                         # J-S Eqs. (2.109)-(2.110), H0 = di
 ## Source
 
 Jørgensen and Simons, *Second Quantization-Based Methods in Quantum Chemistry* (Academic Press, New York, 1981), Ch. 2, Sec. D "Configuration Interaction Method", pp. 39-48, Eqs. (2.93)-(2.117); Problem 2.5, p. 52, and Solution pp. 60-62. The Davidson remark is general knowledge. Water numbers computed for this note with PySCF 2.14.
+
+Book items referred to in the text (J-S): Problem 2.5 (Large CI matrices: direct methods); Problem 2.5 (Water full CI, STO-3G, 441 determinants (computed for this note)).
+
+The chapter follows Jørgensen and Simons, Ch. 2; the integral-driven expressions are their Eqs. (2.111)-(2.117), and the Be₂ example is theirs.

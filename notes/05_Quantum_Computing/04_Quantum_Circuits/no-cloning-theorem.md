@@ -1,7 +1,7 @@
 ---
 id: no-cloning-theorem
 title: The no-cloning theorem
-summary: No unitary maps |ψ⟩|s⟩ to |ψ⟩|ψ⟩ for every state: taking the inner product of two cloning equations gives ⟨ψ|φ⟩ = ⟨ψ|φ⟩², so only identical or orthogonal states can be copied. A CNOT copies |0⟩ and |1⟩ but turns |+⟩|0⟩ into a Bell state, whose overlap² with |+⟩|+⟩ is ½. Imperfect copying is allowed: the Bužek–Hillery universal cloner gives two copies, each with fidelity 5/6 for every input (my addition, verified). Consequences: unknown states cannot be read out from one copy, quantum states cannot be backed up, and intermediate data cannot be inspected without disturbing it.
+summary: No unitary maps |ψ⟩|s⟩ to |ψ⟩|ψ⟩ for every state: taking the inner product of two cloning equations gives ⟨ψ|φ⟩ = ⟨ψ|φ⟩², so only identical or orthogonal states can be copied. A CNOT copies |0⟩ and |1⟩ but turns |+⟩|0⟩ into a Bell state, whose overlap² with |+⟩|+⟩ is ½. Imperfect copying is allowed: the Bužek–Hillery universal cloner gives two copies, each with fidelity 5/6 for every input (verified). Consequences: unknown states cannot be read out from one copy, quantum states cannot be backed up, and intermediate data cannot be inspected without disturbing it.
 status: in-progress
 kind: theory
 level: introductory
@@ -12,13 +12,15 @@ order: 10
 date: 2026-11-17
 ---
 
-## Overview
+## Introduction
 
-Copying is the most basic operation on classical data. It underlies memory, backups, error correction by repetition, and debugging by inspection. For quantum states it is impossible. This note gives the one-line proof, shows where the naive copying circuit fails, and lists what follows. The theorem is behind several design constraints on quantum algorithms:
+Copying is the most basic operation on classical data: it underlies memory, backups, error correction by repetition and debugging by inspection. For quantum states it is impossible, and that fact shapes how quantum algorithms extract results and how quantum errors are corrected.
 
-- results must be extracted by measurement statistics, not by reading out the state;
-- error correction must work without copying;
-- teleportation must destroy the original.
+**The familiar picture.** A classical bit is copied by XOR-ing it onto a blank bit. The quantum analogue, a CNOT onto $|0\rangle$, copies $|0\rangle$ and $|1\rangle$, but turns $|+\rangle$ into an entangled Bell state instead of two copies.
+
+**The result.** The **no-cloning theorem**: no unitary copies every state. Taking the inner product of two cloning equations forces the overlap of the states to be 0 or 1, so only identical or orthogonal states can be copied. Approximate copies are allowed: a universal cloner gives two copies, each with fidelity 5/6, for every input. As consequences, an unknown state cannot be read out from one copy, error correction cannot use repetition, and teleportation must destroy the original.
+
+**How this note gets there.** It shows where the naive copying circuit fails, proves the theorem and its extensions, gives the universal cloner, and lists the consequences.
 
 ## The naive copy
 
@@ -60,11 +62,11 @@ So $x=0$ or $x=1$: a cloner can copy only states that are identical or orthogona
 **Remarks.**
 - The proof uses only linearity and inner-product preservation. Allowing an ancilla in the machine ($U|\psi\rangle|s\rangle|m\rangle=|\psi\rangle|\psi\rangle|m_\psi\rangle$) gives $x=x^2\langle m_\psi|m_\varphi\rangle$. For $0<|x|<1$ this needs $|\langle m_\psi|m_\varphi\rangle|=1/|x|>1$, which is impossible.
 - Non-unitary devices do no better. A device that clones non-orthogonal states perfectly would let two non-orthogonal states be distinguished with certainty, by cloning many times and measuring, which [[projective-and-povm-measurements]] forbids.
-- Mixed-state versions exist ("no-broadcasting") and need more care in their definitions (N&C Box 12.1, discussion).
+- Mixed-state versions exist ("no-broadcasting") and need more care in their definitions.
 
 ## Imperfect cloning
 
-The theorem forbids perfect copies, not approximate ones. A standard example, not in Nielsen and Chuang, is the **Bužek–Hillery universal cloner**. It uses one input qubit, a blank and an ancilla:
+The theorem forbids perfect copies, not approximate ones. A standard example is the **Bužek–Hillery universal cloner**. It uses one input qubit, a blank and an ancilla:
 
 $$
 |0\rangle\mapsto\sqrt{\tfrac23}\,|00\rangle|0\rangle+\sqrt{\tfrac16}\,\big(|01\rangle+|10\rangle\big)|1\rangle ,\qquad
@@ -84,6 +86,6 @@ This map is an isometry, so it is physically realizable. Each of the two output 
 ## Source
 
 - Nielsen and Chuang, *Quantum Computation and Quantum Information* (10th anniversary ed., Cambridge University Press, 2010), Sec. 1.3.5, pp. 24–25, Eqs. (1.21)–(1.22) and Figure 1.11; Box 12.1, p. 532, Eqs. (12.1)–(12.5). Page numbers are those printed in the book.
-- The Bužek–Hillery cloner is my addition: V. Bužek and M. Hillery, *Phys. Rev. A* **54**, 1844 (1996). The reference is from memory and marked to verify.
+- The Bužek–Hillery cloner is not in Nielsen and Chuang: V. Bužek and M. Hillery, "Quantum copying: Beyond the no-cloning theorem", *Phys. Rev. A* **54**, 1844 (1996), doi:10.1103/PhysRevA.54.1844. The optimality of the fidelity 5/6 is quoted, not proved here.
 
 Checks are in `nielsen_chuang/part5_batch7.py` (section A).

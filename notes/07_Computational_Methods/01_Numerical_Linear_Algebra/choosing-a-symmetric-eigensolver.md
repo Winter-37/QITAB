@@ -12,9 +12,15 @@ order: 90
 date: 2026-11-21
 ---
 
-## Overview
+## Introduction
 
-The previous notes give the pieces. This one puts them together the way Lang's synopsis does, adds operation counts, and maps the pieces onto the library calls actually used in Python.
+The preceding notes give the pieces of a dense symmetric eigensolver. In practice the question is which combination to use, and which library routine actually runs when Python's `eigh` is called.
+
+**The familiar picture.** `numpy.linalg.eigh(A)` returns eigenvalues and eigenvectors, and the choice of algorithm is left to the library.
+
+**The result.** The path depends on whether the matrix is full or banded, whether the problem is standard or generalized, and whether all or only some eigenpairs are wanted. Phase I (tridiagonal reduction) is common to all paths. Phase II is QR iteration, divide and conquer, or bisection with inverse iteration. Speed on modern machines is decided by how much of the work runs as matrix–matrix products (BLAS-3), not by the flop count alone. `numpy.linalg.eigh` calls LAPACK's divide-and-conquer driver, and `scipy.linalg.eigh` exposes several others. For large matrices from which few eigenpairs are wanted, iterative solvers take over.
+
+**How this note gets there.** It tabulates the paths and their costs, explains blocking, maps the LAPACK drivers to the Python calls, and measures timings and accuracies for a $1500\times1500$ matrix.
 
 ## Computational paths
 
@@ -27,7 +33,7 @@ The previous notes give the pieces. This one puts them together the way Lang's s
 | generalized $\mathbf A\mathbf q = \mathbf B\mathbf q\lambda$ | Cholesky of $\mathbf B$ ([[cholesky-and-generalized-eigenproblem]]), then any path above | | $\mathbf q = \mathbf L^{-\mathsf T}\tilde{\mathbf q}$ |
 | nearly diagonal $\mathbf A$ | none | Jacobi ([[jacobi-eigenvalue-method]]) | accumulated rotations |
 
-Points from Lang's discussion that decide between paths:
+Points that decide between paths:
 
 - **Clustered spectra** make inverse iteration need explicit orthogonalization; QR and divide and conquer do not.
 - **Very accurate small eigenvalues** of special matrix classes can favour a carefully implemented Jacobi method.
@@ -46,11 +52,11 @@ Points from Lang's discussion that decide between paths:
 | divide and conquer | dominated by the merge products $\mathbf X\mathbf Y$ | 3 |
 | Jacobi | $\approx3n^3$ per sweep, about $\log n$ sweeps | rotations |
 | Cholesky | $\tfrac13n^3$ | 3 when blocked |
-| generalized problem, Algorithm 5 | $\approx12n^3$ | mostly 3 |
+| generalized problem, Cholesky reduction | $\approx12n^3$ | mostly 3 |
 
 ## Why the BLAS level matters
 
-On cache-based machines the speed is set by the **re-use factor** $r$, the flop performed per number moved between main memory and cache. Lang's examples:
+On cache-based machines the speed is set by the **re-use factor** $r$, the flop performed per number moved between main memory and cache. Examples:
 
 | BLAS routine | operation | $r$ | Mflop/s on a 266 MHz Pentium II ($n = 1000$) |
 |---|---|---:|---:|
@@ -79,9 +85,9 @@ Two practical points from the same documentation. First, the eigenvalues can dif
 
 ## When not to use a dense solver
 
-Direct solvers are the method of choice when a significant part of the eigensystem of a small to medium matrix is wanted. Lang's numbers are $n\lesssim5000$; with today's memory the practical limit is much higher. When only a few eigenpairs (Lang: up to about 100) of a very large, typically sparse, matrix are wanted, use iterative subspace methods that need only products $\mathbf A\mathbf x$, such as CI $\sigma$-vectors ([[determinant-strings-and-direct-ci]]). This is the Davidson approach of [[ci-optimization-newton-and-davidson]], treated as an algorithm in [[davidson-and-jacobi-davidson-methods]] (Lanczos: [[lanczos-and-krylov-subspaces]]).
+Direct solvers are the method of choice when a significant part of the eigensystem of a small to medium matrix is wanted. Around 2000 the practical range was $n\lesssim5000$; with today's memory the limit is much higher. When only a few eigenpairs (up to about 100) of a very large, typically sparse, matrix are wanted, use iterative subspace methods that need only products $\mathbf A\mathbf x$, such as CI $\sigma$-vectors ([[determinant-strings-and-direct-ci]]). This is the Davidson approach of [[ci-optimization-newton-and-davidson]], treated as an algorithm in [[davidson-and-jacobi-davidson-methods]] (Lanczos: [[lanczos-and-krylov-subspaces]]).
 
-Lang's advice on software still holds. Use established libraries rather than one's own implementation: they handle scaling, balancing and the many pitfalls that await the inexperienced programmer. Link them to an optimized BLAS, since modern dense solvers are only as fast as their BLAS. For distributed memory, ScaLAPACK is the analogue of LAPACK.
+Use established libraries rather than one's own implementation: they handle scaling, balancing and the many pitfalls that await the inexperienced programmer. Link them to an optimized BLAS, since modern dense solvers are only as fast as their BLAS. For distributed memory, ScaLAPACK is the analogue of LAPACK.
 
 !!! example "Measured: random symmetric 1500×1500, single-threaded OpenBLAS (this container; timings are machine dependent)"
     | call | time (s) | $\|\mathbf A\mathbf V-\mathbf V\boldsymbol\Lambda\|_F/\|\mathbf A\|_F$ | $\|\mathbf V^{\mathsf T}\mathbf V-\mathbf 1\|_F$ |
@@ -107,3 +113,5 @@ Lang's advice on software still holds. Use established libraries rather than one
 Grotendorst, *Modern Methods and Algorithms of Quantum Chemistry* (NIC Series Vol. 3, 2nd ed., John von Neumann Institute for Computing, Jülich, 2000): chapter by B. Lang, "Direct Solvers for Symmetric Eigenvalue Problems", pp. 231-257, Secs. 1.3, 2.3, 7, 8, pp. 233, 236-237, 256-257, Table 1, Fig. 4.
 
 The library mapping is from the docstrings of `numpy.linalg.eigh` and `scipy.linalg.eigh` (NumPy 2.5.3, SciPy 1.18.1); the identification of `dsyevr` with MRRR is marked "to verify". Timings: `Claude outputs/part7_ch1_numerical_linear_algebra.py`, section I.
+
+The decision points, the re-use examples, the size ranges and the advice on software are from Lang's chapter, Secs. 7-8.

@@ -13,11 +13,21 @@ order: 80
 date: 2026-11-25
 ---
 
+## Introduction
+
+Fourier series expand a function in sines and cosines. The same idea works with the eigenfunctions of any Sturm–Liouville problem: Legendre polynomials, Hermite functions, spherical Bessel functions. This is exactly what quantum chemistry does when it expands a wave function in a basis.
+
+**The result.** Coefficients are found by projection. Truncating after $N$ terms gives the best possible least-squares approximation with $N$ functions, and the error falls faster the smoother the function is. **Generating functions** pack an entire family of polynomials into one formula, and they give two expansions used constantly in molecular physics: the Laplace expansion of $1/|\mathbf r-\mathbf r'|$, which separates the Coulomb interaction into radial and angular parts, and the Rayleigh expansion of a plane wave in spherical waves.
+
+**How this note gets there.** It sets up eigenfunction expansions, introduces generating functions, derives the Laplace and Rayleigh expansions, writes Green's functions as eigenfunction sums, and works examples.
+
+## Units and notation
+
 $\{y_n\}$ are the eigenfunctions of a self-adjoint Sturm–Liouville problem with weight $w$ ([[sturm-liouville-theory]]), $N_n = \langle y_n|y_n\rangle_w$. $r_< = \min(r, r')$, $r_> = \max(r, r')$, and $\gamma$ is the angle between $\mathbf r$ and $\mathbf r'$. Spherical harmonics are orthonormal on the sphere with the Condon–Shortley phase.
 
 ## Expansion in eigenfunctions
 
-**The generalized Fourier series.** For square-integrable $f$ (Arfken Sec. 10.4):
+**The generalized Fourier series.** For square-integrable $f$:
 
 $$
 f(x) = \sum_nc_ny_n(x),\qquad c_n = \frac{\langle y_n|f\rangle_w}{N_n} = \frac1{N_n}\int_a^bw\,y_n^*f\,dx .
@@ -44,7 +54,7 @@ This is the function-space form of $\sum_n|n\rangle\langle n| = 1$.
 
 **Definition.** A generating function $g(x, t) = \sum_nf_n(x)t^n$ packages a whole family into one function. Expanding $g$ in $t$ ([[taylor-and-maclaurin-expansions]]) gives the members. Differentiating $g$ in $t$ or $x$ gives the recurrence relations.
 
-**The two most used** (Arfken Secs. 12.1 and 13.1):
+**The two most used**:
 
 $$
 \frac1{\sqrt{1 - 2xt + t^2}} = \sum_{l=0}^\infty P_l(x)\,t^l\quad(|t| < 1),\qquad
@@ -56,7 +66,7 @@ The Legendre generating function is the binomial series of $(1 - u)^{-1/2}$ with
 
 ## The Laplace expansion of 1/|r − r'|
 
-**The expansion.** Write $|\mathbf r - \mathbf r'| = r_>\sqrt{1 - 2t\cos\gamma + t^2}$ with $t = r_</r_>$. Eq. [[#genfun]] then gives (Arfken Sec. 12.1)
+**The expansion.** Write $|\mathbf r - \mathbf r'| = r_>\sqrt{1 - 2t\cos\gamma + t^2}$ with $t = r_</r_>$. Eq. [[#genfun]] then gives
 
 $$
 \frac1{|\mathbf r - \mathbf r'|} = \sum_{l=0}^\infty\frac{r_<^l}{r_>^{l+1}}P_l(\cos\gamma) .
@@ -68,7 +78,7 @@ $$
 - **Multipole expansions.** For $r > r'$ and a charge distribution at $\mathbf r'$, the $l$-th term is the $2^l$-pole potential. The first three terms are the Taylor expansion of [[multivariable-taylor-expansion]], and the full series is the multipole expansion of [[electric-and-magnetic-multipole-moments]].
 - **Two-electron integrals over atoms.** With $r_<$ and $r_>$ the two electron distances, the radial factor does not separate, but the angular one does, after the addition theorem.
 
-**The addition theorem.** For the angle $\gamma$ between directions $(\theta,\phi)$ and $(\theta',\phi')$ (Arfken Sec. 12.8):
+**The addition theorem.** For the angle $\gamma$ between directions $(\theta,\phi)$ and $(\theta',\phi')$:
 
 $$
 P_l(\cos\gamma) = \frac{4\pi}{2l + 1}\sum_{m=-l}^lY_{lm}^*(\theta',\phi')\,Y_{lm}(\theta,\phi) .
@@ -81,11 +91,11 @@ $$
 \frac1{r_{12}} = \sum_{lm}\frac{4\pi}{2l + 1}\frac{r_<^l}{r_>^{l+1}}Y_{lm}^*(\hat{\mathbf r}_2)Y_{lm}(\hat{\mathbf r}_1).
 $$
 
-The angular integrals then reduce to Gaunt coefficients, integrals of three spherical harmonics (Arfken Sec. 12.9). These give the Slater–Condon parameters $F^k$, $G^k$ of atomic structure and the selection rules for which $l$ contribute.
+The angular integrals then reduce to Gaunt coefficients, integrals of three spherical harmonics. These give the Slater–Condon parameters $F^k$, $G^k$ of atomic structure and the selection rules for which $l$ contribute.
 
 ## The Rayleigh plane-wave expansion
 
-**The expansion.** A plane wave is a sum of spherical waves (Arfken Exercise 12.4.7):
+**The expansion.** A plane wave is a sum of spherical waves:
 
 $$
 e^{ikr\cos\theta} = \sum_{l=0}^\infty(2l + 1)\,i^l\,j_l(kr)\,P_l(\cos\theta)
@@ -99,7 +109,7 @@ with the spherical Bessel functions $j_l$ of [[spherical-bessel-functions]]. The
 
 ## Green's functions as eigenfunction sums
 
-**The expansion.** To solve $(\mathcal L + \lambda w)u = -wf$ with self-adjoint boundary conditions, expand both $u$ and $f$ in the $y_n$. Then each coefficient satisfies $(\lambda - \lambda_n)u_n = -f_n$, and (Arfken Sec. 10.5)
+**The expansion.** To solve $(\mathcal L + \lambda w)u = -wf$ with self-adjoint boundary conditions, expand both $u$ and $f$ in the $y_n$. Then each coefficient satisfies $(\lambda - \lambda_n)u_n = -f_n$, and
 
 $$
 u(x) = \int G(x, x')f(x')w(x')\,dx',\qquad G(x, x') = \sum_n\frac{y_n(x)\,y_n^*(x')}{N_n(\lambda_n - \lambda)} .
@@ -131,3 +141,5 @@ $$
 ## Source
 
 Arfken and Weber, *Mathematical Methods for Physicists* (Elsevier, 2005), Sec. 10.4 (completeness, Bessel's inequality), Sec. 10.5 (Green's function by eigenfunction expansion), Sec. 11.7 (spherical Bessel functions), Exercise 12.4.7 (the Rayleigh plane-wave expansion), Sec. 12.1 (Legendre generating function and the potential of a displaced charge), Sec. 12.8 (addition theorem), Sec. 12.9 (integrals of three $Y$'s), Sec. 13.1 (Hermite generating function). The basis-set and partial-wave remarks are general knowledge. Calculations in `Claude outputs/part0_math_batchE.py`, sections C and E.
+
+Book items referred to in the text (Arfken): Sec. 10.4 (Expansion in eigenfunctions); Secs. 12.1 and 13.1 (Generating functions); Sec. 12.1 (The Laplace expansion of 1/|r − r'|); Sec. 12.8 (The Laplace expansion of 1/|r − r'|); Sec. 12.9 (The Laplace expansion of 1/|r − r'|); Exercise 12.4.7 (The Rayleigh plane-wave expansion); Sec. 10.5 (Green's functions as eigenfunction sums).

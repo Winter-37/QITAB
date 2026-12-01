@@ -13,6 +13,16 @@ date: 2026-11-03
 conventions: [ia-letters, chemists-integrals]
 ---
 
+## Introduction
+
+The Hartree–Fock equations are integro-differential equations in three dimensions, which cannot be solved directly for a molecule. Two steps make them practical for closed-shell molecules: integrate out spin, and expand the orbitals in a finite set of basis functions. The result is **restricted Hartree–Fock** (RHF) in the form every program uses.
+
+**The familiar picture.** In LCAO theory a molecular orbital is a linear combination of atomic orbitals, and its coefficients come from a secular equation, as in Hückel theory. RHF does the same thing with the full electron repulsion included.
+
+**The result.** For a closed shell, with each spatial orbital doubly occupied, the spin-orbital Fock operator reduces to a spatial one: $f = h + \sum_i(2J_i - K_i)$. Expanding each orbital in $K$ basis functions turns the eigenvalue equation into the **Roothaan equations**, a generalized matrix eigenvalue problem $\mathbf{FC} = \mathbf{SC}\boldsymbol\varepsilon$ with the overlap matrix $\mathbf S$. The Fock matrix depends on the orbitals through the **density matrix** $\mathbf P$, so the equations are nonlinear and must be solved iteratively. The energy is half the trace of $\mathbf P(\mathbf H + \mathbf F)$.
+
+**How this note gets there.** It derives the closed-shell spatial equations, introduces the basis, defines the density and Fock matrices, writes the energy, and works through H₂ in the STO-3G basis.
+
 ## Closed-shell spatial equations
 
 A closed-shell determinant has $N/2$ doubly occupied spatial orbitals,
@@ -42,7 +52,7 @@ J_i(1)\psi(1) = \Big[\int\mathrm d\mathbf r_2\,\psi_i^*(2)r_{12}^{-1}\psi_i(2)\B
 K_i(1)\psi(1) = \Big[\int\mathrm d\mathbf r_2\,\psi_i^*(2)r_{12}^{-1}\psi(2)\Big]\psi_i(1).
 $$
 
-**Orbital energies and total energy (Szabo Ex. 3.9).**
+**Orbital energies and total energy.**
 
 $$
 \varepsilon_p = h_{pp} + \sum_i^{N/2}\big(2J_{pi} - K_{pi}\big),
@@ -78,10 +88,10 @@ $$
 $\mathbf C$ the $K\times K$ coefficient matrix (MOs in columns), and $\boldsymbol\varepsilon$ diagonal. These are the **Roothaan (Roothaan-Hall) equations**. Orthonormal MOs require
 
 $$
-\mathbf C^\dagger\mathbf S\mathbf C = \mathbf 1
+\mathbf C^\dagger\mathbf S\mathbf C = \mathbf 1 .
 $$
 
-(Szabo Ex. 3.10). For $\mathbf S = \mathbf 1$ the problem reduces to an ordinary eigenvalue problem. Otherwise orthogonalize first ([[basis-orthogonalization]]).
+For $\mathbf S = \mathbf 1$ the problem reduces to an ordinary eigenvalue problem. Otherwise orthogonalize first ([[basis-orthogonalization]]).
 
 ## The density matrix
 
@@ -99,9 +109,9 @@ $$
 \operatorname{tr}(\mathbf{PS}) = \sum_{\mu\nu}P_{\mu\nu}S_{\nu\mu} = N .
 $$
 
-$\rho(\mathbf r)$ is also the expectation value of $\hat\rho(\mathbf r) = \sum_i\delta(\mathbf r_i - \mathbf r)$ (Szabo Ex. 3.11).
+$\rho(\mathbf r)$ is also the expectation value of $\hat\rho(\mathbf r) = \sum_i\delta(\mathbf r_i - \mathbf r)$.
 
-**Idempotency (Szabo Ex. 3.12).** From $\mathbf C^\dagger\mathbf{SC} = \mathbf 1$ restricted to occupied columns,
+**Idempotency.** From $\mathbf C^\dagger\mathbf{SC} = \mathbf 1$ restricted to occupied columns,
 
 $$
 \mathbf{PSP} = 2\mathbf P ,
@@ -111,7 +121,7 @@ so $\tfrac12\mathbf P$ is idempotent in the metric $\mathbf S$. It projects onto
 
 ## The Fock matrix
 
-The Fock operator depends on the orbitals only through $\mathbf P$ (Szabo Ex. 3.13):
+The Fock operator depends on the orbitals only through $\mathbf P$:
 
 $$
 f(\mathbf r_1) = h(\mathbf r_1) + \tfrac12\sum_{\lambda\sigma}P_{\lambda\sigma}\int\mathrm d\mathbf r_2\ \phi_\sigma^*(2)\,\big(2 - \mathscr P_{12}\big)\,r_{12}^{-1}\,\phi_\lambda(2),
@@ -135,7 +145,7 @@ $$
 
 $\mathbf H^{\text{core}}$ is computed once. $\mathbf G$ needs the two-electron integrals and the current $\mathbf P$, so $\mathbf F = \mathbf F(\mathbf P)$ and the Roothaan equations are **nonlinear**: they must be solved by iteration ([[scf-procedure]]).
 
-**Integral count (Szabo Ex. 3.14).** For real basis functions, $(\mu\nu|\lambda\sigma)$ has 8-fold permutational symmetry. With $n = K(K+1)/2$ unique pairs, the number of unique integrals is $n(n+1)/2$. For $K = 100$ this is $5050\cdot5051/2 = 12\,753\,775\approx K^4/8$. Their evaluation and contraction dominate the cost of conventional Hartree-Fock, formally $O(K^4)$.
+**Integral count.** For real basis functions, $(\mu\nu|\lambda\sigma)$ has 8-fold permutational symmetry. With $n = K(K+1)/2$ unique pairs, the number of unique integrals is $n(n+1)/2$. For $K = 100$ this is $5050\cdot5051/2 = 12\,753\,775\approx K^4/8$. Their evaluation and contraction dominate the cost of conventional Hartree-Fock, formally $O(K^4)$.
 
 ## Energy
 
@@ -147,7 +157,7 @@ $$
 
 This is the matrix form of $\sum_i(h_{ii} + \varepsilon_i)$.
 
-!!! example "STO-3G H₂ at R = 1.4 bohr (Szabo Sec. 3.5.2, Ex. 3.22-3.27)"
+!!! example "STO-3G H₂ at R = 1.4 bohr"
     Basis: one STO-3G 1s on each H ($\zeta = 1.24$). AO integrals from PySCF (hartree):
 
     | Integral | Value |
@@ -162,27 +172,27 @@ This is the matrix form of $\sum_i(h_{ii} + \varepsilon_i)$.
 
     **Coefficients.** Symmetry fixes the MOs: $\psi_{1,2} = [2(1\pm S_{12})]^{-1/2}(\phi_1\pm\phi_2)$. So $P_{\mu\nu} = (1+S_{12})^{-1} = 0.6027$ for all four elements, and $\operatorname{tr}(\mathbf{PS}) = 2$.
 
-    **One-electron H₂⁺ orbital energies (Ex. 3.23).** $(H_{11}+H_{12})/(1+S_{12}) = -1.2528$ and $(H_{11}-H_{12})/(1-S_{12}) = -0.4756$.
+    **One-electron H₂⁺ orbital energies.** $(H_{11}+H_{12})/(1+S_{12}) = -1.2528$ and $(H_{11}-H_{12})/(1-S_{12}) = -0.4756$.
 
-    **Converged Fock matrix (Ex. 3.25).** $F_{11} = F_{22} = -0.3655$, $F_{12} = -0.5939$.
+    **Converged Fock matrix.** $F_{11} = F_{22} = -0.3655$, $F_{12} = -0.5939$.
 
-    **Orbital energies (Ex. 3.26).**
+    **Orbital energies.**
     $$
     \varepsilon_1 = \frac{F_{11}+F_{12}}{1+S_{12}} = -0.5782,
     \qquad
     \varepsilon_2 = \frac{F_{11}-F_{12}}{1-S_{12}} = +0.6703 .
     $$
 
-    **Energy (Ex. 3.27).**
+    **Energy.**
     $$
     E_0 = \frac{F_{11}+H_{11}+F_{12}+H_{12}}{1+S_{12}} = -1.8310,
     \qquad
     E_{\text{tot}} = E_0 + \frac{1}{1.4} = -1.1167 .
     $$
 
-    All values match Szabo's to four decimals and the MO-based numbers in [[minimal-basis-h2-model]]. They were checked with an independent Szabo-style SCF code; $\mathbf{PSP} = 2\mathbf P$ holds to $10^{-15}$.
+    All values match the published ones to four decimals and the MO-based numbers in [[minimal-basis-h2-model]]. They were checked with an independent SCF code; $\mathbf{PSP} = 2\mathbf P$ holds to $10^{-15}$.
 
-!!! example "Bond length and exponent of STO-3G H₂ (Szabo Tables 3.2, 3.3)"
+!!! example "Bond length and exponent of STO-3G H₂"
     **Bond-length scan** ($\zeta = 1.24$), total energy in hartree:
 
     | $R$ (bohr) | 1.32 | 1.34 | 1.36 | 1.38 | 1.40 |
@@ -197,8 +207,12 @@ This is the matrix form of $\sum_i(h_{ii} + \varepsilon_i)$.
     |---|---:|---:|---:|---:|
     | $E_{\text{tot}}$ | −1.08164 | −1.11089 | −1.11912 | −1.10714 |
 
-    The optimum is $\zeta = 1.190$, larger than the free-atom value 1.0. The bonded electron cloud is contracted. Szabo prints −1.11672 at 1.40 bohr; the last-digit difference comes from integral precision.
+    The optimum is $\zeta = 1.190$, larger than the free-atom value 1.0. The bonded electron cloud is contracted. The published value is −1.11672 at 1.40 bohr; the last-digit difference comes from integral precision.
 
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 3.4.1-3.4.4, pp. 131-142, Eqs. (3.112)-(3.157), Ex. 3.9-3.14; Sec. 3.5.2, pp. 159-168, Ex. 3.22-3.27. Numbers recomputed for this note.
+
+Book items referred to in the text (Szabo): Ex. 3.9 (Closed-shell spatial equations); Ex. 3.10 (Introducing a basis: the Roothaan equations); Ex. 3.11 (The density matrix); Ex. 3.12 (The density matrix); Ex. 3.13 (The Fock matrix); Ex. 3.14 (The Fock matrix); Sec. 3.5.2, Ex. 3.22-3.27 (STO-3G H₂ at R = 1.4 bohr); Ex. 3.23 (STO-3G H₂ at R = 1.4 bohr); Ex. 3.25 (STO-3G H₂ at R = 1.4 bohr); Ex. 3.26 (STO-3G H₂ at R = 1.4 bohr); Ex. 3.27 (STO-3G H₂ at R = 1.4 bohr); Tables 3.2, 3.3 (Bond length and exponent of STO-3G H₂).
+
+The published H₂ values compared are those of Szabo and Ostlund, Sec. 3.5.2 and Tables 3.2-3.3.

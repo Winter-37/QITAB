@@ -13,6 +13,16 @@ order: 80
 date: 2026-11-25
 ---
 
+## Introduction
+
+The geometric series $1/(1-x)=1+x+x^2+\cdots$ is the first series anyone learns. It has a powerful generalization: the same formula holds with $x$ replaced by a matrix or an operator, as long as that operator is "small" in the right sense. This **Neumann series** is behind iterative solvers, perturbation theory and the Dyson equation for Green's functions.
+
+**The result.** $(1-\mathbf A)^{-1}=\sum_k\mathbf A^k$ converges when every eigenvalue of $\mathbf A$ has modulus below 1. Applied to a resolvent $(E-H_0-V)^{-1}$ it expands the Green's function in powers of the perturbation $V$, which is the structure of perturbation theory and of the Born series of scattering. The exponential of an operator has a similar series that always converges.
+
+**How this note gets there.** It derives the Neumann series and its convergence condition, applies it to resolvents and the Dyson equation, expands an inverse matrix, treats the exponential series, and works examples.
+
+## Units and notation
+
 $\mathbf A$ is a square matrix (or a bounded operator); $\rho(\mathbf A) = \max|\lambda_i|$ is its spectral radius and $\|\mathbf A\|$ any submultiplicative norm. $\mathbf 1$ is the identity.
 
 ## The Neumann series
@@ -26,15 +36,15 @@ $$
 
 **Proof.** The partial sums satisfy $(\mathbf 1 - \mathbf A)S_N = \mathbf 1 - \mathbf A^{N+1}$. And $\mathbf A^N\to0$ exactly when $\rho(\mathbf A) < 1$. A sufficient test is $\|\mathbf A\| < 1$ in any norm, since $\rho\le\|\mathbf A\|$. The error after $N$ terms falls as $\rho^{N+1}$.
 
-**Divergence.** If $\rho(\mathbf A)\ge1$ the series diverges, but $(\mathbf 1 - \mathbf A)^{-1}$ may still exist. Convergence of the series proves the inverse exists; its failure proves nothing (Arfken Sec. 16.3).
+**Divergence.** If $\rho(\mathbf A)\ge1$ the series diverges, but $(\mathbf 1 - \mathbf A)^{-1}$ may still exist. Convergence of the series proves the inverse exists; its failure proves nothing.
 
-**Integral equations.** Arfken introduces the series for the Fredholm equation $\varphi(x) = f(x) + \lambda\int K(x, t)\varphi(t)\,dt$, written $\varphi = f + \lambda K\varphi$. Iterating gives
+**Integral equations.** The series was introduced for the Fredholm equation $\varphi(x) = f(x) + \lambda\int K(x, t)\varphi(t)\,dt$, written $\varphi = f + \lambda K\varphi$. Iterating gives
 
 $$
 \varphi = f + \lambda Kf + \lambda^2K^2f + \cdots = (1 - \lambda K)^{-1}f .
 $$
 
-It converges for $|\lambda|$ small enough (Arfken Sec. 16.3, Eqs. 16.56–16.59). Arfken gives a sufficient condition in terms of the maximum of $|K|$; the sharp condition is $|\lambda|\rho(K) < 1$. The same iteration applies to Volterra equations, where it always converges. Iterative solvers built on this series are Jacobi iteration and the simplest SCF iteration; acceleration methods (DIIS, Krylov) exist because $\rho$ is often close to 1.
+It converges for $|\lambda|$ small enough. A sufficient condition can be stated in terms of the maximum of $|K|$; the sharp condition is $|\lambda|\rho(K) < 1$. The same iteration applies to Volterra equations, where it always converges. Iterative solvers built on this series are Jacobi iteration and the simplest SCF iteration; acceleration methods (DIIS, Krylov) exist because $\rho$ is often close to 1.
 
 ## Resolvents and the Dyson equation
 
@@ -97,3 +107,9 @@ converges absolutely, since $\|\mathbf A^k\|/k!\le\|\mathbf A\|^k/k!$.
 ## Source
 
 Arfken and Weber, *Mathematical Methods for Physicists* (Elsevier, 2005), Sec. 16.3 (Neumann series, Eqs. 16.56–16.59, the operator form and the convergence criterion), Sec. 3.4 (matrix exponentials of Hermitian and unitary matrices). The resolvent, Dyson-equation, Löwdin and Trotter remarks are standard material not taken from Arfken. Calculations in `Claude outputs/part0_math_batchE.py`, section C.
+
+The sufficient condition on the maximum of $|K|$ is Arfken's.
+
+Book items referred to in the text (Arfken): Sec. 16.3 (The Neumann series); Sec. 16.3, Eqs. 16.56–16.59 (The Neumann series).
+
+Arfken introduces the Neumann series for the Fredholm equation.

@@ -12,6 +12,18 @@ order: 10
 date: 2026-11-20
 ---
 
+## Introduction
+
+Symmetry is the most useful qualitative tool in quantum chemistry. It labels orbitals and electronic states, it decides which integrals vanish without computing them, and it tells at a glance whether a molecule can have a dipole moment or be optically active.
+
+**The familiar picture.** Water looks the same after a half-turn about the axis bisecting the HOH angle, and after reflection in the molecular plane. Benzene looks the same after a one-sixth turn. Methane has no centre of inversion, yet it has a surprising operation, a quarter-turn followed by a reflection.
+
+**The result.** Every symmetry of a molecule is one of four kinds: a rotation $C_n$, a reflection $\sigma$, an inversion $i$, or an improper rotation $S_n$ (rotation followed by reflection). The set of all symmetry operations of a molecule forms a **point group**, so named because every operation leaves one point (the centre of mass) fixed. A few dozen point groups cover all molecules, and a short procedure assigns the right one. Each operation also acts on wave functions, and these operators commute with the Hamiltonian. Two quick consequences: a molecule can be polar only if its dipole lies along every rotation axis and in every mirror plane, which leaves the groups $C_1$, $C_s$, $C_n$ and $C_{nv}$, and it can be optically active only if it has no $S_n$ axis.
+
+**How this note gets there.** It defines the elements and their products, represents operations as matrices and as operators on functions, lists the point groups, and checks the assignments and dipole rules on 17 molecules.
+
+## Units and notation
+
 The symmetry of a molecule means the symmetry of its nuclear framework at the equilibrium geometry of a given electronic state. It can change between states: HCN is linear in its ground state but bent in some excited states.
 
 ## Elements and operations

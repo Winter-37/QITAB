@@ -12,6 +12,16 @@ order: 60
 date: 2026-11-17
 ---
 
+## Introduction
+
+A function that is not periodic, such as a single pulse or a wave packet, still contains a mixture of frequencies, now a continuous range of them. The **Fourier transform** gives the amount of each. In quantum mechanics it is the bridge between position and momentum: the momentum-space wave function is the Fourier transform of the position-space one.
+
+**The familiar picture.** A short click contains a broad range of frequencies; a long, steady tone contains a narrow range. The narrower a function is, the wider its transform, and the reverse. This is the mathematical root of the uncertainty principle.
+
+**The result.** The transform and its inverse have the same form, and integrals of squares are preserved (Plancherel's theorem). A Gaussian transforms into a Gaussian; a box into a sinc function. The **Dirac delta function**, an infinitely sharp spike of unit area, is the transform of a constant, and it makes many formulas of quantum mechanics compact.
+
+**How this note gets there.** It defines the transform pair, works the Gaussian and the box, introduces the delta function, connects position and momentum, and ends with the discrete Fourier transform used in computation.
+
 ## The transform pair
 
 For a function $f(x)$ on the real line define
@@ -59,7 +69,7 @@ $$
 F(k) = \sqrt{\frac2\pi}\,A\,\frac{\sin ka}{k} .
 $$
 
-A sharp edge produces a slowly decaying transform ($\sim1/k$), with zeros at $k = n\pi/a$. This is Griffiths' Example 2.6, a free particle released from a box.
+A sharp edge produces a slowly decaying transform ($\sim1/k$), with zeros at $k = n\pi/a$. It describes a free particle released from a box ([[free-particle-and-wave-packets]]).
 
 **Convolution theorem.** With $(f*g)(x) = \int f(x')g(x - x')\,dx'$,
 
@@ -103,7 +113,7 @@ $$
 \delta(x) = \frac{1}{2\pi}\int_{-\infty}^\infty e^{ikx}\,dk .
 $$
 
-The integral does not converge as an ordinary integral; it means the limit of $\frac{1}{2\pi}\int_{-K}^Ke^{ikx}dk = \sin(Kx)/(\pi x)$, the sinc family above with $\epsilon = 1/K$. Griffiths remarks that the formula offends mathematicians because $\delta$ is not square-integrable, so Plancherel's theorem does not strictly apply.
+The integral does not converge as an ordinary integral; it means the limit of $\frac{1}{2\pi}\int_{-K}^Ke^{ikx}dk = \sin(Kx)/(\pi x)$, the sinc family above with $\epsilon = 1/K$. The formula offends mathematicians because $\delta$ is not square-integrable, so Plancherel's theorem does not strictly apply.
 
 ## Position and momentum
 
@@ -119,7 +129,7 @@ $$
 \psi(x) = \frac{1}{\sqrt{2\pi\hbar}}\int\phi(p)\,e^{ipx/\hbar}\,dp ,\qquad \phi(p) = \frac{1}{\sqrt{2\pi\hbar}}\int\psi(x)\,e^{-ipx/\hbar}\,dx ,
 $$
 
-the transform pair above with $k = p/\hbar$. Sakurai remarks that the formalism "knows" Fourier's inversion theorem: it follows from the completeness of the two bases.
+the transform pair above with $k = p/\hbar$. The formalism "knows" Fourier's inversion theorem: it follows from the completeness of the two bases.
 
 ## The discrete Fourier transform
 
@@ -142,3 +152,5 @@ Sakurai and Napolitano, *Modern Quantum Mechanics* (3rd ed., Cambridge Universit
 Nielsen and Chuang, *Quantum Computation and Quantum Information* (10th anniversary ed., Cambridge University Press, 2010), Sec. 5.1, Eq. (5.1), p. 217 (discrete Fourier transform); Appendix 2, Sec. A2.3, p. 615 (Fourier transforms on groups).
 
 The table of properties, $\delta(g(x))$ and the nascent-delta comparison are standard results written in my own words; all numbers are computed in `mathematics/part0_batch5.py` (section C).
+
+The box example is Griffiths Example 2.6; the remark about mathematicians is Griffiths's, and the remark that the formalism contains Fourier's inversion theorem is Sakurai's.

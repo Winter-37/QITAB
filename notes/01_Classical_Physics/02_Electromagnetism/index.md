@@ -53,7 +53,7 @@ A molecular property is the response of a molecule to an electric or magnetic fi
 
 - Minimal coupling in quantum mechanics (Part 2).
 - Molecular properties and response theory (Part 4, Chapters 15–17).
-- Spectroscopies in Part 4, Chapter 16.
+- Spectroscopies in Part 4, Chapter 17.
 - Rotational averaging of property tensors: [[rotational-averages-and-isotropic-tensors]] (Part 0, Chapter 10).
 
 **Planned sections:** Radiation from accelerated charges in detail; Special relativity and the Lorentz group.

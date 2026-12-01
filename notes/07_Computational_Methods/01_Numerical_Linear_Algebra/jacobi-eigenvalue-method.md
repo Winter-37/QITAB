@@ -1,7 +1,7 @@
 ---
 id: jacobi-eigenvalue-method
 title: Jacobi's method for the symmetric eigenproblem
-summary: Diagonalize A directly by plane rotations, each chosen to zero one off-diagonal pair. Every rotation lowers off(A)² by exactly 2A_ij². Classical and cyclic orderings converge quadratically in about log n sweeps. Too slow for full matrices (a sweep costs about as much as the whole reduction-based solve, about 3n³ flop), but fast for nearly diagonal matrices, parallel, and potentially very accurate. Includes the rotation formula, a sign remark on Lang's text, and sweep-by-sweep numbers.
+summary: Diagonalize A directly by plane rotations, each chosen to zero one off-diagonal pair. Every rotation lowers off(A)² by exactly 2A_ij². Classical and cyclic orderings converge quadratically in about log n sweeps. Too slow for full matrices (a sweep costs about as much as the whole reduction-based solve, about 3n³ flop), but fast for nearly diagonal matrices, parallel, and potentially very accurate. Includes the rotation formula, a sign convention to watch, and sweep-by-sweep numbers.
 status: in-progress
 kind: algorithm
 level: intermediate
@@ -13,9 +13,15 @@ order: 70
 date: 2026-11-21
 ---
 
-## Overview
+## Introduction
 
-Jacobi's method (1846) needs no tridiagonal reduction. It applies plane rotations to $\mathbf A$ itself until the off-diagonal part is negligible. The eigenvalues are then the diagonal entries, and the eigenvectors are the columns of the accumulated product of rotations. The $2\times2$ step was derived in [[matrix-eigenvalue-problem]]. This note treats the $n\times n$ algorithm.
+Jacobi's method (1846) is the oldest symmetric eigensolver and needs no tridiagonal reduction. It applies plane rotations to $\mathbf A$ itself until the off-diagonal part is negligible.
+
+**The familiar picture.** The $2\times2$ symmetric eigenproblem is solved by one rotation through the angle that zeroes the off-diagonal element ([[matrix-eigenvalue-problem]]).
+
+**The result.** Each **Jacobi rotation** zeroes one off-diagonal pair, and the squared off-diagonal norm $\operatorname{off}(\mathbf A)^2$ drops by exactly $2A_{ij}^2$. Later rotations refill earlier zeros, but the monotonic decrease guarantees convergence. With the classical (largest element) or cyclic ordering, convergence is quadratic in about $\log n$ sweeps. A sweep costs about $3n^3$ flop, as much as a whole reduction-based solve, so Jacobi is too slow for full matrices. It wins for nearly diagonal matrices, it parallelizes well, and it can be more accurate than the other methods.
+
+**How this note gets there.** It defines the off-diagonal norm, derives the rotation and its exact effect, discusses orderings and convergence, and runs sweep-by-sweep examples on a random and a diagonally dominant matrix.
 
 ## Off-diagonal norm
 
@@ -27,7 +33,7 @@ $$
 
 ## The Jacobi rotation
 
-Use the rotation $\mathbf G$ of Lang's Eq. (8) in the $(i,j)$ plane ($G_{ii} = G_{jj} = c$, $G_{ij} = s$, $G_{ji} = -s$; see [[givens-rotations-and-householder-reflections]]). Write $a = A_{ii}$, $b = A_{ij}$, $d = A_{jj}$. The new off-diagonal entry is
+Use the rotation $\mathbf G$ of [[givens-rotations-and-householder-reflections]] in the $(i,j)$ plane ($G_{ii} = G_{jj} = c$, $G_{ij} = s$, $G_{ji} = -s$). Write $a = A_{ii}$, $b = A_{ij}$, $d = A_{jj}$. The new off-diagonal entry is
 
 $$
 (\mathbf G^{\mathsf T}\mathbf A\mathbf G)_{ij} = b\,(c^2-s^2) + cs\,(a-d).
@@ -46,8 +52,8 @@ t = \frac{\operatorname{sign}(\tau)}{|\tau| + \sqrt{1+\tau^2}},\qquad c = \frac1
 \label{jacobi-t}
 $$
 
-!!! warning "Sign of τ in Lang"
-    Lang (p. 254) writes $\tau = (A_{ii}-A_{jj})/(2A_{ij})$ with the same formula for $t$. With his Eq. (8) rotation that choice does *not* zero the entry. It does with $\mathbf G^{\mathsf T}$ in place of $\mathbf G$, i.e. the opposite angle. Numerically, on a random matrix, $A_{12}$ becomes $7.9\times10^{-1}$ instead of $2\times10^{-17}$. The two conventions differ only in the sign of $\theta$; use $\tau$ as above with Eq. (8).
+!!! warning "The sign of τ"
+    A published version has $\tau = (A_{ii}-A_{jj})/(2A_{ij})$ with the same formula for $t$. With the rotation above, that choice does *not* zero the entry. It does with $\mathbf G^{\mathsf T}$ in place of $\mathbf G$, i.e. the opposite angle. Numerically, on a random matrix, $A_{12}$ becomes $7.9\times10^{-1}$ instead of $2\times10^{-17}$. The two conventions differ only in the sign of $\theta$; use $\tau$ as above with this rotation.
 
 **The decrease of off(A) is exact.** Orthogonal similarity preserves $\|\mathbf A\|_F$, so only the diagonal and off-diagonal parts trade weight. The transformation changes only rows and columns $i,j$:
 
@@ -61,7 +67,7 @@ $$
 \label{off-drop}
 $$
 
-Lang states that "off(A) drops by $2A(i,j)^2$". It is the *square* of off(A) that drops by this amount.
+It is sometimes said that off(A) drops by $2A_{ij}^2$; it is the *square* of off(A) that drops by this amount.
 
 Zeros are not permanent: later rotations in planes sharing $i$ or $j$ refill them. The method still converges, because off(A)² decreases monotonically.
 
@@ -78,7 +84,7 @@ Experience gives about $\log n$ sweeps. One sweep is $n(n-1)/2$ rotations at abo
 - **Accuracy.** A carefully implemented Jacobi method can, in some cases, deliver much more accurate eigensystems than the other methods ([[floating-point-and-eigenvalue-perturbation]]).
 - **Parallelism.** Rotations in disjoint planes, e.g. $(1,2),(3,4),(5,6),\dots$, commute and can be applied simultaneously. Suitable cyclic orders exploit this.
 
-Generalized-eigenproblem variants exist, but according to Lang their convergence properties are not well known.
+Generalized-eigenproblem variants exist, but their convergence properties are not well known.
 
 !!! example "Worked example: cyclic Jacobi on 5×5 matrices"
     **A random symmetric $5\times5$ matrix**, $\operatorname{off}(\mathbf A) = 5.996$. The first rotation, in the $(1,2)$ plane, leaves $A_{12} = -2.5\times10^{-17}$ and $|\theta| = 0.440\le\pi/4$. It lowers off² by $0.772319245999$, which equals $2A_{12}^2$ to all 12 printed digits, as in Eq. [[#off-drop]].
@@ -97,4 +103,8 @@ Generalized-eigenproblem variants exist, but according to Lang their convergence
 
 Grotendorst, *Modern Methods and Algorithms of Quantum Chemistry* (NIC Series Vol. 3, 2nd ed., John von Neumann Institute for Computing, Jülich, 2000): chapter by B. Lang, "Direct Solvers for Symmetric Eigenvalue Problems", pp. 231-257, Sec. 6.1, pp. 254-255.
 
-The derivations of Eqs. [[#jacobi-t]] and [[#off-drop]] and the two remarks on Lang's text are mine, checked symbolically (`sympy`) and numerically. Numbers: `Claude outputs/part7_ch1_numerical_linear_algebra.py`, section G.
+The derivations of Eqs. [[#jacobi-t]] and [[#off-drop]] and the two remarks on Lang's text are worked out here, checked symbolically (`sympy`) and numerically. Numbers: `Claude outputs/part7_ch1_numerical_linear_algebra.py`, section G.
+
+Book items referred to in the text (Lang): p. 254.
+
+The sign of τ and the statement about off(A) are corrected against Lang's chapter (p. 254, Eq. (8)), which also notes that the convergence of generalized Jacobi variants is not well known.

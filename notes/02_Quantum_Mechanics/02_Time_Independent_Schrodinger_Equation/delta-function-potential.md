@@ -12,6 +12,16 @@ order: 60
 date: 2026-11-04
 ---
 
+## Introduction
+
+Some potentials act only over a very short range, such as a short-range attraction between two particles or a single impurity in a crystal. When the range is much shorter than the particle's wavelength, the details hardly matter, and it is convenient to replace the potential by an idealized spike of zero width and finite strength, a Dirac delta function: $V(x) = -\alpha\,\delta(x)$.
+
+**Two kinds of states.** Classically, a particle with too little energy to escape a well is *bound*: it oscillates between two turning points forever. One with more energy comes in from far away and goes back out: it is *scattered*. Quantum mechanics keeps the distinction but moves the dividing line, because a particle can tunnel through barriers that would stop it classically. Only the energy compared with the potential far away decides.
+
+**The results.** The delta well is the simplest potential that shows both kinds of state. It has exactly one bound state, with energy $-m\alpha^2/2\hbar^2$, however weak the spike, and a continuum of scattering states. A wave arriving at the spike is partly reflected and partly transmitted, although a classical particle with positive energy would pass straight over an attractive well. Two delta wells side by side are a one-dimensional cartoon of the bond in H₂⁺: an even (bonding) state below the single-well energy, and an odd (antibonding) state above it, which exists only when the wells are strong enough or far enough apart.
+
+**How this note gets there.** It defines bound and scattering states, shows why a delta function makes the slope of $\psi$ jump, finds the bound state and the reflection and transmission probabilities, and then treats the double well.
+
 ## Bound versus scattering states
 
 Classically, a particle trapped between turning points is **bound**, and one that comes in from infinity and returns there is **scattered**. Quantum tunnelling lets a particle leak through any finite barrier, so only the potential at infinity decides:
@@ -62,7 +72,7 @@ $$
 
 There is exactly one bound state, whatever the strength $\alpha$.
 
-**Uncertainty** (Griffiths Problem 2.24). $\langle x^2\rangle = \hbar^4/2m^2\alpha^2$ and $\langle p^2\rangle = (m\alpha/\hbar)^2$, so
+**Uncertainty.** $\langle x^2\rangle = \hbar^4/2m^2\alpha^2$ and $\langle p^2\rangle = (m\alpha/\hbar)^2$, so
 
 $$
 \sigma_x\sigma_p = \frac{\hbar}{\sqrt2}.
@@ -90,9 +100,9 @@ $$
 
 and $R+T=1$. Since $R$ and $T$ depend on $\alpha^2$ only, a delta **barrier** ($\alpha<0$) transmits exactly as much as the well. A particle tunnels through an infinitely high spike with probability $T$, which approaches 1 at high energy.
 
-**Interpretation.** The scattering states are not normalizable. $R$ and $T$ are the reflection and transmission probabilities for a wave packet whose energies are sharply peaked near $E$. Building the packet explicitly is a numerical job; Griffiths footnote 48 points to software for it.
+**Interpretation.** The scattering states are not normalizable. $R$ and $T$ are the reflection and transmission probabilities for a wave packet whose energies are sharply peaked near $E$. Building the packet explicitly is a numerical job.
 
-## Double delta well (Griffiths Problems 2.27-2.28)
+## Double delta well
 
 **Potential.** $V = -\alpha[\delta(x+a)+\delta(x-a)]$. Write $g = m\alpha/\hbar^2$.
 
@@ -136,4 +146,4 @@ The even (bonding) state lies below the single-well energy and the odd (antibond
 
 ## Source
 
-Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 2.5, Eqs. (2.112)-(2.147), Figs. 2.11-2.15 (described); Problems 2.22-2.28, 2.54(d); footnotes 44-48. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The double-delta conditions, the odd-state threshold, the closed-form $T$ and all numbers are derived here, not quoted. Recomputed with `griffiths/ch02_tise.py` (section F).
+Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 2.5, Eqs. (2.112)-(2.147), Figs. 2.11-2.15 (described); Problems 2.22-2.28, 2.54(d); footnotes 44-48. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The double-delta conditions, the odd-state threshold, the closed-form $T$ and all numbers are derived here, not quoted. Recomputed with `griffiths/ch02_tise.py` (section F). The uncertainty product is Problem 2.24 and the double well Problems 2.27-2.28; footnote 48 points to software for building scattering wave packets.

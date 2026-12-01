@@ -29,7 +29,7 @@ It closes with two reformulations of dynamics: the Heisenberg picture and Feynma
 - [[spin-tensor-operators|Spin tensor operators]] and [[spin-adapted-configurations|spin adaptation]] (Part 4).
 - [[hf-solution-classification|The symmetry classification of Hartree–Fock solutions]] (Part 4, Chapter 3).
 - Selection rules in [[stark-effect|the Stark effect]] (Chapter 8) and [[emission-absorption-and-spontaneous-emission|radiative transitions]] (Chapter 11).
-- [[propagators-and-superoperators|Propagators]] (Part 4, Chapter 17), which are written in the Heisenberg picture.
+- [[propagators-and-superoperators|Propagators]] (Part 4, Chapter 16), which are written in the Heisenberg picture.
 
 ## The main ideas, in order
 

@@ -12,6 +12,16 @@ order: 40
 date: 2026-11-03
 ---
 
+## Introduction
+
+Multiplying a vector by a matrix usually changes its direction. For a few special vectors it does not: the matrix only stretches them by some factor. These are the **eigenvectors**, and the stretching factors are the **eigenvalues**. In quantum mechanics this is the central computation: the allowed energies of a molecule are the eigenvalues of its Hamiltonian matrix, and the eigenvectors are its states.
+
+**The familiar picture.** Stretch a rubber sheet along one direction. Arrows along that direction or perpendicular to it keep pointing the same way, only longer or unchanged; every other arrow is turned. Those two special directions are the eigenvectors of the stretch.
+
+**The result.** For a Hermitian matrix, the kind that represents an observable, the eigenvalues are always real and the eigenvectors can be chosen orthonormal. Collecting the eigenvectors as columns gives a unitary matrix $\mathbf U$ that makes the original matrix diagonal, $\mathbf U^\dagger\mathbf O\mathbf U$: in the basis of its eigenvectors, an observable is as simple as it can be. The eigenvalues are the roots of the **secular determinant** $\det(\mathbf O-\omega\mathbf 1)=0$, and the $2\times2$ case can be solved in closed form.
+
+**How this note gets there.** It states the problem, proves the properties of Hermitian matrices, shows diagonalization as a unitary transformation, sets up the secular determinant, solves the $2\times2$ case, and says how computers do it.
+
 ## Statement
 
 A ket $|\alpha\rangle$ is an eigenvector of $\hat O$ with eigenvalue $\omega_\alpha$ if
@@ -65,7 +75,7 @@ $$
 \mathbf U^\dagger\mathbf{OU} = \boldsymbol\omega .
 $$
 
-Column $\alpha$ of $\mathbf{OU} = \mathbf U\boldsymbol\omega$ reads $\sum_j O_{ij}U_{j\alpha} = U_{i\alpha}\omega_\alpha$, which is exactly $\mathbf O\mathbf c^\alpha = \omega_\alpha\mathbf c^\alpha$ (Szabo Ex. 1.9).
+Column $\alpha$ of $\mathbf{OU} = \mathbf U\boldsymbol\omega$ reads $\sum_j O_{ij}U_{j\alpha} = U_{i\alpha}\omega_\alpha$, which is exactly $\mathbf O\mathbf c^\alpha = \omega_\alpha\mathbf c^\alpha$.
 
 ## The secular determinant
 
@@ -102,7 +112,7 @@ $$
 
 (The eigenvector equation for $a+b$ gives $ac_1 + bc_2 = (a+b)c_1$, so $c_1 = c_2$.)
 
-**Without determinants (Szabo Ex. 1.10).** Set $\mathbf c = (1, c)^{\mathsf T}$. The two equations are $O_{11} + O_{12}c = \omega$ and $O_{21} + O_{22}c = \omega c$. Eliminating $c = (\omega - O_{11})/O_{12}$ from the second gives back the same quadratic. This trick is used later in the book to get the lowest root of a matrix by iteration without forming a determinant.
+**Without determinants.** Set $\mathbf c = (1, c)^{\mathsf T}$. The two equations are $O_{11} + O_{12}c = \omega$ and $O_{21} + O_{22}c = \omega c$. Eliminating $c = (\omega - O_{11})/O_{12}$ from the second gives back the same quadratic. The same trick finds the lowest root of a matrix by iteration, without forming a determinant.
 
 ### Via a rotation (Jacobi)
 
@@ -150,7 +160,7 @@ $$
 
 The **Jacobi method** for $N\times N$ matrices repeats such $2\times2$ rotations on the largest off-diagonal element until the matrix is diagonal to working precision (the classical variant; cyclic orders, convergence and cost are in [[jacobi-eigenvalue-method]]).
 
-!!! example "Two 2x2 matrices (Szabo Ex. 1.11)"
+!!! example "Two 2x2 matrices"
     **$\mathbf A = \begin{pmatrix}3&1\\1&3\end{pmatrix}$.** Equal diagonal, so $\omega = 3\mp1$:
     $$
     \omega = 2:\ 2^{-1/2}(1,-1)^{\mathsf T}, \qquad \omega = 4:\ 2^{-1/2}(1,1)^{\mathsf T}.
@@ -180,3 +190,7 @@ print(np.allclose(U.T @ B @ U, np.diag(w)))   # True
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 1.1.6, pp. 15-21, Eqs. (1.72)-(1.107), Ex. 1.9-1.11.
+
+The iteration trick is used later in Szabo and Ostlund.
+
+Book items referred to in the text (Szabo): Ex. 1.9 (Diagonalization as a unitary transformation); Ex. 1.10 (Via the secular equation); Ex. 1.11 (Two 2x2 matrices).

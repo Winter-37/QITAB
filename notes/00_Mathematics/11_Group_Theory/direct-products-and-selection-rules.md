@@ -13,6 +13,18 @@ order: 30
 date: 2026-11-26
 ---
 
+## Introduction
+
+Why are some spectral lines strong and others missing? Most selection rules come from one theorem of group theory: an integral over all space is zero unless its integrand contains a part that is totally symmetric.
+
+**The familiar picture.** The integral of an odd function, such as $x$, over a symmetric range is zero, because the two halves cancel. Group theory generalizes "odd" and "even" to any symmetry.
+
+**The result.** The symmetry of a product of functions is given by the **direct product** of their representations, found by multiplying characters. A transition integral $\langle f|\hat\mu|i\rangle$ can be nonzero only if the product of the symmetries of the final state, the dipole operator and the initial state contains the totally symmetric representation. This decides which electronic, vibrational and Raman transitions are allowed, without computing any integral.
+
+**How this note gets there.** It defines product representations, proves the vanishing-integral theorem, treats symmetric and antisymmetric squares, and works the example of water.
+
+## Units and notation
+
 Notation follows [[projection-operators-and-symmetry-adapted-functions]]: $\hat O_g$ acts on functions, $\rho^\Gamma$ and $\chi^\Gamma$ are irrep matrices and characters, and $A_1$ (or $\Gamma_1$) is the totally symmetric irrep, $\chi=1$ for every $g$. Characters of point groups are real, so complex conjugation is dropped where that is harmless.
 
 ## Product representations

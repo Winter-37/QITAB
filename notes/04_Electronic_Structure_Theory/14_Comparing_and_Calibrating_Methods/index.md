@@ -19,7 +19,7 @@ The chapter also shows what every many-electron method does with a Hamiltonian t
 ## Where it is used later
 
 - [[dmet-with-quantum-solvers|DMET with quantum solvers]] (Part 6), whose accuracy is judged against references of this kind.
-- [[geometry-error-of-an-approximate-surface|Geometry error of an approximate surface]] (Chapter 16), which explains the structure errors seen here.
+- [[geometry-error-of-an-approximate-surface|Geometry error of an approximate surface]] (Chapter 17), which explains the structure errors seen here.
 
 ## How to read it
 

@@ -12,6 +12,18 @@ order: 10
 date: 2026-11-03
 ---
 
+## Introduction
+
+Quantum chemistry is, in practice, linear algebra. A molecule's orbitals are lists of coefficients, its Hamiltonian becomes a table of numbers, and finding its energy levels means finding special vectors of that table. This first note collects the basic objects: matrices, the operations on them, and the determinant.
+
+**The familiar picture.** A matrix is a rectangular table of numbers, like a spreadsheet. A set of linear equations such as $2x+y=3$, $x-y=0$ is written compactly as a matrix times a column of unknowns equals a column of numbers. Matrix multiplication is the rule that makes this work: each entry of the product is a row of the first matrix multiplied term by term into a column of the second and summed.
+
+**What recurs everywhere.** Besides multiplication, three operations appear throughout quantum mechanics: the **adjoint** (transpose and complex-conjugate), the **trace** (the sum of the diagonal) and the **inverse**. Two kinds of square matrix matter most. **Hermitian** matrices, equal to their own adjoint, represent measurable quantities. **Unitary** matrices, whose adjoint is their inverse, represent changes of basis and preserve lengths.
+
+**The determinant.** This single number computed from a square matrix measures how the matrix scales volumes. It also decides whether the homogeneous equations $\mathbf{Ac}=0$ have a solution other than $\mathbf c=0$: they do only when $\det\mathbf A=0$. That criterion is how energy levels are found from a **secular equation**, and determinants built from orbitals (Slater determinants) are how many-electron wave functions obey the Pauli principle.
+
+**How this note gets there.** It defines the matrix operations and the special matrices, gives the determinant and its properties, and proves the criterion for nontrivial solutions.
+
 ## Matrices
 
 An $N\times M$ matrix $\mathbf A$ has elements $A_{ij}$, $i = 1..N$ (rows), $j = 1..M$ (columns), in general complex. If $\mathbf A$ is $N\times M$ and $\mathbf B$ is $M\times P$, then $\mathbf C = \mathbf{AB}$ is $N\times P$ with
@@ -35,7 +47,7 @@ A column matrix $\mathbf a$ has $M$ elements, and $\mathbf{Aa} = \mathbf b$ mean
 | unitary | $\mathbf A^{-1} = \mathbf A^\dagger$ (real: orthogonal) |
 | Hermitian | $\mathbf A^\dagger = \mathbf A$, i.e. $A_{ij} = A_{ji}^*$ (real: symmetric) |
 
-### Useful identities (Szabo Ex. 1.4)
+### Useful identities
 
 - $\operatorname{tr}(\mathbf{AB}) = \sum_{ik}A_{ik}B_{ki} = \operatorname{tr}(\mathbf{BA})$.
 - $(\mathbf{AB})^{-1} = \mathbf B^{-1}\mathbf A^{-1}$.
@@ -97,3 +109,5 @@ Conversely, $|\mathbf A|=0$ means the columns are linearly dependent, which give
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 1.1.2-1.1.3, pp. 5-9, Eqs. (1.20)-(1.40), Ex. 1.3-1.7.
+
+Book items referred to in the text (Szabo): Ex. 1.4 (Useful identities).

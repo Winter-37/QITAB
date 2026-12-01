@@ -13,6 +13,18 @@ order: 10
 date: 2026-11-25
 ---
 
+## Introduction
+
+Every quantum-chemistry result is computed, and computers store numbers with finite precision. Usually that does not matter. Sometimes it does, dramatically: subtracting two nearly equal total energies to get a reaction energy, or inverting a nearly singular overlap matrix, can destroy most of the significant digits. Knowing when to worry is part of doing reliable calculations.
+
+**The familiar picture.** Measure two long rods that differ by a millimetre, each to the nearest millimetre, and subtract: the difference is uncertain by its own size, even though each length was measured very precisely. This **cancellation** is the main way round-off errors grow.
+
+**The result.** A double-precision number carries about 16 significant digits, so each operation makes a relative error of order $10^{-16}$. Errors also come from approximating a limit by a finite step (**truncation error**), and the two pull in opposite directions when choosing a step size. Whether a small error in the input causes a large error in the output depends on the **conditioning** of the problem, not on the algorithm.
+
+**How this note gets there.** It explains floating-point numbers, round-off and cancellation, truncation error, conditioning and stability, and works examples.
+
+## Units and notation
+
 IEEE 754 double precision unless stated: 53-bit significand. $\mathrm{fl}(x)$ is the floating-point number nearest $x$; $\varepsilon = 2^{-52} = 2.22\times10^{-16}$ is machine epsilon (the gap between 1 and the next number). The unit round-off is $u = \varepsilon/2$.
 
 ## Floating-point numbers

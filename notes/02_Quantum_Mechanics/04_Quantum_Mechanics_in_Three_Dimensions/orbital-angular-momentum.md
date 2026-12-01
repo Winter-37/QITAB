@@ -12,6 +12,16 @@ order: 40
 date: 2026-11-04
 ---
 
+## Introduction
+
+Classically, the angular momentum $\mathbf L=\mathbf r\times\mathbf p$ is conserved under any central force, which is why a planet's orbit stays in one plane. In quantum mechanics it is just as important: its quantum number labels atomic orbitals (s, p, d for $\ell=0,1,2$), and it determines the rotational spectra of molecules.
+
+**What quantum mechanics changes.** The three components of $\mathbf L$ do not commute with one another, so no state has definite values of all three. What can be sharp together is the magnitude, through $L^2$, and one component, conventionally $L_z$.
+
+**The result.** From the commutation relations alone, with a ladder-operator argument like the oscillator's, the allowed values are $L^2=\hbar^2\ell(\ell+1)$ and $L_z=\hbar m$ with $m=-\ell,\dots,\ell$. The eigenfunctions turn out to be the spherical harmonics already found by separating variables. Since $\sqrt{\ell(\ell+1)}>\ell$, the vector is always longer than its largest projection: it can never point exactly along $z$.
+
+**How this note gets there.** It derives the commutation relations, obtains the eigenvalues from the algebra alone, returns to spherical coordinates for the eigenfunctions, shows why angular momentum is conserved in a central potential, and applies the rigid rotor to the rotational spectrum of CO.
+
 ## Commutation relations
 
 **Definition.** Classically $\mathbf L = \mathbf r\times\mathbf p$, so
@@ -65,7 +75,7 @@ L^2f_\ell^m = \hbar^2\ell(\ell+1)f_\ell^m,\qquad L_zf_\ell^m = \hbar mf_\ell^m,\
 \ell = 0,\tfrac12,1,\tfrac32,\ldots,\quad m = -\ell,\ldots,\ell .
 $$
 
-**Normalization factors** (Problem 4.21), using $L_\mp = L_\pm^\dagger$:
+**Normalization factors**, using $L_\mp = L_\pm^\dagger$:
 
 $$
 L_\pm f_\ell^m = \hbar\sqrt{\ell(\ell+1)-m(m\pm1)}\;f_\ell^{m\pm1} = \hbar\sqrt{(\ell\mp m)(\ell\pm m+1)}\;f_\ell^{m\pm1}.
@@ -92,9 +102,9 @@ $$
 
 **Checks.**
 
-- With Griffiths's phases, the differential $L_\pm$ satisfies $L_\pm Y_\ell^m = \hbar\sqrt{(\ell\mp m)(\ell\pm m+1)}\,Y_\ell^{m\pm1}$ exactly, for all $\ell\le3$.
+- With these phases, the differential $L_\pm$ satisfies $L_\pm Y_\ell^m = \hbar\sqrt{(\ell\mp m)(\ell\pm m+1)}\,Y_\ell^{m\pm1}$ exactly, for all $\ell\le3$.
 - $L^2Y_\ell^m = \hbar^2\ell(\ell+1)Y_\ell^m$ (SymPy, numerical residual below $10^{-12}$).
-- Example (Problem 4.26): $L_+Y_2^1 = 2\hbar Y_2^2$, with $Y_2^2 = \sqrt{15/32\pi}\,\sin^2\theta\,e^{2i\phi}$.
+- Example: $L_+Y_2^1 = 2\hbar Y_2^2$, with $Y_2^2 = \sqrt{15/32\pi}\,\sin^2\theta\,e^{2i\phi}$.
 
 **Kinetic energy split.** The TISE becomes
 
@@ -102,11 +112,11 @@ $$
 \frac{1}{2mr^2}\left[-\hbar^2\frac{\partial}{\partial r}\left(r^2\frac{\partial}{\partial r}\right)+L^2\right]\psi + V\psi = E\psi .
 $$
 
-For a central potential, $H$, $L^2$ and $L_z$ are mutually compatible (Problem 4.22). Hence the labels $(n,\ell,m)$.
+For a central potential, $H$, $L^2$ and $L_z$ are mutually compatible. Hence the labels $(n,\ell,m)$.
 
 **Half-integers.** The algebra allows half-integer $\ell$, but separation of variables does not. Single-valuedness in $\phi$ forces integer $m$, so *orbital* angular momentum is always integral. The half-integer representations are realized by spin.
 
-## Conservation (Problem 4.23)
+## Conservation
 
 **Torque law.** $\frac{d}{dt}\langle\mathbf L\rangle = \langle\mathbf N\rangle$ with $\mathbf N = \mathbf r\times(-\nabla V)$.
 
@@ -119,7 +129,7 @@ $$
 [L_z,p_x] = i\hbar p_y,\quad [L_z,p_y] = -i\hbar p_x,\quad [L_z,r^2] = [L_z,p^2] = 0 .
 $$
 
-## Rigid rotor (Problem 4.27)
+## Rigid rotor
 
 **Energies.** For a diatomic with fixed bond length $r_e$, moment of inertia $I = \mu r_e^2$, the energy is $L^2/2I$:
 
@@ -136,10 +146,14 @@ $$
     \Delta\nu = \frac{\hbar}{2\pi I} = 115.80\ \text{GHz} = 3.8627\ \text{cm}^{-1},\qquad B = 1.9314\ \text{cm}^{-1}.
     $$
 
-    **Inverse.** Reading a spacing of about 3.86 cm⁻¹ off a CO far-infrared spectrum, as Griffiths asks with his Fig. 4.13, gives $r = 1.129$ Å. This is how bond lengths come out of microwave spectroscopy. The value 3.86 cm⁻¹ is my approximate reading and the input to the inverse step, not a quoted datum.
+    **Inverse.** Reading a spacing of about 3.86 cm⁻¹ off a CO far-infrared spectrum gives $r = 1.129$ Å. This is how bond lengths come out of microwave spectroscopy.
 
 ## Source
 
 Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 4.3, Eqs. (4.95)-(4.133), Figs. 4.11-4.13 (described); Problems 4.21-4.27. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The CO numbers use the atomic masses above and the experimental $r_e$ (standard value, not from Griffiths). All checks are in `griffiths/ch04_3d.py` (section D).
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Secs. 5.3-5.4, pp. 99-117 (angular momentum of a one-particle system; the ladder-operator method).
+
+The phases are Griffiths's. The inverse rotor step follows Problem 4.27 with Fig. 4.13; the spacing of 3.86 cm⁻¹ is an approximate reading of that figure, not a quoted datum.
+
+Book items referred to in the text (Griffiths): Problem 4.21 (Eigenvalues from the algebra alone); Problem 4.26 (Eigenfunctions: back to spherical harmonics); Problem 4.22 (Eigenfunctions: back to spherical harmonics); Problem 4.23 (Conservation); Problem 4.27 (Rigid rotor).

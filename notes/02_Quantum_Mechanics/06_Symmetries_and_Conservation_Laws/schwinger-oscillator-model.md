@@ -12,6 +12,16 @@ order: 36
 date: 2026-11-15
 ---
 
+## Introduction
+
+Angular momentum and the harmonic oscillator look like unrelated topics, but their algebras are closely tied. This note, following an idea of Schwinger, builds angular momentum out of two independent oscillators.
+
+**The idea in words.** Think of each oscillator quantum as a spin-½ particle, "up" if it sits in oscillator $+$ and "down" if in oscillator $-$. A state with $n_+$ up and $n_-$ down quanta then has $j=(n_++n_-)/2$ and $m=(n_+-n_-)/2$, and the angular momentum operators become simple products of creation and annihilation operators.
+
+**Why it is useful.** A rotation just mixes the two oscillators, so results that are laborious to derive directly, in particular Wigner's general formula for the rotation matrices, follow in a few lines.
+
+**How this note gets there.** It sets up the two oscillators, builds $J_\pm$ and $J_z$ from them and checks the commutation relations, identifies the states $|j,m\rangle$, and derives Wigner's formula.
+
 ## Two oscillators
 
 Take two independent oscillators, labelled $+$ and $-$, with annihilation operators $a_\pm$ obeying

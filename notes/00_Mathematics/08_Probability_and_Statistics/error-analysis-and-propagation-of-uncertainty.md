@@ -13,6 +13,18 @@ order: 15
 date: 2026-11-25
 ---
 
+## Introduction
+
+A number without an uncertainty is incomplete, whether it comes from an experiment or from a calculation sampled statistically, such as a Monte Carlo energy or a molecular-dynamics average. This note covers how uncertainties are estimated and how they pass through calculations.
+
+**The familiar picture.** Weigh an object ten times on a slightly noisy balance: the readings scatter, and their average is more reliable than any single reading. But if the balance itself reads 2% high, averaging does not help at all.
+
+**The result.** Random errors average down as $\sigma/\sqrt N$; systematic errors do not, and must be estimated separately. When a result is computed from uncertain inputs, its uncertainty follows from the gradient of the formula with respect to the inputs (and their correlations, if any). Measurements of different precision are combined with weights, and fitted parameters inherit uncertainties from the data.
+
+**How this note gets there.** It distinguishes kinds of error, derives the error of the mean, propagates uncertainty through a function, combines measurements, treats least-squares fits, and works examples.
+
+## Units and notation
+
 $x_i$ are input quantities with standard uncertainties $\sigma_i$ and covariance matrix $C_{ij} = \mathrm{cov}(x_i, x_j)$, so $C_{ii} = \sigma_i^2$. Correlation coefficients are $\rho_{ij} = C_{ij}/(\sigma_i\sigma_j)$. Results are reported as value $\pm$ one standard uncertainty unless stated.
 
 ## Kinds of error
@@ -34,7 +46,7 @@ $$
 
 $s$ estimates the spread of single measurements. $N - 1$ appears because one degree of freedom was used to compute $\bar x$, which makes $s^2$ unbiased. The standard error $\sigma_{\bar x}$ is the uncertainty of the mean, from the variance of a sum of independent variables ([[probability-and-random-variables]]). Halving it needs four times as many measurements.
 
-**Confidence intervals.** For normally distributed data, $\bar x\pm t_{N-1}\,\sigma_{\bar x}$ is a confidence interval. Student's $t$ factor corrects for $s$ being itself an estimate from few data (Arfken Sec. 19.6). For 95% confidence, $t = 2.064$ at $N = 25$ and $1.960$ for $N\to\infty$.
+**Confidence intervals.** For normally distributed data, $\bar x\pm t_{N-1}\,\sigma_{\bar x}$ is a confidence interval. Student's $t$ factor corrects for $s$ being itself an estimate from few data. For 95% confidence, $t = 2.064$ at $N = 25$ and $1.960$ for $N\to\infty$.
 
 **Correlated samples.** Successive samples from a Markov chain (MC, MD) are correlated. The naive standard error is then too small, by $\sqrt{2\tau_{\rm int}}$ with $\tau_{\rm int}$ the integrated autocorrelation time. Blocking analysis estimates it.
 
@@ -42,7 +54,7 @@ $s$ estimates the spread of single measurements. $N - 1$ appears because one deg
 
 ## Propagation through a function
 
-**The linear formula.** Expand $q(\mathbf x)$ to first order about the means ([[multivariable-taylor-expansion]]): $\delta q = \sum_i(\partial q/\partial x_i)\delta x_i = \mathbf g^{\rm T}\delta\mathbf x$. Taking the variance (Arfken Sec. 19.6):
+**The linear formula.** Expand $q(\mathbf x)$ to first order about the means ([[multivariable-taylor-expansion]]): $\delta q = \sum_i(\partial q/\partial x_i)\delta x_i = \mathbf g^{\rm T}\delta\mathbf x$. Taking the variance:
 
 $$
 \sigma_q^2 = \mathbf g^{\rm T}\mathbf C\,\mathbf g = \sum_i\Big(\frac{\partial q}{\partial x_i}\Big)^2\sigma_i^2 + 2\sum_{i<j}\frac{\partial q}{\partial x_i}\frac{\partial q}{\partial x_j}C_{ij} .
@@ -78,7 +90,7 @@ $$
 \bar x_w = \frac{\sum_iw_ix_i}{\sum_iw_i},\qquad w_i = \frac1{\sigma_i^2},\qquad \sigma_{\bar x_w} = \Big(\sum_iw_i\Big)^{-1/2} .
 $$
 
-**Consistency check.** $\chi^2 = \sum_iw_i(x_i - \bar x_w)^2$ should be about $N - 1$. A much larger value means the quoted errors are underestimated, or a systematic error is present (Arfken Sec. 19.6).
+**Consistency check.** $\chi^2 = \sum_iw_i(x_i - \bar x_w)^2$ should be about $N - 1$. A much larger value means the quoted errors are underestimated, or a systematic error is present.
 
 ## Least-squares fits
 
@@ -120,3 +132,5 @@ The covariance is Eq. [[#prop]] applied to the linear map from $\mathbf y$ to $\
 ## Source
 
 Arfken and Weber, *Mathematical Methods for Physicists* (Elsevier, 2005), Sec. 19.6 (statistics: error propagation, fitting curves to data, the χ² distribution, the Student t distribution). Monte Carlo propagation, blocking analysis and the remarks on quantum-chemical error budgets are general knowledge. The data in the examples are synthetic (seeded random numbers). Calculations in `Claude outputs/part0_math_batchE.py`, section G.
+
+Book items referred to in the text (Arfken): Sec. 19.6 (The mean and its error); Sec. 19.6 (Propagation through a function); Sec. 19.6 (Combining measurements).

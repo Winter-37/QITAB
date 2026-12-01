@@ -13,6 +13,18 @@ order: 60
 date: 2026-11-25
 ---
 
+## Introduction
+
+Atoms are round, so describing them in $x$, $y$ and $z$ is clumsy. Spherical coordinates (a radius and two angles) fit their symmetry, as cylindrical coordinates fit a wire or a linear molecule. The price is that the gradient, divergence and Laplacian take more complicated forms.
+
+**The idea.** In any coordinate system whose coordinate lines cross at right angles, everything follows from the **scale factors** $h_i$, which say how much distance a small step in each coordinate covers. In spherical coordinates a step $d\theta$ covers a distance $r\,d\theta$, so $h_\theta=r$. The volume element and all the differential operators follow from the scale factors.
+
+**The result.** The spherical Laplacian is what splits the Schrödinger equation of an atom into a radial equation and an angular one, whose solutions are the spherical harmonics.
+
+**How this note gets there.** It defines orthogonal coordinates and scale factors, derives the differential operators in general form, specializes them to cylindrical and spherical coordinates, and works examples.
+
+## Units and notation
+
 Spherical coordinates in the physics convention: $\theta\in[0,\pi]$ is the polar angle from $z$, $\phi\in[0, 2\pi)$ the azimuth. Cylindrical coordinates $(\rho,\phi,z)$. Indices are not summed in this note unless a $\sum$ is written.
 
 ## Orthogonal coordinates
@@ -24,7 +36,7 @@ ds^2 = |d\mathbf r|^2 = h_1^2dq_1^2 + h_2^2dq_2^2 + h_3^2dq_3^2,\qquad h_i = \Bi
 \label{metric}
 $$
 
-(Arfken Sec. 2.1). The unit vectors are $\hat{\mathbf q}_i = h_i^{-1}\,\partial\mathbf r/\partial q_i$. They form a right-handed orthonormal set at each point, but their directions change from point to point.
+The unit vectors are $\hat{\mathbf q}_i = h_i^{-1}\,\partial\mathbf r/\partial q_i$. They form a right-handed orthonormal set at each point, but their directions change from point to point.
 
 **Elements.** A step $dq_i$ moves a distance $h_i\,dq_i$. So:
 
@@ -34,7 +46,7 @@ $$
 
 ## The differential operators
 
-Each follows from a definition that does not mention axes: Eq. [[scalar-and-vector-fields-and-the-gradient#grad]] for the gradient, the flux limit for the divergence, the circulation limit for the curl. Applied to a box with edges $h_i\,dq_i$ they give (Arfken Eqs. 2.18, 2.21, 2.22, 2.27):
+Each follows from a definition that does not mention axes: Eq. [[scalar-and-vector-fields-and-the-gradient#grad]] for the gradient, the flux limit for the divergence, the circulation limit for the curl. Applied to a box with edges $h_i\,dq_i$ they give:
 
 $$
 \nabla\psi = \sum_i\frac{\hat{\mathbf q}_i}{h_i}\frac{\partial\psi}{\partial q_i},\qquad
@@ -48,13 +60,13 @@ $$
 
 Here $V_i = \hat{\mathbf q}_i\cdot\mathbf V$ are the physical components.
 
-**Why not differentiate components naively.** In curvilinear coordinates $\partial\hat{\mathbf q}_i/\partial q_j\ne0$. Taking $\nabla\cdot\mathbf V$ as $\sum\partial V_i/\partial q_i$ is wrong: it misses the derivatives of the unit vectors. The factors $h_i$ above account for them. For the same reason the vector Laplacian $\nabla^2\mathbf V$ has extra terms beyond $\nabla^2$ of each component (Arfken Eqs. 2.37 and 2.50–2.52). Use $\nabla^2\mathbf V = \nabla(\nabla\cdot\mathbf V) - \nabla\times\nabla\times\mathbf V$.
+**Why not differentiate components naively.** In curvilinear coordinates $\partial\hat{\mathbf q}_i/\partial q_j\ne0$. Taking $\nabla\cdot\mathbf V$ as $\sum\partial V_i/\partial q_i$ is wrong: it misses the derivatives of the unit vectors. The factors $h_i$ above account for them. For the same reason the vector Laplacian $\nabla^2\mathbf V$ has extra terms beyond $\nabla^2$ of each component. Use $\nabla^2\mathbf V = \nabla(\nabla\cdot\mathbf V) - \nabla\times\nabla\times\mathbf V$.
 
 ## Cylindrical coordinates
 
-**Definition.** $x = \rho\cos\phi$, $y = \rho\sin\phi$, $z = z$. Scale factors $h_\rho = 1$, $h_\phi = \rho$, $h_z = 1$; $d\tau = \rho\,d\rho\,d\phi\,dz$ (Arfken Sec. 2.4, Eqs. 2.28–2.29).
+**Definition.** $x = \rho\cos\phi$, $y = \rho\sin\phi$, $z = z$. Scale factors $h_\rho = 1$, $h_\phi = \rho$, $h_z = 1$; $d\tau = \rho\,d\rho\,d\phi\,dz$.
 
-**Operators** (Arfken Eqs. 2.33–2.36):
+**Operators**:
 
 $$
 \nabla\psi = \hat{\boldsymbol\rho}\,\partial_\rho\psi + \frac{\hat{\boldsymbol\phi}}{\rho}\,\partial_\phi\psi + \hat{\mathbf z}\,\partial_z\psi,\qquad
@@ -69,9 +81,9 @@ Used for linear molecules about their axis, the field of a wire, and the $\Lambd
 
 ## Spherical coordinates
 
-**Definition.** $x = r\sin\theta\cos\phi$, $y = r\sin\theta\sin\phi$, $z = r\cos\theta$. Scale factors $h_r = 1$, $h_\theta = r$, $h_\phi = r\sin\theta$; $d\tau = r^2\sin\theta\,dr\,d\theta\,d\phi$ and $d\Omega = \sin\theta\,d\theta\,d\phi$ (Arfken Sec. 2.5, Eqs. 2.38–2.40).
+**Definition.** $x = r\sin\theta\cos\phi$, $y = r\sin\theta\sin\phi$, $z = r\cos\theta$. Scale factors $h_r = 1$, $h_\theta = r$, $h_\phi = r\sin\theta$; $d\tau = r^2\sin\theta\,dr\,d\theta\,d\phi$ and $d\Omega = \sin\theta\,d\theta\,d\phi$.
 
-**Operators** (Arfken Eqs. 2.46–2.49):
+**Operators**:
 
 $$
 \nabla\psi = \hat{\mathbf r}\,\partial_r\psi + \frac{\hat{\boldsymbol\theta}}{r}\partial_\theta\psi + \frac{\hat{\boldsymbol\phi}}{r\sin\theta}\partial_\phi\psi,\qquad
@@ -91,9 +103,9 @@ $$
 
 This splitting is why a central-field Schrödinger equation separates into a radial equation and spherical harmonics ([[partial-differential-equations-and-separation-of-variables]], [[hydrogen-atom]]). The eigenvalues $l(l + 1)$ of the bracket's negative are those of the Legendre equation ([[classical-orthogonal-polynomials]]).
 
-**Unit-vector derivatives.** $\partial\hat{\mathbf r}/\partial\theta = \hat{\boldsymbol\theta}$ and $\partial\hat{\mathbf r}/\partial\phi = \sin\theta\,\hat{\boldsymbol\phi}$ (Arfken Eq. 2.44 and the lines that follow). These are the terms missed by naive differentiation.
+**Unit-vector derivatives.** $\partial\hat{\mathbf r}/\partial\theta = \hat{\boldsymbol\theta}$ and $\partial\hat{\mathbf r}/\partial\phi = \sin\theta\,\hat{\boldsymbol\phi}$. These are the terms missed by naive differentiation.
 
-**Radial fields.** For $\mathbf V = f(r)\hat{\mathbf r}$: $\nabla\cdot\mathbf V = r^{-2}(r^2f)'$ and $\nabla\times\mathbf V = 0$ (Arfken Eq. 2.57). With $f = r^n$ the divergence is $(n + 2)r^{n-1}$, which vanishes for the inverse-square field.
+**Radial fields.** For $\mathbf V = f(r)\hat{\mathbf r}$: $\nabla\cdot\mathbf V = r^{-2}(r^2f)'$ and $\nabla\times\mathbf V = 0$. With $f = r^n$ the divergence is $(n + 2)r^{n-1}$, which vanishes for the inverse-square field.
 
 ## Worked examples
 
@@ -109,3 +121,5 @@ This splitting is why a central-field Schrödinger equation separates into a rad
 ## Source
 
 Arfken and Weber, *Mathematical Methods for Physicists* (Elsevier, 2005), Sec. 2.1 (orthogonal coordinates), Sec. 2.2 (differential operators, Eqs. 2.18–2.27), Sec. 2.4 (cylindrical coordinates, Eqs. 2.28–2.37), Sec. 2.5 (spherical coordinates, Eqs. 2.38–2.57). Calculations in `Claude outputs/part0_math_batchE.py`, section B.
+
+Book items referred to in the text (Arfken): Sec. 2.1 (Orthogonal coordinates); Eqs. 2.18, 2.21, 2.22, 2.27 (The differential operators); Eqs. 2.37 and 2.50–2.52 (The differential operators); Sec. 2.4, Eqs. 2.28–2.29 (Cylindrical coordinates); Eqs. 2.33–2.36 (Cylindrical coordinates); Sec. 2.5, Eqs. 2.38–2.40 (Spherical coordinates); Eqs. 2.46–2.49 (Spherical coordinates); Eq. 2.44 and the lines that follow (Spherical coordinates); Eq. 2.57 (Spherical coordinates).

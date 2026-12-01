@@ -13,7 +13,19 @@ order: 20
 date: 2026-11-26
 ---
 
-$\alpha$ is an external parameter (a nuclear coordinate, a field strength), $\boldsymbol\lambda\in\mathbb R^m$ are internal parameters (orbital rotations, CI coefficients, cluster amplitudes), and $E(\alpha,\boldsymbol\lambda)$ is the energy function. $\boldsymbol\lambda^*(\alpha)$ is the solution actually used at each $\alpha$, and $E(\alpha)\equiv E(\alpha,\boldsymbol\lambda^*(\alpha))$. Partial derivatives are at fixed values of the other arguments, evaluated at $\boldsymbol\lambda^*$. Notation follows HJO Sec. 4.2.8, with $\bar{\boldsymbol\lambda}$ for the multipliers.
+## Introduction
+
+Analytic derivatives are how quantum chemistry gets forces, frequencies and molecular properties. The difficulty is that the energy depends on a geometry both directly and through wave-function parameters (orbitals, amplitudes) that themselves change with the geometry, and computing those changes is expensive.
+
+**The familiar picture.** The best time to leave home to catch a train hardly changes if the timetable shifts slightly, because you were already at the optimum: small changes around an optimum have no first-order effect.
+
+**The result.** If the energy is stationary with respect to the wave-function parameters, their response drops out of the first derivative: only the explicit dependence counts. This is the **envelope theorem**, and the Hellmann–Feynman theorem is a special case. When the energy is not stationary (as in coupled cluster or MP2), adding the defining equations with Lagrange multipliers builds a function that *is* stationary, and the same simplification follows. The **$2n+1$ rule** extends the savings to higher derivatives.
+
+**How this note gets there.** It shows why the chain rule is expensive, proves the envelope theorem, develops the Lagrangian method, derives the $2n+1$ rule, and works examples.
+
+## Units and notation
+
+$\alpha$ is an external parameter (a nuclear coordinate, a field strength), $\boldsymbol\lambda\in\mathbb R^m$ are internal parameters (orbital rotations, CI coefficients, cluster amplitudes), and $E(\alpha,\boldsymbol\lambda)$ is the energy function. $\boldsymbol\lambda^*(\alpha)$ is the solution actually used at each $\alpha$, and $E(\alpha)\equiv E(\alpha,\boldsymbol\lambda^*(\alpha))$. Partial derivatives are at fixed values of the other arguments, evaluated at $\boldsymbol\lambda^*$. The multipliers are written $\bar{\boldsymbol\lambda}$.
 
 ## The chain rule and what makes it expensive
 
@@ -23,8 +35,6 @@ $$
 \frac{dE}{d\alpha} = \frac{\partial E}{\partial\alpha} + \frac{\partial E}{\partial\boldsymbol\lambda}\cdot\frac{d\boldsymbol\lambda^*}{d\alpha}
 \label{chain}
 $$
-
-(HJO Eq. 4.2.78).
 
 **Where the cost is.** The response $d\boldsymbol\lambda^*/d\alpha$ is the expensive part. It is the solution of a linear system the size of $\boldsymbol\lambda$, and it differs for every perturbation. A molecular gradient has $3N$ of them, and a field-dependent property three or more. Everything below is about avoiding it.
 
@@ -41,13 +51,13 @@ The optimal-value function is the envelope of the family $E(\alpha,\boldsymbol\l
 
 **Constrained version.** With constraints, replace $E$ by its Lagrangian: $df^*/d\alpha = \partial\mathcal L/\partial\alpha$ at $(\mathbf x^*,\boldsymbol\lambda^*)$. The sensitivity $\partial f^*/\partial\epsilon_i = \lambda_i$ of [[lagrange-multipliers-and-kkt-conditions]] is the case where $\alpha$ shifts a constraint.
 
-**Hellmann–Feynman.** For a variational wave function, $E(\alpha,\boldsymbol\lambda) = \langle\boldsymbol\lambda|\hat H(\alpha)|\boldsymbol\lambda\rangle$, and Eq. [[#envelope]] gives $dE/d\alpha = \langle\hat H'\rangle$ (HJO Sec. 4.2.6). It holds for the exact wave function and for any wave function variational in all its parameters. Basis functions that move with the nuclei are parameters that are not optimized, and they bring the Pulay terms ([[hellmann-feynman-and-virial-theorems]], [[rhf-analytic-gradient]]). In matrix form this is Eq. [[eigenvalue-and-eigenvector-derivatives#dlam]].
+**Hellmann–Feynman.** For a variational wave function, $E(\alpha,\boldsymbol\lambda) = \langle\boldsymbol\lambda|\hat H(\alpha)|\boldsymbol\lambda\rangle$, and Eq. [[#envelope]] gives $dE/d\alpha = \langle\hat H'\rangle$. It holds for the exact wave function and for any wave function variational in all its parameters. Basis functions that move with the nuclei are parameters that are not optimized, and they bring the Pulay terms ([[hellmann-feynman-and-virial-theorems]], [[rhf-analytic-gradient]]). In matrix form this is Eq. [[eigenvalue-and-eigenvector-derivatives#dlam]].
 
 **Second derivatives.** They do need the first-order response: $d^2E/d\alpha^2 = \partial^2E/\partial\alpha^2 + (\partial^2E/\partial\alpha\partial\boldsymbol\lambda)\cdot d\boldsymbol\lambda^*/d\alpha$. The response satisfies $\mathbf E_{\lambda\lambda}\,d\boldsymbol\lambda^*/d\alpha = -\mathbf E_{\lambda\alpha}$, from differentiating the stationarity condition (the implicit function theorem). This is the general form of the coupled-perturbed equations.
 
 ## Quantities defined by equations: the Lagrangian method
 
-**The problem.** Many methods determine their parameters by conditions $\mathbf f(\alpha,\boldsymbol\lambda) = 0$ that are not stationarity conditions of the energy they report (HJO Eqs. 4.2.75–4.2.76):
+**The problem.** Many methods determine their parameters by conditions $\mathbf f(\alpha,\boldsymbol\lambda) = 0$ that are not stationarity conditions of the energy they report:
 
 - coupled-cluster amplitude equations;
 - MP2 on Hartree–Fock orbitals;
@@ -55,7 +65,7 @@ The optimal-value function is the envelope of the family $E(\alpha,\boldsymbol\l
 - truncated or selected CI, where the orbitals come from another calculation;
 - embedding schemes, where fragment and bath parameters solve their own equations.
 
-**The Lagrangian.** Then $\partial E/\partial\boldsymbol\lambda\ne0$. Add the conditions with multipliers (HJO Eq. 4.2.84):
+**The Lagrangian.** Then $\partial E/\partial\boldsymbol\lambda\ne0$. Add the conditions with multipliers:
 
 $$
 L(\alpha,\boldsymbol\lambda,\bar{\boldsymbol\lambda}) = E(\alpha,\boldsymbol\lambda) + \bar{\boldsymbol\lambda}^{\rm T}\mathbf f(\alpha,\boldsymbol\lambda) .
@@ -70,7 +80,7 @@ $$
 \label{stat}
 $$
 
-(HJO Eqs. 4.2.85–4.2.86). $L$ is stationary in all its variables, so Eq. [[#envelope]] applies to it:
+$L$ is stationary in all its variables, so Eq. [[#envelope]] applies to it:
 
 $$
 \frac{dE}{d\alpha} = \frac{\partial L}{\partial\alpha} = \frac{\partial E}{\partial\alpha} + \bar{\boldsymbol\lambda}^{\rm T}\frac{\partial\mathbf f}{\partial\alpha} .
@@ -93,7 +103,7 @@ The inverse is moved from the perturbation side ($\mathbf J^{-1}\,\partial\mathb
 | per perturbation afterwards | contraction with $\partial E/\partial\boldsymbol\lambda$ | contraction of $\bar{\boldsymbol\lambda}$ with $\partial\mathbf f/\partial\alpha$ |
 | best when | few perturbations, many outputs | many perturbations, one output (an energy) |
 
-**Properties of $L$.** HJO notes that its stationary point is a saddle point, never a minimum, since $L$ is linear in $\bar{\boldsymbol\lambda}$. The multipliers have a physical reading as relaxation densities: contracted with the operators in $\partial\mathbf f/\partial\alpha$, they turn unrelaxed into relaxed (response) densities. For any method, this is the step that decides whether an analytic gradient is cheap. If the conditions $\mathbf f$ are not stationarity conditions (selected CI on non-optimized orbitals, embedding self-consistency), the gradient costs one extra adjoint solve per set of conditions, not one per coordinate ([[selected-ci-analytic-gradient]]).
+**Properties of $L$.** Its stationary point is a saddle point, never a minimum, since $L$ is linear in $\bar{\boldsymbol\lambda}$. The multipliers have a physical reading as relaxation densities: contracted with the operators in $\partial\mathbf f/\partial\alpha$, they turn unrelaxed into relaxed (response) densities. For any method, this is the step that decides whether an analytic gradient is cheap. If the conditions $\mathbf f$ are not stationarity conditions (selected CI on non-optimized orbitals, embedding self-consistency), the gradient costs one extra adjoint solve per set of conditions, not one per coordinate ([[selected-ci-analytic-gradient]]).
 
 ## The 2n + 1 rule
 
@@ -101,7 +111,7 @@ The inverse is moved from the perturbation side ($\mathbf J^{-1}\,\partial\mathb
 
 **Consequences.**
 
-- First-order wave functions give energies through third order (Wigner's rule, HJO Sec. 14.1.2).
+- First-order wave functions give energies through third order (Wigner's rule).
 - For the Lagrangian of a nonvariational energy, the rule applies to the parameters together with the multipliers. Parameters and multipliers known to order $n$ give the energy through order $2n + 1$. Order $2n + 2$ needs the parameters to order $n + 1$ but the multipliers still only to order $n$: the $2n + 2$ rule for the multipliers.
 
 The perturbation-theory form is in [[variational-perturbation-theory-and-the-2n-plus-1-rule]].
@@ -134,3 +144,7 @@ The perturbation-theory form is in [[variational-perturbation-theory-and-the-2n-
 ## Source
 
 Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, 2000), Sec. 4.2.6 (the Hellmann–Feynman theorem), Sec. 4.2.8 (variational reformulation of nonvariational energies, Eqs. 4.2.75–4.2.86), Sec. 14.1.2 (Wigner's 2n + 1 rule). Nocedal and Wright, *Numerical Optimization* (Springer, 1999), Sec. 12.2 (sensitivity of the optimal value). The adjoint-method and backpropagation remarks are general knowledge. Calculations in `Claude outputs/part0_math_batchF.py`, section D.
+
+Book items referred to in the text (HJO): Eq. 4.2.78 (The chain rule and what makes it expensive); Sec. 4.2.6 (Stationary quantities: the envelope theorem); Eqs. 4.2.75–4.2.76 (Quantities defined by equations: the Lagrangian method); Eq. 4.2.84 (Quantities defined by equations: the Lagrangian method); Eqs. 4.2.85–4.2.86 (Quantities defined by equations: the Lagrangian method); Sec. 14.1.2 (The 2n + 1 rule).
+
+The notation follows HJO Sec. 4.2.8, which also notes that the stationary point of $L$ is a saddle point.

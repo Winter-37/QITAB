@@ -37,6 +37,6 @@ They behave in opposite ways as a step size shrinks, so there is a best step. On
 
 **Needs.** Chapter 1 (matrices), Chapter 4 (Taylor series, for truncation errors) and Chapter 6 (orthogonal polynomials, first-order ODEs).
 
-**Leads to.** Eigenvalue accuracy and backward stability in Part 7 ([[floating-point-and-eigenvalue-perturbation]]), molecular integrals and DFT grids (Part 4, Chapters 4 and 8), molecular dynamics on potential energy surfaces (Part 4, Chapter 16), and the error estimates of every worked example.
+**Leads to.** Eigenvalue accuracy and backward stability in Part 7 ([[floating-point-and-eigenvalue-perturbation]]), molecular integrals and DFT grids (Part 4, Chapters 4 and 8), molecular dynamics on potential energy surfaces (Part 4, Chapter 17), and the error estimates of every worked example.
 
 **Planned sections:** Root finding; Interpolation; Molecular integration grids (radial grids and atomic partitioning).

@@ -13,6 +13,18 @@ order: 85
 date: 2026-11-09
 ---
 
+## Introduction
+
+Selected CI methods keep only a chosen list of important determinants, which makes very large active spaces affordable. Their analytic gradient has a complication that full CI and complete-space CI avoid: the energy depends on rotations among occupied orbitals and among virtual orbitals.
+
+**The familiar picture.** Full CI, and CASCI in a complete active space, give the same energy whatever orbitals are used within each space. A truncated list of determinants names specific orbitals, so rotating them changes which states are included.
+
+**The result.** A CI in a fixed list of determinants is not invariant to occupied–occupied or virtual–virtual rotations. Its gradient therefore needs the canonical-orbital response for those pairs as well, each with a factor $1/(\varepsilon_q - \varepsilon_p)$. Following Coe (2023), these extra pairs fold into one modified Z-vector solve, so the cost stays independent of the number of coordinates. Pairs of orbitals in different irreducible representations of an abelian point group never contribute, so degeneracies required by symmetry cause no trouble. Accidental near-degeneracies can.
+
+**How this note gets there.** It explains why truncation breaks invariance, derives the gradient and the single solve, discusses dangerous denominators, and verifies the result on water by a seminumerical check.
+
+## Notation
+
 Notation as in [[ci-analytic-gradient]]: RHF canonical orbitals with energies $\varepsilon_p$; $i,j,k,l$ occupied, $a,b$ virtual, $p,q,r,s,m$ general; $x$ a nuclear coordinate. $U^x_{pq}$ is the coefficient of $\phi_p$ in $\partial\phi_q/\partial x$; $S^x$, $h^x$, $(pq|rs)^x$ are skeleton (AO-derivative) integrals in the MO basis; $X_{pq} = F_{qp}$ is the CI Lagrangian (the transposed generalized Fock matrix); $\mathbf M\mathbf U^x_{\rm vo} = \mathbf B^x$ is the CPHF system of [[cphf-closed-shell]]. Coe's $\Delta F_{pq} = F_{pq}-F_{qp}$ equals $X_{qp}-X_{pq}$ here.
 
 ## Why a truncated list breaks the invariance

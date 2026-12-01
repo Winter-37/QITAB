@@ -1,7 +1,7 @@
 ---
 id: coulomb-cusp-and-helium-expansions
 title: The Coulomb hole, the cusp conditions and the slow convergence of orbital expansions - partial-wave and principal expansions of the helium atom
-summary: Electron correlation shows up as a Coulomb hole around each electron. At coinciding particles the exact wave function has cusps (∂Ψ/∂r = −ZΨ at a nucleus, ∂Ψ/∂r₁₂ = ½Ψ for two electrons) that no finite expansion in products of smooth orbitals can reproduce. For ground-state helium, the partial-wave increments fall as (L+½)⁻⁴ and the truncation error as (L+1)⁻³; the principal expansion converges as N⁻³. HJO's Table 7.2 fits, their −34.7 μE_h truncation estimate, the N⁻³ extrapolations, and my own He cc-pVXZ full-CI series reproduce this, and explain why correlation energies converge so slowly and why explicitly correlated (r₁₂) methods help.
+summary: Electron correlation shows up as a Coulomb hole around each electron. At coinciding particles the exact wave function has cusps (∂Ψ/∂r = −ZΨ at a nucleus, ∂Ψ/∂r₁₂ = ½Ψ for two electrons) that no finite expansion in products of smooth orbitals can reproduce. For ground-state helium, the partial-wave increments fall as (L+½)⁻⁴ and the truncation error as (L+1)⁻³; the principal expansion converges as N⁻³. The published partial-wave fits, the −34.7 μE_h truncation estimate, the N⁻³ extrapolations, and a He cc-pVXZ full-CI series computed here reproduce this, and explain why correlation energies converge so slowly and why explicitly correlated (r₁₂) methods help.
 status: in-progress
 kind: theory
 level: intermediate
@@ -11,6 +11,16 @@ related: [gaussian-basis-sets-and-convergence, h2-minimal-basis-correlation-anal
 order: 80
 date: 2026-11-04
 ---
+
+## Introduction
+
+Correlation energies converge very slowly with basis-set size, far more slowly than Hartree–Fock energies. The reason is local and simple: the exact wave function has a sharp feature where two electrons meet, and smooth orbital products cannot reproduce it. Helium, with only two electrons, shows this most clearly.
+
+**The familiar picture.** Two electrons repel, so the probability of finding one close to the other is reduced, a **Coulomb hole** around each electron. In Hartree–Fock, electrons of opposite spin do not see each other at all.
+
+**The result.** Where an electron meets a nucleus, the exact wave function has a cusp: its radial slope is $-Z$ times its value. Where two electrons meet it has a second cusp, with slope $+\tfrac12$ times its value in the interelectronic distance $r_{12}$. A product of smooth one-electron functions is smooth at $r_{12} = 0$ and can only approach the cusp slowly. In a partial-wave expansion of helium, the energy contributed by angular momentum $L$ falls only as $(L+\tfrac12)^{-4}$, so the truncation error falls as $(L+1)^{-3}$. In correlation-consistent basis sets the error falls as $X^{-3}$. This is the origin of the $X^{-3}$ extrapolation formula and the motivation for explicitly correlated methods.
+
+**How this note gets there.** It describes the Coulomb hole, derives the cusp conditions, compares approximate helium wave functions, and analyses the partial-wave and principal expansions numerically.
 
 ## The Coulomb hole
 
@@ -34,7 +44,7 @@ $$
 
 ## Approximate helium wave functions
 
-**CI in STOs (HJO Fig. 7.6).** Expanding in products of STOs with one exponent, $\phi_{nlm}\propto r^{n-1}e^{-\zeta r}Y_{lm}$, converges very slowly; an error below 0.1 m$E_h$ is hard to reach. Optimizing the orbitals numerically lowers the error by a factor of 3-4 at each level but does not change the rate.
+**CI in STOs.** Expanding in products of STOs with one exponent, $\phi_{nlm}\propto r^{n-1}e^{-\zeta r}Y_{lm}$, converges very slowly; an error below 0.1 m$E_h$ is hard to reach. Optimizing the orbitals numerically lowers the error by a factor of 3-4 at each level but does not change the rate.
 
 **Explicit correlation.** Correlating factors such as $(1 + \tfrac12r_{12})$, or Hylleraas functions with terms $r_1^ir_2^jr_{12}^k$ (the $k = 1$ term carries the cusp), converge dramatically faster: a few terms give m$E_h$ accuracy. This motivates the modern R12/F12 methods. Their many-electron integrals are the price; HJO quote R12 limits as benchmarks in Ch. 8.
 
@@ -42,7 +52,7 @@ $$
 
 **Setup.** $1/r_{12} = \sum_l r_<^l/r_>^{l+1}P_l(\cos\theta_{12})$. For a $^1S$ state the CI wave function is a sum of partial waves $\Psi_l$, each built from determinants of orbitals with angular momentum $l$. $E_L$ is the CI energy with all $l\le L$ (each partial wave saturated radially).
 
-**Asymptotics (HJO Eqs. 7.4.13 and 7.4.19).**
+**Asymptotics.**
 
 $$
 \varepsilon_L = E_L - E_{L-1} = e_4\big(L+\tfrac12\big)^{-4} + e_5\big(L+\tfrac12\big)^{-5} + \cdots,\qquad
@@ -51,23 +61,23 @@ $$
 
 Theory gives $e_4 = -0.074226$ and $e_5 = -0.030989$ for He. The truncation error falls only as $(L+1)^{-3}$.
 
-!!! example "HJO's He partial-wave energies, refitted (computed for this note)"
-    From HJO Table 7.1 ($E_0 = -2.8790288$ to $E_8 = -2.9036897$), two-parameter fits of $\varepsilon_L$ for $L\ge l_{\min}$:
+!!! example "He partial-wave energies, refitted (computed for this note)"
+    From the published partial-wave energies ($E_0 = -2.8790288$ to $E_8 = -2.9036897$), two-parameter fits of $\varepsilon_L$ for $L\ge l_{\min}$:
 
     | $l_{\min}$ | 1 | 2 | 3 | 4 | 5 |
     |---|---:|---:|---:|---:|---:|
     | $e_4$ | −0.05781 | −0.07175 | −0.07361 | −0.07433 | −0.07427 |
     | $e_5$ | −0.07646 | −0.04041 | −0.03348 | −0.02994 | −0.03036 |
 
-    - **Fits.** These are identical to HJO Table 7.2 and approach the theoretical values as low $L$ is excluded.
+    - **Fits.** These are identical to the published fits and approach the theoretical values as low $L$ is excluded.
     - **Tail.** Summing the $l_{\min} = 3$ model over $l>8$ gives −34.7 μ$E_h$, hence $E = -2.903724$, the exact $^1S$ energy −2.903724377.
     - **Closed form.** The two-term formula (7.4.18) gives −34.9 μ$E_h$ for $L = 8$ (true −34.7) and −209.7 μ$E_h$ for $L = 4$ (true −205.8).
 
 ## Principal expansion
 
-**Setup.** At level $N$ include all orbitals with principal quantum number $\le N$: $1s$; $2s2p$; $3s3p3d$; … (HJO Fig. 7.9). Each level adds a finite number of optimized orbitals, which is what correlation-consistent basis sets imitate ([[gaussian-basis-sets-and-convergence]]).
+**Setup.** At level $N$ include all orbitals with principal quantum number $\le N$: $1s$; $2s2p$; $3s3p3d$; …. Each level adds a finite number of optimized orbitals, which is what correlation-consistent basis sets imitate ([[gaussian-basis-sets-and-convergence]]).
 
-**Rate.** If each natural orbital $nlm$ contributes about $-An^{-6}$ (independent of $l$; HJO Eq. 7.5.4), then a level with $n = N$ adds $N^2$ orbitals:
+**Rate.** If each natural orbital $nlm$ contributes about $-An^{-6}$ (independent of $l$), then a level with $n = N$ adds $N^2$ orbitals:
 
 $$
 \varepsilon_N\approx c_4\big(N-\tfrac12\big)^{-4},\qquad \Delta E_N\approx cN^{-3}.
@@ -75,11 +85,11 @@ $$
 
 For the partial-wave expansion the same assumption gives $\varepsilon_L\approx-\tfrac23A(L+\tfrac12)^{-4}$. The two expansions converge at the same rate per level, but the principal expansion needs only finitely many orbitals per level.
 
-!!! example "Principal expansion of He (HJO Table 7.3; analysis computed for this note)"
+!!! example "Principal expansion of He (analysis computed for this note)"
     - **Errors.** $E_N - E_{\text{exact}}$ = 42 044, 6 050, 1 883, 815, 424, 248, 157, 106 and 74 μ$E_h$ for $N = 1$-9. The fit gives $c_4 = -0.182$.
     - **Two-point $N^{-3}$ extrapolation** $E_\infty = (Y^3E_Y - X^3E_X)/(Y^3 - X^3)$ from levels (3,4), (4,5), (5,6), (6,7), (7,8) and (8,9) gives errors of 36.0, 14.1, 6.6, 2.6, 2.9 and −1.1 μ$E_h$ (the (7,8) error is not smaller than (6,7)'s, so the sequence is not monotonic).
 
-    **My own He full CI in cc-pVXZ** (a Gaussian realization of the principal expansion):
+    **He full CI in cc-pVXZ, computed here** (a Gaussian realization of the principal expansion):
 
     | Basis | Functions | $E_{\text{HF}}$ | $E_{\text{FCI}}$ | % of exact correlation (−42.044 m$E_h$) |
     |---|---:|---:|---:|---:|
@@ -91,7 +101,7 @@ For the partial-wave expansion the same assumption gives $\varepsilon_L\approx-\
     - **Convergence.** The correlation error (9.6, 3.0, 1.1, 0.5 m$E_h$) falls roughly as $X^{-3}$.
     - **Extrapolation.** $X^{-3}$ extrapolations of the correlation energy from (D,T), (T,Q) and (Q,5) are within 0.2 m$E_h$ of the exact value (0.17, −0.18, −0.14 m$E_h$). The Q5 value slightly **overshoots**, a reminder that $X^{-3}$ is only the leading term.
 
-## Summary (HJO Sec. 7.6, with the numbers)
+## Summary
 
 **HF energy versus correlation energy.**
 
@@ -108,3 +118,7 @@ For the partial-wave expansion the same assumption gives $\varepsilon_L\approx-\
 ## Source
 
 Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, Chichester, 2000), Ch. 7, pp. 256-286, Eqs. (7.1.1)-(7.5.5), Tables 7.1-7.3, Figs. 7.1-7.10. Table values and equations read from the page images. The fits, extrapolations and cc-pVXZ full-CI calculations (PySCF 2.14) were done for this note.
+
+Book items referred to in the text (HJO): Fig. 7.6 (Approximate helium wave functions); Eqs. 7.4.13 and 7.4.19 (Partial-wave expansion); Fig. 7.9 (Principal expansion); Sec. 7.6, with the numbers (Summary).
+
+The partial-wave energies and fits are Helgaker, Jørgensen and Olsen's Tables 7.1-7.2, the $n^{-6}$ rate is their Eq. (7.5.4), the principal expansion their Table 7.3, and the summary follows their Sec. 7.6.

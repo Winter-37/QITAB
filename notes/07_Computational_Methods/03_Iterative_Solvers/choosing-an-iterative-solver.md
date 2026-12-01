@@ -12,11 +12,15 @@ order: 80
 date: 2026-11-21
 ---
 
-## Overview
+## Introduction
 
-The methods of this chapter apply when the matrix is too large to store or to factorize, and is known only through products $\mathbf A\mathbf v$. In electronic structure such a product is a $\sigma$ vector, a Fock-like build, or a CC residual. Its cost dominates, so methods are compared by the number of products (or residual evaluations) they need. When $\mathbf A$ is small enough to store and diagonalize, use the dense solvers of Chapter 1 instead ([[choosing-a-symmetric-eigensolver]]).
+The methods of this chapter apply when a matrix is too large to store or factorize and is known only through products $\mathbf A\mathbf v$: a $\sigma$ vector, a Fock-like build, a CC residual. That product dominates the cost, so methods are compared by the number of products they need.
 
-Almost every quantum-chemistry matrix has a dominant, cheaply known diagonal of orbital-energy differences (or diagonal CI energies). That one fact decides most choices below: preconditioned methods beat plain Krylov methods by large factors.
+**The familiar picture.** For matrices small enough to store, a dense LAPACK solver ([[choosing-a-symmetric-eigensolver]]).
+
+**The result.** The choice depends on the task (a few eigenpairs, a linear system or a nonlinear system) and on what the matrix offers: only products, a good diagonal, symmetry, definiteness. Almost every quantum-chemistry matrix has a dominant, cheaply known diagonal of orbital-energy differences or diagonal CI energies. That one fact decides most choices: preconditioned methods (Davidson, preconditioned CG, DIIS with a diagonal step) beat plain Krylov methods by large factors. On a diagonally dominant test matrix, Davidson and LOBPCG need 9–10 products against about 310 for ARPACK's Lanczos.
+
+**How this note gets there.** It tabulates the choices and their costs, maps them to SciPy and PySCF routines, runs the comparison, and lists what the chapter does not yet cover: GMRES and MINRES in detail, Anderson acceleration and restarted Arnoldi.
 
 ## Decision table
 
@@ -68,7 +72,7 @@ Checked against SciPy 1.18.1 and PySCF 2.15.1.
 
 ## What this chapter does not yet cover
 
-- **GMRES and MINRES** in detail, with their minimal-residual property and restarts; N&W mention GMRES only in passing (as an inner solver for inexact Newton).
+- **GMRES and MINRES** in detail, with their minimal-residual property and restarts; GMRES appears in this part only as an inner solver for inexact Newton.
 - **Arnoldi and implicit restarts** (ARPACK), and nonsymmetric Davidson for EOM-CC.
 - **Anderson acceleration** and the relation of DIIS to Krylov methods on linear problems; the CPHF test in [[diis-extrapolation]] only shows the iteration counts are similar.
 - **Block CG** for many right-hand sides, and the sparse-matrix preconditioners (incomplete Cholesky, SSOR) in practice.

@@ -12,13 +12,23 @@ order: 40
 date: 2026-11-04
 ---
 
+## Introduction
+
+The linear variation method ([[linear-variation-method]]) gives a whole set of eigenvalues, not just one. How reliable are the higher ones as estimates of excited-state energies? And what happens to all of them when the basis is enlarged?
+
+**The result.** Every eigenvalue is an upper bound to the corresponding exact energy: the lowest to the ground state, the second to the first excited state, and so on. Enlarging the basis can only lower each of them, and adding a single function makes the old and new eigenvalues interlace, each new one lying between two old ones (the Hylleraas–Undheim theorem). Enlarging a basis therefore improves every state at once and never makes one worse.
+
+**A caveat.** For wave functions that depend on their parameters nonlinearly, such as orbital exponents or Hartree–Fock orbitals, only the ground-state bound survives.
+
+**How this note gets there.** It characterizes the stationary points of the energy, proves the bounds for linear expansions, derives the interlacing theorem and illustrates it with configuration interaction for BH, and explains what changes for nonlinear wave functions.
+
 ## Stationary points of the energy functional
 
 **Variation principle.** The energy functional $E[\tilde0] = \langle\tilde0|\hat H|\tilde0\rangle/\langle\tilde0|\tilde0\rangle$ is stationary exactly at the eigenstates of $\hat H$. Expanding around an eigenstate, $|\tilde0\rangle = |0\rangle + |\delta\rangle$:
 
 - **No first-order term.** The first-order term vanishes.
 - **Converse.** Every stationary point satisfies $\hat H|\tilde0\rangle = E[\tilde0]|\tilde0\rangle$.
-- **Accuracy.** Near an eigenstate the energy error is quadratic in the wave-function error, so the energy is more accurate than the wave function. (HJO Exercise 4.1: the energy error can be estimated from the gradient and Hessian.)
+- **Accuracy.** Near an eigenstate the energy error is quadratic in the wave-function error, so the energy is more accurate than the wave function. (The energy error can be estimated from the gradient and Hessian.)
 
 ## Linear expansions
 
@@ -43,7 +53,7 @@ This is the same diagnostic used for SCF stability ([[scf-second-order-and-stabi
 
 **Lowest eigenvalue.** If $S'\subset S''$, the eigenvectors of $S'$ can be expanded in those of $S''$. This gives $E_1'' \le E_1'$: the lowest eigenvalue can only drop as the space is enlarged.
 
-**Cauchy's interlace theorem (HJO Eq. 4.2.39; proof in Exercise 4.2).** With $\delta = \dim S'' - \dim S'$,
+**Cauchy's interlace theorem.** With $\delta = \dim S'' - \dim S'$,
 
 $$
 E_K''\le E_K'\le E_{K+\delta}'' .
@@ -71,9 +81,9 @@ $$
     | FCI | 7057 | −25.17266 | −24.93854 | −24.89730 | −24.77936 | −24.66801 |
 
     - **Interlacing.** Every $E_K$ drops (or stays) from one space to the next, as the interlace theorem requires.
-    - **Large steps.** $E_3(\text{SD}) = -24.86693$ lies below $E_2(\text{S}) = -24.70304$: Hylleraas-Undheim interlacing does not hold for $\delta>1$. HJO's d-aug-cc-pVDZ calculation shows the same with $E_2(\text{S}) > E_3(\text{SD})$.
+    - **Large steps.** $E_3(\text{SD}) = -24.86693$ lies below $E_2(\text{S}) = -24.70304$: Hylleraas-Undheim interlacing does not hold for $\delta>1$. A larger-basis calculation in the source shows the same (see Source).
     - **Brillouin.** $E_1(\text{S})$ equals the RHF energy (−25.10897).
-    - **Remark.** In $C_{2v}$, $A_1$ includes one component of any $\Delta$ states of the linear molecule; the interlacing argument needs only a space closed under the symmetry, which this is. HJO restrict to $^1\Sigma^+$.
+    - **Remark.** In $C_{2v}$, $A_1$ includes one component of any $\Delta$ states of the linear molecule; the interlacing argument needs only a space closed under the symmetry, which this is.
 
 ## Nonlinear wave functions
 
@@ -89,7 +99,7 @@ so $E_c\ge E_1$ always. It is an upper bound to $E_I$ only if $|c\rangle$ is ort
 
 **Repair.** Use the nonlinear states as the basis of a small linear problem; its eigenvalues are again bounds by Cauchy's theorem.
 
-**He example (HJO, t-aug-cc-pVTZ; quoted, not recomputed).**
+**He example (t-aug-cc-pVTZ; quoted, not recomputed).**
 
 | | $1s^2$ HF | $1s2s$ HF | Exact |
 |---|---:|---:|---:|
@@ -105,3 +115,5 @@ so $E_c\ge E_1$ always. It is an upper bound to $E_I$ only if $|c\rangle$ is ort
 Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, Chichester, 2000), Secs. 4.2.1-4.2.5, pp. 111-119, Eqs. (4.2.1)-(4.2.51), Fig. 4.1-4.2; Exercises 4.1-4.2. Equations (4.2.39)-(4.2.41) read from the page image. The BH 6-31G table was computed for this note with PySCF 2.14 (HJO's figure uses d-aug-cc-pVDZ). The He numbers are HJO's.
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Sec. 8.2, pp. 201-202 (extension of the variation method to excited states), and Sec. 8.5, pp. 209-215 (linear variation functions and upper bounds to excited states).
+
+HJO items in the text: the energy-error estimate is Exercise 4.1; Cauchy's interlace theorem is Eq. (4.2.39), proved in Exercise 4.2. HJO's d-aug-cc-pVDZ calculation also gives $E_2(\text{S}) > E_3(\text{SD})$, and HJO restrict to $^1\Sigma^+$ states. The He example is quoted from HJO.

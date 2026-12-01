@@ -1,7 +1,7 @@
 ---
 id: cholesky-and-generalized-eigenproblem
 title: Cholesky factorization and the generalized eigenproblem Aq = Bqλ
-summary: For symmetric A and positive definite B (the Roothaan problem FC = SCε), factor B = LLᵀ (n³/3 flop, blocked BLAS-3) and solve the standard problem for L⁻¹AL⁻ᵀ with triangular solves, about 12n³ flop in all (LAPACK sygvd, scipy.linalg.eigh(a, b)). Cholesky, Löwdin and canonical orthogonalization are three choices of X with XᵀBX = 1. How accuracy degrades with cond(B), a test of Lang's preference for the orthogonal route on near-dependent Gaussian bases, and what PySCF does.
+summary: For symmetric A and positive definite B (the Roothaan problem FC = SCε), factor B = LLᵀ (n³/3 flop, blocked BLAS-3) and solve the standard problem for L⁻¹AL⁻ᵀ with triangular solves, about 12n³ flop in all (LAPACK sygvd, scipy.linalg.eigh(a, b)). Cholesky, Löwdin and canonical orthogonalization are three choices of X with XᵀBX = 1. How accuracy degrades with cond(B), a test of the orthogonal route against Cholesky on near-dependent Gaussian bases, and what PySCF does.
 status: in-progress
 kind: algorithm
 level: intermediate
@@ -13,7 +13,17 @@ order: 80
 date: 2026-11-21
 ---
 
-## Overview
+## Introduction
+
+In a non-orthogonal AO basis, every SCF iteration solves the Roothaan equations $\mathbf F\mathbf C=\mathbf S\mathbf C\boldsymbol\varepsilon$, a **generalized** symmetric eigenproblem. The practical question is how to turn it into a standard one cheaply and without losing accuracy.
+
+**The familiar picture.** Symmetric and canonical orthogonalization transform the AO basis into an orthonormal one with $\mathbf S^{-1/2}$ or $\mathbf U\mathbf s^{-1/2}$ ([[basis-orthogonalization]]).
+
+**The result.** Any $\mathbf X$ with $\mathbf X^{\mathsf T}\mathbf B\mathbf X=\mathbf 1$ reduces $\mathbf A\mathbf q=\mathbf B\mathbf q\lambda$ to a standard problem. The cheapest choice is triangular: the **Cholesky factorization** $\mathbf B=\mathbf L\mathbf L^{\mathsf T}$ costs $n^3/3$ flop and runs as matrix–matrix products, and the reduced matrix $\mathbf L^{-1}\mathbf A\mathbf L^{-\mathsf T}$ needs only triangular solves, about $12n^3$ flop in all. Accuracy degrades as the condition number of $\mathbf B$ grows. For near-linearly-dependent Gaussian bases, canonical orthogonalization drops the offending combinations, which Cholesky cannot do.
+
+**How this note gets there.** It derives the Cholesky factorization and the reduction, compares the three choices of $\mathbf X$, measures accuracy against $\operatorname{cond}(\mathbf B)$ on near-dependent basis sets, and notes what PySCF does.
+
+## The generalized problem
 
 The symmetric-definite generalized problem is
 
@@ -41,7 +51,7 @@ $$
 \label{chol}
 $$
 
-*Derivation (Lang Sec. 4.5).* Partition off the first row and column:
+*Derivation.* Partition off the first row and column:
 
 $$
 \begin{pmatrix}b_{11}&\mathbf b^{\mathsf T}\\\mathbf b&\mathbf B_{22}\end{pmatrix}
@@ -50,16 +60,16 @@ $$
 \ell_{11} = \sqrt{b_{11}},\quad \boldsymbol\ell = \mathbf b/\ell_{11},\quad \mathbf L_{22}\mathbf L_{22}^{\mathsf T} = \mathbf B_{22}-\boldsymbol\ell\boldsymbol\ell^{\mathsf T}.
 $$
 
-The trailing update $\mathbf B_{22}-\mathbf b\mathbf b^{\mathsf T}/b_{11}$ is again positive definite (it is a Schur complement), so the recursion continues to the end. Unrolled, this is Lang's Algorithm 6, which overwrites the lower triangle of $\mathbf B$ by $\mathbf L$:
+The trailing update $\mathbf B_{22}-\mathbf b\mathbf b^{\mathsf T}/b_{11}$ is again positive definite (it is a Schur complement), so the recursion continues to the end. Unrolled, this gives the standard algorithm, which overwrites the lower triangle of $\mathbf B$ by $\mathbf L$:
 
 1. for $k = 1,\dots,n$:
 2. $\quad B_{kk}\leftarrow\sqrt{B_{kk}}$
 3. $\quad \mathbf B(k{+}1{:}n,k)\leftarrow\mathbf B(k{+}1{:}n,k)/B_{kk}$
 4. $\quad \mathbf B(k{+}1{:}n,k{+}1{:}n)\leftarrow\mathbf B(k{+}1{:}n,k{+}1{:}n)-\mathbf B(k{+}1{:}n,k)\,\mathbf B(k{+}1{:}n,k)^{\mathsf T}$
 
-It costs about $\tfrac13n^3$ flop. In the blocked form (Algorithm 7), the entries become $n_b\times n_b$ blocks: factor a diagonal block, solve a triangular system for the block column, and update the trailing blocks. That runs almost entirely in BLAS-3.
+It costs about $\tfrac13n^3$ flop. In the blocked form, the entries become $n_b\times n_b$ blocks: factor a diagonal block, solve a triangular system for the block column, and update the trailing blocks. That runs almost entirely in BLAS-3.
 
-## Reduction of the generalized problem (Lang Algorithm 5)
+## Reduction of the generalized problem
 
 1. Factor $\mathbf B = \mathbf L\mathbf L^{\mathsf T}$.
 2. Form $\mathbf M = \mathbf L^{-1}\mathbf A\mathbf L^{-\mathsf T}$, i.e. Eq. [[#gen-red]] with $\mathbf X = \mathbf L^{-\mathsf T}$, by two triangular solves with multiple right-hand sides: first $\mathbf Y\mathbf L^{\mathsf T} = \mathbf A$, then $\mathbf L\mathbf M = \mathbf Y$. These are BLAS-3 `dtrsm` calls; $\mathbf L^{-1}$ is never formed.
@@ -80,7 +90,7 @@ With all functions kept, all three give the same $\lambda_i$ and the same $\math
 
 ## Accuracy when B is ill conditioned
 
-Lang warns that the backward error of Algorithm 5 grows with $\|\mathbf B^{-1}\|_2$. When the eigenvalues of $\mathbf B$ span many orders of magnitude, he recommends replacing the Cholesky factor by the eigendecomposition $\mathbf B = \mathbf S\boldsymbol\Delta^2\mathbf S^{\mathsf T}$, i.e. $\mathbf M = \boldsymbol\Delta^{-1}\mathbf S^{\mathsf T}\mathbf A\mathbf S\boldsymbol\Delta^{-1}$. This is canonical orthogonalization. In his words, "the use of orthogonal matrices gives better results, albeit at higher cost". If $\mathbf B$ is not positive definite at all, entirely different techniques are needed.
+The backward error of the Cholesky reduction grows with $\|\mathbf B^{-1}\|_2$. When the eigenvalues of $\mathbf B$ span many orders of magnitude, the recommended remedy is to replace the Cholesky factor by the eigendecomposition $\mathbf B = \mathbf S\boldsymbol\Delta^2\mathbf S^{\mathsf T}$, i.e. $\mathbf M = \boldsymbol\Delta^{-1}\mathbf S^{\mathsf T}\mathbf A\mathbf S\boldsymbol\Delta^{-1}$. This is canonical orthogonalization. Orthogonal matrices are said to give better results, at a higher cost. If $\mathbf B$ is not positive definite at all, entirely different techniques are needed.
 
 In Gaussian basis sets, near-linear dependence makes $\operatorname{cond}(\mathbf S)$ large. What one really wants is usually not an accurate solution in the full, nearly redundant space. It is to remove the redundant combinations: canonical orthogonalization keeping only eigenvalues $s_p$ above a threshold ([[basis-orthogonalization]]). That changes the variational space and so the answer, by an amount that can exceed the rounding errors it avoids (worked example).
 
@@ -93,7 +103,7 @@ In Gaussian basis sets, near-linear dependence makes $\operatorname{cond}(\mathb
 - Before returning, PySCF makes the largest component of each eigenvector positive (`_adjust_phase_`), so its MO coefficients have a reproducible sign.
 
 !!! example "Worked examples"
-    **Algorithm 6** reproduces `numpy.linalg.cholesky` on a random $5\times5$ positive definite matrix.
+    **The unrolled Cholesky algorithm** reproduces `numpy.linalg.cholesky` on a random $5\times5$ positive definite matrix.
 
     **H₂O/STO-3G core Hamiltonian** ($K = 7$, $\operatorname{cond}(\mathbf S) = 5.63$). The Cholesky route gives the one-electron levels
     $$
@@ -112,11 +122,15 @@ In Gaussian basis sets, near-linear dependence makes $\operatorname{cond}(\mathb
     Reading the table:
 
     1. Both full-space routes lose accuracy roughly in proportion to $\operatorname{cond}(\mathbf S)$, as the backward-error argument predicts.
-    2. In this test the Cholesky route was *not* worse than the orthogonal route with all functions kept. It was usually better. So Lang's general preference is not confirmed for these unit-diagonal overlap matrices; one example does not settle the general case.
+    2. In this test the Cholesky route was *not* worse than the orthogonal route with all functions kept. It was usually better. So the general preference for the orthogonal route is not confirmed for these unit-diagonal overlap matrices; one example does not settle the general case.
     3. The canonical column with a threshold is a different, smaller basis. Its "error" is the variational effect of removing functions. Here, for this deliberately over-dense basis, that effect is far larger than the rounding error of either full-space solve. With a threshold the computation is stable, but the threshold is itself an approximation.
 
 ## Source
 
 Grotendorst, *Modern Methods and Algorithms of Quantum Chemistry* (NIC Series Vol. 3, 2nd ed., John von Neumann Institute for Computing, Jülich, 2000): chapter by B. Lang, "Direct Solvers for Symmetric Eigenvalue Problems", pp. 231-257, Secs. 1.2, 4.5, pp. 232, 245-247, Eq. (20), Algorithms 5-7.
 
-The Schur-complement remark, the table of three choices of X, the He test and the PySCF description are mine. The PySCF behaviour was read from `pyscf/scf/hf.py` (`check_linear_dependency`, `eig`, `_eigh`, `_adjust_phase_`) and `pyscf/scf/addons.py` of version 2.15.1. Numbers: `Claude outputs/part7_ch1_numerical_linear_algebra.py`, section H.
+The Schur-complement remark, the table of three choices of X, the He test and the PySCF description are worked out here. The PySCF behaviour was read from `pyscf/scf/hf.py` (`check_linear_dependency`, `eig`, `_eigh`, `_adjust_phase_`) and `pyscf/scf/addons.py` of version 2.15.1. Numbers: `Claude outputs/part7_ch1_numerical_linear_algebra.py`, section H.
+
+Book items referred to in the text (Lang): Sec. 4.5; Algorithm 7; Algorithm 5.
+
+The Cholesky algorithm, the reduction of the generalized problem, the warning about its backward error and the preference for orthogonal matrices are from Lang's chapter (Algorithms 5-6).

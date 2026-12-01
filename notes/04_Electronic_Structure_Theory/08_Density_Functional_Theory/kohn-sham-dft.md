@@ -13,6 +13,18 @@ order: 10
 date: 2026-11-17
 ---
 
+## Introduction
+
+Wave-function methods carry around a function of $3N$ coordinates (plus spin), and their cost rises steeply with the number of electrons. Density functional theory (DFT) works instead with the electron density, a function of only three coordinates, and in its Kohn–Sham form it is the most widely used method in quantum chemistry.
+
+**The familiar picture.** The electron density is what X-ray diffraction measures, and it fixes the electrostatics of a molecule. Its cusps mark the positions of the nuclei, and the size of each cusp gives the nuclear charge. In that sense the density already "knows" the molecule.
+
+**The result.** The **Hohenberg–Kohn theorem** makes this exact: the ground-state density determines the external potential, and therefore the Hamiltonian and every property. The exact energy is the minimum of a functional of the density. That functional is unknown, and its kinetic-energy part is the hardest to approximate. **Kohn and Sham** take the kinetic energy instead from a fictitious system of noninteracting electrons with the same density, described by one determinant of orbitals. Everything that is missing goes into one **exchange–correlation functional** $E_{xc}[\rho]$. The resulting one-electron equations look like Hartree–Fock, with the exchange operator replaced by a local potential $v_{xc} = \delta E_{xc}/\delta\rho$. If $E_{xc}$ were exact, they would give the exact energy.
+
+**How this note gets there.** It proves the Hohenberg–Kohn theorem, sets up the Kohn–Sham reference system and equations, writes them in a basis with numerical integration, discusses the meaning of the orbitals, and works through water at B3LYP/cc-pVDZ.
+
+## Units and notation
+
 Atomic units throughout. $n$ electrons, nuclei of charge $Z_\alpha$ fixed; $\rho(\mathbf r)$ is the electron density, $\int\rho\,\mathrm d\mathbf r = n$.
 
 ## The Hohenberg–Kohn theorem
@@ -108,7 +120,7 @@ Analytic gradients and Hessians exist, so geometry optimization and frequencies 
 ## Worked example
 
 !!! example "The Kohn–Sham energy of water, term by term (B3LYP/cc-pVTZ)"
-    Optimized geometry $r(\text{OH}) = 0.9613$ Å, $\angle\text{HOH} = 104.53°$. Total energy $E = -76.459\,841\,E_h$, against Levine's $-76.460$.
+    Optimized geometry $r(\text{OH}) = 0.9613$ Å, $\angle\text{HOH} = 104.53°$. Total energy $E = -76.459\,841\,E_h$, against the published $-76.460$.
 
     | Term | $E_h$ |
     |---|---:|
@@ -120,7 +132,7 @@ Analytic gradients and Hessians exist, so geometry optimization and frequencies 
     | $V_{NN}$ | 9.155 270 |
     | sum | −76.459 841 |
 
-    - **Not variational.** The exact nonrelativistic energy is $-76.438\,E_h$ (Levine Table 16.1), so this DFT energy lies 22 m$E_h$ (14 kcal/mol) **below** it. An approximate functional gives no upper bound.
+    - **Not variational.** The exact nonrelativistic energy is $-76.438\,E_h$, so this DFT energy lies 22 m$E_h$ (14 kcal/mol) **below** it. An approximate functional gives no upper bound.
     - **KS versus HF.** At the same geometry, HF/cc-pVTZ gives $E = -76.056\,857\,E_h$ and $T = 75.989\,502\,E_h$. $T_s$ exceeds the HF kinetic energy by 0.083 $E_h$.
     - **Exchange.** The exact exchange energy evaluated with the KS orbitals is $-8.9376\,E_h$, against $-8.9546\,E_h$ with HF orbitals.
     - **Orbitals.** The occupied KS and HF spaces nearly coincide: the cosines of the five principal angles between them are 0.99981-0.99999.
@@ -128,3 +140,7 @@ Analytic gradients and Hessians exist, so geometry optimization and frequencies 
 ## Source
 
 Levine, *Quantum Chemistry* (7th ed., Pearson, 2014), Sec. 16.5, pp. 552-563: HK theorem and proof, Eqs. (16.33)-(16.36); HK variational theorem, Eq. (16.37), $v$-representability and Levy; KS reference system and energy, Eqs. (16.38)-(16.46); KS equations and functional derivative, Eqs. (16.47)-(16.51); basis-set form, Eq. (16.62), numerical integration, LSDA spin-DFT; meaning of KS orbitals and HOMO energy; the B3LYP/cc-pVTZ water energy (p. 571) and the exact nonrelativistic energy of Table 16.1 (p. 532). Original papers: Hohenberg and Kohn, *Phys. Rev.* **136**, B864 (1964); Kohn and Sham, *Phys. Rev.* **140**, A1133 (1965) (as cited by Levine). Calculations in `part4_dft.py`, sections A and B (PySCF 2.15.1, grid level 5).
+
+Book items referred to in the text (Levine): Table 16.1 (The Kohn–Sham energy of water, term by term (B3LYP/cc-pVTZ)).
+
+The published water energy is Levine's (Table 16.1).

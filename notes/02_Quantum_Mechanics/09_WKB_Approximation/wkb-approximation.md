@@ -12,6 +12,16 @@ order: 10
 date: 2026-11-15
 ---
 
+## Introduction
+
+Exact solutions of the Schrödinger equation are rare, and numerical ones hide the physics. The WKB approximation (after Wentzel, Kramers and Brillouin) gives approximate solutions for potentials that vary slowly, and it shows clearly how quantum mechanics passes over into classical mechanics.
+
+**The familiar picture.** A water wave moving into shallower water keeps its form but shortens its wavelength and grows taller, adjusting gradually to the depth. If the depth changes little over one wavelength, the wave at each place looks like the wave for constant depth there.
+
+**The idea.** For a particle the local wavelength is $h/p(x)$, where $p(x)=\sqrt{2m[E-V(x)]}$ is the classical momentum at $x$. If $V$ changes little over one wavelength, the wave function is locally a plane wave whose phase builds up as $\int p\,dx/\hbar$ and whose amplitude goes as $p^{-1/2}$. The particle is then most likely to be found where it moves slowly, just as classically. Where $E<V$ the wave function grows or decays exponentially instead.
+
+**How this note gets there.** It derives the approximation in two ways (amplitude and phase, and an expansion in $\hbar$), states when it is valid and why it fails at turning points, treats the classically forbidden region, and obtains the quantization condition for a well with vertical walls.
+
 ## The idea
 
 For constant $V$ and $E>V$ the solutions of the Schrödinger equation are $\psi = Ae^{\pm ikx}$ with $k = \sqrt{2m(E-V)}/\hbar$: fixed amplitude, fixed wavelength $\lambda = 2\pi/k$. If $V(x)$ varies slowly compared with $\lambda$, the solution should still look like a sinusoid whose wavelength and amplitude drift with $x$. For $E<V$ the same holds with exponentials in place of sinusoids. The method is named after Wentzel, Kramers and Brillouin. It gives approximate bound-state energies and tunnelling rates, and it shows how classical mechanics emerges at short wavelength.
@@ -54,9 +64,9 @@ $$
 
 the classical probability density: a particle spends a time $dx/v$ in the interval $dx$, so it is most likely found where it moves slowest.
 
-## Sakurai's form: an expansion in ħ
+## Second route: an expansion in ħ
 
-Sakurai writes $\psi = \exp[iW(x)/\hbar]$ with $W$ complex, which turns the Schrödinger equation into
+Write $\psi = \exp[iW(x)/\hbar]$ with $W$ complex, which turns the Schrödinger equation into
 
 $$
 i\hbar\,W'' - (W')^2 + p^2 = 0 .
@@ -137,3 +147,5 @@ Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge
 Sakurai and Napolitano, *Modern Quantum Mechanics* (3rd ed., Cambridge University Press, 2021), Sec. 2.5.4, Eqs. (2.241)-(2.250), pp. 104-105, for the expansion of the phase and the validity condition.
 
 The tilted-well example is my own; it is computed in `griffiths/ch09_wkb.py` (section E).
+
+The expansion in $\hbar$ follows Sakurai; the amplitude-and-phase route follows Griffiths.

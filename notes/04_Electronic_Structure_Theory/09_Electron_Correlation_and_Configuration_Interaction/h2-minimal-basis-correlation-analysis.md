@@ -1,7 +1,7 @@
 ---
 id: h2-minimal-basis-correlation-analysis
 title: H₂ in a minimal basis of hydrogenic 1s orbitals - bonding, two-configuration, covalent, ionic and open-shell states, energy decomposition, and static versus dynamical correlation
-summary: HJO's model system, H₂ with one hydrogenic 1s function (exponent 1) per atom, analysed through densities and an energy breakdown into kinetic, nuclear-attraction and electron-repulsion parts. The bond lowers the kinetic energy. Mixing in σ_u² (τ = −0.1109) correlates the electrons and lowers the repulsion by 5%. The covalent (Heitler-London) and ionic structures correspond to τ = ∓0.1400. At dissociation σ_g² is half covalent, half ionic (E = −11/16), and the degenerate two-configuration state recovers −1 E_h: static correlation. All integrals and Tables 5.1-5.3 reproduced with a 16-Gaussian fit to the Slater 1s function.
+summary: H₂ with one hydrogenic 1s function (exponent 1) per atom, analysed through densities and an energy breakdown into kinetic, nuclear-attraction and electron-repulsion parts. The bond lowers the kinetic energy. Mixing in σ_u² (τ = −0.1109) correlates the electrons and lowers the repulsion by 5%. The covalent (Heitler-London) and ionic structures correspond to τ = ∓0.1400. At dissociation σ_g² is half covalent, half ionic (E = −11/16), and the degenerate two-configuration state recovers −1 E_h: static correlation. All integrals and Tables 5.1-5.3 reproduced with a 16-Gaussian fit to the Slater 1s function.
 status: in-progress
 kind: derivation
 level: introductory
@@ -12,6 +12,16 @@ order: 20
 date: 2026-11-04
 ---
 
+## Introduction
+
+Correlation lowers the energy, but which part of the energy changes, and why? In minimal-basis H₂ every term can be computed and split into kinetic, nuclear-attraction and repulsion pieces, so the physics of bonding and correlation can be read off directly.
+
+**The familiar picture.** A covalent bond shares two electrons between two atoms. The Heitler–London picture has one electron on each atom, while the simple MO picture puts both in a bonding orbital, which includes ionic H⁺H⁻ terms.
+
+**The result.** Forming the bond lowers the kinetic energy, as the electrons spread over both atoms. Mixing in a little of the doubly excited $\sigma_u^2$ configuration keeps the two electrons apart: their repulsion drops by about 5%, and the energy falls. Particular mixing coefficients give exactly the covalent (Heitler–London) and the purely ionic structures. At dissociation the Hartree–Fock determinant is half covalent and half ionic and has the wrong energy. The equal mixture of the two degenerate configurations gives the correct $-1\ E_h$. This distinguishes **static correlation**, which fixes a qualitatively wrong reference, from **dynamical correlation**, the small adjustment near equilibrium.
+
+**How this note gets there.** It defines the model, computes and decomposes the energies, follows the dissociation, and contrasts static and dynamical correlation.
+
 ## The model
 
 **Basis and orbitals.** One normalized hydrogenic $1s$ function with exponent 1 on each nucleus, overlap $S$ ($S = 0.7529$ at $R = 1.4$ bohr). By symmetry the MOs are fixed:
@@ -20,7 +30,7 @@ $$
 \phi_1 = 1\sigma_g = \frac{1s_A + 1s_B}{\sqrt{2(1+S)}},\qquad \phi_2 = 1\sigma_u = \frac{1s_A - 1s_B}{\sqrt{2(1-S)}} .
 $$
 
-Szabo's version of this model uses STO-3G with exponent 1.24 ([[minimal-basis-h2-model]]); HJO keep exponent 1, which is exact for the separated atoms.
+Another version of this model uses STO-3G with exponent 1.24 ([[minimal-basis-h2-model]]); exponent 1 is used here, which is exact for the separated atoms.
 
 **States.** The $^1\Sigma_g^+$ space is spanned by $|1\sigma_g^2\rangle$ and $|1\sigma_u^2\rangle$, combined as
 
@@ -38,20 +48,20 @@ $$
 
 The first four terms are "classical"; the $\sin2\tau\,g_{2121}$ term is the exchange-correlation part of the repulsion.
 
-**Integrals at $R = 1.4$ bohr** (computed here; HJO Table 5.1 values agree to $10^{-4}$):
+**Integrals at $R = 1.4$ bohr** (computed here; published values agree to $10^{-4}$):
 
 | Integral | Value | Integral | Value |
 |---|---:|---|---:|
 | $h_{11}$ (kinetic + attraction) | −1.1856 = 0.4081 − 1.5937 | $g_{1111}$ | 0.5660 |
 | $h_{22}$ | −0.5737 = 1.1522 − 1.7258 | $g_{2222}$ | 0.5863 |
 | | | $g_{2211}$ ($J_{12}$) | 0.5564 |
-| | | $g_{2121}$ ($K_{12}$) | 0.1402 (HJO 0.1403) |
+| | | $g_{2121}$ ($K_{12}$) | 0.1402 (published 0.1403) |
 
 At infinite separation: $h_{11} = h_{22} = -\tfrac12$ and all four two-electron integrals equal $\tfrac5{16}$.
 
 ## Energies and their decomposition
 
-!!! example "HJO Table 5.2, $R = 1.4$ bohr (computed for this note; total energies include $1/R = 0.7143$)"
+!!! example "Energy decomposition, $R = 1.4$ bohr (computed for this note; total energies include $1/R = 0.7143$)"
     | State | $\tau$ | Kinetic | Attraction | Repulsion (classical + xc) | Total |
     |---|---:|---:|---:|---|---:|
     | $1\sigma_g^2$ | 0 | 0.8162 | −3.1874 | 0.5660 + 0 = 0.5660 | −1.0909 |
@@ -74,7 +84,7 @@ At infinite separation: $h_{11} = h_{22} = -\tfrac12$ and all four two-electron 
 
 **Integrals at $R\to\infty$.** All two-electron integrals are $\tfrac5{16}$, half the on-site repulsion $(1s1s|1s1s) = \tfrac58$, because each delocalized orbital places only half an electron on each atom, and $E(\tau) = -1 + \tfrac5{16} + \tfrac5{16}\sin2\tau$.
 
-| State (HJO Table 5.3) | $\tau$ | Repulsion | Energy |
+| State | $\tau$ | Repulsion | Energy |
 |---|---:|---|---:|
 | $1\sigma_g^2$ or $1\sigma_u^2$ | 0 or $\pi/2$ | $\tfrac5{16} + 0$ | $-\tfrac{11}{16}$ |
 | Optimal ground = covalent | $-\pi/4$ | $\tfrac5{16} - \tfrac5{16} = 0$ | −1 |
@@ -96,3 +106,7 @@ At infinite separation: $h_{11} = h_{22} = -\tfrac12$ and all four two-electron 
 ## Source
 
 Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, Chichester, 2000), Sec. 5.2, pp. 146-162, Eqs. (5.2.1)-(5.2.70), Tables 5.1-5.3. All integrals and energies recomputed for this note with PySCF 2.14, using a least-squares 16-term even-tempered Gaussian expansion of the $\zeta = 1$ Slater function (overlap with the exact function 0.999998; H-atom energy −0.499997).
+
+Book items referred to in the text (HJO): Table 5.3 (Dissociation).
+
+The model and its published values are Helgaker, Jørgensen and Olsen's Tables 5.1-5.3.

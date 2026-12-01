@@ -1,7 +1,7 @@
 ---
 id: ensembles-and-unitary-freedom
 title: Ensembles of states and the unitary freedom of the density operator
-summary: Different ensembles {p_i, |ψ_i⟩} can give the same density operator, and then no measurement can tell them apart. Theorem 2.6 of Nielsen and Chuang characterizes the freedom exactly. Two sets of unnormalized vectors generate the same ρ if and only if √p_i|ψ_i⟩ = Σ_j u_ij √q_j|φ_j⟩ for a unitary u, after padding the shorter set with zero vectors. Worked for ρ = ¾|0⟩⟨0| + ¼|1⟩⟨1|, where u = H relates the eigen-ensemble to an equal mixture of two non-orthogonal states. Also covers the intrinsic characterization of density operators (positive, trace one), the purity test tr ρ² ≤ 1, the qubit Bloch ball with tr ρ² = (1 + |r|²)/2, and the weight 1/⟨ψ|ρ⁻¹|ψ⟩ of a state in a minimal ensemble.
+summary: Different ensembles {p_i, |ψ_i⟩} can give the same density operator, and then no measurement can tell them apart. A theorem characterizes the freedom exactly. Two sets of unnormalized vectors generate the same ρ if and only if √p_i|ψ_i⟩ = Σ_j u_ij √q_j|φ_j⟩ for a unitary u, after padding the shorter set with zero vectors. Worked for ρ = ¾|0⟩⟨0| + ¼|1⟩⟨1|, where u = H relates the eigen-ensemble to an equal mixture of two non-orthogonal states. Also covers the intrinsic characterization of density operators (positive, trace one), the purity test tr ρ² ≤ 1, the qubit Bloch ball with tr ρ² = (1 + |r|²)/2, and the weight 1/⟨ψ|ρ⁻¹|ψ⟩ of a state in a minimal ensemble.
 status: in-progress
 kind: theory
 level: intermediate
@@ -12,18 +12,24 @@ order: 30
 date: 2026-11-17
 ---
 
-## Overview
+## Introduction
 
-A density operator $\rho=\sum_ip_i|\psi_i\rangle\langle\psi_i|$ ([[density-operators-and-mixed-states]]) describes a system known only statistically. It is tempting to read its eigen-decomposition as *the* ensemble: "the system is in eigenstate $|j\rangle$ with probability $\lambda_j$." That reading is wrong. Many different ensembles give the same $\rho$. Since all measurement statistics depend only on $\rho$ ([[quantum-postulates-for-information]]), no experiment can tell such ensembles apart. This note states exactly which ensembles are equivalent. The result is used later for quantum noise, error correction and purification.
+A density operator describes a system known only statistically. It is tempting to read its eigen-decomposition as *the* ensemble the system was drawn from. That reading is wrong, and the precise statement of why is used later for quantum noise, error correction and purification.
+
+**The familiar picture.** A classical probability distribution over distinguishable states is unique: different mixtures give different statistics.
+
+**The result.** An operator is a density operator exactly when it is positive with trace one, and a qubit density operator is a point of the **Bloch ball**. Many different ensembles give the same density operator, and since all measurement statistics depend only on $\rho$, no experiment can tell them apart. The **unitary freedom** theorem characterizes this exactly: two sets of weighted states give the same $\rho$ if and only if a unitary matrix relates them, after the shorter set is padded with zero vectors. For example, $\tfrac34|0\rangle\langle0|+\tfrac14|1\rangle\langle1|$ is also an equal mixture of two non-orthogonal states.
+
+**How this note gets there.** It characterizes density operators and the Bloch ball, gives the example, proves the theorem, and draws the consequences for minimal ensembles, purifications, noise and the one-particle density matrix.
 
 ## What makes an operator a density operator
 
-**Theorem 2.5.** $\rho$ is the density operator of some ensemble if and only if $\operatorname{tr}\rho=1$ and $\rho\ge0$.
+**Theorem (density operators).** $\rho$ is the density operator of some ensemble if and only if $\operatorname{tr}\rho=1$ and $\rho\ge0$.
 
 - *Only if:* $\operatorname{tr}\rho=\sum_ip_i=1$, and $\langle\varphi|\rho|\varphi\rangle=\sum_ip_i|\langle\varphi|\psi_i\rangle|^2\ge0$.
 - *If:* a positive operator has a spectral decomposition $\rho=\sum_j\lambda_j|j\rangle\langle j|$ with $\lambda_j\ge0$, and the trace condition makes $\{\lambda_j,|j\rangle\}$ an ensemble.
 
-**Purity.** $\operatorname{tr}\rho^2=\sum_j\lambda_j^2\le1$, with equality if and only if one $\lambda_j=1$, that is, the state is pure (Exercise 2.71).
+**Purity.** $\operatorname{tr}\rho^2=\sum_j\lambda_j^2\le1$, with equality if and only if one $\lambda_j=1$, that is, the state is pure.
 
 **Qubits: the Bloch ball.** Every qubit density operator is $\rho=(I+\mathbf r\cdot\boldsymbol\sigma)/2$ with $\mathbf r$ real. The eigenvalues are $(1\pm|\mathbf r|)/2$, so positivity requires $|\mathbf r|\le1$; for example $|\mathbf r|=1.2$ gives an eigenvalue $-0.1$. Also
 
@@ -31,7 +37,7 @@ $$
 \operatorname{tr}\rho^2=\tfrac12\big(1+|\mathbf r|^2\big),
 $$
 
-so pure states are the surface $|\mathbf r|=1$ and $I/2$ is the centre (Exercise 2.72). Mixing states mixes their Bloch vectors linearly, so the ball is convex.
+so pure states are the surface $|\mathbf r|=1$ and $I/2$ is the centre. Mixing states mixes their Bloch vectors linearly, so the ball is convex.
 
 ## Same ρ, different ensembles
 
@@ -46,7 +52,7 @@ $$
 
 Then $\tfrac12|a\rangle\langle a|+\tfrac12|b\rangle\langle b|=\rho$. A source producing $|0\rangle$ three times in four and $|1\rangle$ otherwise cannot be told apart from one producing the non-orthogonal states $|a\rangle,|b\rangle$ with equal probability.
 
-## Theorem 2.6: unitary freedom in the ensemble
+## Unitary freedom in the ensemble
 
 Work with unnormalized vectors $|\tilde\psi_i\rangle=\sqrt{p_i}\,|\psi_i\rangle$, which **generate** $\rho=\sum_i|\tilde\psi_i\rangle\langle\tilde\psi_i|$.
 
@@ -83,9 +89,9 @@ $$
 p=\frac{1}{\langle\psi|\rho^{-1}|\psi\rangle},
 $$
 
-with $\rho^{-1}$ taken on the support (Exercise 2.73). Checked for a random rank-3 $\rho$: subtracting $p|\psi\rangle\langle\psi|$ leaves a positive operator of rank 2.
-- **Purifications.** If $|\tilde\psi_i\rangle$ generate $\rho_A$, then $\sum_i|\tilde\psi_i\rangle|i_R\rangle$ purifies it. Theorem 2.6 is the reason two purifications differ only by a unitary on the reference system ([[schmidt-decomposition-and-purification]]).
-- **Noise.** The operator-sum description of a quantum channel has the same freedom: its Kraus operators are fixed only up to a unitary mixing (Nielsen and Chuang, Chapter 8).
+with $\rho^{-1}$ taken on the support. Checked for a random rank-3 $\rho$: subtracting $p|\psi\rangle\langle\psi|$ leaves a positive operator of rank 2.
+- **Purifications.** If $|\tilde\psi_i\rangle$ generate $\rho_A$, then $\sum_i|\tilde\psi_i\rangle|i_R\rangle$ purifies it. The unitary freedom is the reason two purifications differ only by a unitary on the reference system ([[schmidt-decomposition-and-purification]]).
+- **Noise.** The operator-sum description of a quantum channel has the same freedom: its Kraus operators are fixed only up to a unitary mixing.
 - **Chemistry analogue.** The one-particle density matrix of a correlated state ([[one-particle-rdm]]) is likewise not "a mixture of natural orbitals" in any physical sense. Its eigen-decomposition is only the most convenient of many representations.
 
 ## Source
@@ -100,3 +106,7 @@ Nielsen and Chuang, *Quantum Computation and Quantum Information* (10th annivers
   - Exercises 2.71–2.73.
 
 Page numbers are those printed in the book. All checks are in `nielsen_chuang/part5_batch6.py` (section F).
+
+The density-operator theorem and the unitary-freedom theorem are Nielsen and Chuang's Theorems 2.5 and 2.6.
+
+Book items referred to in the text (Nielsen and Chuang): Exercise 2.71; Exercise 2.72; Exercise 2.73; Chapter 8.

@@ -13,11 +13,17 @@ order: 90
 date: 2026-11-21
 ---
 
-## Overview
+## Introduction
 
-Linear CG minimizes a convex quadratic $\tfrac12\mathbf x^{\mathsf T}\mathbf A\mathbf x-\mathbf b^{\mathsf T}\mathbf x$, i.e. solves $\mathbf A\mathbf x = \mathbf b$, in at most $n$ steps. It uses mutually $\mathbf A$-conjugate directions built from the residuals, and needs only a few vectors of storage. That algorithm, its expanding-subspace theory and preconditioning belong to Chapter 3 (iterative solvers, planned: [[Linear conjugate gradient method]]). This note treats the extension to general smooth $f$. Levine describes it as the gradient-only alternative to quasi-Newton geometry optimization for large molecules.
+Linear conjugate gradients solve $\mathbf A\mathbf x=\mathbf b$, equivalently minimize a convex quadratic, in at most $n$ steps with a few vectors of storage ([[linear-conjugate-gradient-method]]). The nonlinear version keeps that storage advantage for general smooth functions, which makes it the gradient-only alternative to quasi-Newton methods for very large problems.
 
-## The Fletcher–Reeves method (Algorithm 5.4)
+**The familiar picture.** Steepest descent uses only the current gradient and zigzags. Conjugate directions avoid undoing earlier progress.
+
+**The result.** Replace the residual by the gradient and the exact step by a line search. The new direction is $\mathbf p_{k+1}=-\mathbf g_{k+1}+\beta_{k+1}\mathbf p_k$, with the **Fletcher–Reeves**, **Polak–Ribière** (PR, PR+) or **Hestenes–Stiefel** choice of $\beta$. Fletcher–Reeves needs the strong Wolfe conditions with $c_2<\tfrac12$ to remain a descent method, and tends to stall. It converges globally, while Polak–Ribière does so only with modifications but usually performs better. Restarts give $n$-step quadratic convergence. Memory is $O(n)$.
+
+**How this note gets there.** It derives the Fletcher–Reeves method and its descent condition, compares the choices of $\beta$, states the convergence results and restart strategies, and compares the variants on Rosenbrock and a coupled problem with 1000 variables.
+
+## The Fletcher–Reeves method
 
 Start from $\mathbf p_0 = -\mathbf g_0$. Each iteration:
 
@@ -37,35 +43,35 @@ $$
 \mathbf g_k^{\mathsf T}\mathbf p_k = -\|\mathbf g_k\|^2+\beta_k\,\mathbf g_k^{\mathsf T}\mathbf p_{k-1}.
 $$
 
-An exact line search makes the second term vanish. An inexact one can make it dominate, giving an ascent direction. N&W therefore impose the strong Wolfe conditions with
+An exact line search makes the second term vanish. An inexact one can make it dominate, giving an ascent direction. The strong Wolfe conditions are therefore imposed with
 
 $$
 0<c_1<c_2<\tfrac12 \qquad(\text{instead of } c_2<1).
 $$
 
-Lemma 5.6 then shows that every FR direction is a descent direction, with
+A lemma then shows that every FR direction is a descent direction, with
 
 $$
 -\frac1{1-c_2}\le\frac{\mathbf g_k^{\mathsf T}\mathbf p_k}{\|\mathbf g_k\|^2}\le\frac{2c_2-1}{1-c_2} .
 $$
 
-**Global convergence** (Thm. 5.8). Assume a bounded level set and Lipschitz gradient, and strong Wolfe steps with $c_2<\tfrac12$. Then FR satisfies $\liminf\|\mathbf g_k\| = 0$. The proof combines Lemma 5.6 with the Zoutendijk condition ([[line-searches-and-wolfe-conditions]]).
+**Global convergence**. Assume a bounded level set and Lipschitz gradient, and strong Wolfe steps with $c_2<\tfrac12$. Then FR satisfies $\liminf\|\mathbf g_k\| = 0$. The proof combines this lemma with the Zoutendijk condition ([[line-searches-and-wolfe-conditions]]).
 
-**Weakness.** Lemma 5.6 also implies that if FR produces a bad direction, nearly orthogonal to $-\mathbf g_k$, with a tiny step, then $\mathbf g_{k+1}\approx\mathbf g_k$ and $\beta_{k+1}\approx1$. The next direction is then nearly as bad. FR can therefore crawl for many iterations unless it is restarted.
+**Weakness.** The same lemma implies that if FR produces a bad direction, nearly orthogonal to $-\mathbf g_k$, with a tiny step, then $\mathbf g_{k+1}\approx\mathbf g_k$ and $\beta_{k+1}\approx1$. The next direction is then nearly as bad. FR can therefore crawl for many iterations unless it is restarted.
 
 ## Other choices of β
 
-**Polak–Ribière** (Eq. (5.43)):
+**Polak–Ribière**:
 
 $$
 \beta_{k+1}^{\mathrm{PR}} = \frac{\mathbf g_{k+1}^{\mathsf T}(\mathbf g_{k+1}-\mathbf g_k)}{\mathbf g_k^{\mathsf T}\mathbf g_k}.
 $$
 
-After a tiny unproductive step, $\mathbf g_{k+1}\approx\mathbf g_k$ gives $\beta\approx0$, an automatic restart along $-\mathbf g_{k+1}$. This is why PR usually beats FR in practice. Its theory is weaker. The strong Wolfe conditions do not guarantee descent for PR. Thm. 5.9 gives a smooth $f$ on $\mathbb R^3$ on which PR with an *ideal* line search cycles with $\|\mathbf g_k\|$ bounded away from zero.
+After a tiny unproductive step, $\mathbf g_{k+1}\approx\mathbf g_k$ gives $\beta\approx0$, an automatic restart along $-\mathbf g_{k+1}$. This is why PR usually beats FR in practice. Its theory is weaker. The strong Wolfe conditions do not guarantee descent for PR. There is a smooth $f$ on $\mathbb R^3$ on which PR with an *ideal* line search cycles with $\|\mathbf g_k\|$ bounded away from zero.
 
-**PR+** (Eq. (5.44)): $\beta_{k+1}^+ = \max(\beta_{k+1}^{\mathrm{PR}},0)$. With a suitably adapted strong-Wolfe line search, this choice gives descent directions and global convergence.
+**PR+**: $\beta_{k+1}^+ = \max(\beta_{k+1}^{\mathrm{PR}},0)$. With a suitably adapted strong-Wolfe line search, this choice gives descent directions and global convergence.
 
-**Hestenes–Stiefel** (Eq. (5.45)): $\beta_{k+1}^{\mathrm{HS}} = \mathbf g_{k+1}^{\mathsf T}(\mathbf g_{k+1}-\mathbf g_k)/[(\mathbf g_{k+1}-\mathbf g_k)^{\mathsf T}\mathbf p_k]$. It equals PR under exact line searches. It is also the memoryless BFGS direction ([[limited-memory-bfgs]]).
+**Hestenes–Stiefel**: $\beta_{k+1}^{\mathrm{HS}} = \mathbf g_{k+1}^{\mathsf T}(\mathbf g_{k+1}-\mathbf g_k)/[(\mathbf g_{k+1}-\mathbf g_k)^{\mathsf T}\mathbf p_k]$. It equals PR under exact line searches. It is also the memoryless BFGS direction ([[limited-memory-bfgs]]).
 
 All choices coincide on a convex quadratic with exact line searches.
 
@@ -79,7 +85,7 @@ $$
 
 Near $\mathbf x^*$ the function is almost quadratic, and a restart begins a fresh CG cycle on it. For large $n$ this is rarely useful, since the solution is often reached in fewer than $n$ steps.
 
-**Orthogonality test** (Eq. (5.47)). Successive gradients of a quadratic are orthogonal. Restart whenever
+**Orthogonality test**. Successive gradients of a quadratic are orthogonal. Restart whenever
 
 $$
 \frac{|\mathbf g_k^{\mathsf T}\mathbf g_{k-1}|}{\|\mathbf g_k\|^2}\ge\nu,\qquad \nu\approx0.1 .
@@ -118,3 +124,7 @@ The line search must be more accurate than for quasi-Newton methods: $c_2 = 0.1$
 Nocedal and Wright, *Numerical Optimization* (Springer, New York, 1999), Ch. 5, Sec. 5.2, pp. 120-131, Algorithm 5.4, Lemma 5.6, Thms. 5.7-5.9, Eqs. (5.40)-(5.47). Levine, *Quantum Chemistry* (7th ed., Pearson, 2014), Sec. 15.10, pp. 489-490 (steepest descent and conjugate gradients for large molecules).
 
 The descriptions of PR+ convergence follow N&W, who state them without proof. Numbers: `Claude outputs/part7_ch2_numerical_optimization.py`, section I.
+
+Book items referred to in the text (Nocedal and Wright): Algorithm 5.4; Thm. 5.8; Eq. (5.43); Eq. (5.44); Eq. (5.45); Eq. (5.47).
+
+The descent lemma, the FR convergence theorem and the PR counterexample are Nocedal and Wright's Lemma 5.6 and Thms. 5.7 and 5.9.

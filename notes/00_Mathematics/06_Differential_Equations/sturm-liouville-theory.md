@@ -13,11 +13,23 @@ order: 50
 date: 2026-11-25
 ---
 
+## Introduction
+
+The oscillator, the particle in a box, the angular and radial equations of hydrogen: each gives a set of eigenfunctions that are orthogonal and complete. That is not a coincidence. All of these equations are special cases of one form, the **Sturm–Liouville** equation, and its general theory explains their shared properties at once.
+
+**The idea.** A second-order linear operator is "symmetric" (Hermitian) when integrating by parts moves it from one function to another with no leftover boundary terms. Boundary conditions that make those terms vanish turn the eigenvalue problem into the differential-equation analogue of diagonalizing a symmetric matrix.
+
+**The result.** The eigenvalues are real, the eigenfunctions are orthogonal with a weight function, they form a complete set, and the $n$th eigenfunction has $n$ nodes. These are exactly the properties quantum mechanics relies on.
+
+**How this note gets there.** It writes equations in self-adjoint form, proves the theorems, collects the classical problems as special cases, and works examples.
+
+## Units and notation
+
 $\langle u|v\rangle_w = \int_a^bw(x)\,u^*(x)v(x)\,dx$ is the inner product with weight $w > 0$ on $(a, b)$. $\mathcal L y = (py')' + qy$ with $p > 0$ on $(a, b)$ and $p$, $p'$, $q$, $w$ real and continuous.
 
 ## Self-adjoint form
 
-**The Sturm–Liouville equation.** The eigenvalue problem (Arfken Sec. 10.1) is
+**The Sturm–Liouville equation.** The eigenvalue problem is
 
 $$
 \frac{d}{dx}\Big(p(x)\frac{dy}{dx}\Big) + q(x)y + \lambda\,w(x)\,y = 0 .
@@ -33,7 +45,7 @@ $$
 \label{green}
 $$
 
-$\mathcal L$ is self-adjoint (Hermitian) when the right side vanishes for all functions in the domain (Arfken Sec. 10.2). That happens for:
+$\mathcal L$ is self-adjoint (Hermitian) when the right side vanishes for all functions in the domain. That happens for:
 
 - **Regular problems:** Dirichlet, Neumann or mixed conditions $\alpha y + \beta y' = 0$ at each end;
 - **Periodic conditions:** $y(a) = y(b)$, $y'(a) = y'(b)$ with $p(a) = p(b)$;
@@ -44,10 +56,10 @@ The boundary conditions are part of the operator. The same differential expressi
 
 ## The theorems
 
-From Eq. [[#green]] with $\mathcal Ly_n = -\lambda_nwy_n$ (Arfken Secs. 10.2–10.4):
+From Eq. [[#green]] with $\mathcal Ly_n = -\lambda_nwy_n$:
 
 1. **Real eigenvalues.** Take $u = v = y_n$: $(\lambda_n - \lambda_n^*)\langle y_n|y_n\rangle_w = 0$.
-2. **Orthogonality with weight.** For $\lambda_m\ne\lambda_n$, $(\lambda_n - \lambda_m)\langle y_m|y_n\rangle_w = 0$, so $\int w\,y_m^*y_n\,dx = 0$. Degenerate eigenfunctions (possible with periodic conditions: $\sin nx$ and $\cos nx$) can be orthogonalized by Gram–Schmidt (Arfken Sec. 10.3).
+2. **Orthogonality with weight.** For $\lambda_m\ne\lambda_n$, $(\lambda_n - \lambda_m)\langle y_m|y_n\rangle_w = 0$, so $\int w\,y_m^*y_n\,dx = 0$. Degenerate eigenfunctions (possible with periodic conditions: $\sin nx$ and $\cos nx$) can be orthogonalized by Gram–Schmidt.
 3. **Ordering.** For a regular problem the eigenvalues are simple and form an increasing sequence $\lambda_1 < \lambda_2 < \cdots\to\infty$.
 4. **Oscillation theorem.** The eigenfunction $y_n$ has exactly $n - 1$ zeros inside $(a, b)$. The ground state has no node, the first excited state one, and so on, as for one-dimensional bound states.
 5. **Completeness.** The eigenfunctions form a complete set: every square-integrable $f$ (with weight $w$) has a convergent-in-the-mean expansion $f = \sum c_ny_n$, with $c_n = \langle y_n|f\rangle_w/\langle y_n|y_n\rangle_w$ ([[eigenfunction-expansions-and-generating-functions]]).
@@ -84,3 +96,5 @@ In the Bessel row the eigenvalue sits in the argument: the zeros of $J_\nu$ fix 
 ## Source
 
 Arfken and Weber, *Mathematical Methods for Physicists* (Elsevier, 2005), Sec. 10.1 (self-adjoint ODEs, the integrating factor, boundary conditions), Sec. 10.2 (Hermitian operators: real eigenvalues and orthogonality), Sec. 10.3 (Gram–Schmidt orthogonalization), Sec. 10.4 (completeness of eigenfunctions). The oscillation theorem and the Rayleigh-quotient statement are standard results quoted here without proof. Calculations in `Claude outputs/part0_math_batchE.py`, section E.
+
+Book items referred to in the text (Arfken): Sec. 10.1 (Self-adjoint form); Sec. 10.2 (Self-adjoint form); Secs. 10.2–10.4 (The theorems); Sec. 10.3 (The theorems).

@@ -1,7 +1,7 @@
 ---
 id: molecular-properties-and-response
 title: Molecular properties as energy derivatives - expectation values, transition moments, finite fields, coupled Hartree-Fock and MCSCF response, CI and coupled-cluster response
-summary: Jørgensen and Simons' classification of properties into expectation values, transition properties and response properties. Response properties are derivatives of E(α) for H + αH₁. They can be obtained numerically (finite field, with error-cancelling difference formulas) or analytically. For MCSCF the generalized Brillouin theorem gives E(α) = ⟨H⟩ + α⟨H₁⟩ + α²⟨H₂⟩ − α²(F G)(A − B)⁻¹(F G)ᵀ; one configuration gives coupled Hartree-Fock. CI without orbital response is a sum over states with frozen orbitals, and Hellmann-Feynman holds only for parameters that are fully optimized. Coupled cluster needs both T⁽¹⁾ and T⁽²⁾. HeH⁺ problems 5.1-5.3 and water calculations recomputed.
+summary: A classification of properties into expectation values, transition properties and response properties. Response properties are derivatives of E(α) for H + αH₁. They can be obtained numerically (finite field, with error-cancelling difference formulas) or analytically. For MCSCF the generalized Brillouin theorem gives E(α) = ⟨H⟩ + α⟨H₁⟩ + α²⟨H₂⟩ − α²(F G)(A − B)⁻¹(F G)ᵀ; one configuration gives coupled Hartree-Fock. CI without orbital response is a sum over states with frozen orbitals, and Hellmann-Feynman holds only for parameters that are fully optimized. Coupled cluster needs both T⁽¹⁾ and T⁽²⁾. HeH⁺ problems 5.1-5.3 and water calculations recomputed.
 status: in-progress
 kind: theory
 level: advanced
@@ -11,6 +11,16 @@ related: [lagrangian-for-nonvariational-energies, polarization-propagator-rpa, p
 order: 10
 date: 2026-11-03
 ---
+
+## Introduction
+
+Molecular properties come in three kinds. Some are expectation values of the ground state, such as the dipole moment. Some involve two states, such as transition dipoles and intensities. Others describe how the molecule responds to a perturbation, such as polarizabilities and force constants. Each kind needs different machinery.
+
+**The familiar picture.** A molecule in an electric field polarizes, so its energy changes with the field strength, and the coefficients of that change are the dipole moment, the polarizability and so on.
+
+**The result.** Response properties are derivatives of the energy $E(\alpha)$ for $\hat H + \alpha\hat H_1$. They can be computed numerically, by finite fields with error-cancelling difference formulas, or analytically. For MCSCF the generalized Brillouin theorem gives the energy to second order in closed form, with an orbital and configuration response term. With one configuration this becomes coupled Hartree–Fock. Without orbital response, CI gives a sum over states. Coupled-cluster and perturbative response follow from the same ideas.
+
+**How this note gets there.** It classifies properties, treats finite-field and analytic MCSCF response, the Hellmann–Feynman theorem, CI, coupled-cluster and perturbative response, and works minimal-basis HeH⁺.
 
 ## Three classes of properties
 
@@ -38,7 +48,7 @@ c_1\alpha = \tfrac23E_-(\alpha) - \tfrac1{12}E_-(2\alpha) + O(\alpha^5),\qquad
 c_2\alpha^2 = \tfrac23E_+(\alpha) - \tfrac1{24}E_+(2\alpha) - \tfrac54E_0 + O(\alpha^6).
 $$
 
-These follow from $E_-(\alpha) = 2c_1\alpha + 2c_3\alpha^3$ and $E_+(\alpha) = 2E_0 + 2c_2\alpha^2 + 2c_4\alpha^4$ (derived here; J-S Eq. 5.4 is this type of formula, partly illegible in the scan).
+These follow from $E_-(\alpha) = 2c_1\alpha + 2c_3\alpha^3$ and $E_+(\alpha) = 2E_0 + 2c_2\alpha^2 + 2c_4\alpha^4$ (derived here).
 
 **Limitations.**
 
@@ -53,7 +63,7 @@ $$
 E(\alpha;\boldsymbol\kappa,\mathbf P) = E_0 + \alpha\langle0|H_1|0\rangle + \alpha^2\langle0|H_2|0\rangle - 2\alpha(\mathbf F\ \mathbf G)\begin{pmatrix}\boldsymbol\kappa\\ \mathbf P\end{pmatrix} + (\boldsymbol\kappa\ \mathbf P)(\mathbf A - \mathbf B)\begin{pmatrix}\boldsymbol\kappa\\ \mathbf P\end{pmatrix},
 $$
 
-with gradients of the perturbation $\mathbf F = \langle0|[\mathbf Q, H_1]|0\rangle$ (orbital) and $\mathbf G = \langle0|[\mathbf R, H_1]|0\rangle$ (state). Here $\mathbf A - \mathbf B$ is the field-free MCSCF Hessian in J-S's convention.
+with gradients of the perturbation $\mathbf F = \langle0|[\mathbf Q, H_1]|0\rangle$ (orbital) and $\mathbf G = \langle0|[\mathbf R, H_1]|0\rangle$ (state). Here $\mathbf A - \mathbf B$ is the field-free MCSCF Hessian in the convention of Jørgensen and Simons.
 
 **Solving for the response.** Stationarity gives $(\boldsymbol\kappa, \mathbf P)^{\mathsf T} = \alpha(\mathbf A - \mathbf B)^{-1}(\mathbf F, \mathbf G)^{\mathsf T}$. Substituting:
 
@@ -61,7 +71,7 @@ $$
 E(\alpha) = E_0 + \alpha\langle0|H_1|0\rangle + \alpha^2\langle0|H_2|0\rangle - \alpha^2(\mathbf F\ \mathbf G)(\mathbf A - \mathbf B)^{-1}\begin{pmatrix}\mathbf F\\ \mathbf G\end{pmatrix} + O(\alpha^3).
 $$
 
-This is the coupled multiconfiguration Hartree-Fock (CMCHF) result (Dalgaard and Jørgensen, 1978, as cited by J-S).
+This is the coupled multiconfiguration Hartree-Fock (CMCHF) result (Dalgaard and Jørgensen, 1978).
 
 - **The linear coefficient** is the expectation value $\langle0|H_1|0\rangle$.
 - **The response** costs one linear solve with the Hessian already needed for second-order MCSCF optimization.
@@ -104,7 +114,7 @@ The diagonalization is not needed; one linear solve gives the same number.
 
 **What it simulates.** This corresponds to a finite-field CI with the **same orbitals** at every field strength. A finite-field CI that re-optimizes the SCF orbitals in the field also includes orbital relaxation, but at the SCF level rather than the MCSCF level, so it has no simple analytic counterpart in this framework.
 
-!!! example "Water 6-31G** at Szabo's geometry (computed for this note)"
+!!! example "Water 6-31G** at the standard geometry (computed for this note)"
     Electronic $\mu_z$ (dipole along the $C_2$ axis; field step 0.001 a.u., five-point formulas):
 
     | Quantity | Value (a.u.) |
@@ -126,14 +136,14 @@ $$
 E^{(1)} = \langle0|e^{-T^{(0)}}\big\{H_1 + [H, T^{(1)}]\big\}e^{T^{(0)}}|0\rangle,\qquad \mathbf D\,\mathbf t^{(1)} = -\mathbf H_1,
 $$
 
-linear equations with $D_{\mu\nu} = \langle\mu|e^{-T^{(0)}}[H, \tau_\nu]e^{T^{(0)}}|0\rangle$ (the CC Jacobian; $\tau_\nu$ an excitation operator) and $(\mathbf H_1)_\mu = \langle\mu|e^{-T^{(0)}}H_1e^{T^{(0)}}|0\rangle$. J-S Eq. (5.32) writes this as $\mathbf D\mathbf t^{(1)} = \mathbf H_1$, with the sign absorbed into their definitions. $T^{(2)}$ solves equations with the same $\mathbf D$ and a right-hand side built from $T^{(1)}$.
+linear equations with $D_{\mu\nu} = \langle\mu|e^{-T^{(0)}}[H, \tau_\nu]e^{T^{(0)}}|0\rangle$ (the CC Jacobian; $\tau_\nu$ an excitation operator) and $(\mathbf H_1)_\mu = \langle\mu|e^{-T^{(0)}}H_1e^{T^{(0)}}|0\rangle$. the published formula writes this as $\mathbf D\mathbf t^{(1)} = \mathbf H_1$, with the sign absorbed into their definitions. $T^{(2)}$ solves equations with the same $\mathbf D$ and a right-hand side built from $T^{(1)}$.
 
 **Contrast with MCSCF.**
 
 - **$E^{(2)}$ needs $T^{(2)}$.** The CC energy is not stationary with respect to the amplitudes, i.e. there is no generalized Brillouin theorem. MCSCF needs only first-order parameters.
 - **$E^{(1)}$ is not $\langle H_1\rangle$.** The extra term with $[H, T^{(1)}]$ would vanish only if the CC energy were stationary.
 
-(Later work removed these drawbacks with a Lagrangian; general knowledge, not in J-S.)
+(Later work removed these drawbacks with a Lagrangian.)
 
 ## Perturbative response
 
@@ -143,20 +153,24 @@ $$
 E^{(1)} = \sum_mE^{(1,m)},\qquad E^{(2)} = \sum_mE^{(2,m)}.
 $$
 
-Each term is evaluated algebraically ([[rayleigh-schrodinger-perturbation-theory]]) or by diagrams with $H_1$ as an extra one-body vertex. The properties are size consistent because the energies are. J-S Fig. 5.1 shows all zeroth- and first-order diagrams for a second-order property.
+Each term is evaluated algebraically ([[rayleigh-schrodinger-perturbation-theory]]) or by diagrams with $H_1$ as an extra one-body vertex. The properties are size consistent because the energies are. The zeroth- and first-order diagrams for a second-order property.
 
-## HeH⁺ (J-S Problems 5.1-5.3)
+## HeH⁺
 
-!!! example "Minimal-basis HeH⁺ properties (computed for this note; J-S in parentheses)"
+!!! example "Minimal-basis HeH⁺ properties (computed for this note; published values in parentheses)"
     Dipole integrals, He at the origin: $\langle1s_{\mathrm H}|z|1s_{\mathrm{He}}\rangle = 0.2854$, $\langle1s_{\mathrm H}|z|1s_{\mathrm H}\rangle = 1.4$. Integrals and orbitals from [[heh-plus-minimal-basis-model]].
 
     - **5.1, MO integrals.** $(1|z|1) = 0.1165$, $(2|z|2) = 1.4912$ (1.4911), $(1|z|2) = 0.5442$.
     - **5.1, full CI.** Excitation energies 1.0227 (1.0225) and 2.3297 (2.3295). Transition moments 0.7575 (0.7578) and 0.0143 (0.0144). Polarizability $\alpha_{zz}(0) = 1.1223$ and $\alpha_{zz}(0.1) = 1.1331$ (1.1342).
     - **5.2, CHF.** $\langle0|[z, Q^\dagger + Q]|0\rangle = 2(1|z|2)$. $A_{11} = 2.1467$ (2.1464), $B_{11} = -0.2523$ (−0.2522). Hence $\alpha_{zz} = 2\cdot4\cdot0.5442^2/(A_{11} - B_{11}) = 0.9876$ (0.9878).
-    - **5.3, CMCHF.** Two-configuration MCSCF reference. J-S's gradient (1.1076, −0.1551) and their $\mathbf A$, $\mathbf B$ give $(\mathbf A - \mathbf B)^{-1}$ = [[0.4264, −0.0800], [−0.0800, 0.4566]] and $\alpha_{zz} = 1.1230$ (printed 1.1232). In this model the two-configuration MCSCF is the full CI, so CMCHF and full CI agree. The 0.001 difference from my 1.1223 comes from the four-decimal integrals.
+    - **5.3, CMCHF.** Two-configuration MCSCF reference. The published gradient (1.1076, −0.1551) and $\mathbf A$, $\mathbf B$ give $(\mathbf A - \mathbf B)^{-1}$ = [[0.4264, −0.0800], [−0.0800, 0.4566]] and $\alpha_{zz} = 1.1230$ (printed 1.1232). In this model the two-configuration MCSCF is the full CI, so CMCHF and full CI agree. The 0.001 difference from the value here, 1.1223 comes from the four-decimal integrals.
 
     CHF misses 12% of the correlated polarizability here.
 
 ## Source
 
 Jørgensen and Simons, *Second Quantization-Based Methods in Quantum Chemistry* (Academic Press, New York, 1981), Ch. 5, Secs. A-F, pp. 103-113, Eqs. (5.1)-(5.37); Problems 5.1-5.3 with Solutions, pp. 117-121. The finite-difference formulas were derived here. The modern sign convention for $\mathbf A$, $\mathbf B$ and the remark on Lagrangian CC response are general knowledge. Water numbers computed with PySCF 2.14.
+
+Book items referred to in the text (J-S): Problems 5.1-5.3 (HeH⁺).
+
+Follows Jørgensen and Simons, Ch. 5: their Eq. (5.4) is of the finite-field type derived here (partly illegible in the scan), their Fig. 5.1 shows the diagrams for a second-order property, and the HeH⁺ example is their Problems 5.1-5.3 with their values in parentheses. The Lagrangian remark is general knowledge. The water geometry is Szabo and Ostlund's Table 3.10.

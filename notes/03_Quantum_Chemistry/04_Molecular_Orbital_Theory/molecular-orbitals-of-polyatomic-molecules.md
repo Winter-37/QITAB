@@ -1,7 +1,7 @@
 ---
 id: molecular-orbitals-of-polyatomic-molecules
 title: Molecular orbitals of polyatomic molecules - symmetry orbitals, H₂O and CH₄
-summary: Canonical MOs transform as irreducible representations of the point group. Building symmetry-adapted combinations of equivalent AOs block-diagonalizes the Roothaan equations, and only AOs of the same symmetry and similar energy mix. Worked in full for H₂O in a minimal basis (blocks of 4×4 a₁, 2×2 b₂ and 1×1 b₁; the bonding, lone-pair and core character of 1a₁ … 1b₁) and for CH₄ (a₁ and t₂ shells). STO-3G reproduces Pitzer–Merrifield's minimal-STO coefficients to about 0.02. Near-Hartree–Fock −ε of water are within 0.1 eV of Levine's values and 1-3 eV above the measured ionization energies.
+summary: Canonical MOs transform as irreducible representations of the point group. Building symmetry-adapted combinations of equivalent AOs block-diagonalizes the Roothaan equations, and only AOs of the same symmetry and similar energy mix. Worked in full for H₂O in a minimal basis (blocks of 4×4 a₁, 2×2 b₂ and 1×1 b₁; the bonding, lone-pair and core character of 1a₁ … 1b₁) and for CH₄ (a₁ and t₂ shells). STO-3G reproduces Pitzer–Merrifield's minimal-STO coefficients to about 0.02. Near-Hartree–Fock −ε of water are within 0.1 eV of the Rosenberg–Shavitt values and 1-3 eV above the measured ionization energies.
 status: in-progress
 kind: theory
 level: introductory
@@ -11,6 +11,16 @@ related: [localized-molecular-orbitals, bond-orders-and-atomic-charges, koopmans
 order: 40
 date: 2026-11-18
 ---
+
+## Introduction
+
+For a diatomic molecule, orbitals are labelled by $\sigma$, $\pi$ and parity. A polyatomic molecule needs a more general tool, and that tool is the molecule's point group. Symmetry tells which atomic orbitals can combine, and it reduces one large calculation to several small ones.
+
+**The familiar picture.** Water is often drawn with two equivalent lone pairs on oxygen and two O–H bonds, the four pointing roughly toward the corners of a tetrahedron. Photoelectron spectra, however, show water's valence electrons at four *different* ionization energies.
+
+**The result.** The Fock operator commutes with every symmetry operation of the molecule, so each canonical MO belongs to one symmetry species of the point group. Combining equivalent atomic orbitals into **symmetry orbitals** makes the Fock and overlap matrices block-diagonal: orbitals of different species never mix. For water in a minimal basis the problem splits into blocks of size 4, 2 and 1, and the resulting MOs are a core orbital, two bonding orbitals and two nonequivalent lone pairs. This is the delocalized description; the equivalent lone pairs of the Lewis picture are a different but equally valid choice of orbitals. Through Koopmans' theorem the valence orbital energies match the measured ionization energies to within 1–3 eV.
+
+**How this note gets there.** It proves the block-diagonalization, builds the symmetry orbitals of water and methane, and compares minimal and large-basis calculations with published orbitals and photoelectron spectra.
 
 ## Symmetry orbitals block-diagonalize the problem
 
@@ -49,7 +59,7 @@ The 7×7 problem becomes a 4×4 $a_1$ block, a 2×2 $b_2$ block and a 1×1 $b_1$
     | $3a_1$ | −0.453 | −0.024 | −0.521 | 0.777 | | 0.278 | 0.278 | −0.060 |
     | $1b_1$ | −0.391 | | | | (O2p$_x$ = 1) | | | 0.000 |
 
-    **Comparison.** Pitzer and Merrifield's minimal Slater basis with optimized exponents gives $\varepsilon$ = −20.56, −1.28, −0.62, −0.47 and −0.40 $E_h$. Their coefficients are $2a_1$: −0.027, 0.820, 0.132, 0.152; $1b_2$: 0.624 and ±0.424; $3a_1$: −0.026, −0.502, 0.787, 0.264. The interatomic overlap populations are 0.53 ($2a_1$), 0.50 ($1b_2$) and −0.03 ($3a_1$) (Levine Sec. 15.6).
+    **Comparison.** Pitzer and Merrifield's minimal Slater basis with optimized exponents gives $\varepsilon$ = −20.56, −1.28, −0.62, −0.47 and −0.40 $E_h$. Their coefficients are $2a_1$: −0.027, 0.820, 0.132, 0.152; $1b_2$: 0.624 and ±0.424; $3a_1$: −0.026, −0.502, 0.787, 0.264. The interatomic overlap populations are 0.53 ($2a_1$), 0.50 ($1b_2$) and −0.03 ($3a_1$).
 
     **Character of each MO.**
     - $1a_1$ is the O 1s core.
@@ -65,10 +75,10 @@ The 7×7 problem becomes a 4×4 $a_1$ block, a 2×2 $b_2$ block and a 1×1 $b_1$
     | | $1a_1$ | $2a_1$ | $1b_2$ | $3a_1$ | $1b_1$ |
     |---|---:|---:|---:|---:|---:|
     | $-\varepsilon$, HF/aug-cc-pV5Z (eV) | 559.6 | 36.8 | 19.5 | 15.9 | 13.9 |
-    | $-\varepsilon$, near-HF (Rosenberg–Shavitt, via Levine) | 559.5 | 36.7 | 19.5 | 15.9 | 13.8 |
-    | vertical IP, experiment (Levine) | 539.7 | 32.2 | 18.5 | 14.7 | 12.6 |
+    | $-\varepsilon$, near-HF (Rosenberg–Shavitt) | 559.5 | 36.7 | 19.5 | 15.9 | 13.8 |
+    | vertical IP, experiment | 539.7 | 32.2 | 18.5 | 14.7 | 12.6 |
 
-    - **Agreement.** The large-basis orbital energies agree with Levine's near-HF values to 0.1 eV.
+    - **Agreement.** The large-basis orbital energies agree with the Rosenberg–Shavitt near-HF values to 0.1 eV.
     - **Errors.** They overestimate every ionization energy: by 1.0-1.3 eV for the three outer valence levels, 4.6 eV for $2a_1$ and 20 eV for the core. Orbital relaxation on ionization, which Koopmans' theorem neglects, is largest for the core hole ([[koopmans-theorem]]).
 
 ## Methane
@@ -103,3 +113,5 @@ with $1b_{3u}$, the C 2p$_\pi$ combination, the single occupied $\pi$ MO. This $
 ## Source
 
 Levine, *Quantum Chemistry* (7th ed., Pearson, 2014), Sec. 15.5, pp. 449-456 (symmetry orbitals of H₂O, Eqs. (15.13)-(15.16), block diagonalization; Pitzer–Merrifield minimal-STO MOs, Eqs. (15.18)-(15.22); Fig. 15.5; Koopmans' theorem and photoelectron ionization energies of water); Sec. 15.6, pp. 456-459 (interatomic overlap populations of the water MOs); Sec. 15.9, pp. 470-479 (methane symmetry functions, Eqs. (15.42)-(15.46), Pitzer's MOs; ethylene species and configuration, Table 15.3). Calculations in `part3_batchC.py`, section D (PySCF 2.15.1).
+
+The Pitzer–Merrifield, Pitzer and Rosenberg–Shavitt values and the measured ionization energies are those quoted in Secs. 15.5, 15.6 and 15.9.

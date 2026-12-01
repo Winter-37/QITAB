@@ -13,15 +13,15 @@ order: 20
 date: 2026-11-21
 ---
 
-## Overview
+## Introduction
 
-The simplest sequence of subspaces adds $\mathbf A$ times the last vector (Steffen Sec. 3.1):
+The simplest way to enlarge a subspace is to multiply the last vector by $\mathbf A$. The resulting Krylov subspaces underlie the Lanczos and Arnoldi methods, close to the best black-box solvers for a few extreme eigenvalues, and also the conjugate gradient method for linear systems ([[linear-conjugate-gradient-method]]).
 
-$$
-\mathcal K_m(\mathbf A,\mathbf q_1) = \mathrm{span}\{\mathbf q_1,\mathbf A\mathbf q_1,\dots,\mathbf A^{m-1}\mathbf q_1\} .
-$$
+**The familiar picture.** The power method: repeated multiplication by $\mathbf A$ converges to the dominant eigenvector, but keeps only the last vector.
 
-This is the **Krylov subspace**. Every vector in it has the form $p(\mathbf A)\mathbf q_1$ with $p$ a polynomial of degree less than $m$. Steffen calls the Lanczos (symmetric) and Arnoldi (nonsymmetric) methods built on it about the best possible black-box solvers for a few extreme eigenvalues. The same space underlies the conjugate gradient method for linear systems ([[linear-conjugate-gradient-method]]).
+**The result.** The **Krylov subspace** $\mathcal K_m(\mathbf A,\mathbf q)=\mathrm{span}\{\mathbf q,\mathbf A\mathbf q,\dots,\mathbf A^{m-1}\mathbf q\}$ keeps all of them; every vector in it is a polynomial in $\mathbf A$ applied to $\mathbf q$. For symmetric $\mathbf A$ an orthonormal basis follows from a three-term recurrence, the **Lanczos** recurrence, and the projected matrix is tridiagonal, so Rayleigh–Ritz costs almost nothing beyond the products. Extremal eigenvalues converge first, and fastest when well separated. In finite precision the Lanczos vectors lose orthogonality as soon as a Ritz pair converges, and converged eigenvalues reappear as spurious copies ("ghosts"); full reorthogonalization removes them.
+
+**How this note gets there.** It derives the Lanczos recurrence and the tridiagonal projection, explains the convergence through polynomials, and demonstrates convergence, loss of orthogonality and ghosts on a 400-dimensional matrix.
 
 ## The three-term recurrence
 
@@ -61,7 +61,7 @@ $$
 
 the last component of $\mathbf t$ times $\beta_m$. Convergence can be monitored without forming any Ritz vector.
 
-**Cost and storage.** One product $\mathbf A\mathbf q_j$ and two vector updates per step. Eigenvalues alone need only the last two Lanczos vectors. Eigenvectors need all of $\mathbf Q_m$, or a second pass that regenerates it (Steffen).
+**Cost and storage.** One product $\mathbf A\mathbf q_j$ and two vector updates per step. Eigenvalues alone need only the last two Lanczos vectors. Eigenvectors need all of $\mathbf Q_m$, or a second pass that regenerates it.
 
 **Lanczos is the Householder tridiagonalization done by products.** If run for $n$ steps in exact arithmetic, Eq. [[#lanczos-matrix]] is an orthogonal reduction $\mathbf Q^{\mathsf T}\mathbf A\mathbf Q = \mathbf T$, the same form as [[householder-tridiagonalization]], with $\mathbf Q\mathbf e_1 = \mathbf q_1$.
 
@@ -93,12 +93,12 @@ the last component of $\mathbf t$ times $\beta_m$. Convergence can be monitored 
 
     The eigenvalue 2.0 (multiplicity one) appears five times, and $\max_{i\ne j}|\mathbf q_i^{\mathsf T}\mathbf q_j| = 0.67$. The value 1.95017 is not an eigenvalue of $\mathbf A$: it is the next copy forming. The number of copies grows with $m$: four at $m = 100$ (plus one at 1.999999), six at $m = 140$, seven at $m = 160$.
 
-**Remedies.** Full reorthogonalization against all previous $\mathbf q_k$ (used in the example above, cost $O(nm)$ per step) removes the ghosts. Selective or partial reorthogonalization, or detecting and discarding the copies afterwards, are cheaper. Steffen notes that these stability problems "can be dealt with nicely" and points to Cullum and Willoughby and to ARPACK (implicitly restarted Arnoldi) for careful implementations; those are not treated here.
+**Remedies.** Full reorthogonalization against all previous $\mathbf q_k$ (used in the example above, cost $O(nm)$ per step) removes the ghosts. Selective or partial reorthogonalization, or detecting and discarding the copies afterwards, are cheaper. These stability problems can be dealt with well; Cullum and Willoughby and ARPACK (implicitly restarted Arnoldi) for careful implementations; those are not treated here.
 
 ## Other Krylov-type updates
 
 - **Block methods.** Starting from several vectors finds multiple or clustered eigenvalues more reliably.
-- **Simultaneous iteration.** $\mathcal V^{(k+1)} = \mathrm{span}\{\mathbf A\mathbf w_1^{(k)},\dots,\mathbf A\mathbf w_m^{(k)}\}$ keeps the dimension fixed, which saves memory and helps stability, but converges only to the largest eigenvalues. Chebyshev acceleration replaces $\mathbf A$ by a polynomial $P(\mathbf A)$ (Steffen Sec. 3.1).
+- **Simultaneous iteration.** $\mathcal V^{(k+1)} = \mathrm{span}\{\mathbf A\mathbf w_1^{(k)},\dots,\mathbf A\mathbf w_m^{(k)}\}$ keeps the dimension fixed, which saves memory and helps stability, but converges only to the largest eigenvalues. Chebyshev acceleration replaces $\mathbf A$ by a polynomial $P(\mathbf A)$.
 - **Shift-and-invert.** Krylov on $(\mathbf A-\sigma\mathbf1)^{-1}$ makes interior eigenvalues extremal, but needs a factorization or an accurate linear solve at each step, which is rarely affordable for CI matrices.
 - **Preconditioned updates.** Adding approximate solutions of correction equations instead of $\mathbf A\mathbf q$ gives Davidson-type methods ([[davidson-and-jacobi-davidson-methods]]). They lose the three-term recurrence but converge in far fewer products for diagonally dominant matrices.
 
@@ -109,3 +109,7 @@ the last component of $\mathbf t$ times $\beta_m$. Convergence can be monitored 
 ## Source
 
 Grotendorst, *Modern Methods and Algorithms of Quantum Chemistry* (NIC Series Vol. 3, 2nd ed., John von Neumann Institute for Computing, Jülich, 2000): chapter by B. Steffen, "Subspace Methods for Sparse Eigenvalue Problems", pp. 307-314, Sec. 3.1, pp. 310-311. Steffen describes Lanczos only in outline; the derivation of the recurrence, the residual formula and the numerical examples were written and computed for this note. Detailed treatments (Cullum–Willoughby, Parlett) are cited by Steffen but were not consulted.
+
+Book items referred to in the text (Steffen): Sec. 3.1.
+
+The remarks on storage and on the stability problems, with the pointers to Cullum–Willoughby and ARPACK, are Steffen's.

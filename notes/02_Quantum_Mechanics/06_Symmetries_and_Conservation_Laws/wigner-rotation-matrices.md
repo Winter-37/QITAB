@@ -12,6 +12,14 @@ order: 34
 date: 2026-11-15
 ---
 
+## Introduction
+
+When an atom or molecule is rotated, a state of definite angular momentum $j$ keeps its $j$; it only redistributes itself among the $2j+1$ states with different projections $m$. The coefficients of that redistribution form a matrix, the **Wigner rotation matrix** $\mathcal D^{(j)}$.
+
+**Why they matter.** They describe how any angular-momentum state looks in a rotated frame: the orientation of a molecule, the angular distribution of photoelectrons, the rotational wave functions of a symmetric-top molecule. For integer $j$, with one index zero, they reduce to spherical harmonics.
+
+**How this note gets there.** It defines the matrices in terms of Euler angles, writes them out for $j=\tfrac12$ and $j=1$, gives the general formula, lists their symmetry, unitarity, group and orthogonality properties, and connects them with the spherical harmonics.
+
 ## Definition
 
 A rotation does not change $J^2$, since $J^2$ commutes with every component of $\mathbf J$. It therefore maps a state of definite $j$ into a combination of states with the same $j$:

@@ -13,9 +13,19 @@ order: 50
 date: 2026-11-03
 ---
 
+## Introduction
+
+Each order of Rayleigh–Schrödinger perturbation theory contains terms that grow too fast with the size of the system, and cancel only when everything is added up. The **linked-cluster theorem** guarantees that this cancellation happens at every order. Diagrams make it visible and turn perturbation theory into a set of drawing rules.
+
+**The familiar picture.** For $N$ noninteracting molecules, a correct energy is $N$ times the energy of one. Any term growing like $N^2$ must cancel against another.
+
+**The result.** In third order the renormalization term grows like $N^2$ and is cancelled exactly by part of the main term, a result due to Brueckner. **Goldstone's linked-cluster theorem** proves that at every order only **linked** diagrams survive, diagrams that cannot be split into disconnected pieces, and every linked diagram scales like $N$. Hugenholtz and Goldstone diagrams give the second- and third-order energies by simple counting rules. Summing particular classes of diagrams to infinite order gives the Epstein–Nesbet energy and the linearized coupled-cluster doubles energy.
+
+**How this note gets there.** It demonstrates the cancellation numerically for $N$ H₂ molecules, introduces Hugenholtz and Goldstone diagrams, states the linked-cluster theorem, sums diagram classes to infinite order, and presents the equivalent Brandow-diagram rules.
+
 ## Brueckner's problem
 
-**History (as told by Szabo).** Brueckner, working on infinite nuclear matter, noticed that the RS energy expressions contain terms proportional to the square of the number of particles and showed that these cancel through sixth order. Goldstone, using Feynman-style diagrams, proved the cancellation in all orders: the linked-cluster theorem. Kelly first applied these diagrammatic methods to atoms, summing selected diagram classes to infinite order.
+**History.** Brueckner, working on infinite nuclear matter, noticed that the RS energy expressions contain terms proportional to the square of the number of particles and showed that these cancel through sixth order. Goldstone, using Feynman-style diagrams, proved the cancellation in all orders: the linked-cluster theorem. Kelly first applied these diagrammatic methods to atoms, summing selected diagram classes to infinite order.
 
 ## The cancellation in the N-H₂ model
 
@@ -67,7 +77,7 @@ $$
 
 ## Hugenholtz diagrams
 
-**Construction (Szabo Sec. 6.7.1).** With a two-body perturbation each dot carries four lines (two in, two out). For order $n$, connect $n$ vertically ordered dots so that each diagram is linked and distinct, and, because of Brillouin's theorem, no line starts and ends on the same dot when there is more than one dot. There is one second-order diagram, three third-order diagrams and twelve fourth-order skeletons.
+**Construction.** With a two-body perturbation each dot carries four lines (two in, two out). For order $n$, connect $n$ vertically ordered dots so that each diagram is linked and distinct, and, because of Brillouin's theorem, no line starts and ends on the same dot when there is more than one dot. There is one second-order diagram, three third-order diagrams and twelve fourth-order skeletons.
 
 **Translation rules.**
 
@@ -83,7 +93,7 @@ $$
 
 ## Goldstone diagrams
 
-**Construction (Szabo Sec. 6.7.2).** Pull each Hugenholtz dot apart into a dashed interaction line with one line in and one out at each end. Matrix elements become ordinary integrals $\langle\text{left in, right in}|\text{left out, right out}\rangle$, and the number of closed loops can be read off the picture. There are more Goldstone diagrams than Hugenholtz diagrams: two at second order (direct and exchange) and twelve at third order (Szabo Table 6.2).
+**Construction.** Pull each Hugenholtz dot apart into a dashed interaction line with one line in and one out at each end. Matrix elements become ordinary integrals $\langle\text{left in, right in}|\text{left out, right out}\rangle$, and the number of closed loops can be read off the picture. There are more Goldstone diagrams than Hugenholtz diagrams: two at second order (direct and exchange) and twelve at third order.
 
 **Rules.** Same denominators and sign $(-1)^{h+l}$, sum over labels, a factor $\tfrac12$ for diagrams with a mirror plane perpendicular to the page, and for closed shells $\sum_{\text{spin orbitals}} = 2^l\sum_{\text{spatial}}$. The direct second-order diagram has $h = 2$, $l = 2$ and weight $\tfrac12$; the exchange diagram $h = 2$, $l = 1$, weight $\tfrac12$. Together they give the two terms of the closed-shell MP2 formula.
 
@@ -91,9 +101,9 @@ $$
 
 **Statement.** Algebraic terms that grow as $N^2$ (or faster) correspond to **unlinked** diagrams, made of disconnected pieces. Goldstone proved, with time-dependent techniques, that unlinked diagrams cancel in every order. The $n$th-order energy is the sum of linked diagrams only. Each linked diagram is a connected cluster of interactions, and for separated fragments its value is a sum over fragments. Therefore every finite order of MBPT is size consistent.
 
-**What "size consistent" means here.** Szabo uses the term for energies that grow linearly with the number of particles. A supermolecule energy equals $N$ times the monomer energy only when the method is also invariant to rotations of degenerate orbitals; MBPT is ([[iepa]] for a counterexample).
+**What "size consistent" means here.** The term is used for energies that grow linearly with the number of particles. A supermolecule energy equals $N$ times the monomer energy only when the method is also invariant to rotations of degenerate orbitals; MBPT is ([[iepa]] for a counterexample).
 
-**Connection to coupled cluster (general knowledge, consistent with J-S Ch. 4).** The similarity-transformed form $e^{-\hat T}He^{\hat T}$ produces only connected (linked) terms, which is why coupled cluster is size consistent ([[coupled-cluster-second-quantization]]).
+**Connection to coupled cluster.** The similarity-transformed form $e^{-\hat T}He^{\hat T}$ produces only connected (linked) terms, which is why coupled cluster is size consistent ([[coupled-cluster-second-quantization]]).
 
 ## Summing diagram classes to infinite order
 
@@ -141,18 +151,18 @@ identical to linear CCA (L-CCD) of [[coupled-pair-approximations]]. Keeping only
 5. Sign $(-1)^{h+l}$, with $h$ hole lines and $l$ closed loops (traced along the arrows without crossing a dashed line).
 6. Sum over all labels.
 
-Two Brandow forms of one third-order Hugenholtz diagram (J-S Fig. 3.2 A and E) differ in loop count by one. They give the same value because interchanging two labels in one antisymmetrized integral supplies the compensating sign.
+Two Brandow forms of one third-order Hugenholtz diagram differ in loop count by one. They give the same value because interchanging two labels in one antisymmetrized integral supplies the compensating sign.
 
-**Unlinked diagrams.** J-S Fig. 3.3A, a first-order potential diagram multiplied by a disjoint first-order interaction loop, is a product of two independent sums. For $n$ fragments each sum is proportional to $n$, so the product is not size consistent: unlinked diagrams are exactly the unlinked terms of RS theory.
+**Unlinked diagrams.** A first-order potential diagram multiplied by a disjoint first-order interaction loop, is a product of two independent sums. For $n$ fragments each sum is proportional to $n$, so the product is not size consistent: unlinked diagrams are exactly the unlinked terms of RS theory.
 
-**Hartree-Fock potential.** With $V = V^{\mathrm{HF}}$, $\langle p|V^{\mathrm{HF}}|q\rangle = \sum_i\langle pi||qi\rangle$. A $-V$ vertex then cancels a $W$ vertex closed on itself with a hole loop in the same position (J-S Fig. 3.3B, C). This holds in every order beyond first, so with HF orbitals:
+**Hartree-Fock potential.** With $V = V^{\mathrm{HF}}$, $\langle p|V^{\mathrm{HF}}|q\rangle = \sum_i\langle pi||qi\rangle$. A $-V$ vertex then cancels a $W$ vertex closed on itself with a hole loop in the same position. This holds in every order beyond first, so with HF orbitals:
 
 - **Energy.** Only the two first-order diagrams ($W$ loop and $-V$ loop, together $-\tfrac12\sum_{ij}\langle ij||ij\rangle$) and the single second-order diagram survive through second order. The latter gives [[mp2]].
 - **Wave function.** The first-order singles diagrams cancel the same way. This is Brillouin's theorem in diagram language.
 
 **Wave-function diagrams.** Same rules, except that external (open) lines do not count in $h$. Each external line carries its creation or annihilation operator. The last denominator carries the orbital energies of the open lines.
 
-**A geometric series (J-S Fig. 3.4).** Insert repeated hole-hole interactions $\langle ij||ij\rangle$ between the two holes of the second-order diagram. Each insertion multiplies by $\langle ij||ij\rangle/(\varepsilon_i + \varepsilon_j - \varepsilon_a - \varepsilon_b)$, and the sum is a shifted denominator:
+**A geometric series.** Insert repeated hole-hole interactions $\langle ij||ij\rangle$ between the two holes of the second-order diagram. Each insertion multiplies by $\langle ij||ij\rangle/(\varepsilon_i + \varepsilon_j - \varepsilon_a - \varepsilon_b)$, and the sum is a shifted denominator:
 
 $$
 \tfrac14\sum_{ijab}\frac{|\langle ij||ab\rangle|^2}{\varepsilon_i + \varepsilon_j - \varepsilon_a - \varepsilon_b - \langle ij||ij\rangle} .
@@ -160,8 +170,8 @@ $$
 
 This is part of the Epstein-Nesbet shift above. For HeH⁺, its third-order term is the whole hole-hole ladder (0.001875, below), and the resummed value is −0.004174.
 
-!!! example "Third-order MBPT for minimal-basis HeH⁺ (J-S Problem 3.2; computed for this note, J-S in parentheses)"
-    With HF orbitals, the only surviving third-order Brandow diagrams are the particle ladder, the hole ladder and the ring (J-S Fig. 3.7). In the two-orbital model:
+!!! example "Third-order MBPT for minimal-basis HeH⁺ (computed for this note, published values in parentheses)"
+    With HF orbitals, the only surviving third-order Brandow diagrams are the particle ladder, the hole ladder and the ring. In the two-orbital model:
 
     | Diagram | Closed-shell value | Hartree |
     |---|---|---:|
@@ -173,8 +183,12 @@ This is part of the Epstein-Nesbet shift above. For HeH⁺, its third-order term
     - **Totals.** $E^{(2)} + E^{(3)} = -0.006743$ (−0.0067), against full CI −0.007245 (−0.0072). The third order recovers 70% of what second order misses.
     - **Formula.** The total is the same closed form as for H₂ in [[mp3]].
 
-**Size consistency is not proper dissociation.** MBPT is size consistent order by order but, built on one determinant, it can still dissociate a single molecule wrongly (J-S's LiH example; [[perturbation-theory-second-quantization]]).
+**Size consistency is not proper dissociation.** MBPT is size consistent order by order but, built on one determinant, it can still dissociate a single molecule wrongly (the LiH example in [[perturbation-theory-second-quantization]]).
 
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Chapter 6 introduction, pp. 320-322; Sec. 6.6, pp. 354-356, Eqs. (6.79)-(6.92); Sec. 6.7, pp. 356-370, Hugenholtz rules H1-H5, Goldstone rules G1-G6, Table 6.2, Eqs. (6.93)-(6.95), Ex. 6.11-6.13. The coupled-cluster remark is general knowledge (consistent with Jørgensen and Simons, Ch. 4, p. 94). Jørgensen and Simons, *Second Quantization-Based Methods in Quantum Chemistry* (Academic Press, New York, 1981), Ch. 3, Sec. G, pp. 78-85, Eqs. (3.56)-(3.71), Tables I-II, Figs. 3.1-3.7; Problem 3.2 with Solution, pp. 86-89. Numbers computed for this note.
+
+Book items referred to in the text: Szabo Sec. 6.7.1 (Hugenholtz diagrams); Szabo Sec. 6.7.2 (Goldstone diagrams); Szabo Table 6.2 (Goldstone diagrams); J-S Fig. 3.2 A and E (Jørgensen and Simons' version: Brandow diagrams); J-S Fig. 3.3B, C (Jørgensen and Simons' version: Brandow diagrams); J-S Fig. 3.4 (Jørgensen and Simons' version: Brandow diagrams); J-S Fig. 3.7 (Third-order MBPT for minimal-basis HeH⁺ (J-S Problem 3.2; computed for this note, J-S in parentheses)).
+
+The history follows Szabo and Ostlund, Sec. 6.7. The coupled-cluster connection is general knowledge, consistent with Jørgensen and Simons, Ch. 4. The unlinked diagram is their Fig. 3.3A, and the HeH⁺ example is their Problem 3.2 with their values in parentheses.

@@ -12,7 +12,19 @@ order: 10
 date: 2026-11-08
 ---
 
-Notation: qubit Hamiltonian $\hat H = \sum_k c_kP_k$ from [[jordan-wigner-mapping]]; $|\psi(\boldsymbol\theta)\rangle = U(\boldsymbol\theta)|\psi_0\rangle$ with $|\psi_0\rangle$ usually the HF determinant; $\epsilon$ the target precision of the energy.
+## Introduction
+
+Phase estimation needs fault-tolerant hardware. The **variational quantum eigensolver** (VQE) asks less of the device: short circuits, repeated many times, combined with a classical optimizer.
+
+**The familiar picture.** The variational principle: the energy expectation value of any trial wave function is an upper bound to the ground-state energy, and minimizing it over parameters gives the best state of that form ([[variational-principle]]).
+
+**The result.** VQE prepares a trial state with a parametrized circuit, estimates its energy by measuring the Pauli terms of the qubit Hamiltonian, and updates the parameters classically. The energy is an upper bound for any parameters. The method is limited by the number of measurements, which for a simple estimator scales as $(\lambda/\epsilon)^2$, by the expressivity and trainability of the ansatz, and by noise. For minimal-basis H₂, a one-parameter unitary coupled-cluster circuit reproduces the FCI energy exactly.
+
+**How this note gets there.** It defines the algorithm and its pipeline, discusses where the cost goes, relates VQE to coupled cluster and phase estimation, and works through H₂.
+
+## Notation
+
+Qubit Hamiltonian $\hat H = \sum_k c_kP_k$ from [[jordan-wigner-mapping]]; $|\psi(\boldsymbol\theta)\rangle = U(\boldsymbol\theta)|\psi_0\rangle$ with $|\psi_0\rangle$ usually the HF determinant; $\epsilon$ the target precision of the energy.
 
 ## The algorithm
 

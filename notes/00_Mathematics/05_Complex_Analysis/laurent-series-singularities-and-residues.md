@@ -13,11 +13,21 @@ order: 30
 date: 2026-11-25
 ---
 
+## Introduction
+
+Interesting functions have singular points, where they blow up. Around such a point an analytic function can be expanded in positive *and* negative powers, a **Laurent series**, and the coefficient of $1/(z-z_0)$, the **residue**, turns out to control contour integrals.
+
+**Why it matters.** The residue theorem evaluates many real integrals that are otherwise hard, including the Fourier integrals of response theory. Poles of a Green's function or a response function sit at excitation energies, and their residues give transition strengths. The **Sokhotski–Plemelj formula** explains where the $i\pi\delta$ terms of spectral lines and propagators come from.
+
+**How this note gets there.** It derives the Laurent expansion, classifies singularities (removable, poles, essential, branch points), defines residues and the residue theorem, evaluates real integrals with it, treats principal values and the Sokhotski–Plemelj formula, and works examples.
+
+## Units and notation
+
 Contours are counterclockwise. $P\int$ is the Cauchy principal value. $\eta\to0^+$ is a positive infinitesimal.
 
 ## The Laurent expansion
 
-**Statement.** If $f$ is analytic in the annulus $r_1 < |z - z_0| < r_2$, then there (Arfken Sec. 6.5)
+**Statement.** If $f$ is analytic in the annulus $r_1 < |z - z_0| < r_2$, then there
 
 $$
 f(z) = \sum_{n=-\infty}^{\infty}a_n(z - z_0)^n,\qquad a_n = \frac1{2\pi i}\oint\frac{f(z')}{(z' - z_0)^{n+1}}dz' ,
@@ -36,7 +46,7 @@ with the contour any circle inside the annulus.
 
 ## Classification of singularities
 
-**Isolated singularities.** $f$ is analytic in a punctured disc $0 < |z - z_0| < r$. Then (Arfken Sec. 6.6):
+**Isolated singularities.** $f$ is analytic in a punctured disc $0 < |z - z_0| < r$. Then:
 
 | type | Laurent series | example at $z_0 = 0$ | behaviour |
 |---|---|---|---|
@@ -64,7 +74,7 @@ $$
 - **Pole of order $m$.** $\mathrm{Res}_{z_0}f = \frac1{(m - 1)!}\lim_{z\to z_0}\frac{d^{m-1}}{dz^{m-1}}\big[(z - z_0)^mf(z)\big]$.
 - **Essential singularity.** Read $a_{-1}$ off the Laurent series.
 
-**The residue theorem.** If $f$ is analytic on and inside $C$ except at isolated singularities $z_k$ inside (Arfken Sec. 7.1):
+**The residue theorem.** If $f$ is analytic on and inside $C$ except at isolated singularities $z_k$ inside:
 
 $$
 \oint_Cf(z)\,dz = 2\pi i\sum_k\mathrm{Res}_{z_k}f .
@@ -98,7 +108,7 @@ $$
 **Where it appears.**
 
 - **Response functions.** $\omega\to\omega + i\eta$ in a sum-over-states response function gives dispersion (the principal value) and absorption (the delta function, broadened to a Lorentzian at finite $\eta$) ([[damped-response-and-absorption-cross-sections]]).
-- **Kramers–Kronig relations.** Applying Eq. [[#residuethm]] to a function analytic in the upper half plane, with a pole indented on the real axis, gives the Kramers–Kronig relations between real and imaginary parts (Arfken Sec. 7.2; [[kramers-kronig-debye-and-lorentz-models]]).
+- **Kramers–Kronig relations.** Applying Eq. [[#residuethm]] to a function analytic in the upper half plane, with a pole indented on the real axis, gives the Kramers–Kronig relations between real and imaginary parts ([[kramers-kronig-debye-and-lorentz-models]]).
 - **Green's functions.** The retarded and advanced Green's functions $(E - H\pm i\eta)^{-1}$ differ by the sign in Eq. [[#sp]] ([[one-particle-greens-function]]).
 
 ## Worked examples
@@ -134,3 +144,7 @@ $$
 ## Source
 
 Arfken and Weber, *Mathematical Methods for Physicists* (Elsevier, 2005), Sec. 6.5 (Laurent expansion), Sec. 6.6 (singularities: poles, essential singularities, branch points and cuts), Sec. 7.1 (calculus of residues: the residue theorem, evaluation of definite integrals, Jordan's lemma, principal values, and moving poles off the axis by $\sigma\to\sigma + i\gamma$), Sec. 7.2 (dispersion relations, Kramers–Kronig). The Sokhotski–Plemelj formula as stated here, the Dawson-integral identity and the response-function remarks are general knowledge, not taken from Arfken. Calculations in `Claude outputs/part0_math_batchE.py`, section D.
+
+Book items referred to in the text (Arfken): Sec. 6.5 (The Laurent expansion); Sec. 6.6 (Classification of singularities); Sec. 7.1 (Residues).
+
+The Kramers–Kronig derivation is Arfken Sec. 7.2.

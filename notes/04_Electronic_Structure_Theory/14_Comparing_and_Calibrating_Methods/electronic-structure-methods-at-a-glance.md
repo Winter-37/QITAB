@@ -13,6 +13,16 @@ order: 10
 date: 2026-11-07
 ---
 
+## Introduction
+
+The methods of electronic structure theory are scattered across many chapters, each with its own derivation. A single reference page, in one notation, makes it easier to compare them and to choose between them.
+
+**The setting.** Every method answers the same few questions: what form the wave function takes, how the energy is computed, which equations fix the parameters, whether the energy is variational and size-extensive, and how the cost grows with system size.
+
+**The result.** The page summarizes Hartree–Fock (restricted, unrestricted and generalized), Kohn–Sham DFT, MP2, CI, coupled cluster with (T) and EOM-CC, unitary and variational coupled cluster, MCSCF and CASSCF, MRCI, CASPT2 and NEVPT2, DMRG, and the quantum-computing methods VQE and SQD. Each entry gives the same items in the same order, with the original paper and a textbook chapter. A water benchmark in 6-31G against all-electron full CI puts numbers to the comparison.
+
+**How this note gets there.** It fixes the notation, gives a summary table, and then treats mean-field, single-reference, multireference and quantum-computing methods in turn.
+
 ## Notation
 
 **Hamiltonian.** Clamped nuclei, atomic units, spin orbitals $\chi_p$, and

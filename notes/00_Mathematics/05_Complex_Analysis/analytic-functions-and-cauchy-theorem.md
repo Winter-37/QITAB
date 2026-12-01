@@ -13,6 +13,18 @@ order: 20
 date: 2026-11-25
 ---
 
+## Introduction
+
+Functions of a complex variable that can be differentiated, the **analytic functions**, are surprisingly rigid: knowing one in a small region fixes it everywhere. This rigidity gives powerful tools for evaluating integrals and for understanding response functions, Green's functions and spectra.
+
+**The idea.** A complex derivative must give the same answer whichever direction the limit is approached from in the plane. That single requirement, the **Cauchy–Riemann equations**, is very restrictive.
+
+**The result.** **Cauchy's theorem**: the integral of an analytic function around any closed loop is zero. **Cauchy's integral formula**: the value of an analytic function anywhere inside a loop is fixed by its values on the loop. These lead to the residue theorem and the Kramers–Kronig relations used in spectroscopy.
+
+**How this note gets there.** It defines complex differentiability and the Cauchy–Riemann equations, introduces contour integrals, proves Cauchy's theorem and integral formula, and works examples.
+
+## Units and notation
+
 $z = x + iy$, $f(z) = u(x, y) + iv(x, y)$ with $u, v$ real. Contours are piecewise smooth closed curves traversed counterclockwise (positive sense) unless stated.
 
 ## Complex differentiability
@@ -23,7 +35,7 @@ $$
 f'(z_0) = \lim_{\delta z\to0}\frac{f(z_0 + \delta z) - f(z_0)}{\delta z}
 $$
 
-exists and is the same for every direction in which $\delta z\to0$ in the plane. $f$ is **analytic** (holomorphic, regular) at $z_0$ if it is differentiable in a neighbourhood of $z_0$ (Arfken Sec. 6.2). The differentiation rules of real calculus carry over ([[differential-calculus]]). Polynomials, $e^z$, $\sin z$ and $\cos z$ are analytic everywhere (entire); rational functions are analytic except at the zeros of the denominator.
+exists and is the same for every direction in which $\delta z\to0$ in the plane. $f$ is **analytic** (holomorphic, regular) at $z_0$ if it is differentiable in a neighbourhood of $z_0$. The differentiation rules of real calculus carry over ([[differential-calculus]]). Polynomials, $e^z$, $\sin z$ and $\cos z$ are analytic everywhere (entire); rational functions are analytic except at the zeros of the denominator.
 
 **Cauchy–Riemann equations.** Approach along the real axis ($\delta z = \delta x$) and along the imaginary axis ($\delta z = i\delta y$):
 
@@ -36,7 +48,7 @@ These are necessary. With continuous partial derivatives they are also sufficien
 
 **Non-analytic examples.** $f = z^* = x - iy$ has $u_x = 1\ne v_y = -1$, so it is nowhere analytic. $|z|^2$ satisfies Eq. [[#cr]] only at $z = 0$. In general, a function of $z$ alone is analytic and one that depends on $z^*$ is not. This is the starting point of Wirtinger derivatives for optimizing over complex orbitals, which treat $z$ and $z^*$ as independent.
 
-**Harmonic functions.** Differentiating Eq. [[#cr]] gives $\nabla^2u = u_{xx} + u_{yy} = v_{yx} - v_{xy} = 0$, and likewise $\nabla^2v = 0$. The real and imaginary parts of an analytic function are harmonic conjugates. Their level curves cross at right angles. Two-dimensional electrostatics and potential flow are therefore complex analysis ([[vector-identities-and-the-laplacian]]); conformal mapping (Arfken Secs. 6.7–6.8) solves Laplace's equation by changing variables.
+**Harmonic functions.** Differentiating Eq. [[#cr]] gives $\nabla^2u = u_{xx} + u_{yy} = v_{yx} - v_{xy} = 0$, and likewise $\nabla^2v = 0$. The real and imaginary parts of an analytic function are harmonic conjugates. Their level curves cross at right angles. Two-dimensional electrostatics and potential flow are therefore complex analysis ([[vector-identities-and-the-laplacian]]); conformal mapping solves Laplace's equation by changing variables.
 
 ## Contour integrals
 
@@ -53,7 +65,7 @@ For $n\ne-1$ the integrand has an antiderivative $(z - z_0)^{n+1}/(n + 1)$, whic
 
 ## Cauchy's integral theorem
 
-**Statement.** If $f$ is analytic on and inside a closed contour $C$ in a simply connected region (Arfken Sec. 6.3),
+**Statement.** If $f$ is analytic on and inside a closed contour $C$ in a simply connected region,
 
 $$
 \oint_Cf(z)\,dz = 0 .
@@ -69,7 +81,7 @@ $$
 
 ## Cauchy's integral formula
 
-**Statement.** If $f$ is analytic on and inside $C$ and $z_0$ is inside (Arfken Sec. 6.4),
+**Statement.** If $f$ is analytic on and inside $C$ and $z_0$ is inside,
 
 $$
 f(z_0) = \frac1{2\pi i}\oint_C\frac{f(z)}{z - z_0}dz,\qquad f^{(n)}(z_0) = \frac{n!}{2\pi i}\oint_C\frac{f(z)}{(z - z_0)^{n+1}}dz .
@@ -108,3 +120,5 @@ $$
 ## Source
 
 Arfken and Weber, *Mathematical Methods for Physicists* (Elsevier, 2005), Sec. 6.2 (Cauchy–Riemann conditions, analytic functions, harmonic conjugates), Sec. 6.3 (Cauchy's integral theorem, by Stokes's theorem; multiply connected regions), Sec. 6.4 (Cauchy's integral formula, derivatives, Morera's theorem, Liouville's theorem), Secs. 6.7–6.8 (mapping). The Wirtinger-derivative remark is general knowledge. Calculations in `Claude outputs/part0_math_batchE.py`, section D.
+
+Book items referred to in the text (Arfken): Sec. 6.2 (Complex differentiability); Secs. 6.7–6.8 (Complex differentiability); Sec. 6.3 (Cauchy's integral theorem); Sec. 6.4 (Cauchy's integral formula).

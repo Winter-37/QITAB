@@ -12,7 +12,19 @@ order: 40
 date: 2026-11-08
 ---
 
-Notation: $D^x$ is the 1-RDM of the correlated solution of fragment $x$, $D^{\rm mf}(u)$ the 1-RDM of the mean-field determinant of the low-level Hamiltonian $\hat h' = \hat h + \hat C$. Indices $r,s$ run over the orbitals named under each sum.
+## Introduction
+
+In one-shot DMET the bath comes from the ordinary Hartree–Fock determinant, which knows nothing about the correlated fragment solutions. Full DMET feeds those solutions back into the mean field.
+
+**The familiar picture.** A self-consistent field: solve, update the potential, and solve again until nothing changes.
+
+**The result.** A one-body **correlation potential** $u$ on the fragment orbitals is added to the mean-field Hamiltonian and fitted so that the mean-field density matrices match those of the correlated solvers. Different cost functions define different versions of DMET. An exact match is often impossible, since a correlated density need not come from any determinant, and a dual (Lieb-type) formulation removes the resulting ambiguity in $u$. Self-consistency helps most for small fragments and near crossings of mean-field solutions. Molecular gradient work uses one-shot DMET, with only $\mu$ fitted.
+
+**How this note gets there.** It sets up the low-level Hamiltonian and the loop, compares the cost functions, and summarizes the evidence from hydrogen and beryllium rings.
+
+## Notation
+
+$D^x$ is the 1-RDM of the correlated solution of fragment $x$, $D^{\rm mf}(u)$ the 1-RDM of the mean-field determinant of the low-level Hamiltonian $\hat h' = \hat h + \hat C$. Indices $r,s$ run over the orbitals named under each sum.
 
 ## The correlation potential
 
@@ -61,4 +73,4 @@ Each choice defines a different DMET functional (Wouters et al. 2016, Eqs. 29-32
 ## Source
 
 - Wouters et al., *J. Chem. Theory Comput.* **12**, 2706 (2016), doi:10.1021/acs.jctc.6b00316. Sec. 3 (Eqs. 14-15), Sec. 5 (Eqs. 29-36, Algorithm 1), Sec. 6 (applications).
-- No worked example here: the notebook's DMET code (`dmet_mini.py`) is one-shot only.
+- There is no worked example: the DMET script used in this chapter (`dmet_mini.py`) implements one-shot DMET only.

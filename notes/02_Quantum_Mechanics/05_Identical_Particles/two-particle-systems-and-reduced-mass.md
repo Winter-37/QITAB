@@ -12,6 +12,16 @@ order: 10
 date: 2026-11-05
 ---
 
+## Introduction
+
+Every atom except hydrogen, and every molecule, contains several particles, and even hydrogen has two: the proton is not really fixed in place. This chapter takes the first step towards many particles, with two.
+
+**The familiar picture.** Classically, two bodies attracting each other, such as the Earth and the Moon, both move around their common centre of mass. The problem separates. The centre of mass drifts in a straight line, and the separation between the bodies behaves like a single particle with the **reduced mass** $\mu=m_1m_2/(m_1+m_2)$, a little less than the lighter mass.
+
+**What quantum mechanics changes.** The state of two particles is one wave function of both sets of coordinates, $\Psi(\mathbf r_1,\mathbf r_2,t)$, not two separate wave functions. For non-interacting particles it can be a simple product, but superpositions of products can be **entangled**, and then neither particle has a state of its own. When the interaction depends only on the separation, the classical separation into centre-of-mass and relative motion carries over exactly.
+
+**How this note gets there.** It sets up the two-particle wave function, treats non-interacting particles and entanglement, separates centre-of-mass and relative motion, and applies the reduced mass to the hydrogen spectrum, the H/D isotope shift, positronium, muonic hydrogen and the vibrational lines of HCl.
+
 ## The two-particle wave function
 
 The state of two particles is one function of both sets of coordinates, $\Psi(\mathbf r_1,\mathbf r_2,t)$. It obeys
@@ -40,7 +50,7 @@ $$
 
 Measuring particle 1's energy gives $E_a$ with probability 9/25, after which particle 2 is certainly in $b$, or $E_c$ with probability 16/25, after which it is in $d$. The state of each particle depends on the other. A state that cannot be written as a single product is **entangled**. For identical particles the symmetrization requirement forces a further kind of correlation ([[bosons-fermions-and-exchange-forces]]).
 
-## Case 2: interaction through the separation only (Griffiths Problem 5.1)
+## Case 2: interaction through the separation only
 
 **Coordinates.** Let $V = V(|\mathbf r_1-\mathbf r_2|)$. Change to relative and centre-of-mass coordinates:
 
@@ -67,7 +77,7 @@ This is the same reduction as in classical mechanics. For hydrogen, every result
 
 ## Worked examples
 
-!!! example "Reduced-mass corrections (Griffiths Problem 5.2)"
+!!! example "Reduced-mass corrections"
     CODATA constants via SciPy.
 
     **(a) Size of the correction.** Using $m_e$ instead of $\mu$ overestimates the hydrogen binding energy by $(m_e-\mu)/\mu = m_e/m_p = 0.0545\%$.
@@ -78,14 +88,14 @@ This is the same reduction as in classical mechanics. For hydrogen, every result
 
     **(d) Muonic hydrogen** ($m_\mu = 206.77\,m_e$). $\mu = 185.84\,m_e$, so all energies scale by 185.84. Lyman $\alpha$ moves from 121.6 nm to **0.6538 nm**, in the X-ray range, and the orbit is 186 times smaller. This makes muonic atoms sensitive probes of nuclear size.
 
-!!! example "HCl vibrational isotope splitting (Griffiths Problem 5.3)"
+!!! example "HCl vibrational isotope splitting"
     **Model.** Treat the bond as an oscillator with the same force constant $k$ for both chlorine isotopes, so $\nu\propto\sqrt{k/\mu}$ and
 
     $$
     \frac{\Delta\nu}{\nu} = 1-\sqrt{\frac{\mu(^1\mathrm H^{35}\mathrm{Cl})}{\mu(^1\mathrm H^{37}\mathrm{Cl})}} .
     $$
 
-    **Result.** With integer masses 1, 35, 37 this gives $7.51\times10^{-4}$, Griffiths's stated answer. With the actual atomic masses (1.007825, 34.968853, 36.965903 u) it gives $7.57\times10^{-4}$. The difference comes from the mass of H relative to 1 u.
+    **Result.** With integer masses 1, 35, 37 this gives $7.51\times10^{-4}$. With the actual atomic masses (1.007825, 34.968853, 36.965903 u) it gives $7.57\times10^{-4}$. The difference comes from the mass of H relative to 1 u.
 
     **Why $k$ is the same.** The force constant is a property of the Born–Oppenheimer potential surface, which does not depend on nuclear mass ([[born-oppenheimer-approximation]]).
 
@@ -94,3 +104,7 @@ This is the same reduction as in classical mechanics. For hydrogen, every result
 Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 5.1 (opening), Eqs. (5.1)-(5.15); Problems 5.1-5.3. Page numbers are not given because the PDF used is an e-book rendering without print pagination. Numbers recomputed with `griffiths/ch05_identical.py` (section A); the exact-mass HCl value and the deuterium/muonic remarks are additions.
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Secs. 6.2-6.3, pp. 120-124 (noninteracting particles and separation of variables; reduction of the two-particle problem).
+
+The integer-mass HCl value matches Griffiths's stated answer.
+
+Book items referred to in the text (Griffiths): Problem 5.1 (Case 2: interaction through the separation only); Problem 5.2 (Reduced-mass corrections); Problem 5.3 (HCl vibrational isotope splitting).

@@ -12,14 +12,15 @@ order: 50
 date: 2026-11-17
 ---
 
-## Overview
+## Introduction
 
-How long would phase estimation for a real molecule take on a fault-tolerant computer? The answer factorizes into:
+How long would phase estimation for a real molecule take on a fault-tolerant computer? The answer factorizes into the number of repetitions, about $1/|c_0|^2$ ([[qpe-state-preparation-and-overlap]]), and the cost of each run.
 
-- **repetitions:** about $1/|c_0|^2$, set by the input overlap ([[qpe-state-preparation-and-overlap]]);
-- **cost per run:** the number of applications of the time-evolution primitive, times the gate cost of each.
+**The familiar picture.** Classical cost estimates count floating-point operations. On error-corrected hardware, Clifford gates are cheap and non-Clifford $T$ or Toffoli gates dominate, so estimates quote **$T$ or Toffoli counts** and **logical qubits** ([[universal-gate-sets]]).
 
-On error-corrected hardware, Clifford gates are cheap and non-Clifford gates ($T$ or Toffoli) dominate ([[universal-gate-sets]]). Resource estimates therefore quote **$T$ or Toffoli counts** and **logical qubits**, then translate them into physical qubits and wall-clock time for a given error-correcting code. This note explains the central quantity, the 1-norm $\lambda$, computes it for small molecules, and summarizes how published estimates are structured.
+**The result.** In the **qubitization** framework, a run needs $O(\lambda/\epsilon)$ applications of a block encoding of $H$, where $\lambda$ is the 1-norm of the Hamiltonian's coefficients. $\lambda$ is therefore the key figure of merit: 1.89 $E_h$ for H₂ and 72 $E_h$ for H₂O in STO-3G, and it rises quickly with the basis set. Factorized representations (double factorization, tensor hypercontraction) lower the effective $\lambda$ and the cost per step. Lee et al. (2021) estimate that FeMoco needs about four million physical qubits and under four days on a surface-code machine. Trotter-based costs grow faster.
+
+**How this note gets there.** It explains why $\lambda$ sets the cost, computes it for small molecules and basis sets, compares Trotter with qubitization, and summarizes how published resource estimates are structured.
 
 ## Two ways to implement the evolution
 
@@ -66,7 +67,7 @@ Modern estimates do not block-encode the raw Pauli sum. They factorize the two-e
 
 - **Low-rank factorizations.** The Coulomb operator is written as a sum of squares of one-body operators. Single and double factorization are the standard variants.
 - **Tensor hypercontraction (THC).** Lee et al. (2021) block-encode quantum chemistry Hamiltonians in an arbitrary basis of $N$ orbitals with $\tilde O(N)$ Toffoli complexity per oracle call. They need $O(\lambda/\epsilon)$ calls, with $\lambda$ the 1-norm of the factorized representation. For the FeMoco active space they estimate **about four million physical qubits and under four days of runtime**, assuming 1 µs surface-code cycle times and physical error rates no worse than 0.1%.
-- **History.** Reiher et al. (2017) gave the first detailed fault-tolerant estimate for FeMoco, using Trotterization. That study is what made nitrogenase the standard benchmark. Its specific gate counts are not reproduced here because I could not check them against the paper.
+- **History.** Reiher et al. (2017) gave the first detailed fault-tolerant estimate for FeMoco, using Trotterization. That study is what made nitrogenase the standard benchmark. Its specific gate counts are not reproduced here, since they could not be checked against the paper.
 
 The estimates have fallen by orders of magnitude since 2017. This came from better encodings and algorithms, not better hardware, and the cost is dominated by $\lambda$ and the oracle cost.
 
@@ -91,4 +92,4 @@ Two caveats belong next to every estimate:
 - M. Reiher, N. Wiebe, K. M. Svore, D. Wecker and M. Troyer, "Elucidating reaction mechanisms on quantum computers", *PNAS* **114**, 7555 (2017), doi:10.1073/pnas.1619152114.
 - A. M. Childs, Y. Su, M. C. Tran, N. Wiebe and S. Zhu, *Phys. Rev. X* **11**, 011020 (2021), doi:10.1103/PhysRevX.11.011020.
 
-The statement that the walk eigenphases are $\pm\arccos(E/\lambda)$ is standard in the qubitization literature; I did not derive it here. All $\lambda$ values and term counts are computed in `qcchem/part6_ch4_qpe.py` (section E).
+The statement that the walk eigenphases are $\pm\arccos(E/\lambda)$ is standard in the qubitization literature; it is not derived here. All $\lambda$ values and term counts are computed in `qcchem/part6_ch4_qpe.py` (section E).

@@ -12,6 +12,16 @@ order: 30
 date: 2026-11-05
 ---
 
+## Introduction
+
+An atom in free space looks the same from every direction, and this rotational symmetry underlies the whole structure of atomic orbitals and term symbols. Just as momentum generates shifts ([[translation-operator-and-translational-symmetry]]), angular momentum generates rotations.
+
+**The familiar picture.** Classically, a body under no torque keeps its angular momentum, and a system that looks the same after any rotation feels no net torque.
+
+**The result.** The operator that rotates a state by an angle $\varphi$ about an axis $\mathbf n$ is $e^{-i\varphi\,\mathbf n\cdot\hat{\mathbf L}/\hbar}$. A Hamiltonian unchanged by every rotation commutes with $\hat{\mathbf L}$, so angular momentum is conserved, and $H$, $L^2$ and $L_z$ can be diagonalized together. The note also makes precise what it means for an operator to be a *vector* or a *scalar*: the definition is based on how the operator behaves under rotation, and it is what the selection rules later in the chapter rest on.
+
+**How this note gets there.** It starts with rotations about $z$, builds general rotations from infinitesimal ones, defines vector and scalar operators by their commutators with $\hat{\mathbf L}$, treats spin-½ rotations, and connects rotational invariance with conservation of angular momentum.
+
 ## Rotations about the z axis
 
 **Definition.** A counterclockwise rotation of a function by $\varphi$ about $z$ is
@@ -41,7 +51,7 @@ $$
 \mathsf D_z(\varphi) = \begin{pmatrix}\cos\varphi&-\sin\varphi&0\\ \sin\varphi&\cos\varphi&0\\0&0&1\end{pmatrix}.
 $$
 
-**From infinitesimal to finite (Problem 6.14).** The $2\times2$ block of $N$ rotations by $\varphi/N$ is $\mathsf M^N$ with $\mathsf M = \begin{pmatrix}1&-\varphi/N\\ \varphi/N&1\end{pmatrix}$. The eigenvalues of $\mathsf M$ are $1\pm i\varphi/N$, and $(1\pm i\varphi/N)^N\to e^{\pm i\varphi}$. Transforming back gives exactly the $\cos/\sin$ block.
+**From infinitesimal to finite.** The $2\times2$ block of $N$ rotations by $\varphi/N$ is $\mathsf M^N$ with $\mathsf M = \begin{pmatrix}1&-\varphi/N\\ \varphi/N&1\end{pmatrix}$. The eigenvalues of $\mathsf M$ are $1\pm i\varphi/N$, and $(1\pm i\varphi/N)^N\to e^{\pm i\varphi}$. Transforming back gives exactly the $\cos/\sin$ block.
 
 Numerically, for $\varphi = 0.83$, $\max|\mathsf M^N-\mathsf D|$ is $2.5\times10^{-2}$, $2.5\times10^{-3}$ and $2.5\times10^{-5}$ for $N = 10$, $100$, $10^4$: first-order convergence in $1/N$.
 
@@ -63,7 +73,7 @@ $$
 
 which serves as the working definition. $\hat{\mathbf r}$, $\hat{\mathbf p}$ and $\hat{\mathbf L}$ itself all satisfy it; this was checked symbolically on an arbitrary function $F(x,y,z)$.
 
-**Scalar operators.** A scalar is unchanged by rotations: $[\hat L_i,\hat f] = 0$. Then $\hat R^\dagger\hat f\hat R = \hat f$ for finite rotations as well (Problem 6.15), since $\hat f$ commutes with every power of $\mathbf n\cdot\hat{\mathbf L}$.
+**Scalar operators.** A scalar is unchanged by rotations: $[\hat L_i,\hat f] = 0$. Then $\hat R^\dagger\hat f\hat R = \hat f$ for finite rotations as well, since $\hat f$ commutes with every power of $\mathbf n\cdot\hat{\mathbf L}$.
 
 The parity behaviour (true versus pseudo) is independent of this classification; see the table in [[parity-and-parity-selection-rules]].
 
@@ -89,7 +99,7 @@ also verified symbolically. Acting on a state with $m = \ell$ (so $\hat L_+\psi 
 
 ### Rotating angular-momentum eigenstates
 
-**Statement.** $\hat L^2$ commutes with every $\hat L_i$, so a rotation never changes $\ell$; it only mixes the $2\ell+1$ values of $m$ (Problem 6.17):
+**Statement.** $\hat L^2$ commutes with every $\hat L_i$, so a rotation never changes $\ell$; it only mixes the $2\ell+1$ values of $m$:
 
 $$
 \hat R_{\mathbf n}(\varphi)\psi_{n\ell m} = \sum_{m'}D^{(\ell)}_{m'm}\psi_{n\ell m'} .
@@ -107,7 +117,7 @@ For a rotation by $\beta$ about $y$, $D^{(\ell)}_{m'm} = d^{(\ell)}_{m'm}(\beta)
 
     This confirms both the statement that $\ell$ is preserved and the active-rotation sign convention used here.
 
-## Spin-½ rotations (Problem 6.32)
+## Spin-½ rotations
 
 **Pauli identity.** For ordinary vectors $\mathbf a$, $\mathbf b$, $(\mathbf a\cdot\boldsymbol\sigma)(\mathbf b\cdot\boldsymbol\sigma) = \mathbf a\cdot\mathbf b + i(\mathbf a\times\mathbf b)\cdot\boldsymbol\sigma$. Hence $(\mathbf n\cdot\boldsymbol\sigma)^2 = 1$, and the exponential series splits into even and odd parts. With $\hat{\mathbf S} = (\hbar/2)\boldsymbol\sigma$:
 
@@ -151,3 +161,5 @@ For bound states of any central potential, $(n,\ell,m)$ specifies the state uniq
 ## Source
 
 Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 6.5 (6.5.1–6.5.2), Eqs. (6.28)–(6.38), Table 6.1, Fig. 6.4 (described); Sec. 6.7.2, Eqs. (6.50)–(6.54); Problems 6.14–6.17, 6.19, 6.22(a), 6.32. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The symbolic commutator checks, the d-matrix projection and the spin-½ matrices are computed in `griffiths/ch06_symmetry.py` (section D). The remark on observability of the $2\pi$ sign is an addition: it refers to the neutron-interferometry experiments H. Rauch et al., Phys. Lett. A 54, 425 (1975) and S. A. Werner et al., Phys. Rev. Lett. 35, 1053 (1975), as cited in Sakurai and Napolitano, Sec. 3.2.3, p. 159. Finite rotations, SU(2) and Euler angles are developed in [[rotations-su2-so3-and-euler-angles]] and [[wigner-rotation-matrices]].
+
+Book items referred to in the text (Griffiths): Problem 6.14 (Rotations about the z axis); Problem 6.15 (Rotations in three dimensions); Problem 6.17 (Rotating angular-momentum eigenstates); Problem 6.32 (Spin-½ rotations).

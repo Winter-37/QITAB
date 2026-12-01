@@ -12,6 +12,16 @@ order: 10
 date: 2026-11-04
 ---
 
+## Introduction
+
+Atoms and molecules are three-dimensional, so everything in Chapters 1–3 has to be carried from a line into space. Almost nothing new is needed: the position becomes a vector $\mathbf r$, the momentum operator becomes a gradient, and the Schrödinger equation becomes a partial differential equation in three coordinates.
+
+**The familiar picture.** A classical particle in space has three coordinates and three momentum components. When the forces along $x$, $y$ and $z$ do not mix, as for a ball in a rectangular box or a mass held by springs along three axes, the motion is three one-dimensional motions running side by side.
+
+**The result.** Quantum mechanics follows the same pattern. When the potential is a sum of terms each depending on one coordinate, the wave function is a product of three one-dimensional solutions and the energy is the sum of three one-dimensional energies. One genuinely new feature appears: **degeneracy**, several different states with the same energy. It comes from symmetry (a cube looks the same along all three axes) or, occasionally, from numerical accident.
+
+**How this note gets there.** It writes the equation and the canonical commutation relations in three dimensions, separates variables in Cartesian coordinates, and works the cubical box and the isotropic oscillator, counting their degeneracies.
+
 ## Equation and postulates in 3D
 
 The classical energy $\frac{1}{2m}(p_x^2+p_y^2+p_z^2)+V$ becomes an operator by the substitution $\mathbf p\to-i\hbar\nabla$:
@@ -26,7 +36,7 @@ $$
 
 **Stationary states.** For time-independent $V$, the states $\psi_n(\mathbf r)e^{-iE_nt/\hbar}$ satisfy $-\frac{\hbar^2}{2m}\nabla^2\psi+V\psi = E\psi$, and the general solution is $\sum c_n\psi_ne^{-iE_nt/\hbar}$. An integral replaces the sum for continuum states.
 
-**Canonical commutators** (Problem 4.1):
+**Canonical commutators**:
 
 $$
 [r_i,p_j] = -[p_i,r_j] = i\hbar\,\delta_{ij},\qquad [r_i,r_j] = [p_i,p_j] = 0 .
@@ -38,7 +48,7 @@ $$
 - Heisenberg holds componentwise: $\sigma_x\sigma_{p_x}\ge\hbar/2$ and likewise for $y$ and $z$.
 - There is no restriction on $\sigma_x\sigma_{p_y}$, since $x$ and $p_y$ commute.
 
-**Probability current** (Problem 4.49):
+**Probability current**:
 
 $$
 \mathbf J = \frac{i\hbar}{2m}\left(\Psi\nabla\Psi^*-\Psi^*\nabla\Psi\right),
@@ -48,7 +58,7 @@ $$
 
 By the divergence theorem, probability leaves a volume only through its surface, generalizing [[normalization-and-probability-current]].
 
-**Virial theorem** (Problem 4.48). For a stationary state, $2\langle T\rangle = \langle\mathbf r\cdot\nabla V\rangle$.
+**Virial theorem**. For a stationary state, $2\langle T\rangle = \langle\mathbf r\cdot\nabla V\rangle$.
 
 - Hydrogen: $\langle T\rangle = -E_n$.
 - 3D oscillator: $\langle T\rangle = \langle V\rangle = E_n/2$.
@@ -63,11 +73,11 @@ $$
 E = E_x+E_y+E_z .
 $$
 
-**Degeneracy.** Distinct $(E_x,E_y,E_z)$ triples with the same sum give **degenerate** levels. In one dimension, bound states are never degenerate (Griffiths Problem 2.44). In three dimensions degeneracy is the rule.
+**Degeneracy.** Distinct $(E_x,E_y,E_z)$ triples with the same sum give **degenerate** levels. In one dimension, bound states are never degenerate. In three dimensions degeneracy is the rule.
 
 ## Worked examples
 
-!!! example "Cubical box of side $a$ (Griffiths Problem 4.2)"
+!!! example "Cubical box of side $a$"
     **Solution.**
 
     $$
@@ -91,7 +101,7 @@ $$
 
     **The accidental case $E_{14}$.** It is four-fold because $27 = 1^2+1^2+5^2 = 3^2+3^2+3^2$. Three states come from permutations of $(1,1,5)$ and one is $(3,3,3)$. The symmetry of the cube explains the 3. The extra state is a number-theoretic coincidence.
 
-!!! example "Isotropic 3D oscillator (Griffiths Problems 4.46-4.47)"
+!!! example "Isotropic 3D oscillator"
     **Separation.** $V = \tfrac12m\omega^2r^2 = \tfrac12m\omega^2(x^2+y^2+z^2)$ separates into three 1D oscillators:
 
     $$
@@ -100,7 +110,7 @@ $$
 
     **Degeneracy.** Counting the triples gives $1, 3, 6, 10, 15, 21$ for $n = 0,\ldots,5$, in agreement with the formula.
 
-    **Spherical coordinates.** Solving the radial equation by power series (Problem 4.47) shows that level $n$ contains $\ell = n, n-2, \ldots$ down to 0 or 1. For example, $n=2$ contains $\ell=2$ (5 states) and $\ell=0$ (1 state), totalling 6. Like hydrogen, the oscillator has more degeneracy than rotational symmetry alone requires: a hidden SU(3) symmetry, mentioned here, not proved.
+    **Spherical coordinates.** Solving the radial equation by power series shows that level $n$ contains $\ell = n, n-2, \ldots$ down to 0 or 1. For example, $n=2$ contains $\ell=2$ (5 states) and $\ell=0$ (1 state), totalling 6. Like hydrogen, the oscillator has more degeneracy than rotational symmetry alone requires: a hidden SU(3) symmetry, mentioned here, not proved.
 
     **Link to quantum chemistry.** The Cartesian functions $x^iy^jz^ke^{-\alpha r^2}$ with $i+j+k = n$ number $(n+1)(n+2)/2$, the same count. This is why Cartesian Gaussian shells have 6 $d$ and 10 $f$ components, against 5 and 7 spherical ones ([[solid-harmonics-angular-basis]]).
 
@@ -109,3 +119,5 @@ $$
 Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 4.1 (opening), Eqs. (4.1)-(4.12); Problems 4.1, 4.2, 4.46-4.49 (Eqs. 4.215-4.222). Page numbers are not given because the PDF used is an e-book rendering without print pagination. The degeneracy tables are enumerated in `griffiths/ch04_3d.py` (section A). The SU(3) remark and the basis-function link are additions.
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Secs. 3.4-3.6, pp. 44-51 (the three-dimensional, many-particle Schrödinger equation; particle in a three-dimensional box; degeneracy).
+
+Book items referred to in the text (Griffiths): Problem 2.44 (Cartesian separation); Problem 4.2 (Cubical box of side …); Problems 4.46-4.47 (Isotropic 3D oscillator); Problem 4.1 (Equation and postulates in 3D); Problem 4.49 (Equation and postulates in 3D); Problem 4.48 (Equation and postulates in 3D); Problem 4.47 (Isotropic 3D oscillator).

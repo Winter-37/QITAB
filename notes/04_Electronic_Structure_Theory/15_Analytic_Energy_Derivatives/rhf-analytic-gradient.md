@@ -13,11 +13,23 @@ order: 40
 date: 2026-11-07
 ---
 
+## Introduction
+
+The RHF gradient is the simplest analytic gradient and the template for all others. Its key feature is that the orbital response drops out: no coupled-perturbed equations are needed, only derivative integrals.
+
+**The familiar picture.** For a variational energy, the Hellmann–Feynman theorem says the parameters' response does not enter the first derivative. RHF orbitals are variationally optimized, so their response should not matter either, apart from the constraint that they stay orthonormal.
+
+**The result.** Differentiating the RHF energy gives skeleton derivative integrals plus a term containing the orbital response contracted with the Fock matrix. The Brillouin condition $F_{ai} = 0$ removes the occupied–virtual response. Orthonormality turns the rest into a term with the overlap derivative and the **energy-weighted density matrix** $\mathbf W$. In the AO basis the gradient is a contraction of derivative integrals with the density matrix, plus $-\sum W S^x$ and the nuclear repulsion derivative. For water the large one- and two-electron terms cancel to a gradient two orders of magnitude smaller.
+
+**How this note gets there.** It writes the energy and variational conditions, differentiates them, derives the AO form, and checks the result against PySCF for water.
+
+## Notation
+
 Notation: [[derivative-integrals-and-u-matrices]]. Here $x$ is a nuclear Cartesian coordinate, $i,j,k$ are doubly occupied, $p$ is any MO, and superscript $x$ marks a skeleton derivative.
 
 ## Energy and variational conditions
 
-**Energy (YOGS Eqs. 4.1-4.3).**
+**Energy.**
 
 $$
 E_{\text{el}} = 2\sum_ih_{ii} + \sum_{ij}\big[2(ii|jj) - (ij|ij)\big] = \sum_i(h_{ii} + \varepsilon_i),
@@ -33,13 +45,13 @@ $$
 
 ## Differentiation
 
-**Step 1: product rule (YOGS Eq. 4.8).**
+**Step 1: product rule.**
 
 $$
 \frac{\partial E_{\text{el}}}{\partial x} = 2\sum_i\frac{\partial h_{ii}}{\partial x} + \sum_{ij}\Big[2\frac{\partial(ii|jj)}{\partial x} - \frac{\partial(ij|ij)}{\partial x}\Big].
 $$
 
-**Step 2: insert the MO-integral derivatives.** Each MO index contributes a $U$-term: $\partial h_{ii}/\partial x = h^x_{ii} + 2\sum_pU^x_{pi}h_{pi}$, and so on. Collecting all terms that multiply $U^x_{pi}$ gives exactly the Fock matrix (YOGS Eqs. 4.12-4.16):
+**Step 2: insert the MO-integral derivatives.** Each MO index contributes a $U$-term: $\partial h_{ii}/\partial x = h^x_{ii} + 2\sum_pU^x_{pi}h_{pi}$, and so on. Collecting all terms that multiply $U^x_{pi}$ gives exactly the Fock matrix:
 
 $$
 \frac{\partial E_{\text{el}}}{\partial x} = 2\sum_ih^x_{ii} + \sum_{ij}\big[2(ii|jj)^x - (ij|ij)^x\big] + 4\sum_p\sum_iU^x_{pi}F_{pi}.
@@ -67,7 +79,7 @@ $$
 
 ## AO form
 
-**Back-transform (YOGS Eqs. 4.22-4.25).** Use $P_{\mu\nu} = 2\sum_iC_{\mu i}C_{\nu i}$ and define the **energy-weighted density matrix**
+**Back-transform.** Use $P_{\mu\nu} = 2\sum_iC_{\mu i}C_{\nu i}$ and define the **energy-weighted density matrix**
 
 $$
 W_{\mu\nu} = 2\sum_{ij}C_{\mu i}F_{ij}C_{\nu j} = 2\sum_i\varepsilon_iC_{\mu i}C_{\nu i}\quad\text{(canonical)} .
@@ -151,3 +163,5 @@ The derivative with respect to a nucleus is minus the derivative with respect to
 ## Source
 
 Yamaguchi, Osamura, Goddard and Schaefer, *A New Dimension to Quantum Chemistry* (Oxford University Press, New York, 1994), Ch. 4, Secs. 4.1-4.4, Eqs. (4.1)-(4.26), pp. 53-58. Equations read from the page images. The non-canonical form $-2\sum_{ij}S^x_{ij}F_{ij}$ is my intermediate step before YOGS's canonical Eq. 4.21. The pioneering papers cited by YOGS: P. Pulay, *Mol. Phys.* **17**, 197 (1969), doi:10.1080/00268976900100941; J. A. Pople, R. Krishnan, H. B. Schlegel and J. S. Binkley, *Int. J. Quantum Chem. Symp.* **13**, 225 (1979), doi:10.1002/qua.560160825 (DOI from an indexing site, to verify). Computations: PySCF 2.15, `gradients/rhf_grad_hess.py`, `gradients/extras.py`.
+
+Book items referred to in the text (YOGS): Eqs. 4.1-4.3 (Energy and variational conditions); Eq. 4.8 (Differentiation); Eqs. 4.12-4.16 (Differentiation); Eqs. 4.22-4.25 (AO form).

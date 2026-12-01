@@ -12,6 +12,14 @@ order: 45
 date: 2026-11-17
 ---
 
+## Introduction
+
+[[matrix-eigenvalue-problem]] showed that a Hermitian matrix can be diagonalized by a unitary change of basis. Exactly which matrices share this property? The answer, the **normal** matrices ($\mathbf A\mathbf A^\dagger=\mathbf A^\dagger\mathbf A$), includes Hermitian and unitary matrices, and it underlies much of quantum theory and quantum computing.
+
+**The idea in words.** A **projector** picks out the part of a vector that lies in a subspace, like the shadow of an arrow on a plane. The **spectral theorem** says that a normal operator is a weighted sum of projectors onto its eigenspaces, with the eigenvalues as weights. A function of the operator is then the same sum with each eigenvalue replaced by its function value.
+
+**How this note gets there.** It defines projectors, proves the spectral theorem for normal operators and shows how it fails for others, treats positive operators, defines functions of normal operators, and shows that commuting normal operators can be diagonalized together.
+
 ## Projectors
 
 Let $W$ be a $k$-dimensional subspace of a $d$-dimensional inner-product space $V$, and $|1\rangle,\dots,|k\rangle$ an orthonormal basis of $W$ (extendable by Gram-Schmidt to a basis of $V$). The **projector** onto $W$ is

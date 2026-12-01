@@ -1,4 +1,4 @@
-Potential energy surfaces as chemical objects: minima, transition states, reaction paths and conical intersections, and how their features determine structure and reactivity. Computing energies, gradients and Hessians on the surface is covered in Part 4, Chapters 15-16; this chapter is about what to do with them.
+Potential energy surfaces as chemical objects: minima, transition states, reaction paths and conical intersections, and how their features determine structure and reactivity. Computing energies, gradients and Hessians on the surface is covered in Part 4, Chapters 15 and 17; this chapter is about what to do with them.
 
 ## What this chapter is about
 
@@ -13,7 +13,7 @@ Mechanisms are read off a surface: which minima exist, which saddle points conne
 
 1. [[stationary-points-and-reaction-paths]] - classification of stationary points, transition states, the IRC; ammonia inversion as a worked example.
 
-**Needs.** Part 4, Ch. 16 ([[geometry-optimization]], [[harmonic-vibrational-analysis]]); Chapter 6 of this part for the diatomic case.
+**Needs.** Part 4, Ch. 17 ([[geometry-optimization]], [[harmonic-vibrational-analysis]]); Chapter 6 of this part for the diatomic case.
 
 **Leads to.** Chapter 8 (reaction dynamics and transition-state theory, planned).
 

@@ -12,6 +12,16 @@ order: 80
 date: 2026-11-15
 ---
 
+## Introduction
+
+The state vectors used so far describe an ideal situation: every member of an ensemble prepared in exactly the same quantum state. Real samples are rarely like that. The atoms leaving an oven have their spins pointing at random; the molecules of a gas at room temperature are spread over their energy levels with Boltzmann weights. We know only the probability of each state, and need a way to compute averages for such a **mixed** ensemble.
+
+**The familiar picture.** Two layers of probability are now present. One is ordinary ignorance of which state a member is in, like not knowing which card was drawn from a deck. The other is the quantum spread of results even when the state is known.
+
+**The result.** Both layers fit into one object, the **density operator** $\hat\rho=\sum_iw_i|\alpha_i\rangle\langle\alpha_i|$, and every average becomes a trace, $\langle A\rangle=\mathrm{tr}(\hat\rho\hat A)$. The density operator also describes one part of a larger entangled system. It is the natural language of statistical mechanics, and later of the reduced density matrices of quantum chemistry.
+
+**How this note gets there.** It distinguishes pure and mixed ensembles, defines $\hat\rho$ and its properties, pictures two-level systems with the Bloch vector, gives the equation of motion, and introduces entropy, the canonical ensemble and reduced density operators.
+
 ## Pure and mixed ensembles
 
 So far a system has been described by a state vector $|\alpha\rangle$. Every member of the ensemble that it describes is in the same state, and the ensemble is called **pure**. This is not the general situation. Silver atoms leaving an oven have spins pointing at random; a beam of particles may have been prepared partly in one state and partly in another; a molecule in contact with a heat bath occupies its levels with Boltzmann weights. Such an ensemble is **mixed**: a fraction $w_i$ of its members is in the state $|\alpha^{(i)}\rangle$, with

@@ -13,25 +13,37 @@ order: 60
 date: 2026-11-07
 ---
 
+## Introduction
+
+Vibrational frequencies need the second derivatives of the energy with respect to nuclear positions. For RHF these can be computed analytically, with the first-order orbital response from CPHF as the only expensive ingredient.
+
+**The familiar picture.** Second derivatives of a variational energy need the first-order wave-function response but not the second-order one. This is Wigner's $2n+1$ rule applied to $n = 1$.
+
+**The result.** Differentiating the RHF gradient once more brings in the first-order response $\mathbf U^x$. The second-order orthonormality condition removes $\mathbf U^{xy}$ completely. What remains is a skeleton second-derivative term plus terms bilinear in $\mathbf U^x$ and $\mathbf U^y$, the skeleton Fock derivatives and the overlap derivatives. Rearranged, the response part needs only the occupied–virtual $\mathbf U$ from CPHF, contracted with the CPHF right-hand sides. The result is independent of the convention chosen for the occupied–occupied and virtual–virtual response, as it must be.
+
+**How this note gets there.** It derives the Hessian, analyses its cost, and checks it against PySCF for water.
+
+## Notation
+
 Notation: [[derivative-integrals-and-u-matrices]]. Here $i,j,k,l$ are occupied, $a,b$ virtual, $p,q$ general, and superscripts $x$, $xy$ mark skeleton derivatives. $F^x_{pq}$ is the skeleton Fock derivative and $A_{pq,rs} = 4(pq|rs) - (pr|qs) - (ps|qr)$, both as in [[cphf-closed-shell]].
 
 ## Derivation
 
-**Start from the gradient before canonicalization (YOGS Eq. 4.16).**
+**Start from the gradient before canonicalization.**
 
 $$
 \frac{\partial E}{\partial x} = 2\sum_ih^x_{ii} + \sum_{ij}\big[2(ii|jj)^x - (ij|ij)^x\big] + 4\sum_p\sum_jU^x_{pj}F_{pj}.
 $$
 
-**Differentiate with respect to $y$ (YOGS Eqs. 4.38-4.49).** Three kinds of terms appear.
+**Differentiate with respect to $y$.** Three kinds of terms appear.
 
 1. **Skeleton second derivatives.** $h^{xy}$, $(pq|rs)^{xy}$: the first two terms differentiated at fixed MO coefficients.
 2. **U-terms from differentiating the skeleton integrals.** For example $\partial h^x_{ii}/\partial y = h^{xy}_{ii} + 2\sum_mU^y_{mi}h^x_{mi}$. These collect into $4\sum_{pj}U^y_{pj}F^x_{pj}$.
 3. **Derivative of $4\sum U^x_{pj}F_{pj}$.** This needs $\partial U^x/\partial y = U^{xy} - U^yU^x$ ([[derivative-integrals-and-u-matrices]]) and $\partial F/\partial y$ from [[cphf-closed-shell]].
 
-**Remove $U^{xy}$ (YOGS Eqs. 4.50-4.53).** $U^{xy}_{pj}$ appears only as $4\sum_{pj}U^{xy}_{pj}F_{pj}$. With $F_{aj} = 0$ and canonical $F_{ij} = \delta_{ij}\varepsilon_i$, this reduces to $4\sum_iU^{xy}_{ii}\varepsilon_i$. The diagonal of the second-order orthonormality condition gives $U^{xy}_{ii} = -\tfrac12(S^{xy}_{ii} + \eta^{xy}_{ii})$. No second-order CPHF is needed: the 2n+1 rule with $n = 1$.
+**Remove $U^{xy}$.** $U^{xy}_{pj}$ appears only as $4\sum_{pj}U^{xy}_{pj}F_{pj}$. With $F_{aj} = 0$ and canonical $F_{ij} = \delta_{ij}\varepsilon_i$, this reduces to $4\sum_iU^{xy}_{ii}\varepsilon_i$. The diagonal of the second-order orthonormality condition gives $U^{xy}_{ii} = -\tfrac12(S^{xy}_{ii} + \eta^{xy}_{ii})$. No second-order CPHF is needed: the 2n+1 rule with $n = 1$.
 
-**Result (YOGS Eq. 4.54).**
+**Result.**
 
 $$
 \begin{aligned}
@@ -54,7 +66,7 @@ Here $p, q$ run over all MOs and $j, l$ over occupied ones.
 - **First line: skeleton part.** It is $\partial^2E/\partial x\partial y$ with the MO coefficients frozen, the AO analogue of the gradient formula: $\sum P h^{xy} + \tfrac12\sum(PP - \tfrac12PP)(\mu\nu|\lambda\sigma)^{xy} - \sum W S^{xy}$.
 - **Second and third lines: response part.** It is bilinear in first-order quantities.
 
-**Compact form in independent pairs (my rearrangement).** Written in terms of the independent pairs only, the response part equals
+**Compact form in independent pairs (a rearrangement made here).** Written in terms of the independent pairs only, the response part equals
 
 $$
 -4\sum_{ai}U^x_{ai}B^y_{ai}
@@ -63,7 +75,7 @@ $$
 - 2\sum_{ij}\big(S^x_{ij}F^y_{ij} + S^y_{ij}F^x_{ij}\big).
 $$
 
-- **Status of this form.** I did not take it from YOGS, and I have not derived it algebraically. I found it by least-squares fitting the response part of Eq. 4.54, minus $-4\,\mathbf U^{x\mathsf T}\mathbf B^y$, to four candidate overlap terms. The coefficients came out as the integers shown, and the form then reproduces Eq. 4.54 to $10^{-13}$ for all 81 elements in two bases. The derivation is still to do (or to check against Pople et al., 1979).
+- **Status of this form.** It is not from the published derivation and has not been derived algebraically. It was found by least-squares fitting the response part of Eq. 4.54, minus $-4\,\mathbf U^{x\mathsf T}\mathbf B^y$, to four candidate overlap terms. The coefficients came out as the integers shown, and the form then reproduces Eq. 4.54 to $10^{-13}$ for all 81 elements in two bases. The derivation is still to do (or to check against Pople et al., 1979).
 - **Reading.** $-4\,\mathbf U^{x\mathsf T}\mathbf B^y = -4\,\mathbf U^{x\mathsf T}\mathbf M\mathbf U^y$ is the familiar "relaxation lowers the curvature" term: it is negative semidefinite in the space of perturbations. The overlap-only terms appear because the basis moves.
 
 ## Cost
@@ -91,3 +103,5 @@ $$
 ## Source
 
 Yamaguchi, Osamura, Goddard and Schaefer, *A New Dimension to Quantum Chemistry* (Oxford University Press, New York, 1994), Ch. 4, Secs. 4.5-4.7, Eqs. (4.27)-(4.57), pp. 58-63. Equations read from the page images and converted to the notation above. The compact independent-pair form is my own rearrangement, verified numerically only. Original closed-shell analytic Hessian, as cited by YOGS: J. A. Pople, R. Krishnan, H. B. Schlegel and J. S. Binkley, *Int. J. Quantum Chem. Symp.* **13**, 225 (1979), doi:10.1002/qua.560160825 (DOI to verify). Computations: PySCF 2.15, `gradients/rhf_grad_hess.py`, `gradients/hessian_compact_check.py`.
+
+Book items referred to in the text (YOGS): Eq. 4.16 (Derivation); Eqs. 4.38-4.49 (Derivation); Eqs. 4.50-4.53 (Derivation); Eq. 4.54 (Derivation).

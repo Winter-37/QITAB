@@ -12,6 +12,16 @@ order: 40
 date: 2026-11-04
 ---
 
+## Introduction
+
+[[harmonic-oscillator-ladder-operators]] solved the harmonic oscillator with ladder operators, an algebraic trick that works for only a few problems. This note solves the same equation the traditional way, as a differential equation, with a method that also handles the hydrogen atom, the rigid rotor and many other problems in quantum chemistry: the power-series method.
+
+**The idea in words.** Far from the origin the parabolic potential dominates, and the wave function must die away like a Gaussian. Factor that behaviour out and expand what is left as a power series in $x$. The Schrödinger equation then becomes a recursion relation linking each coefficient of the series to the one two steps before it.
+
+**Why the energies come out quantized.** For a general energy the series never stops, and it grows so fast at large $x$ that it overwhelms the Gaussian factor: the wave function blows up and cannot be normalized. The only escape is for the series to stop after finitely many terms, and that happens only when $E = (n+\tfrac12)\hbar\omega$. Quantization is the price of a normalizable solution, just as fitting between the walls was for the particle in a box. The polynomials that remain are the **Hermite polynomials**.
+
+**How this note gets there.** It rewrites the equation in dimensionless form, extracts the behaviour at large distance, derives and terminates the recursion, collects the properties of the Hermite polynomials, computes how likely the particle is to be found where classical mechanics forbids it, and reaches the spectrum by three independent routes.
+
 ## Dimensionless equation
 
 Starting from $-\tfrac{\hbar^2}{2m}\psi'' + \tfrac12m\omega^2x^2\psi = E\psi$, measure length and energy in natural oscillator units:
@@ -87,7 +97,7 @@ $$
 \psi_n(x) = \left(\frac{m\omega}{\pi\hbar}\right)^{1/4}\frac{1}{\sqrt{2^nn!}}\,H_n(\xi)\,e^{-\xi^2/2}.
 $$
 
-**Identities** (Griffiths Problem 2.16; all checked symbolically for $n\le6$):
+**Identities** (all checked symbolically for $n\le6$):
 
 $$
 \begin{aligned}
@@ -109,13 +119,13 @@ $$
 
 **Turning points.** Classically, energy $E_n$ confines the particle to $|\xi|\le\sqrt{2n+1}$.
 
-**Ground state** (Griffiths Problem 2.14):
+**Ground state:**
 
 $$
 P_{\text{out}} = \frac{1}{\sqrt\pi}\int_{|\xi|>1}e^{-\xi^2}d\xi = \operatorname{erfc}(1) = 0.157299 .
 $$
 
-**Excited states** (computed here, beyond Griffiths):
+**Excited states:**
 
 | $n$ | 0 | 1 | 2 | 3 |
 |---|---|---|---|---|
@@ -127,7 +137,7 @@ The forbidden-region probability shrinks slowly with $n$, consistent with the ap
 
 !!! example "Three independent routes to the same spectrum ($\hbar=m=\omega=1$)"
     1. **Recursion.** Running the recursion with $K=2n+1$ and scaling to leading coefficient $2^n$ reproduces the integer coefficients of $H_0,\ldots,H_6$ exactly.
-    2. **Shooting** ("wag the dog", Griffiths Problems 2.55-2.56). Integrate $\psi''=(\xi^2-K)\psi$ from $\xi=0$ to $6$, with $(\psi,\psi') = (1,0)$ for even states or $(0,1)$ for odd states. Bisecting on $K$ for a zero tail gives $K = 1.0000000,\ 3.0000000,\ 5.0000000,\ 7.0000000$.
+    2. **Shooting** ("wag the dog"). Integrate $\psi''=(\xi^2-K)\psi$ from $\xi=0$ to $6$, with $(\psi,\psi') = (1,0)$ for even states or $(0,1)$ for odd states. Bisecting on $K$ for a zero tail gives $K = 1.0000000,\ 3.0000000,\ 5.0000000,\ 7.0000000$.
     3. **Finite differences.** On $[-10,10]$ with $\Delta x = 0.005$, the lowest six eigenvalues are $0.499999,\ 1.499996,\ 2.49999,\ 3.49998,\ 4.499968,\ 5.499952$. The error grows with $n$ as $O(n^2\Delta x^2)$.
 
 ## Note for quantum chemists
@@ -136,6 +146,6 @@ $e^{-\alpha x^2}$ times a polynomial is exactly the Cartesian Gaussian form used
 
 ## Source
 
-Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 2.3.2, Eqs. (2.71)-(2.90), Table 2.1, Figs. 2.6-2.7 (described, not reproduced); Problems 2.14-2.16, 2.55, 2.56; footnotes 32, 35, 36. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The excited-state forbidden-region probabilities and the remark on Gaussian basis functions are additions. Numbers recomputed with `griffiths/ch02_tise.py` (section D).
+Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 2.3.2, Eqs. (2.71)-(2.90), Table 2.1, Figs. 2.6-2.7 (described, not reproduced); Problems 2.14-2.16, 2.55, 2.56; footnotes 32, 35, 36. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The excited-state forbidden-region probabilities and the remark on Gaussian basis functions are additions. Numbers recomputed with `griffiths/ch02_tise.py` (section D). The Hermite identities are Problem 2.16, the ground-state forbidden-region probability Problem 2.14, and the shooting method Problems 2.55-2.56.
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Secs. 4.1-4.2, pp. 60-71 (power-series solution; the one-dimensional harmonic oscillator).

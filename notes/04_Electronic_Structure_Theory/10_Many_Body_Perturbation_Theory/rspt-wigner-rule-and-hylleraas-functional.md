@@ -1,6 +1,6 @@
 ---
 id: rspt-wigner-rule-and-hylleraas-functional
-title: Rayleigh-Schrödinger perturbation theory (HJO 14.1) - the order-by-order recursion, Wigner's 2n + 1 rule from a variational Lagrangian, the 2n + 2 rule for multipliers, the Hylleraas functional, and size-extensivity order by order but not term by term
+title: Rayleigh-Schrödinger perturbation theory - the order-by-order recursion, Wigner's 2n + 1 rule from a variational Lagrangian, the 2n + 2 rule for multipliers, the Hylleraas functional, and size-extensivity order by order but not term by term
 summary: In intermediate normalization the RSPT master equation (H₀ − E⁽⁰⁾)|n⟩ = −U|n−1⟩ + Σ E⁽ᵏ⁾|n−k⟩ determines every correction, with E⁽ⁿ⁾ = ⟨0|U|n−1⟩. Making the energy a Lagrangian, whose multipliers equal the wave-function corrections, yields Wigner's 2n + 1 rule. Examples are E⁽³⁾ = ⟨1|U − E⁽¹⁾|1⟩ and E⁽⁴⁾ = ⟨1|U − E⁽¹⁾|2⟩ − E⁽²⁾⟨1|1⟩. The even orders are minima of Hylleraas functionals, with errors quadratic in the trial-function error. RSPT is size-extensive order by order, but individual 2n + 1 terms are not. Checked numerically: the 2n + 1 formulas against the recursion (10⁻¹⁷), the Hylleraas error versus the standard-expression error, and the 6-31G Møller-Plesset series of two noninteracting H₂ to 10th order. In the dimer, the two E⁽⁴⁾ terms are each off by ±0.231 mE_h from twice the monomer value but cancel exactly.
 status: in-progress
 kind: derivation
@@ -12,9 +12,19 @@ order: 60
 date: 2026-11-04
 ---
 
+## Introduction
+
+Rayleigh–Schrödinger perturbation theory gives the energy corrections from the wave-function corrections, one order at a time. Two results make it much more efficient than it first appears: **Wigner's $2n+1$ rule** and the **Hylleraas functional**.
+
+**The familiar picture.** In elementary perturbation theory the first-order wave function gives the second-order energy. One might expect the third-order energy to need the second-order wave function.
+
+**The result.** In intermediate normalization one recursion determines every wave-function correction, and the $n$th-order energy is $E^{(n)} = \langle0|U|n-1\rangle$. Writing the energy as a Lagrangian, whose multipliers turn out to equal the wave-function corrections, shows that the wave function through order $n$ fixes the energy through order $2n+1$. For example, $E^{(3)} = \langle1|U - E^{(1)}|1\rangle$ needs only the first-order wave function. The even-order energies are minima of **Hylleraas functionals**, so an approximate trial function gives an energy error quadratic in its own error. The perturbation energy is size-extensive order by order, though individual terms of the $2n+1$ formulas are not.
+
+**How this note gets there.** It derives the recursion, the $2n+1$ rule and the Hylleraas functional, and discusses size-extensivity, with numerical checks.
+
 ## The recursion
 
-**Partitioning (HJO Sec. 14.1.1).** $\hat H = \hat H_0 + \hat U$, with known eigenstates of $\hat H_0$. Expand $|0\rangle = \sum_k|0^{(k)}\rangle$ and $E = \sum_kE^{(k)}$.
+**Partitioning.** $\hat H = \hat H_0 + \hat U$, with known eigenstates of $\hat H_0$. Expand $|0\rangle = \sum_k|0^{(k)}\rangle$ and $E = \sum_kE^{(k)}$.
 
 - **Intermediate normalization.** $\langle0^{(0)}|0^{(k)}\rangle = 0$ for $k > 0$.
 - **Master equation.** Order $n$ gives
@@ -31,11 +41,11 @@ $$
 $$
 
 - **Cost profile.** The wave function to order $n-1$ gives the energy to order $n$.
-- **Brillouin-Wigner alternative.** It iterates on the exact energy instead and is not size-extensive (HJO Exercise 14.1).
+- **Brillouin-Wigner alternative.** It iterates on the exact energy instead and is not size-extensive.
 
 ## Wigner's 2n + 1 rule
 
-**Lagrangian (HJO Sec. 14.1.2).** In matrix form, with $\mathbf H(\alpha) = \mathbf H_0 + \alpha\mathbf U$ and $\mathbf C(\alpha) = \mathbf C^{(0)} + \mathbf P\mathbf C(\alpha)$, the energy is $E = \mathbf C^{(0)\mathsf T}\mathbf H\mathbf C$, constrained by $\mathbf P(\mathbf H - E)\mathbf C = 0$. Adding multipliers $\bar{\mathbf C}$ gives
+**Lagrangian.** In matrix form, with $\mathbf H(\alpha) = \mathbf H_0 + \alpha\mathbf U$ and $\mathbf C(\alpha) = \mathbf C^{(0)} + \mathbf P\mathbf C(\alpha)$, the energy is $E = \mathbf C^{(0)\mathsf T}\mathbf H\mathbf C$, constrained by $\mathbf P(\mathbf H - E)\mathbf C = 0$. Adding multipliers $\bar{\mathbf C}$ gives
 
 $$
 L = \mathbf C^{(0)\mathsf T}\mathbf H\mathbf C^{(0)} + \alpha(\mathbf C + \bar{\mathbf C})^{\mathsf T}\mathbf P\mathbf U\mathbf C^{(0)} + \bar{\mathbf C}^{\mathsf T}\mathbf P(\mathbf H - E)\mathbf P\mathbf C .
@@ -57,7 +67,7 @@ $$
 
 ## The Hylleraas functional
 
-**Definition (HJO Sec. 14.1.3).** Keep the $2n$-th order Lagrangian variational in $\mathbf C^{(n)}$ only, with the lower orders fixed. For $n = 1$:
+**Definition.** Keep the $2n$-th order Lagrangian variational in $\mathbf C^{(n)}$ only, with the lower orders fixed. For $n = 1$:
 
 $$
 J^{(2)}[\tilde{\mathbf C}] = 2\tilde{\mathbf C}^{\mathsf T}\mathbf U\mathbf C^{(0)} + \tilde{\mathbf C}^{\mathsf T}(\mathbf H_0 - E^{(0)})\tilde{\mathbf C},\qquad \tilde{\mathbf C}\perp\mathbf C^{(0)} .
@@ -75,7 +85,7 @@ $$
 
 ## Size-extensivity: order by order, not term by term
 
-**Separable systems (HJO Sec. 14.1.4).** Take $\hat H_0 = \hat H_{0,A} + \hat H_{0,B}$ and $\hat U = \hat U_A + \hat U_B$.
+**Separable systems.** Take $\hat H_0 = \hat H_{0,A} + \hat H_{0,B}$ and $\hat U = \hat U_A + \hat U_B$.
 
 - **First-order wave function.** $|0^{(1)}_{AB}\rangle = |0^{(1)}_A0^{(0)}_B\rangle + |0^{(0)}_A0^{(1)}_B\rangle$. It contains just the terms of the product function that are correct to first order; it is not a product itself.
 - **Energies.** $E^{(1)}$, $E^{(2)}$ and $E^{(3)}$ come out additive. In $E^{(3)}$ this happens only after non-extensive pieces such as $\langle0^{(1)}_A|0^{(1)}_A\rangle\langle0^{(0)}_B|\hat U_B|0^{(0)}_B\rangle$ cancel.
@@ -97,3 +107,5 @@ $$
 ## Source
 
 Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, Chichester, 2000), Sec. 14.1, pp. 725-739, Eqs. (14.1.1)-(14.1.97), Table 14.1. Recomputed for this note with NumPy (`hjo/c14/rspt.py`) and PySCF 2.14 FCI σ-vectors in my own RSPT recursion (`hjo/c14/rsptsep.py`).
+
+Book items referred to in the text (HJO): Sec. 14.1.1 (The recursion); Exercise 14.1 (The recursion); Sec. 14.1.2 (Wigner's 2n + 1 rule); Sec. 14.1.3 (The Hylleraas functional); Sec. 14.1.4 (Size-extensivity: order by order, not term by term).

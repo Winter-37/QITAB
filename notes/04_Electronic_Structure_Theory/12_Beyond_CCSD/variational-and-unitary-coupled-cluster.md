@@ -12,6 +12,16 @@ order: 40
 date: 2026-11-07
 ---
 
+## Introduction
+
+Standard coupled cluster is projective, not variational. Its energy is not an upper bound, and it is not the expectation value of the Hamiltonian. Variational and unitary formulations restore these properties at a price. Unitary coupled cluster has also become central to quantum algorithms such as VQE.
+
+**The familiar picture.** Variational methods give energies above the exact one and Hellmann–Feynman derivatives. Coupled cluster's success comes partly from giving these up: its similarity-transformed Hamiltonian terminates after four commutators.
+
+**The result.** **Variational CC** minimizes $\langle e^{\hat T}\Phi_0|\hat H|e^{\hat T}\Phi_0\rangle/\langle e^{\hat T}\Phi_0|e^{\hat T}\Phi_0\rangle$. **Unitary CC** uses $\langle\Phi_0|e^{-\hat\sigma}\hat He^{\hat\sigma}|\Phi_0\rangle$ with the anti-Hermitian $\hat\sigma = \hat T - \hat T^\dagger$. Because $\hat T^\dagger$ and $\hat T$ do not commute, neither expression terminates. Practical schemes cut the series at a chosen order. With exact exponentials both are upper bounds to full CI and both are size-extensive. Truncation can spoil either property.
+
+**How this note gets there.** It contrasts projective and variational formulations and compares their properties.
+
 ## Projective versus variational
 
 **Notation.** $\hat T = \hat T_1+\hat T_2+\cdots$ is the usual excitation operator. The amplitudes are real throughout.
@@ -83,7 +93,7 @@ $$
     **Results.**
 
     - **Non-variational collapse.** Projective CCSD is excellent near equilibrium. On stretching it drops below FCI, by $-18.3$ m$E_h$ at 2.0 Å, where the RHF reference is strongly multiconfigurational.
-    - **Upper bounds.** Both variational forms stay above FCI, as they must. UCCSD lies a little above VCCSD at every $R$; I have not shown that this ordering holds in general.
+    - **Upper bounds.** Both variational forms stay above FCI, as they must. UCCSD lies a little above VCCSD at every $R$; whether this ordering holds in general is not shown here.
     - **Error growth.** The variational energies are bounded, but their error still grows to about 4.5 m$E_h$. Bounding the energy does not fix the missing triples and quadruples.
 
     **The BCH series, $R=2.0$ Å.** $E_k$ is the UCCSD energy truncated after $k$ nested commutators, at the optimal UCCSD amplitudes. $E_k - E_{\text{UCC}}$ in m$E_h$:

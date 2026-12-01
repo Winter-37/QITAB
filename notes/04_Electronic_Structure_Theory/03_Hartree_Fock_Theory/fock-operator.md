@@ -13,6 +13,16 @@ date: 2026-11-03
 conventions: [ia-letters, chemists-integrals, physicists-integrals, antisymmetrized-integrals]
 ---
 
+## Introduction
+
+The Hartree–Fock equations say that each occupied orbital is an eigenfunction of one operator, the **Fock operator**. Understanding its pieces explains what "the average field of the other electrons" means precisely, and where the purely quantum-mechanical exchange term comes from.
+
+**The familiar picture.** An electron in an atom feels the attraction of the nucleus and the repulsion of the other electrons' charge cloud. Classically that repulsion is the electrostatic potential of the cloud, which screens the nucleus.
+
+**The result.** The Fock operator is the one-electron kinetic and nuclear-attraction operator plus, for every occupied orbital, a **Coulomb operator** minus an **exchange operator**. The Coulomb operator is the classical one: multiplication by the electrostatic potential of the electron in that orbital. The exchange operator has no classical analogue. It is **nonlocal**: acting on a function at one point, it depends on the function everywhere, and it acts only between electrons of the same spin. In the sum over occupied orbitals an electron's Coulomb repulsion with itself is cancelled exactly by its own exchange term, so Hartree–Fock has no self-interaction. The eigenvalues of the Fock operator are the **orbital energies**.
+
+**How this note gets there.** It defines the Coulomb and exchange operators and their matrix elements, assembles the Fock operator, proves it is Hermitian, and interprets the orbital energies.
+
 ## The Hartree-Fock eigenvalue equation
 
 The Hartree-Fock spin orbitals solve a one-electron eigenvalue equation (derived in [[hartree-fock-equations]]):
@@ -67,13 +77,13 @@ $$
 
 The spurious repulsion of an electron with itself cancels exactly. Hartree theory, which lacks $\mathcal K$, and approximate density functionals do not have this cancellation (self-interaction error).
 
-**Matrix elements (Szabo Ex. 3.1).**
+**Matrix elements.**
 
 $$
 \langle\chi_p|f|\chi_q\rangle = \langle p|h|q\rangle + \sum_j^N\big([pq|jj] - [pj|jq]\big) = \langle p|h|q\rangle + \sum_j^N\langle pj||qj\rangle .
 $$
 
-**Hermiticity (Szabo Ex. 3.4).** $\langle p|h|q\rangle^* = \langle q|h|p\rangle$ and $\langle pj||qj\rangle^* = \langle qj||pj\rangle$, so $f_{pq}^* = f_{qp}$. The Fock operator is Hermitian, its eigenvalues are real, and its eigenfunctions can be chosen orthonormal.
+**Hermiticity.** $\langle p|h|q\rangle^* = \langle q|h|p\rangle$ and $\langle pj||qj\rangle^* = \langle qj||pj\rangle$, so $f_{pq}^* = f_{qp}$. The Fock operator is Hermitian, its eigenvalues are real, and its eigenfunctions can be chosen orthonormal.
 
 ## Orbital energies
 
@@ -109,3 +119,5 @@ What is missing, instantaneous correlation of electron positions beyond exchange
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 3.1, pp. 111-115, Eqs. (3.1)-(3.23), Ex. 3.1, 3.4; orbital energies from Sec. 3.3.1, pp. 123-126.
+
+Book items referred to in the text (Szabo): Ex. 3.1 (The Fock operator); Ex. 3.4 (The Fock operator).

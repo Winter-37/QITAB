@@ -40,7 +40,7 @@ Collecting these results here also makes conventions explicit: Fourier sign and 
 | 2 | Calculus, matrix calculus, variational calculus | Everything; analytic gradients and DFT in Part 4 |
 | 3 | Vector calculus | Electromagnetism (Part 1), kinetic energy and Coulomb operators, densities and currents |
 | 4 | Series and expansions | Perturbation theory, Fourier methods, response functions, asymptotics; Part 2, Chapters 2, 3 and 10 |
-| 5 | Complex analysis | Fourier and Green's-function methods, Kramers–Kronig, response theory (Part 4, Chapter 17) |
+| 5 | Complex analysis | Fourier and Green's-function methods, Kramers–Kronig, response theory (Part 4, Chapter 16) |
 | 6 | Differential equations and special functions | Part 2, Chapters 2, 4 and 10; basis functions in Part 4, Chapter 4 |
 | 7 | Numerical error, quadrature, ODE integrators | Every worked example; integral and DFT grids; molecular dynamics; Part 7 |
 | 8 | Probability, statistics and error analysis | Part 2, Chapter 1; measurement cost in Parts 5 and 6 |

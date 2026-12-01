@@ -1,7 +1,7 @@
 ---
 id: coupled-cluster-doubles
 title: Coupled-cluster doubles (CCD) from the full CI hierarchy
-summary: CCD (Szabo's CCA) closes the full CI hierarchy by writing quadruple coefficients as antisymmetrized products of doubles. It is exact for any number of noninteracting two-electron fragments, its wave function is exp(T2)|Ψ0⟩, and its amplitude equations are quadratic. Derivation for N separated H2 molecules, the cluster form, the spin-orbital working equations with intermediates, and computed checks.
+summary: CCD (also called CCA) closes the full CI hierarchy by writing quadruple coefficients as antisymmetrized products of doubles. It is exact for any number of noninteracting two-electron fragments, its wave function is exp(T2)|Ψ0⟩, and its amplitude equations are quadratic. Derivation for N separated H2 molecules, the cluster form, the spin-orbital working equations with intermediates, and computed checks.
 status: in-progress
 kind: derivation
 level: intermediate
@@ -12,6 +12,16 @@ conventions: [ia-letters, antisymmetrized-integrals]
 order: 30
 date: 2026-11-03
 ---
+
+## Introduction
+
+Truncated CI fails size consistency because it lacks the quadruple excitations describing two simultaneous, independent pair excitations. **Coupled-cluster doubles** (CCD) supplies them, not as new variables but as products of the doubles already present.
+
+**The familiar picture.** For two well-separated H₂ molecules, the exact wave function is the product of the two molecular wave functions. Its quadruple-excitation coefficient, both molecules excited at once, is exactly the product of the two doubles coefficients.
+
+**The result.** CCD closes the full CI hierarchy by writing each quadruple coefficient as an antisymmetrized product of doubles coefficients. The equations for the doubles then become quadratic but no longer involve the quadruples. The approximation is exact for any number of noninteracting two-electron fragments, and it is size-consistent in general. Its wave function is $e^{\hat T_2}|\Psi_0\rangle$, an exponential of the doubles excitation operator, which builds in all products of doubles automatically. What it leaves out are genuinely connected triples and quadruples.
+
+**How this note gets there.** It derives the closure for $N$ separated H₂ molecules, shows the exponential form, writes the spin-orbital working equations with intermediates, and checks them numerically.
 
 ## The idea in one line
 
@@ -59,13 +69,13 @@ $$
 e^{\hat T_2}|\Psi_0\rangle = |\Psi_0\rangle + \sum_{i<j,\,a<b} c_{ij}^{ab}|\Psi_{ij}^{ab}\rangle + \sum_{\substack{i<j<k<l\\ a<b<c<d}} c_{ij}^{ab}*c_{kl}^{cd}\,|\Psi_{ijkl}^{abcd}\rangle + \cdots ,
 $$
 
-with exactly the 18-term product of Szabo Eq. (5.53). The exponential is the compact way of writing "every higher excitation is a sum of products of doubles".
+with exactly the 18-term product written out in the literature. The exponential is the compact way of writing "every higher excitation is a sum of products of doubles".
 
 **Equivalent derivation.** Insert $e^{\hat T_2}|\Psi_0\rangle$ into $(H - E_0)|\Phi\rangle = E_{\text{corr}}|\Phi\rangle$ and project on $\langle\Psi_0|$ and $\langle\Psi_{ij}^{ab}|$. Because a double cannot couple to a hextuple, only the doubles and quadruples terms survive and the CCA equations are recovered.
 
 **Extensions.** Replacing $\hat T_2$ by $\hat T_1 + \hat T_2$ with $\hat T_1 = \sum_{ia}c_i^a a_a^\dagger a_i$ gives CCSD. The second-quantized treatment of the general $e^{\hat T}$ ansatz, including why the similarity-transformed Hamiltonian terminates, is in [[coupled-cluster-second-quantization]].
 
-!!! example "Two separated H₂ molecules as an exponential (Szabo Ex. 5.11)"
+!!! example "Two separated H₂ molecules as an exponential"
     With $c$ the monomer doubles coefficient, the exact dimer wave function is
 
     $$
@@ -78,7 +88,7 @@ with exactly the 18-term product of Szabo Eq. (5.53). The exponential is the com
 
 ## Working equations
 
-**Spin-orbital CCD residual.** With $t_{ij}^{ab}\equiv c_{ij}^{ab}$, occupied $i,j,k,l$, virtual $a,b,c,d$ and canonical Hartree-Fock orbitals, the amplitude equation is (general knowledge; the standard form of Stanton and Gauss with $\hat T_1 = 0$, consistent with J-S Eq. 4.19)
+**Spin-orbital CCD residual.** With $t_{ij}^{ab}\equiv c_{ij}^{ab}$, occupied $i,j,k,l$, virtual $a,b,c,d$ and canonical Hartree-Fock orbitals, the amplitude equation is (general knowledge; the standard form of Stanton and Gauss with $\hat T_1 = 0$,)
 
 $$
 D_{ij}^{ab}t_{ij}^{ab} = \langle ij||ab\rangle + P(ab)\sum_e t_{ij}^{ae}F_{be} - P(ij)\sum_m t_{im}^{ab}F_{mj} + \tfrac12\sum_{mn}t_{mn}^{ab}W_{mnij} + \tfrac12\sum_{ef}t_{ij}^{ef}W_{abef} + P(ij)P(ab)\sum_{me}t_{im}^{ae}W_{mbej},
@@ -118,7 +128,7 @@ def R_ccd(d, t):                       # returns D*t_new; t_new = R_ccd(t) / D
 ```
 
 !!! example "Checks (computed for this note)"
-    - **Water, STO-3G**, Szabo geometry: CCD −0.049122 hartree, identical to PySCF's independent CCD code. Full CI is −0.049486.
+    - **Water, STO-3G**, standard geometry: CCD −0.049122 hartree, identical to PySCF's independent CCD code. Full CI is −0.049486.
     - **Water, 6-31G:** CCD −0.134648 against full CI −0.136848.
     - **A first version** of the quadratic terms written directly from the 18-term product disagreed with PySCF (−0.04699); rewriting with the intermediates above fixed it. Sign bookkeeping in the product term is the usual source of error.
 
@@ -131,3 +141,7 @@ def R_ccd(d, t):                       # returns D*t_new; t_new = R_ccd(t) / D
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 5.2.1-5.2.2, pp. 287-291, Eqs. (5.49)-(5.62), Ex. 5.11. Spin-orbital working equations: general knowledge in the Stanton-Gauss intermediate form (not from Szabo); their T2-only content corresponds to Jørgensen and Simons, *Second Quantization-Based Methods in Quantum Chemistry* (Academic Press, New York, 1981), Ch. 4, Eq. (4.19), p. 95. Numbers computed for this note with PySCF 2.14.
+
+Book items referred to in the text (Szabo): Ex. 5.11 (Two separated H₂ molecules as an exponential).
+
+The 18-term product is Szabo and Ostlund's Eq. (5.53); the working equations agree with Jørgensen and Simons' Eq. (4.19). The water geometry is Szabo and Ostlund's Table 3.10.

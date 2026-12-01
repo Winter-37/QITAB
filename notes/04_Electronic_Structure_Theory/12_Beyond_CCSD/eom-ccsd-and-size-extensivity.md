@@ -12,9 +12,19 @@ order: 60
 date: 2026-11-04
 ---
 
+## Introduction
+
+Coupled cluster is a ground-state theory. **Equation-of-motion coupled cluster** (EOM-CC) extends it to excited states by applying excitation operators to the coupled-cluster ground state, and it is one of the most accurate general methods for excitation energies.
+
+**The familiar picture.** CIS describes excited states as combinations of single excitations from the Hartree–Fock determinant. It misses correlation in both the ground and the excited state.
+
+**The result.** EOM-CC writes each excited state as a linear combination of excitations acting on $e^{\hat T}|\text{HF}\rangle$. This turns the problem into a CI eigenvalue problem for the non-Hermitian similarity-transformed Hamiltonian $\bar H = e^{-\hat T}\hat He^{\hat T}$. For an optimized ground state, the excitation energies are the eigenvalues of the coupled-cluster Jacobian, and the left ground-state eigenvector is the $\Lambda$ state of the Lagrangian. For noninteracting systems A and B, excitations local to A or to B are exactly size-intensive. Simultaneous excitations of both are not, in a truncated model.
+
+**How this note gets there.** It sets up the model and the eigenvalue problem and analyses the size-extensivity of the excitation energies.
+
 ## The model
 
-**Why not separate CC calculations (HJO Sec. 13.6.1).**
+**Why not separate CC calculations.**
 
 - **References.** A good reference determinant for an excited state is often impossible to find.
 - **Cost.** Each state costs a full CC calculation.
@@ -32,7 +42,7 @@ $$
 
 ## The eigenvalue problem
 
-**Biorthogonal basis (HJO Sec. 13.6.2).** Kets $|\bar\mu\rangle = e^{\hat T}|\mu\rangle$ and bras $\langle\bar\mu| = \langle\mu|e^{-\hat T}$ satisfy $\langle\bar\mu|\bar\nu\rangle = \delta_{\mu\nu}$. Making the pseudo-expectation value
+**Biorthogonal basis.** Kets $|\bar\mu\rangle = e^{\hat T}|\mu\rangle$ and bras $\langle\bar\mu| = \langle\mu|e^{-\hat T}$ satisfy $\langle\bar\mu|\bar\nu\rangle = \delta_{\mu\nu}$. Making the pseudo-expectation value
 
 $$
 E(\bar c, c) = \frac{\langle\bar c|\hat H|c\rangle}{\langle\bar c|c\rangle} = \frac{\langle\bar c|e^{-\hat T}\hat He^{\hat T}|c\rangle}{\langle\bar c|c\rangle}
@@ -44,7 +54,7 @@ stationary gives right and left eigenproblems $\bar{\mathbf H}\mathbf c = E\math
 - **No variational bound.** The eigenvalues are not upper bounds and could in principle be complex. They are real for any reasonable ground state.
 - **Full limit.** A complete expansion recovers FCI.
 
-**Structure (HJO Secs. 13.6.3-13.6.4).** For an optimized ground state, the first column of $\bar{\mathbf H}$ is $(E_0, \mathbf 0)$, because it holds the CC equations. With a resolution of the identity in a manifold closed under de-excitation,
+**Structure.** For an optimized ground state, the first column of $\bar{\mathbf H}$ is $(E_0, \mathbf 0)$, because it holds the CC equations. With a resolution of the identity in a manifold closed under de-excitation,
 
 $$
 \bar{\mathbf H} - E_0\mathbf 1 = \begin{pmatrix}0 & \boldsymbol\eta^{\mathsf T}\\ \mathbf 0 & \mathbf A\end{pmatrix},\qquad \eta_\nu = \langle\text{HF}|[\hat H,\hat\tau_\nu]e^{\hat T}|\text{HF}\rangle .
@@ -58,7 +68,7 @@ Here $\mathbf A$ is the CC Jacobian.
 
 ## Size-extensivity of the excitation energies
 
-**Block structure (HJO Sec. 13.6.5).** For noninteracting A and B, in a basis of A-only, B-only and mixed (AB) excitations, the Jacobian is block diagonal:
+**Block structure.** For noninteracting A and B, in a basis of A-only, B-only and mixed (AB) excitations, the Jacobian is block diagonal:
 
 $$
 \mathbf A = \begin{pmatrix}\mathbf A_{A,A} & 0 & 0\\ 0 & \mathbf A_{B,B} & 0\\ 0 & 0 & \mathbf A_{AB,AB}\end{pmatrix}.
@@ -86,8 +96,10 @@ $$
     - **Charge-transfer states.** Both spectra also contain H₂⁺···H₂⁻ states (FCI 0.775642, EOM 0.776343). They are not products of monomer states.
     - **Minimal-basis contrast.** In STO-3G every monomer excited state is a single uncorrelated configuration, so EOM-CCSD is exact even for the pair states. A real test needs a basis in which the excited monomer is correlated.
 
-**Response theory (HJO Sec. 13.6.6).** For standard CC models, the CC linear-response function gives the same excitation energies as EOM-CC. Its properties (for example polarizabilities) differ, and only the response ones are size-extensive. Response theory also covers QCISD and the CC2 and CC3 hierarchy (HJO Ch. 14).
+**Response theory.** For standard CC models, the CC linear-response function gives the same excitation energies as EOM-CC. Its properties (for example polarizabilities) differ, and only the response ones are size-extensive. Response theory also covers QCISD and the CC2 and CC3 hierarchy.
 
 ## Source
 
 Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, Chichester, 2000), Sec. 13.6, pp. 677-685, Eqs. (13.6.1)-(13.6.48). Recomputed for this note with PySCF 2.14 (`eom_rccsd` singlet and triplet, `fci.direct_spin1`) in `hjo/c13/eomsep3.py`; minimal-basis contrast in `eomsep2.py`.
+
+Book items referred to in the text (HJO): Sec. 13.6.1 (The model); Sec. 13.6.2 (The eigenvalue problem); Secs. 13.6.3-13.6.4 (The eigenvalue problem); Sec. 13.6.5 (Size-extensivity of the excitation energies); Sec. 13.6.6 (Two H₂ molecules (1.4 bohr, cc-pVDZ) 100 bohr apart: EOM-CCSD versus exact FCI (…; computed for this note)); Ch. 14 (Two H₂ molecules (1.4 bohr, cc-pVDZ) 100 bohr apart: EOM-CCSD versus exact FCI (…; computed for this note)).

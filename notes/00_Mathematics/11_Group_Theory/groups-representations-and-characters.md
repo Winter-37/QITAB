@@ -12,6 +12,16 @@ order: 10
 date: 2026-11-17
 ---
 
+## Introduction
+
+Symmetry is one of the most powerful tools in chemistry: it labels orbitals and states, predicts which spectral lines appear, and simplifies calculations. **Group theory** is the mathematics of symmetry.
+
+**The familiar picture.** A water molecule looks the same after a few operations: a 180° rotation about its axis and reflections through two mirror planes, plus doing nothing. Performing two of these one after the other gives another of them. A set of operations closed in this way is a **group**.
+
+**The result.** Each symmetry operation can be represented by a matrix acting on functions, such as orbitals. Most such representations can be broken into smaller, **irreducible** pieces, and these are the symmetry labels (A₁, B₂, and so on) of character tables. A **character**, the trace of a representation matrix, is enough to identify an irreducible representation, and the orthogonality of characters makes reducing a representation a matter of simple arithmetic.
+
+**How this note gets there.** It defines groups, subgroups and classes, introduces representations, proves the fundamental orthogonality theorem and its consequences for characters, and ends with the regular representation.
+
 ## Groups
 
 A **group** $(G,\cdot)$ is a set with an associative product, an identity $e$ ($eg = ge = g$) and an inverse for every element ($gg^{-1} = g^{-1}g = e$), closed under the product. The **order** $|G|$ is the number of elements. $G$ is **Abelian** if all elements commute.

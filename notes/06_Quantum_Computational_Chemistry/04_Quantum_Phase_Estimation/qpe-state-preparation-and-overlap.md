@@ -12,11 +12,19 @@ order: 40
 date: 2026-11-17
 ---
 
-## Overview
+## Introduction
 
-Every QPE run returns the ground-state energy with probability $|c_0|^2=|\langle\Psi_0|\Phi\rangle|^2$ ([[qpe-for-molecular-energies]]). About $1/|c_0|^2$ repetitions are needed before the ground state is seen with reasonable confidence, and a small overlap can make the algorithm useless whatever its circuit cost. This note measures the overlap of the most common input, the Hartree–Fock determinant, and shows why it decays exponentially with system size.
+Every QPE run returns the ground-state energy with probability $|c_0|^2=|\langle\Psi_0|\Phi\rangle|^2$ ([[qpe-for-molecular-energies]]). About $1/|c_0|^2$ repetitions are needed before the ground state appears, so a small overlap can make the algorithm useless whatever its circuit cost.
 
-**Notation.** $|c_0|^2$ is the squared overlap of the RHF determinant with the FCI ground state in the same orbitals. It equals the squared HF coefficient of the FCI vector, the weight of the reference determinant in intermediate normalization ([[full-ci]]). All calculations are FCI in STO-3G.
+**The familiar picture.** Near equilibrium, the Hartree–Fock determinant dominates the FCI wave function of a small molecule, with a weight above 90%.
+
+**The result.** The Hartree–Fock overlap decays exponentially with system size. For non-interacting fragments it is the product of the fragment overlaps, and for weakly coupled ones $|c_0|^2\approx f^N$: the **orthogonality catastrophe**. Along linear hydrogen chains it falls by a roughly constant factor per H₂ unit, from 0.874 for H₂ to 0.450 for H₁₀ at 1.5 Å spacing. Stretched bonds make it worse, and the number of determinants needed for 90% of the FCI weight grows rapidly. Better inputs (multireference states, VQE, matrix product states, adiabatic preparation) help, but raise the question of what a classical method could already do with the same state.
+
+**How this note gets there.** It computes the overlap for H₂ along dissociation and for hydrogen chains, explains the exponential decay, and surveys remedies.
+
+## Notation
+
+$|c_0|^2$ is the squared overlap of the RHF determinant with the FCI ground state in the same orbitals. It equals the squared HF coefficient of the FCI vector, the weight of the reference determinant in intermediate normalization ([[full-ci]]). All calculations are FCI in STO-3G.
 
 ## Bond stretching: H₂
 

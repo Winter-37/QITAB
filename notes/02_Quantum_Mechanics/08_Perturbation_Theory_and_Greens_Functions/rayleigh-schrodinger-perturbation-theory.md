@@ -12,6 +12,16 @@ order: 10
 date: 2026-11-03
 ---
 
+## Introduction
+
+The variational method improves a guess by lowering its energy. Perturbation theory takes another route: start from a problem that *can* be solved and treat the difference as a small correction. It is how quantum chemistry obtains the correlation energy in MP2, and how spectroscopy explains small shifts of energy levels in external fields.
+
+**The familiar picture.** Planetary orbits are first computed as if each planet felt only the Sun, then corrected for the small pulls of the other planets. The corrections come in orders: first the direct effect of the disturbance, then the effect of the change it causes, and so on.
+
+**The idea.** Split the Hamiltonian into a solvable part and a small remainder, $\mathscr H=\mathscr H_0+\lambda\mathscr V$, and expand the energy and the wave function in powers of $\lambda$. Each order is computed from the solvable problem alone. The first-order energy is the average of the perturbation in the unperturbed state. The second-order energy is a sum over excited states, each weighted by the inverse of its energy gap, and for the ground state it is never positive.
+
+**How this note gets there.** It sets up the expansion, derives the energy at each order with intermediate normalization, works the two-state model to fourth order, introduces a diagram bookkeeping for it, shows that resumming diagonal terms amounts to choosing a different $\mathscr H_0$, and gives an exact recursion to any order.
+
 ## Setup
 
 **Problem.** Solve $\mathscr H|\Phi_i\rangle = (\mathscr H_0 + \mathscr V)|\Phi_i\rangle = \mathscr E_i|\Phi_i\rangle$ when the eigenpairs of $\mathscr H_0$ are known, $\mathscr H_0|i\rangle = E_i^{(0)}|i\rangle$, and $\mathscr V$ is "small".
@@ -70,7 +80,7 @@ $$
 
 $B^{(3)}$ is the **renormalization term**. For a large system it is the piece that grows too fast with system size and must cancel against part of $A^{(3)}$ ([[linked-cluster-theorem]]).
 
-**$(2n+1)$ rule (general knowledge, not from Szabo).** $|\Psi^{(n)}\rangle$ determines the energy through order $2n+1$. For example, $E^{(3)} = \langle\Psi^{(1)}|\mathscr V - E^{(1)}|\Psi^{(1)}\rangle$, which is the same expression as above.
+**$(2n+1)$ rule.** $|\Psi^{(n)}\rangle$ determines the energy through order $2n+1$. For example, $E^{(3)} = \langle\Psi^{(1)}|\mathscr V - E^{(1)}|\Psi^{(1)}\rangle$, which is the same expression as above.
 
 ## The two-state model
 
@@ -104,7 +114,7 @@ The general RS formulas with the single intermediate state $|n\rangle = |2\rangl
 
 ## Diagrams for the two-state problem
 
-Szabo introduces a pictorial bookkeeping that later becomes the Goldstone/Hugenholtz diagrams of many-body theory.
+This pictorial bookkeeping later becomes the Goldstone/Hugenholtz diagrams of many-body theory.
 
 **Drawing.** A dot stands for $\mathscr V$, a line with a downward arrow for state $|1\rangle$ (a "hole line") and an upward arrow for $|2\rangle$ (a "particle line"). For order $n$:
 
@@ -168,3 +178,5 @@ Run in the full determinant space of a molecule with $\mathscr H_0$ = sum of Foc
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 6.1, pp. 322-326, Eqs. (6.1)-(6.23); Sec. 6.2, pp. 327-338, Table 6.1 rules, Eqs. (6.25)-(6.29). The $(2n+1)$ remark is general knowledge. Numerical examples computed for this note.
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Secs. 9.1-9.2, pp. 232-238 (nondegenerate perturbation theory).
+
+The $(2n+1)$ rule is general knowledge, not taken from Szabo. The two-state diagram rules are Szabo's.

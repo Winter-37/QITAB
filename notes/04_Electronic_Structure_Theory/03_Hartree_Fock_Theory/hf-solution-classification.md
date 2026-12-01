@@ -13,6 +13,14 @@ date: 2026-11-07
 conventions: [ia-letters]
 ---
 
+## Introduction
+
+RHF, UHF and GHF differ in how much freedom the orbitals have. A finer classification sorts Hartree–Fock determinants by which symmetries of the exact Hamiltonian they keep. It tells which kind of solution a calculation has found, and which instability can lead to a lower one.
+
+**The result.** Four symmetries are relevant: the total spin $\hat S^2$, its projection $\hat S_z$, complex conjugation (real orbitals), and time reversal. Time reversal is kept when the orbitals come in Kramers pairs. The combinations that the RHF, UHF and GHF coefficient structures allow give eight classes: real and complex RHF; real, paired and complex UHF; and real, paired and complex GHF. Each class is a distinct type of stationary point, and simple tests on the converged coefficients identify it.
+
+**How this note gets there.** It defines the four symmetries, derives the eight classes, and gives the diagnostics.
+
 ## The four symmetries
 
 **Which symmetries.** Write the occupied spinors as columns of $\mathbf C = \begin{pmatrix}\mathbf C^{\alpha}\\ \mathbf C^{\beta}\end{pmatrix}$ ([[ghf]]). Four symmetries of the exact nonrelativistic Hamiltonian can be kept or broken by a single determinant:

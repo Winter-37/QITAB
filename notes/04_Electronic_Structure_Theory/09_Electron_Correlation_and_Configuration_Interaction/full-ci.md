@@ -13,6 +13,16 @@ order: 30
 date: 2026-11-03
 ---
 
+## Introduction
+
+In a finite basis, the exact wave function is a linear combination of every determinant that can be formed from the spin orbitals. Finding the best coefficients is **full configuration interaction** (full CI). It is the exact answer within the basis, the benchmark for all approximate methods, and its structure explains why they work.
+
+**The familiar picture.** Excited determinants describe electrons moved from occupied to virtual orbitals. Correlation means mixing such configurations into the Hartree–Fock determinant.
+
+**The result.** Classifying determinants by excitation level (singles, doubles, triples, …) gives the full CI matrix a block structure. Because the Hamiltonian contains at most two-electron terms, it couples only determinants that differ by at most two excitations. With **intermediate normalization**, in which the Hartree–Fock coefficient is 1, the correlation energy depends *exactly* only on the double-excitation coefficients. Those, however, are coupled to the triples and quadruples, so the equations form a hierarchy that cannot be closed without approximation. Minimal-basis H₂ has a full CI that can be solved in closed form, including its correct dissociation limit.
+
+**How this note gets there.** It writes the full CI expansion, analyses the matrix structure, derives the energy formula in intermediate normalization, and solves minimal-basis H₂ exactly.
+
 ## The full CI expansion
 
 Start from a closed-shell RHF determinant $|\Psi_0\rangle$ in a basis of $2K$ spin orbitals. The full CI ground state is
@@ -56,7 +66,7 @@ $$
 - **Quadruples matter more than triples** for the ground-state energy.
 - **Excited states are different.** Singles dominate electronic spectra.
 
-Szabo Table 4.1 collects matrix elements between singlet spin-adapted single and double configurations, all derivable with the Slater-Condon rules and [[spin-orbital-to-spatial-orbital]].
+Matrix elements between singlet spin-adapted single and double configurations are tabulated in the literature, all derivable with the Slater-Condon rules and [[spin-orbital-to-spatial-orbital]].
 
 ## Intermediate normalization and the correlation energy
 
@@ -80,7 +90,7 @@ $$
 
 **The exact correlation energy is determined by the double-excitation coefficients alone.** This holds only in intermediate normalization, and with Hartree-Fock orbitals for the reference.
 
-**The equations are still coupled.** Projecting onto $\langle\Psi_i^a|$ (Szabo Ex. 4.1) couples singles, doubles and triples:
+**The equations are still coupled.** Projecting onto $\langle\Psi_i^a|$ couples singles, doubles and triples:
 
 $$
 \sum_{k,c}c_k^c\langle\Psi_i^a|\hat H - E_0|\Psi_k^c\rangle
@@ -127,13 +137,13 @@ K_{12} + 2\Delta\,c = c\,E_{\text{corr}},
 \begin{pmatrix}0 & K_{12}\\ K_{12} & 2\Delta\end{pmatrix}\begin{pmatrix}1\\ c\end{pmatrix} = E_{\text{corr}}\begin{pmatrix}1\\ c\end{pmatrix}.
 $$
 
-**Solution.** Eliminate $c = K_{12}/(E_{\text{corr}} - 2\Delta)$ and take the lower root (Szabo Ex. 4.2):
+**Solution.** Eliminate $c = K_{12}/(E_{\text{corr}} - 2\Delta)$ and take the lower root:
 
 $$
 E_{\text{corr}} = \Delta - \sqrt{\Delta^2 + K_{12}^2}.
 $$
 
-!!! example "Numbers (STO-3G, R = 1.4 bohr) and the dissociation limit (Szabo Ex. 4.3)"
+!!! example "Numbers (STO-3G, R = 1.4 bohr) and the dissociation limit"
     With the integrals of [[minimal-basis-h2-model]]: $\Delta = 0.788645$ and $K_{12} = 0.181258$ hartree, so
     $$
     E_{\text{corr}} = -0.020562\ \text{hartree},
@@ -151,8 +161,12 @@ $$
 
     **Limit.** At $R\to\infty$, $|\Psi_0\rangle$ and $|\Psi_{1\bar1}^{2\bar2}\rangle$ have equal weight. The normalized full CI wave function becomes $2^{-1/2}(|\phi_1\bar\phi_2\rangle + |\phi_2\bar\phi_1\rangle)$, the Heitler-London singlet. In the limit $\Delta\to0$ and every MO two-electron integral tends to $\tfrac12(\phi_1\phi_1|\phi_1\phi_1)$. So $E_{\text{corr}}\to-K_{12}$, which cancels the spurious ionic repulsion in the RHF energy, and the full CI energy goes to $2E_{\text{H}}$ ([[h2-dissociation-rhf-uhf]]). Computed for this note.
 
-**Perturbative limit (Szabo Ex. 4.13).** If $K_{12}^2\ll\Delta^2$, then $E_{\text{corr}}\approx-K_{12}^2/(2\Delta) = -0.020830$ hartree. This is the second-order perturbation estimate, within 1.3% of the exact value here.
+**Perturbative limit.** If $K_{12}^2\ll\Delta^2$, then $E_{\text{corr}}\approx-K_{12}^2/(2\Delta) = -0.020830$ hartree. This is the second-order perturbation estimate, within 1.3% of the exact value here.
 
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 4.1, pp. 233-242, Eqs. (4.2)-(4.24), Fig. 4.1, Table 4.1, Ex. 4.1-4.3, 4.13. Numbers computed for this note.
+
+Book items referred to in the text (Szabo): Ex. 4.1 (Intermediate normalization and the correlation energy); Ex. 4.2 (Exact solution for minimal-basis H₂); Ex. 4.3 (Numbers (STO-3G, R = 1.4 bohr) and the dissociation limit); Ex. 4.13 (Numbers (STO-3G, R = 1.4 bohr) and the dissociation limit).
+
+The matrix elements between spin-adapted configurations are collected in Szabo and Ostlund's Table 4.1.

@@ -13,6 +13,18 @@ order: 20
 date: 2026-11-25
 ---
 
+## Introduction
+
+A **field** is a quantity with a value at every point of space: the temperature in a room, the electrostatic potential around a molecule, the electron density. If the value is a number, it is a scalar field; if it is a vector, such as the electric field or a flow velocity, a vector field.
+
+**The familiar picture.** On a hiking map, contour lines join points of equal height. At any point the steepest way uphill is perpendicular to the contour line, and the spacing of the lines shows how steep it is.
+
+**The result.** The **gradient** $\nabla\varphi$ captures exactly this. It points in the direction in which a scalar field increases fastest, its length is that rate of increase, and it is perpendicular to the surfaces of constant value. The force on a particle is minus the gradient of its potential energy, and a field that is a gradient has a special property: its line integral between two points does not depend on the path.
+
+**How this note gets there.** It defines scalar and vector fields, then the gradient and its properties, then line integrals and conservative fields, and works examples.
+
+## Units and notation
+
 Cartesian coordinates; $r = |\mathbf r|$ and $\hat{\mathbf r} = \mathbf r/r$. Curvilinear forms are in [[curvilinear-coordinates]].
 
 ## Fields
@@ -29,7 +41,7 @@ $$
 \nabla = \hat{\mathbf x}\frac{\partial}{\partial x} + \hat{\mathbf y}\frac{\partial}{\partial y} + \hat{\mathbf z}\frac{\partial}{\partial z}.
 $$
 
-Acting on a scalar field it gives the gradient $\nabla\varphi = (\partial_x\varphi, \partial_y\varphi, \partial_z\varphi)$ (Arfken Sec. 1.6). Its defining property is the total differential of [[differential-calculus]]:
+Acting on a scalar field it gives the gradient $\nabla\varphi = (\partial_x\varphi, \partial_y\varphi, \partial_z\varphi)$. Its defining property is the total differential of [[differential-calculus]]:
 
 $$
 d\varphi = \nabla\varphi\cdot d\mathbf r .
@@ -57,7 +69,7 @@ The second is the Coulomb field: $\mathbf E = -\nabla\phi$ with $\phi = q/(4\pi\
 
 ## Line integrals and conservative fields
 
-**Line integral.** Along a curve $C$ parametrized by $\mathbf r(t)$, $\int_C\mathbf V\cdot d\mathbf r = \int\mathbf V(\mathbf r(t))\cdot\mathbf r'(t)\,dt$. It depends on the path in general (Arfken Sec. 1.10).
+**Line integral.** Along a curve $C$ parametrized by $\mathbf r(t)$, $\int_C\mathbf V\cdot d\mathbf r = \int\mathbf V(\mathbf r(t))\cdot\mathbf r'(t)\,dt$. It depends on the path in general.
 
 **Gradient theorem.** For a gradient field, Eq. [[#grad]] integrates directly:
 
@@ -91,3 +103,5 @@ The potential is then recovered by integrating along any path, $V(\mathbf r) = -
 ## Source
 
 Arfken and Weber, *Mathematical Methods for Physicists* (Elsevier, 2005), Sec. 1.6 (gradient, Example 1.6.1 for radial functions), Sec. 1.10 (line integrals), Sec. 1.13 (scalar potential and conservative forces). Calculations in `Claude outputs/part0_math_batchE.py`, section B; the path-independence integrals are elementary.
+
+Book items referred to in the text (Arfken): Sec. 1.6 (The gradient); Sec. 1.10 (Line integrals and conservative fields).

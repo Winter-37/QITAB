@@ -18,7 +18,7 @@ Electronic-structure theory (Part 4) is quantum mechanics applied to electrons i
 - **Angular momentum and spin** (Chapters 4 and 6) → atomic orbitals, spin coupling, term symbols and spin-adapted configurations.
 - **Antisymmetry** (Chapter 5) → Slater determinants, exchange and the Pauli principle.
 - **The variational principle** (Chapter 7) → Hartree–Fock, CI and MCSCF, all of which minimize an energy over a restricted space.
-- **Perturbation theory** (Chapter 8) → Møller–Plesset theory and the response properties of Part 4, Chapter 16.
+- **Perturbation theory** (Chapter 8) → Møller–Plesset theory and the response properties of Part 4, Chapter 17.
 - **Time-dependent theory** (Chapter 11) → spectroscopy, transition rates and linear response.
 - **Density operators** (Chapter 3) → reduced density matrices (Part 4, Chapter 6) and quantum information (Part 5).
 

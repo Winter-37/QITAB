@@ -13,6 +13,18 @@ order: 30
 date: 2026-11-25
 ---
 
+## Introduction
+
+How fast does the energy of a molecule change when a bond is stretched? How steeply does a potential rise? The **derivative** answers questions of this kind: it is the rate at which one quantity changes with another. Forces on atoms, vibrational frequencies and the whole machinery of geometry optimization are built from derivatives.
+
+**The familiar picture.** A car's speedometer shows the speed at an instant, although speed is distance divided by time: it is what that ratio becomes over shorter and shorter intervals. Geometrically, the derivative is the slope of the tangent line, the best straight-line approximation to a curve at a point.
+
+**The result.** From the definition as a limit of difference quotients come a handful of rules (product, quotient and chain rules) that differentiate any combination of elementary functions mechanically. The **mean value theorem** links the derivative to finite changes, and **L'Hôpital's rule** evaluates limits of the form $0/0$. For functions of several variables, **partial derivatives** measure the change along each coordinate separately.
+
+**How this note gets there.** It defines the derivative and derives the rules, states the mean value theorem and L'Hôpital's rule, extends the ideas to several variables, and works examples.
+
+## Units and notation
+
 Real functions. Subscripts on a parenthesis, $(\partial P/\partial V)_T$, name the variable held fixed, as in thermodynamics.
 
 ## The derivative
@@ -101,7 +113,7 @@ $$
 \nabla f = \lambda\nabla g,\qquad g = 0 .
 $$
 
-At the solution the gradient of $f$ has no component along the constraint surface. Several constraints get one multiplier each. Orbital orthonormality in Hartree–Fock enters this way, and the multipliers become the orbital energies. Arfken Sec. 17.6 gives the variational form.
+At the solution the gradient of $f$ has no component along the constraint surface. Several constraints get one multiplier each. Orbital orthonormality in Hartree–Fock enters this way, and the multipliers become the orbital energies. The variational form is in [[calculus-of-variations-and-the-euler-lagrange-equation]].
 
 ## Worked examples
 

@@ -13,6 +13,16 @@ order: 70
 date: 2026-11-14
 ---
 
+## Introduction
+
+H₂ is the prototype of the covalent bond: two electrons shared by two nuclei. In 1927 Heitler and London gave the first quantum-mechanical explanation of why it forms, and their wave function is the ancestor of valence-bond theory.
+
+**The idea in words.** When the atoms are far apart, each electron sits on its own proton. Keep that picture as the atoms approach: put electron 1 on proton $a$ and electron 2 on proton $b$, and, because electrons are identical, add the version with the electrons swapped. The spatial combination is symmetric for a spin singlet and antisymmetric for a triplet ([[exchange-symmetry-spin-and-symmetrization-principle]]).
+
+**The result.** The singlet binds and the triplet repels at every distance. The binding comes from the **exchange** term, which exists only because the electrons are indistinguishable. With hydrogen 1s orbitals the bond length is 1.64 bohr and the binding energy 3.16 eV (exact: 1.40 bohr and 4.75 eV); optimizing the exponent gives 1.41 bohr and 3.79 eV. Unlike the simplest molecular-orbital wave function, it separates correctly into two hydrogen atoms.
+
+**How this note gets there.** It sets up the Hamiltonian, builds the singlet and triplet trial functions, derives the energy from four integrals in closed form, and gives the results.
+
 ## Setup
 
 Two protons $a$ and $b$ are clamped a distance $R$ apart. In atomic units
@@ -81,7 +91,7 @@ K = \frac15\Big[-e^{-2R}\Big(-\frac{25}{8} + \frac{23R}{4} + 3R^2 + \frac{R^3}{3
 + \frac6R\Big(S^2(\gamma + \ln R) + S'^2\,\mathrm{Ei}(-4R) - 2SS'\,\mathrm{Ei}(-2R)\Big)\Big] ,
 $$
 
-where $S' = e^{R}(1 - R + R^2/3)$, $\gamma$ is Euler's constant and $\mathrm{Ei}$ is the exponential integral. Griffiths defines the corresponding direct and exchange integrals $D_2$ and $X_2$ and leaves their evaluation to a problem. The two formulas above are standard results quoted from memory; both were checked numerically (see the example).
+where $S' = e^{R}(1 - R + R^2/3)$, $\gamma$ is Euler's constant and $\mathrm{Ei}$ is the exponential integral. Both formulas were checked numerically (see the example).
 
 ## Results
 
@@ -126,3 +136,5 @@ Sakurai has no section on the hydrogen molecule, so the note rests on Griffiths.
 The split into $Q$ and $A$ follows the usual valence-bond convention instead of Griffiths' notation. The closed forms for $J$ and $K$ are standard results quoted from memory (original references to verify); their numerical check, the scaled-exponent results and all tables are computed in `griffiths/ch08_variational.py`.
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Sec. 13.10, pp. 382-384 (the valence-bond treatment of H₂); comparison with MO theory in [[mo-and-valence-bond-theories]].
+
+Griffiths defines these integrals as $D_2$ and $X_2$ and leaves their evaluation to a problem. The two closed forms are standard results written down from memory, not from a book; both were checked numerically.

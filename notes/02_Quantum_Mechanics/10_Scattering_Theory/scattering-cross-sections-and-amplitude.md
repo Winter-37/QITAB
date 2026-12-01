@@ -12,6 +12,16 @@ order: 10
 date: 2026-11-15
 ---
 
+## Introduction
+
+Much of what is known about atoms, nuclei and molecules comes from scattering experiments: fire a beam of particles at a target and count how many come out in each direction. Rutherford discovered the nucleus this way, and molecular-beam experiments probe the forces between molecules the same way.
+
+**The familiar picture.** Throw many small balls at random at a hidden object and watch where they bounce. A large object deflects more of them, and the pattern of deflection angles reveals its shape. The **cross section** is the effective target area, and the **differential cross section** says how much of that area sends particles into each direction.
+
+**What quantum mechanics changes.** Particles have no trajectories. Instead the incoming beam is a plane wave, and the scattered particles form an outgoing spherical wave whose strength in each direction is the **scattering amplitude** $f(\theta)$. The differential cross section is simply $|f(\theta)|^2$, and the rest of the chapter is about calculating $f$.
+
+**How this note gets there.** It defines the impact parameter and the cross sections classically, with the hard sphere and Rutherford scattering as examples, sets up the quantum scattering state, and reduces two-body scattering to one body with the reduced mass.
+
 ## Classical scattering
 
 A particle of energy $E$ approaches a fixed scattering centre along a line that would miss it by the **impact parameter** $b$, and leaves at the **scattering angle** $\theta$ measured from the incident direction. For a central force the motion is in a plane and the whole problem is the function $b(\theta)$.

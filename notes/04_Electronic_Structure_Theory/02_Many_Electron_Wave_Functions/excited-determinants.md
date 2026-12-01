@@ -13,6 +13,16 @@ order: 40
 date: 2026-11-03
 ---
 
+## Introduction
+
+A finite basis of $K$ spatial functions gives $2K$ spin orbitals, but a ground-state determinant uses only $N$ of them. The rest are available for building other determinants, and these "excited" determinants are the vocabulary in which every correlated wave function is written.
+
+**The familiar picture.** Spectroscopy speaks of exciting an electron from an occupied orbital to an empty one, for example $\pi\to\pi^*$. Each such excitation gives a new electron configuration.
+
+**The result.** Relative to a reference determinant, the occupied spin orbitals are labelled $i, j, k$ and the unoccupied (**virtual**) ones $a, b, c$. Replacing $i$ by $a$ gives a **singly excited determinant** $|\Psi_i^a\rangle$, replacing two gives a doubly excited one, and so on. The number of $N$-electron determinants that can be formed is the binomial coefficient $\binom{2K}{N}$, which grows explosively. Every $N$-electron wave function in the basis is a linear combination of all of them, and the best such combination is exact within the basis. This is **full configuration interaction**.
+
+**How this note gets there.** It fixes the labels, defines excited determinants, counts the determinant space, and writes the form of the exact wave function in a finite basis.
+
 ## Labels
 
 A finite basis gives $2K$ orthonormal spin orbitals, such as those from a Hartree-Fock calculation. The reference determinant occupies $N$ of them:
@@ -59,7 +69,7 @@ $$
 
 (Vandermonde's identity).
 
-!!! example "Minimal-basis benzene (Szabo Ex. 2.7)"
+!!! example "Minimal-basis benzene"
     The basis has 6 C × 5 functions + 6 H × 1 function = 36 spatial functions, so $2K = 72$ spin orbitals, and $N = 42$ electrons ($30$ virtual spin orbitals).
 
     | Space | Count |
@@ -112,3 +122,5 @@ The smallest worked case is the 2x2 full CI of [[minimal-basis-h2-model]]. Matri
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 2.2.6-2.2.7, pp. 58-64, Eqs. (2.54)-(2.78), Ex. 2.7.
+
+Book items referred to in the text (Szabo): Ex. 2.7 (Minimal-basis benzene).

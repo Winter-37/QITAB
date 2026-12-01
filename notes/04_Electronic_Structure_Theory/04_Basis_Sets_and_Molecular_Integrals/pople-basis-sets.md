@@ -1,7 +1,7 @@
 ---
 id: pople-basis-sets
 title: Pople basis sets - STO-3G, 4-31G, 6-31G*, 6-31G**
-summary: Construction and notation of the standard Pople basis sets used in Szabo. A minimal STO-3G basis with shared sp exponents and standard Slater exponents, the split-valence 4-31G and 6-31G, and polarization functions (*, **). Function counts, contraction notation, and the reasons for each step.
+summary: Construction and notation of the standard Pople basis sets. A minimal STO-3G basis with shared sp exponents and standard Slater exponents, the split-valence 4-31G and 6-31G, and polarization functions (*, **). Function counts, contraction notation, and the reasons for each step.
 status: in-progress
 kind: reference
 level: introductory
@@ -12,6 +12,16 @@ order: 20
 date: 2026-11-03
 ---
 
+## Introduction
+
+A basis set is a recipe: how many functions each atom gets, of what angular type, and with which exponents. The Pople family (STO-3G, 4-31G, 6-31G*, 6-31G**) was the standard in the first decades of ab initio chemistry. Their names encode the recipe, and each step up in the series adds flexibility where the molecule needs it.
+
+**The familiar picture.** Carbon has a 1s core and 2s, 2p valence orbitals. A minimal description gives one function per occupied atomic orbital. Bonding distorts the valence shell, contracting or expanding it and polarizing it toward neighbouring atoms.
+
+**The result.** STO-3G is a **minimal basis**: one contracted function per atomic orbital, with s and p functions sharing exponents. **Split-valence** sets (4-31G, 6-31G) give each valence orbital two functions, a tight inner one and a diffuse outer one, so the size of the valence shell can adjust. **Polarization functions** add the next angular momentum: d functions on heavy atoms (the first star) and p functions on hydrogen (the second star). They let the density shift off the atom toward a bond.
+
+**How this note gets there.** It explains the notation, builds each set in turn, counts functions for small molecules, and gives the reason for every step.
+
 ## Notation
 
 $(n_s s\,n_p p\,n_d d/\dots)$ counts **primitive** Gaussians and $[\dots]$ counts **contracted** functions. For example, 4-31G for first-row atom/hydrogen is $(8s4p/4s)/[3s2p/2s]$.
@@ -21,7 +31,7 @@ $(n_s s\,n_p p\,n_d d/\dots)$ counts **primitive** Gaussians and $[\dots]$ count
 One contracted function per occupied atomic orbital (H: 1s; Li-Ne: 1s, 2s, 2p$_{x,y,z}$). Each is a 3-primitive least-squares fit to a Slater function ([[gaussian-basis-functions]]). In the 2s and 2p functions:
 
 - They **share exponents** (an "sp shell"), which halves the integral work.
-- The fit is to $\zeta = 1$ Slater functions. The exponents are then scaled by $\zeta^2$ with **standard molecular Slater exponents** (Szabo Table 3.8), chosen as averages of exponents optimized in small molecules.
+- The fit is to $\zeta = 1$ Slater functions. The exponents are then scaled by $\zeta^2$ with **standard molecular Slater exponents**, chosen as averages of exponents optimized in small molecules.
 
 | Atom | H | Li | Be | B | C | N | O | F |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -49,11 +59,11 @@ The H value 1.24 is larger than the free-atom 1.0: bonded hydrogens are contract
 
 **Counts.** 2 functions for H and He, 9 for Li-Ne, 13 for Na-Ar. Notation: $(8s4p/4s)/[3s2p/2s]$.
 
-**Fitting.** Unlike STO-3G, the parameters were not fitted to Slater functions but **optimized in atomic SCF calculations** with the contraction pattern fixed in advance. The valence exponents are then scaled by standard factors for molecules (Szabo Table 3.9; only H differs much from 1: inner 1.20, outer 1.15).
+**Fitting.** Unlike STO-3G, the parameters were not fitted to Slater functions but **optimized in atomic SCF calculations** with the contraction pattern fixed in advance. The valence exponents are then scaled by standard factors for molecules (only H differs much from 1: inner 1.20, outer 1.15).
 
 **6-31G** is the same scheme with a 6-primitive core function. It is reoptimized from scratch: lower total energies, nearly the same valence properties.
 
-!!! example "A 4-31G-type He basis (Szabo Ex. 3.30)"
+!!! example "A 4-31G-type He basis"
     Huzinaga's 4-primitive He 1s orbital has exponents (coefficients) 0.298073 (0.51380), 1.242567 (0.46954), 5.782948 (0.15457), 38.47497 (0.02373).
 
     - **Outer function.** Keep the most diffuse primitive, $\alpha = 0.298073$, uncontracted.
@@ -66,7 +76,7 @@ The H value 1.24 is larger than the free-atom 1.0: bonded hydrogens are contract
 
 ## Polarization functions: 6-31G* and 6-31G**
 
-**Why angular momentum must be raised.** Adding more s and p functions alone does not give a balanced basis. In the s,p limit NH$_3$ is predicted planar (Szabo).
+**Why angular momentum must be raised.** Adding more s and p functions alone does not give a balanced basis. In the s,p limit NH$_3$ is predicted planar.
 
 **Polarization.** The next step adds functions of **higher angular momentum** than any occupied atomic orbital. A hydrogen atom in a field polarizes by mixing 1s with p. A bonded atom feels a similar nonuniform field, so p on H and d on Li-F let the charge distribution distort.
 
@@ -77,7 +87,7 @@ The H value 1.24 is larger than the free-atom 1.0: bonded hydrogens are contract
 
 The six Cartesian $d$ functions ($x^2, y^2, z^2, xy, xz, yz$) equal the five spherical $d$ plus one extra s-type function $x^2+y^2+z^2$. Polarization on heavy atoms matters more than on hydrogen.
 
-**Basis sizes for benzene (Szabo Ex. 3.31).** C$_6$H$_6$, Cartesian $d$, checked with PySCF:
+**Basis sizes for benzene.** C$_6$H$_6$, Cartesian $d$, checked with PySCF:
 
 | Basis | Count | Functions |
 |---|---|---:|
@@ -86,9 +96,9 @@ The six Cartesian $d$ functions ($x^2, y^2, z^2, xy, xz, yz$) equal the five sph
 | 6-31G* | $6\times15 + 6\times2$ | 102 |
 | 6-31G** | $6\times15 + 6\times5$ | 120 |
 
-## Beyond Szabo
+## Beyond 6-31G**
 
-Szabo stops at 6-31G**. The same logic leads to:
+The same logic leads beyond 6-31G** to:
 
 - triple-zeta valence (6-311G),
 - multiple and higher polarization (2df),
@@ -100,3 +110,9 @@ PySCF uses spherical $d$ by default. Set `cart=True` to reproduce the original C
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 3.6.2-3.6.4, pp. 184-190, Tables 3.7-3.9, Ex. 3.30-3.31.
+
+Book items referred to in the text (Szabo): Table 3.8 (Minimal basis: STO-3G); Ex. 3.30 (A 4-31G-type He basis); Ex. 3.31 (Polarization functions: 6-31G* and 6-31G**).
+
+The planar NH₃ result in the s,p limit is quoted by Szabo and Ostlund, whose treatment stops at 6-31G**.
+
+The scale factors are Szabo and Ostlund's Table 3.9.

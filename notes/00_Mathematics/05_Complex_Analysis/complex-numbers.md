@@ -13,11 +13,23 @@ order: 10
 date: 2026-11-25
 ---
 
+## Introduction
+
+Quantum mechanics is written in complex numbers. The Schrödinger equation contains $i$, wave functions are complex, and phases, the angles of complex numbers, decide whether waves add up or cancel. A comfortable grasp of complex arithmetic is therefore essential.
+
+**The familiar picture.** A complex number $z=x+iy$, with $i^2=-1$, is a point in a plane: $x$ is how far it is along, $y$ how far up. It can equally be described by its distance from the origin $r$ (the **modulus**) and its angle $\theta$ (the **argument**).
+
+**The result.** **Euler's formula**, $e^{i\theta}=\cos\theta+i\sin\theta$, connects the two descriptions, $z=re^{i\theta}$. In that form multiplication is simple: moduli multiply and angles add. A factor $e^{i\theta}$ is a pure rotation, which is why quantum phases are written that way. Powers, roots and logarithms follow, with the subtlety that the angle is only defined up to multiples of $2\pi$.
+
+**How this note gets there.** It covers complex algebra, the complex plane and the polar form, powers and roots, logarithms and general powers, and works examples.
+
+## Units and notation
+
 $z = x + iy$ with $x = \mathrm{Re}\,z$, $y = \mathrm{Im}\,z$ real. The conjugate is written $z^*$ (physics) rather than $\bar z$. $\mathrm{Arg}$ and $\mathrm{Log}$ denote principal values.
 
 ## Algebra
 
-**Definition.** Complex numbers are pairs $(x, y)$ with the product $(x_1 + iy_1)(x_2 + iy_2) = (x_1x_2 - y_1y_2) + i(x_1y_2 + y_1x_2)$, so that $i^2 = -1$ (Arfken Sec. 6.1). They form a field that contains the reals ($y = 0$). Unlike the reals, it is algebraically closed: every polynomial of degree $n$ has $n$ complex roots ([[functions]]).
+**Definition.** Complex numbers are pairs $(x, y)$ with the product $(x_1 + iy_1)(x_2 + iy_2) = (x_1x_2 - y_1y_2) + i(x_1y_2 + y_1x_2)$, so that $i^2 = -1$. They form a field that contains the reals ($y = 0$). Unlike the reals, it is algebraically closed: every polynomial of degree $n$ has $n$ complex roots ([[functions]]).
 
 **Conjugate and modulus.**
 
@@ -72,7 +84,7 @@ $$
 \mathrm{Log}\,z = \ln|z| + i\,\mathrm{Arg}\,z .
 $$
 
-It is discontinuous across the negative real axis, the **branch cut**. Arfken Sec. 6.6 treats branch points and cuts with Riemann surfaces.
+It is discontinuous across the negative real axis, the **branch cut**.
 
 **General powers.** $z^a = e^{a\log z}$, multivalued unless $a$ is an integer. With the principal branch:
 
@@ -103,3 +115,7 @@ It is discontinuous across the negative real axis, the **branch cut**. Arfken Se
 ## Source
 
 Arfken and Weber, *Mathematical Methods for Physicists* (Elsevier, 2005), Sec. 6.1 (complex algebra: polar form, Euler's formula, de Moivre's theorem, roots, the logarithm and complex powers, trigonometric and hyperbolic functions), Sec. 6.6 (branch points and cuts). The Hückel and numerical-branch remarks are general knowledge. Calculations in `Claude outputs/part0_math_batchE.py`, section D.
+
+Book items referred to in the text (Arfken): Sec. 6.1 (Algebra).
+
+Arfken Sec. 6.6 treats branch points and cuts with Riemann surfaces.

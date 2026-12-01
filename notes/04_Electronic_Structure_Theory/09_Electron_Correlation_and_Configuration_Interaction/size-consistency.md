@@ -1,7 +1,7 @@
 ---
 id: size-consistency
 title: Size consistency and the failure of truncated CI
-summary: A method is size consistent if the energy of noninteracting fragments is the sum of fragment energies. Hartree-Fock and full CI are; truncated CI is not. Szabo's N noninteracting minimal-basis H2 model gives DCI correlation ∝ √N instead of N, with numbers, the full CI dimer (quadruple coefficient = product of doubles), the exponential decay of ⟨Ψ0|Φ0⟩, and a computed water dimer.
+summary: A method is size consistent if the energy of noninteracting fragments is the sum of fragment energies. Hartree-Fock and full CI are; truncated CI is not. The N noninteracting minimal-basis H2 model gives DCI correlation ∝ √N instead of N, with numbers, the full CI dimer (quadruple coefficient = product of doubles), the exponential decay of ⟨Ψ0|Φ0⟩, and a computed water dimer.
 status: in-progress
 kind: derivation
 level: intermediate
@@ -11,6 +11,16 @@ related: [exact-wave-function-properties-and-symmetry, perturbation-theory-secon
 order: 60
 date: 2026-11-03
 ---
+
+## Introduction
+
+A good method should treat a system of two well-separated molecules as two molecules: the energy should be the sum of the two energies. This seemingly obvious requirement, **size consistency**, is violated by truncated CI, and the failure becomes severe for large systems.
+
+**The familiar picture.** Two helium atoms 100 Å apart do not interact. Any sensible method should give exactly twice the energy of one atom, and the correlation energy of $N$ such atoms should grow like $N$.
+
+**The result.** Hartree–Fock and full CI are size-consistent; DCI is not. For $N$ noninteracting minimal-basis H₂ molecules the DCI correlation energy grows only like $\sqrt N$. The reason is that the exact wave function of two molecules contains simultaneous double excitations on both, which are quadruple excitations of the whole system and are missing from DCI. In full CI the quadruple coefficient is exactly the product of the two doubles coefficients. Perturbation theory is size-consistent order by order. The overlap of the Hartree–Fock determinant with the exact wave function decays exponentially with $N$, so for large systems Hartree–Fock is a poor wave function even when its energy is good.
+
+**How this note gets there.** It defines size consistency, explains why DCI fails, works the $N$-monomer model with numbers, shows that full CI and perturbation theory pass the test, and checks a water dimer numerically.
 
 ## Definition
 
@@ -38,7 +48,7 @@ Monomer DCI allows doubles on each monomer. In the dimer, having **both** monome
 
 - Each local double $|\Psi_{1_i\bar1_i}^{2_i\bar2_i}\rangle$ couples to $|\Psi_0\rangle$ with $K_{12}$ and has excitation energy $2\Delta$, as in [[full-ci]].
 - Local doubles on different monomers differ by four spin orbitals and do not couple to each other.
-- Doubles that mix monomers have zero matrix elements (Szabo Ex. 4.10).
+- Doubles that mix monomers have zero matrix elements.
 
 **DCI equations.** The eigenvalue problem is
 
@@ -67,7 +77,7 @@ $$
 
 Adding quadruples (DQCI) is exact only for $N = 2$. For larger $N$ the per-monomer correlation still vanishes, only more slowly. No truncated CI is size consistent.
 
-!!! example "Numbers for STO-3G H₂ at R = 1.4 bohr (Szabo Ex. 4.11, 4.14e)"
+!!! example "Numbers for STO-3G H₂ at R = 1.4 bohr"
     $\Delta = 0.788645$ and $K_{12} = 0.181258$ hartree. "+Q" is the Davidson-corrected DCI of [[cisd]].
 
     | $N$ | ${}^NE_{\text{corr}}(\text{DCI})/N$ | DCI / exact | DCI+Q / exact |
@@ -80,11 +90,11 @@ Adding quadruples (DQCI) is exact only for $N = 2$. For larger $N$ the per-monom
     | 20 | −0.017115 | 0.832 | 0.958 |
     | 100 | −0.011881 | 0.578 | 0.752 |
 
-    **Dimer.** For $N = 2$, ${}^2E_{\text{corr}}(\text{DCI}) = -0.0406$ against the exact $-0.0411$ hartree, as in Szabo.
+    **Dimer.** For $N = 2$, ${}^2E_{\text{corr}}(\text{DCI}) = -0.0406$ against the exact $-0.0411$ hartree, as published.
 
-    **Errors match the book.** DCI errs by 2.4% at $N=3$, 10% at $N=11$ and 42% at $N=100$. The Davidson correction errs by 25% at $N=100$, and by about 1% for $3\le N\le11$; Szabo states "within 1%", and with these integrals it is 1.0-1.1% at the ends of that range. Computed for this note.
+    **Errors match the published ones.** DCI errs by 2.4% at $N=3$, 10% at $N=11$ and 42% at $N=100$. The Davidson correction errs by 25% at $N=100$, and by about 1% for $3\le N\le11$; The published statement is "within 1%", and with these integrals it is 1.0-1.1% at the ends of that range. Computed for this note.
 
-## Full CI is size consistent (Szabo Ex. 4.12)
+## Full CI is size consistent
 
 For the dimer, full CI adds the simultaneous double excitation (a quadruple) $|\Psi_Q\rangle$ with coefficient $c_3$, which couples to each local double by $K_{12}$ and has excitation energy $4\Delta$. Solving the $4\times4$ problem gives
 
@@ -94,9 +104,9 @@ $$
 c_3 = c_1c_2 = c_1^2 .
 $$
 
-The correlation energy is exactly twice the monomer value. The coefficient of the quadruple is the **product** of the coefficients of the doubles that compose it. This is general for independent fragments, and it motivates approximating quadruples as products of doubles. That idea is the starting point of coupled-pair and cluster theories (Szabo Ch. 5).
+The correlation energy is exactly twice the monomer value. The coefficient of the quadruple is the **product** of the coefficients of the doubles that compose it. This is general for independent fragments, and it motivates approximating quadruples as products of doubles. That idea is the starting point of coupled-pair and cluster theories.
 
-## Perturbation theory is size consistent (Szabo Ex. 4.13)
+## Perturbation theory is size consistent
 
 Expanding for $NK_{12}^2\ll\Delta^2$:
 
@@ -108,7 +118,7 @@ The leading term is exactly $N$ times the monomer second-order energy $-K_{12}^2
 
 **Only the Rayleigh-Schrödinger choice.** Brillouin-Wigner theory puts the exact total energy in every denominator. Truncated at second order, its per-fragment correlation for $n$ separated HeH⁺ ions drops to 0.3% of the RS value at $n = 1000$ ([[perturbation-theory-second-quantization]]).
 
-## The Hartree-Fock overlap vanishes for large systems (Szabo Ex. 4.15)
+## The Hartree-Fock overlap vanishes for large systems
 
 The normalized monomer full CI wave function is $(1+c^2)^{-1/2}\big(|\Psi_0\rangle + c|\Psi_{1\bar1}^{2\bar2}\rangle\big)$ with $c = -0.11344$. Ignoring antisymmetry between infinitely separated monomers, the $N$-monomer wave function is a product, and
 
@@ -119,7 +129,7 @@ $$
 The overlap decays exponentially with $N$. The Hartree-Fock energy is size consistent, yet the Hartree-Fock wave function becomes a vanishing component of the exact one. Intermediate normalization ($c_0 = 1$) therefore remains well defined, while the normalized $c_0$ is not a good measure of quality for large systems.
 
 !!! example "Two noninteracting water molecules (6-31G, PySCF 2.14)"
-    Two H$_2$O at the geometry of Szabo Table 3.10, 100 bohr apart, all electrons correlated. Energies in hartree:
+    Two H$_2$O at the standard geometry, 100 bohr apart, all electrons correlated. Energies in hartree:
 
     | Quantity | Dimer | 2 × monomer |
     |---|---:|---:|
@@ -138,9 +148,9 @@ The overlap decays exponentially with $N$. The Hartree-Fock energy is size consi
 
 **Be₂.** If Be needs $2s^2$ and $2p^2$, a balanced Be₂ calculation needs the products $2s_A^22s_B^2$, $2s_A^22p_B^2$, $2p_A^22s_B^2$ and $2p_A^22p_B^2$. The last is a quadruple excitation, and Be$_n$ needs $2n$-fold excitations. A doubles CI or MCSCF can give a smooth curve that is nevertheless biased towards the molecule near equilibrium ([[ci-in-practice]]).
 
-**n separated HeH⁺ ions (J-S Problem 2.7).** The DCI matrix has the same arrow shape as for H₂, and $E_{\text{corr}} = \tfrac12[C - (C^2 + 4nB^2)^{1/2}]$, which grows as $\sqrt n$. With J-S's integrals, DCI recovers 97.4%, 80.3% and 42.9% of $n$ times the monomer correlation energy for $n = 10$, 100 and 1000 ([[heh-plus-minimal-basis-model]]).
+**n separated HeH⁺ ions.** The DCI matrix has the same arrow shape as for H₂, and $E_{\text{corr}} = \tfrac12[C - (C^2 + 4nB^2)^{1/2}]$, which grows as $\sqrt n$. With the published integrals, DCI recovers 97.4%, 80.3% and 42.9% of $n$ times the monomer correlation energy for $n = 10$, 100 and 1000 ([[heh-plus-minimal-basis-model]]).
 
-**Literature (Bartlett and Purvis, quoted by J-S).** DCI size-consistency errors for $n$ H₂ molecules are 1.5, 4.8, 12.3, 48.0 and 79.1% for $n = 2$, 4, 10, 100 and 1000; for He atoms 0.8, 2.4, 6.5, 34.8 and 70.8%. The two-function HeH⁺ model shows smaller errors because its correlation energy is small and its excitation gap large.
+**Literature (Bartlett and Purvis).** DCI size-consistency errors for $n$ H₂ molecules are 1.5, 4.8, 12.3, 48.0 and 79.1% for $n = 2$, 4, 10, 100 and 1000; for He atoms 0.8, 2.4, 6.5, 34.8 and 70.8%. The two-function HeH⁺ model shows smaller errors because its correlation energy is small and its excitation gap large.
 
 ## Helgaker, Jørgensen and Olsen: size-extensivity in second quantization
 
@@ -179,3 +189,7 @@ so the parameters simply add, their number grows linearly, and parameters optima
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 4.6, pp. 261-269, Eqs. (4.53)-(4.70), Ex. 4.10-4.15. Jørgensen and Simons, *Second Quantization-Based Methods in Quantum Chemistry* (Academic Press, New York, 1981), Ch. 2, Sec. D.5, p. 47, and Problem 2.7 with Solution, pp. 54-66. All numbers computed for this note except the Bartlett-Purvis percentages. Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, Chichester, 2000), Sec. 4.3, pp. 126-135.
+
+Book items referred to in the text: Szabo Ex. 4.10 (The N-monomer model); Szabo Ex. 4.11, 4.14e (Numbers for STO-3G H₂ at R = 1.4 bohr); Szabo Ex. 4.12 (Full CI is size consistent); Szabo Ch. 5 (Full CI is size consistent); Szabo Ex. 4.13 (Perturbation theory is size consistent); Szabo Ex. 4.15 (The Hartree-Fock overlap vanishes for large systems); J-S Problem 2.7 (The same failure seen from Jørgensen and Simons).
+
+The $N$-monomer model and its published values are Szabo and Ostlund's (Sec. 4.6; Table 3.10 for the water geometry). The HeH⁺ integrals and the Bartlett-Purvis percentages are as quoted by Jørgensen and Simons.

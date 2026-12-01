@@ -12,6 +12,16 @@ order: 10
 date: 2026-11-17
 ---
 
+## Introduction
+
+Quantum mechanics predicts probabilities, not definite outcomes, so its language is the language of probability: distributions, averages, spreads. This note collects what is needed to read it, starting from everyday examples.
+
+**The familiar picture.** Roll a die many times. Each face appears about a sixth of the time, the average roll is 3.5, and individual rolls scatter around that average by about 1.7. Those three ideas, a **distribution**, its **mean** and its **standard deviation**, carry over directly to the position of an electron.
+
+**The result.** For a continuous quantity, such as position, probabilities come from a **density**: the chance of finding the value in a small interval is the density times the width of the interval. Averages are integrals weighted by the density; the variance measures the spread, and $\sigma^2=\langle x^2\rangle-\langle x\rangle^2$ is the shortcut used throughout quantum mechanics. Several variables bring joint and conditional probabilities and independence.
+
+**How this note gets there.** It treats discrete distributions, continuous distributions, several random variables, and three standard distributions (binomial, Poisson and Gaussian).
+
 ## Discrete distributions
 
 A **random variable** $X$ takes values $x$ with probabilities $p(x)\ge0$, $\sum_xp(x) = 1$. If $N(j)$ of $N$ people in a room have age $j$, then $p(j) = N(j)/N$. Three summaries of a distribution:
@@ -34,7 +44,7 @@ $$
 
 $\sigma^2$ is the **variance** and $\sigma$ the **standard deviation**. The second form follows by expanding the square, and it implies $\langle j^2\rangle\ge\langle j\rangle^2$, with equality only when every member has the same value.
 
-!!! example "Ages in a room (Griffiths Sec. 1.3.1)"
+!!! example "Ages in a room"
 
     Fourteen people: one aged 14, one 15, three 16, two 22, two 24 and five 25. Then $\langle j\rangle = 21$, $\langle j^2\rangle = 459.57$, and both forms of the variance give $\sigma^2 = 18.57$, $\sigma = 4.31$. The most probable age is 25 and the median 23.
 
@@ -46,7 +56,7 @@ $$
 \int\rho\,dx = 1 ,\qquad \langle f(x)\rangle = \int f(x)\rho(x)\,dx ,\qquad \sigma^2 = \langle x^2\rangle - \langle x\rangle^2 .
 $$
 
-!!! example "A falling rock (Griffiths Example 1.2)"
+!!! example "A falling rock"
 
     A rock dropped from height $h$ is photographed at random times during its fall. Since $x = \tfrac12gt^2$ and the photographs are uniform in time, the distance fallen has density
 
@@ -103,3 +113,5 @@ Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge
 Nielsen and Chuang, *Quantum Computation and Quantum Information* (10th anniversary ed., Cambridge University Press, 2010), Appendix 1, pp. 608-609: random variables, conditional probability, independence, Bayes' rule (A1.2), law of total probability, expectation (A1.4), variance (A1.5).
 
 The state-discrimination example, the table of distributions and the diagnostic-test illustration are my own; numbers are computed in `mathematics/part0_batch5.py` (section F).
+
+Book items referred to in the text (Griffiths): Sec. 1.3.1 (Ages in a room); Example 1.2 (A falling rock).

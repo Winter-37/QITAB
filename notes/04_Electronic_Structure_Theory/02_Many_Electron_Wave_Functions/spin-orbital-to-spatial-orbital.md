@@ -13,6 +13,16 @@ order: 60
 date: 2026-11-03
 ---
 
+## Introduction
+
+General formulas are simplest over spin orbitals, but programs and closed-shell chemistry work with spatial orbitals, each holding an $\alpha$ and a $\beta$ electron. Converting one to the other means integrating out spin, and doing it carefully once gives rules that make every later conversion quick.
+
+**The familiar picture.** A closed-shell molecule has every orbital doubly occupied. Its energy should be a sum over orbitals of one-electron energies plus repulsions between electron pairs, with an exchange correction only between electrons of parallel spin.
+
+**The result.** Integrating over spin leaves a spatial integral when the spins match and zero when they do not. For a closed-shell determinant this gives $E_0 = 2\sum_i h_{ii} + \sum_{ij}(2J_{ij} - K_{ij})$: each pair of doubly occupied orbitals contributes four Coulomb interactions but only two exchange interactions, because only parallel-spin pairs exchange. Exchange lowers the energy of parallel spins, which is the origin of Hund's rule. A simple bookkeeping rule writes down the energy of any determinant directly.
+
+**How this note gets there.** It introduces bar notation, derives the closed-shell energy, states the bookkeeping rules, redoes the minimal-basis H₂ full CI in spatial form, and converts the closed-shell MP2 formula as a worked example.
+
 ## Restricted spin orbitals and bar notation
 
 Restricted spin orbitals share one spatial function for both spins:
@@ -77,7 +87,7 @@ The energy of any single determinant of restricted orbitals is:
 2. $J_{pq}$ for **every** pair of electrons, one in $\psi_p$ and one in $\psi_q$ (including two electrons in the same $\psi_p$, which gives $J_{pp}$).
 3. $-K_{pq}$ for every pair of electrons with **parallel** spins in different spatial orbitals.
 
-!!! example "Parallel versus antiparallel spins (Szabo Eqs. 2.186-2.187, Ex. 2.22)"
+!!! example "Parallel versus antiparallel spins"
     Two electrons in $\psi_1$ and $\psi_2$:
     $$
     E(\uparrow\downarrow) = \langle\psi_1\bar\psi_2|\hat H|\psi_1\bar\psi_2\rangle = h_{11} + h_{22} + J_{12},
@@ -91,7 +101,7 @@ The energy of any single determinant of restricted orbitals is:
 
     With the minimal-basis H$_2$ numbers ($R = 1.4$ bohr, STO-3G): $h_{11}+h_{22}+J_{12} = -1.064835$ and $h_{11}+h_{22}+J_{12}-K_{12} = -1.246093$ hartree (electronic).
 
-## Full CI of minimal-basis H2 in spatial form (Szabo Ex. 2.17, 2.21)
+## Full CI of minimal-basis H2 in spatial form
 
 $$
 \mathbf H = \begin{pmatrix} 2h_{11} + J_{11} & K_{12}\\ K_{12} & 2h_{22} + J_{22}\end{pmatrix}.
@@ -99,7 +109,7 @@ $$
 
 The off-diagonal element is $\langle1\bar1||2\bar2\rangle = \langle1\bar1|2\bar2\rangle - \langle1\bar1|\bar22\rangle = (12|12) - 0$. For real orbitals $(12|12) = (12|21) = K_{12}$.
 
-## Worked conversion: closed-shell MP2 (Szabo Ex. 2.18)
+## Worked conversion: closed-shell MP2
 
 The second-order energy over spin orbitals is
 
@@ -124,10 +134,14 @@ $$
 E_0^{(2)} = \sum_{ij}^{N/2}\sum_{ab}^{K}{}'\ \frac{(ia|jb)\big[2(ai|bj) - (aj|bi)\big]}{\varepsilon_i+\varepsilon_j-\varepsilon_a-\varepsilon_b}.
 $$
 
-Here $i,j$ run over the occupied spatial orbitals $1..N/2$, $a,b$ over the virtual spatial orbitals $N/2+1..K$, and the integrals are chemists' notation. In physicists' notation the numerator is $\langle ij|ab\rangle\big(2\langle ab|ij\rangle - \langle ab|ji\rangle\big)$, the form printed in Szabo (p. 85). For real orbitals the two forms are identical term by term.
+Here $i,j$ run over the occupied spatial orbitals $1..N/2$, $a,b$ over the virtual spatial orbitals $N/2+1..K$, and the integrals are chemists' notation. In physicists' notation the numerator is $\langle ij|ab\rangle\big(2\langle ab|ij\rangle - \langle ab|ji\rangle\big)$, the form in which it is often printed. For real orbitals the two forms are identical term by term.
 
 **Numerical check.** H$_2$O/STO-3G (O at the origin, H at $(0,\pm0.757,0.587)$ Å). The spin-orbital formula and the closed-shell formula both give $E^{(2)} = -0.035566818$ hartree, identical to PySCF `mp.MP2(mf).e_corr`.
 
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 2.3.5-2.3.7, pp. 81-89, Eqs. (2.159)-(2.189), Ex. 2.17-2.23. Numbers computed with PySCF 2.14 for this note.
+
+Book items referred to in the text (Szabo): Eqs. 2.186-2.187, Ex. 2.22 (Parallel versus antiparallel spins); Ex. 2.17, 2.21 (Full CI of minimal-basis H2 in spatial form); Ex. 2.18 (Worked conversion: closed-shell MP2).
+
+The physicists'-notation form of the MP2 numerator is the one printed in Szabo and Ostlund, p. 85.

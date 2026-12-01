@@ -12,6 +12,16 @@ order: 60
 date: 2026-11-04
 ---
 
+## Introduction
+
+An atom or molecule usually has several sources of angular momentum: the orbital motion of each electron, the electron spins, the nuclear spins. What is conserved, and what labels the states seen in spectra, is the *total*. So we need to know how angular momenta combine.
+
+**The familiar picture.** Two classical vectors of lengths 1 and 2 can add to any length between 1 and 3, depending on the angle between them.
+
+**What quantum mechanics changes.** The total can take only certain values, in integer steps from $s_1+s_2$ down to $|s_1-s_2|$. Two electron spins, for example, combine to total spin 1, a **triplet** of three states, or to total spin 0, a **singlet**: these are the singlet and triplet states of molecules. The states of definite total angular momentum are particular combinations of product states, with coefficients called **Clebsch–Gordan coefficients**.
+
+**How this note gets there.** It sets up the product states, couples two spins ½ by hand into the triplet and singlet, states the general rule, introduces the Clebsch–Gordan coefficients, and works examples, ending with three spins ½.
+
 ## Setup
 
 **Product states.** Two subsystems with angular momenta $\mathbf S^{(1)}$ (quantum numbers $s_1, m_1$) and $\mathbf S^{(2)}$ ($s_2, m_2$) live in the product space, with basis $|s_1s_2m_1m_2\rangle$. The operators of different subsystems commute.
@@ -99,9 +109,9 @@ The CG coefficients are real and form an orthogonal matrix. Columns are normaliz
 
 ## Worked examples
 
-All coefficients below were computed with `sympy.physics.quantum.cg`, which uses the same Condon–Shortley convention as Griffiths Table 4.8.
+All coefficients below were computed with `sympy.physics.quantum.cg`, which uses the Condon–Shortley convention.
 
-!!! example "Reading the table (Griffiths text examples)"
+!!! example "Reading the table"
     **$2\otimes1$, state $|3\,0\rangle$.**
 
     $$
@@ -135,7 +145,7 @@ All coefficients below were computed with `sympy.physics.quantum.cg`, which uses
 
     So $J^2 = \tfrac{15}{4}\hbar^2$ or $\tfrac34\hbar^2$ with these probabilities. This is the spin–orbit coupled basis needed for fine structure.
 
-**Why the coupled states mix product states** (Problem 4.41):
+**Why the coupled states mix product states**:
 
 $$
 [S^2,S_z^{(1)}] = 2i\hbar\,(\mathbf S^{(1)}\times\mathbf S^{(2)})_z\neq0,
@@ -143,7 +153,7 @@ $$
 
 checked as a matrix identity. Eigenstates of $S^2$ therefore cannot also be eigenstates of $S_z^{(1)}$; the CG coefficients do the mixing. The sum $S_z = S_z^{(1)}+S_z^{(2)}$ does commute with $S^2$.
 
-!!! example "Three spins ½ (Problem 4.65)"
+!!! example "Three spins ½"
     **Decomposition.** $\tfrac12\otimes\tfrac12\otimes\tfrac12 = \tfrac32\oplus\tfrac12\oplus\tfrac12$. Diagonalizing $S^2$ on the 8-dimensional space gives $\tfrac{15}{4}\hbar^2$ four times and $\tfrac34\hbar^2$ four times: one quartet and two doublets.
 
     **Quartet.** Start from $|{\uparrow\uparrow\uparrow}\rangle$ and lower.
@@ -155,3 +165,7 @@ checked as a matrix identity. Eigenstates of $S^2$ therefore cannot also be eige
 Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 4.4.3, Eqs. (4.171)-(4.185), Example 4.5, Table 4.8 (consulted; values recomputed rather than copied); Problems 4.37-4.41, 4.65. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The links to CSFs and exchange symmetry are additions. Checks are in `griffiths/ch04_3d.py` (section F).
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Sec. 11.4, pp. 300-305 (addition of angular momenta).
+
+The coefficients match Griffiths Table 4.8, and the table-reading examples are those of his text.
+
+Book items referred to in the text (Griffiths): Problem 4.41 (Problem 4.40); Problem 4.65 (Three spins ½).

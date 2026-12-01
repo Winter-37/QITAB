@@ -1,7 +1,7 @@
 ---
 id: huckel-molecular-orbital-theory
 title: Hückel molecular-orbital theory of conjugated π systems
-summary: The π-electron approximation and Hückel's assumptions (α on the diagonal, β for bonded neighbours, zero overlap) reduce a planar conjugated hydrocarbon to the eigenvalues of its adjacency matrix. Closed forms for linear polyenes and annulenes (Frost circle, 4m+2 rule), alternant pairing, π charges and Coulson bond orders, delocalization energies, and the empirical β. Checked numerically - butadiene (0.372/0.602, p = 0.894/0.447, 0.472|β|), β = 4.62 eV from 217 nm, benzene (2|β|), annulenes C₃–C₁₀, naphthalene (Δx = 1.236 and the bond lengths of Levine's Eq. 17.57). Ab initio STO-3G benzene π MOs are exactly the symmetry-determined Hückel MOs.
+summary: The π-electron approximation and Hückel's assumptions (α on the diagonal, β for bonded neighbours, zero overlap) reduce a planar conjugated hydrocarbon to the eigenvalues of its adjacency matrix. Closed forms for linear polyenes and annulenes (Frost circle, 4m+2 rule), alternant pairing, π charges and Coulson bond orders, delocalization energies, and the empirical β. Checked numerically - butadiene (0.372/0.602, p = 0.894/0.447, 0.472|β|), β = 4.62 eV from 217 nm, benzene (2|β|), annulenes C₃–C₁₀, naphthalene (Δx = 1.236 and the bond-order–bond-length relation). Ab initio STO-3G benzene π MOs are exactly the symmetry-determined Hückel MOs.
 status: in-progress
 kind: theory
 level: introductory
@@ -11,6 +11,16 @@ related: [one-particle-hamiltonian-models, bond-orders-and-atomic-charges, local
 order: 50
 date: 2026-11-18
 ---
+
+## Introduction
+
+Conjugated hydrocarbons such as butadiene, benzene and naphthalene have properties that come from their delocalized π electrons: colour, extra stability (aromaticity) and a characteristic chemistry. **Hückel theory** is the simplest quantitative MO theory, simple enough to solve by hand, and it captures most of these trends.
+
+**The familiar picture.** Benzene is drawn with two resonance structures, and its six π electrons give it a special stability. Organic chemistry's $4n+2$ rule says which rings are aromatic. Longer polyenes absorb at longer wavelengths, which is why carotene is orange.
+
+**The result.** Treat only the π electrons, one $2p$ orbital per carbon, and replace every integral by two parameters: $\alpha$ for an orbital with itself and $\beta$ for neighbouring carbons, with overlap neglected. The orbital energies are then $\alpha + x\beta$, where the $x$ are the eigenvalues of the molecule's **adjacency matrix** (which atoms are bonded). Closed forms follow for chains and rings; for rings they give the $4n+2$ rule and the Frost circle. Benzene's π energy is lower by $2|\beta|$ than three isolated double bonds (the **delocalization energy**). The same orbitals give π charges and bond orders, and the bond orders predict bond lengths.
+
+**How this note gets there.** It states the approximations, solves chains and rings, derives charges and bond orders, fits $\beta$ to spectra, and checks the results numerically for butadiene, benzene, annulenes and naphthalene.
 
 ## The π-electron approximation and Hückel's assumptions
 
@@ -81,7 +91,7 @@ $$
     - **Lowest MO.** $\phi_1 = 0.372f_1 + 0.602f_2 + 0.602f_3 + 0.372f_4$, with $e_1 = \alpha + 1.618\beta$.
     - **Energy.** $E_\pi = 2(\alpha + 1.618\beta) + 2(\alpha + 0.618\beta) = 4\alpha + 4.472\beta$, a delocalization energy of $0.472|\beta|$.
     - **Bond orders** $p_{12} = 0.894$ and $p_{23} = 0.447$, so the central bond has partial double-bond character. All $q_r = 1$.
-    - **Spectroscopic $\beta$.** The gap is $1.236|\beta|$. Equating it to the observed 217 nm band (5.714 eV) gives $|\beta|$ = 4.62 eV = 37 300 cm⁻¹. With that $\beta$ the chains $n$ = 2, 4, 6, 8, 10 are predicted at 134, 217, 301, 386 and 471 nm. The trend is right, but Levine reports a mean error of 44% against the measured polyene bands. Two alternating integrals (Lennard-Jones: −3.32 eV for C–C, −4.20 eV for C=C) cut it to 9%.
+    - **Spectroscopic $\beta$.** The gap is $1.236|\beta|$. Equating it to the observed 217 nm band (5.714 eV) gives $|\beta|$ = 4.62 eV = 37 300 cm⁻¹. With that $\beta$ the chains $n$ = 2, 4, 6, 8, 10 are predicted at 134, 217, 301, 386 and 471 nm. The trend is right, but the reported mean error against the measured polyene bands is 44%. Two alternating integrals (Lennard-Jones: −3.32 eV for C–C, −4.20 eV for C=C) cut it to 9%.
 
 !!! example "Benzene and the other annulenes"
     - **Benzene.** $x = 2, 1, 1, -1, -1, -2$; $E_\pi = 6\alpha + 8\beta$, a delocalization energy of $2|\beta|$, and every bond order is $\tfrac23$.
@@ -98,7 +108,7 @@ $$
 
     They are paired, as for any alternant, and the HOMO–LUMO gap is $\Delta x = 1.236$.
 
-    | Bond | $p_{rs}$ | $R$ from Eq. above (Å) | Levine | Experiment (gas, Levine) |
+    | Bond | $p_{rs}$ | $R$ from Eq. above (Å) | quoted | Experiment (gas) |
     |---|---:|---:|---:|---:|
     | 1–2 | 0.725 | 1.386 | 1.386 | 1.371 |
     | 2–3 | 0.603 | 1.409 | 1.409 | 1.410 |
@@ -112,3 +122,5 @@ $$
 ## Source
 
 Levine, *Quantum Chemistry* (7th ed., Pearson, 2014), Sec. 17.1, pp. 600-601 ($\pi$-electron approximation); Sec. 17.2, pp. 601-619: Hückel assumptions, Eqs. (17.3)-(17.16); butadiene, Eqs. (17.17)-(17.27); polyenes, Eqs. (17.28)-(17.31), the 217 nm $\beta$, Lennard-Jones's two-$\beta$ model; benzene, Eqs. (17.32)-(17.42); annulenes, Eqs. (17.43)-(17.46), Frost circle, 4m+2 rule, cyclobutadiene and cyclooctatetraene; naphthalene and alternant pairing; Heilbronner–Murrell fit (17.49); delocalization energies, Eqs. (17.50)-(17.51), and the thermochemical $\beta$; charges and bond orders, Eqs. (17.52)-(17.56); bond-length relation (17.57) and the naphthalene bond lengths. Calculations in `part3_batchC.py`, section E (NumPy; PySCF for benzene).
+
+The 44% and 9% polyene errors, the "quoted" naphthalene bond lengths and the gas-phase experimental values are those given in Sec. 17.2.

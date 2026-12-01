@@ -12,6 +12,16 @@ order: 10
 date: 2026-11-17
 ---
 
+## Introduction
+
+Two electrons, two qubits, a molecule and its environment: whenever a system is made of parts, its state space is built from the state spaces of the parts by the **tensor product**. This is also where entanglement lives.
+
+**The familiar picture.** One coin has two states, heads or tails. Two coins have four joint states (HH, HT, TH, TT), and their number multiplies rather than adds. The tensor product is the quantum version of this counting, with the added possibility of superpositions of joint states.
+
+**The result.** Some states of a composite system are products of states of the parts; others, the **entangled** ones, cannot be written that way. To describe one part on its own, average over the other with the **partial trace**, which gives a reduced density matrix. This is how the one- and two-particle density matrices of quantum chemistry arise.
+
+**How this note gets there.** It defines tensor products of spaces, vectors and operators, gives the Kronecker-product matrix form and its rules, distinguishes product and entangled states, and introduces the partial trace.
+
 ## Tensor product of spaces and vectors
 
 If $V$ and $W$ have dimensions $m$ and $n$, their **tensor product** $V\otimes W$ is the $mn$-dimensional space spanned by the products $|i\rangle\otimes|j\rangle$ of basis vectors. Its elements are linear combinations $\sum_{ij}c_{ij}|i\rangle\otimes|j\rangle$, and the product of two vectors is bilinear:

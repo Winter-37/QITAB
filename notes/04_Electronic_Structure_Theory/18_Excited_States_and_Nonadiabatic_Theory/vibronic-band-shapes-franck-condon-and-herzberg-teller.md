@@ -1,7 +1,7 @@
 ---
 id: vibronic-band-shapes-franck-condon-and-herzberg-teller
 title: Vibronic band shapes - Franck-Condon factors, Duschinsky rotation, the generating-function method, the linear coupling model and Herzberg-Teller intensity borrowing
-summary: An electronic band is a progression of vibronic lines whose intensities are Franck–Condon factors, squared overlaps of ground- and excited-state vibrational wave functions. With the excited-state normal coordinates related to the ground-state ones by Q₀ = JQ_K + K (Duschinsky rotation J, displacement K), all overlaps follow from a generating function. For equal frequencies and a pure displacement they form a Poisson distribution with Huang–Rhys factor S = Δ²/2. The linear coupling (vertical gradient) model gets the displacements from the excited-state gradient at the ground-state geometry. Symmetry-forbidden bands borrow intensity through the geometry dependence of the transition moment (Herzberg–Teller). Recomputed: the generating function against quadrature (two misprints in NRS Eq. 6.123), the Poisson limit, and for formaldehyde S₁ the Huang–Rhys factors and the Herzberg–Teller oscillator strength.
+summary: An electronic band is a progression of vibronic lines whose intensities are Franck–Condon factors, squared overlaps of ground- and excited-state vibrational wave functions. With the excited-state normal coordinates related to the ground-state ones by Q₀ = JQ_K + K (Duschinsky rotation J, displacement K), all overlaps follow from a generating function. For equal frequencies and a pure displacement they form a Poisson distribution with Huang–Rhys factor S = Δ²/2. The linear coupling (vertical gradient) model gets the displacements from the excited-state gradient at the ground-state geometry. Symmetry-forbidden bands borrow intensity through the geometry dependence of the transition moment (Herzberg–Teller). Recomputed: the generating function against quadrature (two coefficients corrected), the Poisson limit, and for formaldehyde S₁ the Huang–Rhys factors and the Herzberg–Teller oscillator strength.
 status: in-progress
 kind: theory
 level: advanced
@@ -14,13 +14,25 @@ order: 20
 date: 2026-11-25
 ---
 
+## Introduction
+
+Electronic absorption and emission bands are not single lines. They have vibrational structure, a progression of peaks whose spacing and intensities depend on how the molecule's geometry and vibrations change on excitation. Computing this structure turns calculated excitation energies into spectra that can be compared with experiment.
+
+**The familiar picture.** The **Franck–Condon principle** says that electrons move so fast that the nuclei do not move during the transition. The transition is vertical on a potential energy diagram. If the excited state has a different equilibrium geometry, many vibrational levels of the excited state are reached, with intensities set by the overlap of vibrational wave functions.
+
+**The result.** Each vibronic line's intensity is a **Franck–Condon factor**, the squared overlap of a ground- and an excited-state vibrational wave function. The two sets of normal coordinates are related by a rotation (**Duschinsky**) and a shift. All overlaps follow from a generating function. For equal frequencies and a pure displacement they form a Poisson distribution with **Huang–Rhys factor** $S = \Delta^2/2$. A cheap model takes the displacements from the excited-state gradient at the ground-state geometry. When a transition is weak or forbidden by symmetry, its intensity is borrowed through the dependence of the transition dipole on the nuclear coordinates (**Herzberg–Teller**).
+
+**How this note gets there.** It sets out the Franck–Condon and Herzberg–Teller pictures, relates the normal coordinates, derives the generating function, treats the linear coupling model and intensity borrowing, and works an example.
+
+## Units and notation
+
 Atomic units with $\hbar = 1$, so energies and frequencies are interchangeable. Vibronic states $|K,k\rangle$ as in [[electronic-and-nuclear-contributions-to-response]]. $Q^0$ and $Q^K$ are the mass-weighted normal coordinates of the ground and excited state, each measured from its own minimum, with frequencies $\omega_0$ and $\omega_K$ (diagonal matrices $\boldsymbol\Gamma_0$, $\boldsymbol\Gamma_K$). $\xi = \sqrt\omega\,Q$ are reduced dimensionless coordinates. The overlap of vibrational state $k$ of $K$ with state $n$ of the ground state is $S(k,n) = \langle k|n\rangle$.
 
 ## Franck–Condon and Herzberg–Teller
 
 **The Franck–Condon principle.** The electronic transition is fast compared with nuclear motion, so the nuclei start on the excited surface where they were on the ground surface. They then find themselves away from the new minimum, with vibrational wave functions that are not eigenstates there.
 
-**Expansion of the vibronic moment.** Integrating the electronic coordinates and expanding the electronic transition moment about the ground-state minimum (NRS Eqs. 6.106–6.107):
+**Expansion of the vibronic moment.** Integrating the electronic coordinates and expanding the electronic transition moment about the ground-state minimum:
 
 $$
 \langle k,K|\hat\mu_\alpha|0,0\rangle = \langle k|\mu^{K0}_\alpha(Q)|0\rangle = \mu^{K0}_\alpha(0)\,S(k,0) + \sum_a\frac{\partial\mu^{K0}_\alpha}{\partial Q_a}\Big|_0\langle k|Q_a|0\rangle + \cdots
@@ -32,7 +44,7 @@ $$
 
 ## Relating the two sets of normal coordinates
 
-**The linear relation.** Both sets are linear in the Cartesian displacements, so (NRS Eqs. 6.108–6.111)
+**The linear relation.** Both sets are linear in the Cartesian displacements, so
 
 $$
 Q^0 = \mathbf JQ^K + \mathbf K,\qquad \mathbf K = \mathbf L_0\Delta\mathbf q,\qquad \mathbf J = \mathbf L_0(\mathbf L_K)^{-1}.
@@ -40,18 +52,18 @@ $$
 
 Here $\Delta q_i = \sqrt{m_i}(x^K_{{\rm eq},i} - x^0_{{\rm eq},i})$ is the mass-weighted shift of the minimum and $\mathbf L$ are the normal-mode matrices. $\mathbf J$ is the Duschinsky rotation: excited-state modes are mixtures of ground-state modes. Translations drop out exactly. Rotations do not in general, which contaminates the transformation slightly.
 
-**A hierarchy of approximations** (NRS Sec. 6.7), from expensive to cheap:
+**A hierarchy of approximations**, from expensive to cheap:
 
 1. **Adiabatic Franck–Condon.** Full $\mathbf J$, frequency changes and displacement. It needs the excited-state minimum and Hessian.
 2. **No rotation.** Diagonal $\mathbf J$ with frequency scaling; few savings.
 3. **Displacement only.** Displaced oscillators with the ground-state force field ($\mathbf L_K = \mathbf L_0$). It needs the excited-state minimum.
 4. **Linear coupling model** (vertical gradient). Common force field, with the displacement estimated from the excited-state gradient at the ground-state geometry. It needs one excited-state gradient and the ground-state Hessian.
 
-**Cost.** The number of integrals grows combinatorially with the number of modes and quanta. For a 12-atom molecule with up to five quanta per mode, NRS estimate $5^{30}\approx9\times10^{20}$ Franck–Condon integrals, so practical codes select classes of transitions and check them with sum rules.
+**Cost.** The number of integrals grows combinatorially with the number of modes and quanta. For a 12-atom molecule with up to five quanta per mode, one estimates $5^{30}\approx9\times10^{20}$ Franck–Condon integrals, so practical codes select classes of transitions and check them with sum rules.
 
 ## The generating function (one mode)
 
-**Construction.** With $\xi_0 = \sqrt{\omega_0/\omega_K}\,(\xi_K + \Delta_K)$, where $\Delta_K = \sqrt{\omega_K}\,d$ is the dimensionless shift of the excited minimum by $d$ in $Q$, the Hermite generating function $\sum_kT^kH_k(x)/k! = e^{2xT - T^2}$ turns all overlaps into one Gaussian integral (NRS Eqs. 6.114–6.122):
+**Construction.** With $\xi_0 = \sqrt{\omega_0/\omega_K}\,(\xi_K + \Delta_K)$, where $\Delta_K = \sqrt{\omega_K}\,d$ is the dimensionless shift of the excited minimum by $d$ in $Q$, the Hermite generating function $\sum_kT^kH_k(x)/k! = e^{2xT - T^2}$ turns all overlaps into one Gaussian integral:
 
 $$
 \sum_{k,n}T^kU^n\sqrt{\frac{2^k2^n}{k!\,n!}}\,S(k,n) = I_0\exp\big(AT^2 + BT + CU^2 + DU + ETU\big).
@@ -69,10 +81,10 @@ B = -\frac{2\omega_0}{s}\Delta_K,\qquad D = 2\sqrt{\frac{\omega_0}{\omega_K}}\Bi
 \label{coeffs}
 $$
 
-**Two misprints in NRS Eq. 6.123.** $A$, $B$, $C$ and $D$ agree with NRS. Two coefficients do not:
+**Two coefficients that need care.** $A$, $B$, $C$ and $D$ agree with the published generating function. Two coefficients do not:
 
-- **$E$.** NRS print $4\sqrt{\omega_0/\omega_K}/s$, which is not dimensionless.
-- **$I_0$.** NRS's prefactor $\sqrt{2\omega_K/s}$ lacks the factor $(\omega_0/\omega_K)^{1/4}$ from normalizing the oscillators in $Q$. It matters whenever $\omega_0\neq\omega_K$; for $\Delta_K = 0$ the correct $I_0$ is the familiar $\langle0|0'\rangle = [2\sqrt{\omega_0\omega_K}/(\omega_0 + \omega_K)]^{1/2}$.
+- **$E$.** The published form is $4\sqrt{\omega_0/\omega_K}/s$, which is not dimensionless.
+- **$I_0$.** The published prefactor $\sqrt{2\omega_K/s}$ lacks the factor $(\omega_0/\omega_K)^{1/4}$ from normalizing the oscillators in $Q$. It matters whenever $\omega_0\neq\omega_K$; for $\Delta_K = 0$ the correct $I_0$ is the familiar $\langle0|0'\rangle = [2\sqrt{\omega_0\omega_K}/(\omega_0 + \omega_K)]^{1/2}$.
 
 Both corrections are confirmed by quadrature in the worked example. Exchanging $T\leftrightarrow U$ together with the two frequencies gives emission instead of absorption.
 
@@ -83,18 +95,18 @@ $$
 \label{poisson}
 $$
 
-(NRS Eqs. 6.124–6.128; there the factors $\omega_0$ in $I_0$ and $E$ amount to setting $\omega_0 = 1$). $S$ is the Huang–Rhys factor. Its consequences:
+$S$ is the Huang–Rhys factor. Its consequences:
 
 - **Weak coupling** ($S\ll1$). The 0–0 line dominates.
 - **Strong coupling** ($S\gg1$). The progression peaks near $k\approx S$, and the 0–0 line, $e^{-S}$, can be invisible.
 - **Band centre.** The intensity-weighted mean lies $S\hbar\omega = \lambda$ above the 0–0 line, where $\lambda$ is the reorganization energy.
-- **Vertical against adiabatic.** In the displaced-oscillator model the vertical excitation energy is the adiabatic one plus $\lambda$. Absorption maxima typically lie 0.2–0.3 eV above computed adiabatic (0–0) energies, which should be compared with the band onset (NRS Sec. 6.7.2).
-- **Mirror symmetry.** Emission from the relaxed excited state is the mirror image of absorption about the 0–0 line (NRS Fig. 6.12). Deviations from mirror symmetry signal frequency changes, Duschinsky mixing or a change of mechanism.
+- **Vertical against adiabatic.** In the displaced-oscillator model the vertical excitation energy is the adiabatic one plus $\lambda$. Absorption maxima typically lie 0.2–0.3 eV above computed adiabatic (0–0) energies, which should be compared with the band onset.
+- **Mirror symmetry.** Emission from the relaxed excited state is the mirror image of absorption about the 0–0 line. Deviations from mirror symmetry signal frequency changes, Duschinsky mixing or a change of mechanism.
 - **Line shape and broadening.** Homogeneous (lifetime) broadening can wash out the structure. An asymmetric envelope suggests an unresolved vibronic progression rather than separate electronic states.
 
 ## The linear coupling model
 
-**The two assumptions** (NRS Eqs. 6.129–6.130):
+**The two assumptions**:
 
 - **A common force field** ($\mathbf J = \mathbf 1$, $\boldsymbol\Gamma_K = \boldsymbol\Gamma_0$).
 - **Displacements from the vertical gradient.** On the excited surface $E_K(Q)\approx E_K(0) + \sum_ag_aQ_a + \tfrac12\sum_a\omega_a^2Q_a^2$ with $g_a = \partial E_K/\partial Q_a$, so the minimum is at $Q_a = -g_a/\omega_a^2$. In dimensionless units:
@@ -120,7 +132,7 @@ $$
 - **Weakness.** They are weak, because $\partial\mu^{K0}/\partial Q_a$ comes from mixing with distant allowed states.
 - **Temperature dependence.** Their intensity grows with temperature as hot bands $\langle1_a|\to\langle0_a|$ of the inducing mode are added.
 
-**The d–d example (NRS Sec. 6.7.4).** In an octahedral complex all $d$ orbitals are $g$ ($E_g$, $T_{2g}$) and $\hat{\boldsymbol\mu}$ is $T_{1u}$, so $d\to d$ transitions are parity (Laporte) forbidden ([[parity-and-parity-selection-rules]]). Of the 15 modes of an ML₆ unit ($A_{1g} + E_g + T_{2g} + 2T_{1u} + T_{2u}$), the $u$ modes give
+**The d–d example.** In an octahedral complex all $d$ orbitals are $g$ ($E_g$, $T_{2g}$) and $\hat{\boldsymbol\mu}$ is $T_{1u}$, so $d\to d$ transitions are parity (Laporte) forbidden ([[parity-and-parity-selection-rules]]). Of the 15 modes of an ML₆ unit ($A_{1g} + E_g + T_{2g} + 2T_{1u} + T_{2u}$), the $u$ modes give
 
 $$
 T_{1u}\otimes T_{1u} = A_{1g}\oplus E_g\oplus T_{1g}\oplus T_{2g},\qquad T_{2u}\otimes T_{1u} = A_{2g}\oplus E_g\oplus T_{1g}\oplus T_{2g}.
@@ -134,7 +146,7 @@ These products contain every $g$ symmetry reached by $d\to d$ transitions, so al
     **Generating function.** For $\omega_0 = 1$, $\omega_K = 0.7$ and a displacement $d = 1.3$ ($\Delta_K = 1.0877$), $S(k,n)$ for $k,n\le3$ was computed by direct quadrature of the normalized oscillator functions in $Q$ (40 001 points on ±12). It was also extracted from the power series of Eq. [[#genfun]].
 
     - **Eq. [[#coeffs]].** It reproduces all sixteen overlaps to $4\times10^{-13}$ (e.g. $S(0,0) = 0.700577$, $S(1,0) = -0.633891$, $S(1,1) = 0.209714$).
-    - **NRS's printed coefficients.** They give $S(0,0) = 0.6408$ (missing $(\omega_0/\omega_K)^{1/4}$) and errors up to 0.74 in the $n,k\ge1$ block (from $E$).
+    - **The published coefficients.** They give $S(0,0) = 0.6408$ (missing $(\omega_0/\omega_K)^{1/4}$) and errors up to 0.74 in the $n,k\ge1$ block (from $E$).
 
     **Poisson limit.** For equal frequencies and $\Delta = 1.6$ ($S = 1.28$), quadrature gives $|S(k,0)|^2 = 0.27804, 0.35589, 0.22777, 0.09718, 0.03110, \dots$. These are identical to $e^{-S}S^k/k!$ in Eq. [[#poisson]], and the first moment is $\sum_kk|S(k,0)|^2 = 1.28 = S$.
 
@@ -160,3 +172,7 @@ These products contain every $g$ symmetry reached by $d\to d$ transitions, so al
 ## Source
 
 Norman, Ruud and Saue, *Principles and Practices of Molecular Properties: Theory, Modeling, and Simulations* (Wiley, 2018), Sec. 6.7, Eqs. (6.106)–(6.111), Figs. 6.10–6.11 (described); Sec. 6.7.1, Eqs. (6.112)–(6.123); Sec. 6.7.2, Eqs. (6.124)–(6.128), Fig. 6.12 (described); Sec. 6.7.3, Eqs. (6.129)–(6.130); Sec. 6.7.4. T. E. Sharp and H. M. Rosenstock, "Franck–Condon factors for polyatomic molecules", *J. Chem. Phys.* **41**, 3453 (1964), cited by NRS for the polyatomic generating function (not read). The false-origin and hot-band remarks and the formaldehyde excited-state geometry are general knowledge, not from NRS. The calculations are in `Claude outputs/part4_response_batchC.py`, sections C and D.
+
+Book items referred to in the text (NRS): Eqs. 6.106–6.107 (Franck–Condon and Herzberg–Teller); Eqs. 6.108–6.111 (Relating the two sets of normal coordinates); Sec. 6.7 (Relating the two sets of normal coordinates); Eqs. 6.114–6.122 (The generating function (one mode)); Sec. 6.7.2 (The generating function (one mode)); Fig. 6.12 (The generating function (one mode)); Eqs. 6.129–6.130 (The linear coupling model); Sec. 6.7.4 (Herzberg–Teller intensity borrowing).
+
+The generating function is Norman, Ruud and Saue, Eq. (6.123), which has the two misprints corrected here; the recursions are their Eqs. (6.124)-(6.128), where the factors $\omega_0$ in $I_0$ and $E$ amount to setting $\omega_0 = 1$. The Franck–Condon count is their estimate.

@@ -13,11 +13,23 @@ order: 30
 date: 2026-11-25
 ---
 
+## Introduction
+
+When a quantity depends on several variables, position in space and time for instance, its laws are **partial** differential equations. The most important ones in physics are all built from the Laplacian: Laplace's and Poisson's equations for static fields, the diffusion equation, the wave equation, and the Schrödinger equation.
+
+**The idea.** **Separation of variables**: guess a solution that is a product of functions of one variable each. Substituting it splits the partial differential equation into several ordinary ones, linked only by constants. Boundary conditions then pick out which constants are allowed, and the general solution is a sum over them.
+
+**The result.** This is exactly how the hydrogen atom is solved (radial times angular parts), how stationary states separate off time, and how the standing waves on a drum or in a box are found.
+
+**How this note gets there.** It lists the equations of physics and their boundary conditions, explains separation of variables, and works examples.
+
+## Units and notation
+
 $u(\mathbf r, t)$ is the unknown field; $\nabla^2$ the Laplacian ([[vector-identities-and-the-laplacian]], in curvilinear form in [[curvilinear-coordinates]]). $D$ is a diffusion constant, $c$ a wave speed.
 
 ## The equations of physics
 
-Arfken Sec. 9.1 collects the standard linear PDEs:
+The standard linear PDEs:
 
 | equation | form | type | describes |
 |---|---|---|---|
@@ -32,7 +44,7 @@ Arfken Sec. 9.1 collects the standard linear PDEs:
 
 - **Elliptic:** boundary values on a closed surface.
 - **Parabolic:** an initial state plus boundary values.
-- **Hyperbolic:** an initial state and initial velocity (Arfken Sec. 9.1).
+- **Hyperbolic:** an initial state and initial velocity.
 
 **Separating off time.** For a time-independent $V$, $\psi = \phi(\mathbf r)e^{-iEt/\hbar}$ reduces the Schrödinger equation to the eigenvalue problem $\hat H\phi = E\phi$. The same step reduces the wave equation to Helmholtz with $k = \omega/c$.
 
@@ -47,11 +59,11 @@ The uniqueness of the elliptic problems follows from Green's theorem ([[divergen
 
 ## Separation of variables
 
-**The method.** Try $u = X(x)Y(y)Z(z)T(t)$, substitute, and divide by $u$ (Arfken Sec. 9.3). If the equation separates, each term depends on one variable only. A sum of functions of different variables can be constant only if each term is constant. Each term therefore equals a **separation constant**, and the PDE becomes a set of ODEs.
+**The method.** Try $u = X(x)Y(y)Z(z)T(t)$, substitute, and divide by $u$. If the equation separates, each term depends on one variable only. A sum of functions of different variables can be constant only if each term is constant. Each term therefore equals a **separation constant**, and the PDE becomes a set of ODEs.
 
 **Eigenvalue problems.** The boundary conditions on each ODE allow only certain values of the constants. Those are eigenvalue problems of Sturm–Liouville type ([[sturm-liouville-theory]]). The general solution is a sum over the allowed products. Its coefficients come from the initial or boundary data by orthogonality: a Fourier series or another eigenfunction expansion ([[eigenfunction-expansions-and-generating-functions]]).
 
-**Which coordinates separate.** Separation works only for coordinates adapted to the boundary and the potential. Spherical coordinates suit central potentials; prolate spheroidal coordinates suit $\mathrm H_2^+$. The Helmholtz equation separates in at least eleven coordinate systems (Arfken Sec. 2.3).
+**Which coordinates separate.** Separation works only for coordinates adapted to the boundary and the potential. Spherical coordinates suit central potentials; prolate spheroidal coordinates suit $\mathrm H_2^+$. The Helmholtz equation separates in at least eleven coordinate systems.
 
 ### Cartesian coordinates
 
@@ -62,7 +74,7 @@ $$
 \label{heat}
 $$
 
-The $b_n$ are the Fourier sine coefficients of $u(x, 0)$ ([[fourier-series]]). High modes decay fastest, so an initial profile smooths out: diffusion is a low-pass filter (Arfken Sec. 9.8).
+The $b_n$ are the Fourier sine coefficients of $u(x, 0)$ ([[fourier-series]]). High modes decay fastest, so an initial profile smooths out: diffusion is a low-pass filter.
 
 **Laplace's equation on a rectangle.** $X''/X = -Y''/Y = -k^2$ gives $\sin kx\sinh ky$: oscillation in one direction forces exponential behaviour in the other.
 
@@ -82,7 +94,7 @@ The $b_n$ are the Fourier sine coefficients of $u(x, 0)$ ([[fourier-series]]). H
 
 ### Cylindrical coordinates
 
-$u = R(\rho)\Phi(\phi)Z(z)$ with $Z = e^{\pm kz}$ (or $e^{\pm ikz}$) and $\Phi = e^{im\phi}$. The radial factor satisfies Bessel's equation $\rho^2R'' + \rho R' + (k^2\rho^2 - m^2)R = 0$, solved by $J_m(k\rho)$ and $Y_m(k\rho)$ (Arfken Ch. 11).
+$u = R(\rho)\Phi(\phi)Z(z)$ with $Z = e^{\pm kz}$ (or $e^{\pm ikz}$) and $\Phi = e^{im\phi}$. The radial factor satisfies Bessel's equation $\rho^2R'' + \rho R' + (k^2\rho^2 - m^2)R = 0$, solved by $J_m(k\rho)$ and $Y_m(k\rho)$.
 
 ## Worked examples
 
@@ -102,3 +114,7 @@ $u = R(\rho)\Phi(\phi)Z(z)$ with $Z = e^{\pm kz}$ (or $e^{\pm ikz}$) and $\Phi =
 ## Source
 
 Arfken and Weber, *Mathematical Methods for Physicists* (Elsevier, 2005), Sec. 9.1 (partial differential equations of physics, classification, boundary conditions), Sec. 2.3 (separable coordinate systems), Sec. 9.3 (separation of variables in Cartesian, cylindrical and spherical coordinates), Sec. 9.8 (heat flow PDE), Ch. 11 (Bessel functions). Calculations in `Claude outputs/part0_math_batchE.py`, section E.
+
+Book items referred to in the text (Arfken): Sec. 9.1 (The equations of physics); Sec. 9.3 (Separation of variables); Sec. 2.3 (Separation of variables); Sec. 9.8 (Cartesian coordinates); Ch. 11 (Cylindrical coordinates).
+
+The list of PDEs follows Arfken Sec. 9.1.

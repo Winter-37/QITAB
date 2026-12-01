@@ -13,6 +13,16 @@ order: 20
 date: 2026-11-03
 ---
 
+## Introduction
+
+With creation and annihilation operators in hand, the next step is to write the Hamiltonian in the same language. The result is one expression valid for any number of electrons, and it makes matrix elements between determinants a matter of operator algebra.
+
+**The familiar picture.** The Slater–Condon rules say that a one-electron operator connects determinants differing by at most one spin orbital and a two-electron operator by at most two. In each case the matrix element is a short sum of one- and two-electron integrals.
+
+**The result.** A one-electron operator becomes $\sum_{pq} h_{pq}\,a_p^\dagger a_q$: annihilate an electron in $q$, create one in $p$, weighted by the integral. A two-electron operator becomes $\tfrac12\sum_{pqrs}\langle pq|rs\rangle\,a_p^\dagger a_q^\dagger a_s a_r$. The electron number appears nowhere: the same operator acts in every $N$-electron space. The Slater–Condon rules follow from the anticommutators alone, and the Hartree–Fock energy comes out in a few lines. For minimal-basis H₂ the second-quantized Hamiltonian, as a matrix over all states, reproduces the full CI spectrum.
+
+**How this note gets there.** It writes the operators, derives the Hartree–Fock energy algebraically, checks the H₂ spectrum numerically, and relates the conventions of two other texts, including the spin-free form.
+
 ## The operators
 
 Sums run over all spin orbitals of the orthonormal set, occupied or not. Integrals are in physicists' notation over spin orbitals ([[integral-notation]]).
@@ -71,7 +81,7 @@ $$
 
 as in the Case 1 Slater-Condon rule.
 
-!!! example "Matrix elements with excited determinants (Szabo Ex. 2.29-2.31)"
+!!! example "Matrix elements with excited determinants"
     **H₂ one-electron energy.** For minimal-basis H$_2$, $|\Psi_0\rangle = a_1^\dagger a_2^\dagger|\,\rangle$ gives $\langle\Psi_0|\hat{\mathcal O}_1|\Psi_0\rangle = \langle1|h|1\rangle + \langle2|h|2\rangle$.
 
     **Singles.** Write $\langle\Psi_i^a| = \langle\Psi_0|a_i^\dagger a_a$ and move $a_a$ and $a_p^\dagger$ through with anticommutators:
@@ -135,7 +145,7 @@ and stress that the operator order $r^\dagger s^\dagger ut$ is required for the 
 
 **Selection rules built in.** $r^\dagger s$ can replace at most one spin orbital, so a one-electron operator connects kets differing by at most one label; $r^\dagger s^\dagger ut$ connects kets differing by at most two. These are the Slater-Condon rules, now properties of the operators.
 
-!!! example "J-S's worked example: three electrons (Eqs. 1.19-1.22)"
+!!! example "A worked example: three electrons (Eqs. 1.19-1.22)"
     **The task.** Evaluate $\langle\hat{\mathcal O}_2\rangle$ for $|0\rangle = 2s_\alpha^\dagger1s_\beta^\dagger1s_\alpha^\dagger|\text{vac}\rangle$. The Slater-Condon rules give $J_{1s,1s} + 2J_{1s,2s} - K_{1s,2s}$, with $J_{ij} = \langle ij|ij\rangle$ and $K_{ij} = \langle ij|ji\rangle$.
 
     **Second-quantized route.** Write $\langle\hat{\mathcal O}_2\rangle = \tfrac12\sum\langle rs|tu\rangle\langle0|r^\dagger s^\dagger ut|0\rangle$. Anticommute $u$ and $t$ to the right, using $rs^\dagger = \delta_{rs} - s^\dagger r$, until they hit $|\text{vac}\rangle$. Do the same for $r^\dagger s^\dagger$ to the left. The surviving products of Kronecker deltas form the two-particle density matrix of the determinant. Summed against the integrals they give $J_{11} + 2J_{12} - K_{12}$: the $1s_\alpha1s_\beta$ pair contributes $J_{11}$, the two pairs with $2s_\alpha$ give $2J_{12}$, and the same-spin pair $1s_\alpha2s_\alpha$ gives the exchange term.
@@ -165,7 +175,7 @@ with orbital integrals $h_{pq}$ and $g_{pqrs} = (pq|rs)$. For real orbitals $g_{
 
 **Commutator toolkit.**
 
-- **Rank-reduction rule.** The rank of a string is half its number of elementary operators. **Anticommute** two strings that both have half-integral rank; **commute** all other pairs. The result then has lower rank than the two strings combined (HJO Sec. 1.8, Exercise 1.2).
+- **Rank-reduction rule.** The rank of a string is half its number of elementary operators. **Anticommute** two strings that both have half-integral rank; **commute** all other pairs. The result then has lower rank than the two strings combined.
 - **Expansions.** $[\hat A,\hat B_1\hat B_2] = [\hat A,\hat B_1]\hat B_2 + \hat B_1[\hat A,\hat B_2] = [\hat A,\hat B_1]_+\hat B_2 - \hat B_1[\hat A,\hat B_2]_+$, and their $n$-fold generalizations. Choose the form that produces rank reduction.
 - **Elementary results.**
 
@@ -180,7 +190,7 @@ $$
 
   The singlet excitation operators obey the same algebra as the $n\times n$ matrix units: they generate the unitary group.
 - **Nested.** $[a_P^\dagger a_Q,[a_R^\dagger a_S, a_M^\dagger a_N]] = \delta_{SM}\delta_{QR}a_P^\dagger a_N - \delta_{SM}\delta_{PN}a_R^\dagger a_Q - \delta_{RN}\delta_{QM}a_P^\dagger a_S + \delta_{RN}\delta_{PS}a_M^\dagger a_Q$ (rank reduced by 2). The Jacobi identity relates nested commutators of the same rank.
-- **One-electron operators close under commutation (HJO Exercise 1.4).** $[\hat K,\hat F] = \sum_{PQ}(\mathbf K\mathbf F - \mathbf F\mathbf K)_{PQ}a_P^\dagger a_Q$. This is why orbital rotations act on operators through matrix algebra ([[orbital-rotations]]).
+- **One-electron operators close under commutation.** $[\hat K,\hat F] = \sum_{PQ}(\mathbf K\mathbf F - \mathbf F\mathbf K)_{PQ}a_P^\dagger a_Q$. This is why orbital rotations act on operators through matrix algebra ([[orbital-rotations]]).
 
 !!! example "Checks with Jordan-Wigner matrices (computed for this note)"
     - **Spin-orbital identities.** All of the above, for 5 spin orbitals and every index combination (3 orbitals for the nested commutator), hold exactly (deviation 0). Exercise 1.4 with random $\mathbf K$, $\mathbf F$ holds to $4\times10^{-15}$.
@@ -192,3 +202,5 @@ $$
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 2.4.2, pp. 95-97, Eqs. (2.231)-(2.239), Ex. 2.29-2.31. Jørgensen and Simons, *Second Quantization-Based Methods in Quantum Chemistry* (Academic Press, New York, 1981), Ch. 1, Sec. B, pp. 5-8, Eqs. (1.15)-(1.22). Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, Chichester, 2000), Sec. 1.4, pp. 9-14; Sec. 1.8, pp. 25-27, Eqs. (1.8.1)-(1.8.17); Sec. 2.2.1, pp. 36-37, Eqs. (2.2.6)-(2.2.17); Sec. 2.3.5, p. 46, Eqs. (2.3.35)-(2.3.38); Exercises 1.2-1.4. Numerical checks computed for this note (PySCF 2.14 integrals, NumPy).
+
+Book items referred to in the text: Szabo Ex. 2.29-2.31 (Matrix elements with excited determinants); Exercise 1.2 (Helgaker, Jørgensen and Olsen's conventions and the spin-free form); HJO Sec. 1.8 (Helgaker, Jørgensen and Olsen's conventions and the spin-free form); HJO Exercise 1.4 (Helgaker, Jørgensen and Olsen's conventions and the spin-free form).

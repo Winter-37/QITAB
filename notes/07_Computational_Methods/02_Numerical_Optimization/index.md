@@ -49,7 +49,7 @@ The cost of an optimization is the number of energy and gradient evaluations, an
 
 **Needs.** Part 0, Chapter 1 (eigenvalues, positive definiteness) and Chapter 1 of this part (Cholesky factorization, for the exact trust-region step). Gradients and Hessians of molecular energies are in Part 4, Chapter 15.
 
-**Leads to.** Chapter 3 (iterative solvers: linear CG, Krylov methods, DIIS, Broyden's method for nonlinear equations). Molecular geometry optimization in Part 4, Chapter 16 ([[geometry-optimization]]). Second-order SCF and MCSCF in Part 4, Chapters 7 and 13. The classical optimizer of VQE in Part 6.
+**Leads to.** Chapter 3 (iterative solvers: linear CG, Krylov methods, DIIS, Broyden's method for nonlinear equations). Molecular geometry optimization in Part 4, Chapter 17 ([[geometry-optimization]]). Second-order SCF and MCSCF in Part 4, Chapters 7 and 13. The classical optimizer of VQE in Part 6.
 
 **Core (first pass).** [[optimality-conditions-and-convergence-rates]], [[line-searches-and-wolfe-conditions]], [[trust-region-methods]], [[bfgs-method]], [[choosing-an-unconstrained-optimizer]].
 

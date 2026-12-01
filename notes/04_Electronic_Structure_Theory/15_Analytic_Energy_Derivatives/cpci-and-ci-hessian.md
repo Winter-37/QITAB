@@ -12,11 +12,23 @@ order: 100
 date: 2026-11-07
 ---
 
+## Introduction
+
+Second derivatives of a CI energy, needed for CI vibrational frequencies, require the first-order response of the CI coefficients as well as of the orbitals. These come from the **coupled-perturbed CI** (CPCI) equations.
+
+**The setting.** The CI gradient needs no CI-coefficient response, because the CI energy is stationary in its coefficients. By the $2n+1$ rule the Hessian does need the first-order coefficient response.
+
+**The result.** Differentiating the CI eigenvalue equation together with its normalization gives the first-order CPCI equations, $(\mathbf H - E + 2\mathbf C\mathbf C^T)\,\partial\mathbf C/\partial x = -(\partial\mathbf H/\partial x - \partial E/\partial x)\mathbf C$. The matrix is nonsingular, and $\partial\mathbf H/\partial x$ already contains the orbital response from CPHF. The CI Hessian is a sum of a second-derivative term and a CPCI term that is negative semidefinite. The coefficient response depends on the convention chosen for the occupied–occupied and virtual–virtual orbital response, but the energy derivatives do not.
+
+**How this note gets there.** It derives the first-order CPCI equations and the CI Hessian, and verifies them for CISD on water.
+
+## Notation
+
 Notation: [[derivative-integrals-and-u-matrices]] and [[ci-analytic-gradient]]. Here $I,J,K$ label configurations, $\mathbf H$ is the CI matrix in the (geometry-dependent) MO basis, $E = E_{\text{el}}$, and $x, y$ are nuclear coordinates.
 
 ## First-order CPCI
 
-**Conditions (YOGS Eqs. 12.1-12.7).** The CI vector satisfies $\sum_J(H_{IJ} - \delta_{IJ}E)C_J = 0$ and $\sum_IC_I^2 = 1$. YOGS combine them with a multiplier $\theta$, chosen as $\theta = 1$:
+**Conditions.** The CI vector satisfies $\sum_J(H_{IJ} - \delta_{IJ}E)C_J = 0$ and $\sum_IC_I^2 = 1$. YOGS combine them with a multiplier $\theta$, chosen as $\theta = 1$:
 
 $$
 \sum_JC_J\Big\{H_{IJ} - \delta_{IJ}\Big(E + 1 - \sum_KC_K^2\Big)\Big\} = 0 .
@@ -24,7 +36,7 @@ $$
 
 At the solution the bracket is just $\mathbf H - E$. Its derivative also carries the derivative of the normalization.
 
-**Differentiate (YOGS Eqs. 12.8-12.11).** Using $\sum_KC_K\,\partial C_K/\partial x = 0$ to rewrite the normalization term:
+**Differentiate.** Using $\sum_KC_K\,\partial C_K/\partial x = 0$ to rewrite the normalization term:
 
 $$
 \sum_J\big(H_{IJ} - \delta_{IJ}E + 2C_IC_J\big)\frac{\partial C_J}{\partial x} = -\sum_J\Big(\frac{\partial H_{IJ}}{\partial x} - \delta_{IJ}\frac{\partial E}{\partial x}\Big)C_J,
@@ -39,7 +51,7 @@ $$
 **Properties.**
 
 - **Nonsingular.** $\mathbf H - E$ is singular along $\mathbf C$. The added $2\mathbf{CC}^{\mathsf T}$ lifts that eigenvalue from 0 to 2 and leaves the rest of the spectrum ($E_n - E_0 > 0$ for the ground state) unchanged. So the equations "do not suffer from a singularity" (YOGS).
-- **Normalization included.** Projecting onto $\mathbf C$ gives $2\,\mathbf C\cdot\partial\mathbf C/\partial x = -\mathbf C^{\mathsf T}(\partial\mathbf H/\partial x)\mathbf C + \partial E/\partial x = 0$, by the CI gradient formula. So $\mathbf C\cdot\partial\mathbf C/\partial x = 0$ is built in (YOGS Eq. 12.12).
+- **Normalization included.** Projecting onto $\mathbf C$ gives $2\,\mathbf C\cdot\partial\mathbf C/\partial x = -\mathbf C^{\mathsf T}(\partial\mathbf H/\partial x)\mathbf C + \partial E/\partial x = 0$, by the CI gradient formula. So $\mathbf C\cdot\partial\mathbf C/\partial x = 0$ is built in.
 - **Dimension.** The CI dimension, one system per perturbation.
 - **Ordering.** The gradient $\partial E/\partial x$ and the CPHF $\mathbf U^x$ must be known first.
 
@@ -61,7 +73,7 @@ where $\dot{\mathbf g}^x$ is the four-index analogue ([[derivative-integrals-and
 
 ## The CI Hessian
 
-**Differentiate the gradient (YOGS Eqs. 6.73-6.79).** Start from $\partial E/\partial x = \mathbf C^{\mathsf T}(\partial\mathbf H/\partial x)\mathbf C$:
+**Differentiate the gradient.** Start from $\partial E/\partial x = \mathbf C^{\mathsf T}(\partial\mathbf H/\partial x)\mathbf C$:
 
 $$
 \frac{\partial^2E}{\partial x\,\partial y} = \mathbf C^{\mathsf T}\frac{\partial^2\mathbf H}{\partial x\,\partial y}\mathbf C + 2\frac{\partial\mathbf C^{\mathsf T}}{\partial y}\Big(\frac{\partial\mathbf H}{\partial x} - \frac{\partial E}{\partial x}\Big)\mathbf C .
@@ -80,12 +92,12 @@ $$
     - The $\mathbf U^{xy}$ part is handled either by second-order CPHF or by the Z vector, $2\sum U^{xy}_{pq}X_{pq} \to \mathbf z\cdot\mathbf B^{xy} + \ldots$ ([[z-vector-method]]).
 - **CPCI term.** $\mathbf H - E$ is positive semidefinite for the ground state, so $-2\,(\partial\mathbf C/\partial x)^{\mathsf T}(\mathbf H - E)(\partial\mathbf C/\partial y)$ is negative semidefinite. Letting the CI coefficients relax lowers every curvature, as orbital relaxation does in [[rhf-analytic-hessian]].
 
-**Second-order CPCI (YOGS Sec. 12.2).** Differentiating once more gives the same matrix $\mathbf H - E + 2\mathbf{CC}^{\mathsf T}$ acting on $\partial^2\mathbf C/\partial x\partial y$ (Eq. 12.21). It is needed for fourth derivatives, not for the Hessian (2n+1 rule).
+**Second-order CPCI.** Differentiating once more gives the same matrix $\mathbf H - E + 2\mathbf{CC}^{\mathsf T}$ acting on $\partial^2\mathbf C/\partial x\partial y$ (Eq. 12.21). It is needed for fourth derivatives, not for the Hessian (2n+1 rule).
 
 ## Worked example
 
 !!! example "CISD, water, STO-3G, R(OH) = 1.95 bohr, HOH = 110° (computed for this note)"
-    141 determinants, 9 coordinates. $\mathbf U^x$ is canonical, from CPHF plus YOGS Eq. 10.26.
+    141 determinants, 9 coordinates. $\mathbf U^x$ is canonical, from CPHF plus the canonical-orbital formula of [[derivative-integrals-and-u-matrices]].
 
     | Check | Result |
     |---|---|
@@ -102,3 +114,7 @@ $$
 ## Source
 
 Yamaguchi, Osamura, Goddard and Schaefer, *A New Dimension to Quantum Chemistry* (Oxford University Press, New York, 1994), Ch. 12, Secs. 12.1-12.2, Eqs. (12.1)-(12.31), pp. 166-170; Ch. 6, Secs. 6.6-6.7, Eqs. (6.61)-(6.87), pp. 92-96. Equations read from the page images. The evaluation of $\partial\mathbf H/\partial x$ as $\mathbf H$ built from total MO-integral derivatives, and the remark on convention dependence of $\partial\mathbf C/\partial x$, are my own, verified numerically. Computations: PySCF 2.15, `gradients/cpci.py`, `gradients/ci_grad.py`.
+
+Book items referred to in the text (YOGS): Eqs. 12.1-12.7 (First-order CPCI); Eqs. 12.8-12.11 (First-order CPCI); Eq. 12.12 (First-order CPCI); Eqs. 6.73-6.79 (The CI Hessian); Sec. 12.2 (The CI Hessian).
+
+The canonical $U^x_{ij}$, $U^x_{ab}$ formula is YOGS Eq. (10.26).

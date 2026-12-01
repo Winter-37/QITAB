@@ -12,9 +12,19 @@ order: 40
 date: 2026-11-04
 ---
 
+## Introduction
+
+A vector is one object, but its components depend on the axes chosen. The same is true of a quantum state. $\Psi(x,t)$, $\Phi(p,t)$ and the energy-expansion coefficients $c_n(t)$ look like three different functions, yet they describe one state: they are its components along three sets of axes, the position, momentum and energy eigenstates.
+
+**Why it matters.** The right representation can turn a hard problem into an easy one. Quantum chemistry works almost entirely in one of them: components in a basis of orbitals, with operators as matrices.
+
+**The result.** Write the state as an abstract ket $|S(t)\rangle$. Each representation is its projection onto a basis, and one moves between representations by inserting a sum or integral of projectors that equals the identity. In each basis an operator becomes a matrix, or for a continuous basis an integral kernel.
+
+**How this note gets there.** It sets up the three representations of one ket, the resolutions of the identity for discrete and continuous bases, operators in a basis, the change from $x$ to $p$, and an exactly solved two-level system.
+
 ## Scope
 
-[[dirac-notation]] and [[change-of-basis]] cover kets, bras, matrix representations and unitary basis changes in a finite $N$-dimensional space. This note adds what Griffiths Sec. 3.6 brings beyond that: continuous bases (position and momentum), the three standard representations of one state, and operators acting between them.
+[[dirac-notation]] and [[change-of-basis]] cover kets, bras, matrix representations and unitary basis changes in a finite $N$-dimensional space. This note adds what the finite case lacks: continuous bases (position and momentum), the three standard representations of one state, and operators acting between them.
 
 ## One vector, three sets of components
 
@@ -48,7 +58,7 @@ Applying each to $|\mathcal S\rangle$ gives the three expansions, for example $|
 
 **Projection operators.** For a normalized $|\alpha\rangle$, $\hat P = |\alpha\rangle\langle\alpha|$ picks out the component along $|\alpha\rangle$.
 
-- $\hat P^2 = \hat P$, so the eigenvalues are 0 and 1 (Problem 3.23).
+- $\hat P^2 = \hat P$, so the eigenvalues are 0 and 1.
 - The vectors along $|\alpha\rangle$ have eigenvalue 1; everything orthogonal to it has eigenvalue 0.
 - A resolution of the identity is a sum of projectors onto a complete orthonormal set.
 
@@ -56,7 +66,7 @@ Applying each to $|\mathcal S\rangle$ gives the three expansions, for example $|
 
 **Matrix elements.** $Q_{mn} = \langle e_m|\hat Q|e_n\rangle$. If $|\beta\rangle = \hat Q|\alpha\rangle$, the components obey $b_m = \sum_nQ_{mn}a_n$.
 
-**Hermiticity.** A Hermitian operator has a Hermitian matrix in every orthonormal basis, $Q_{mn} = Q_{nm}^*$ (Problem 3.24).
+**Hermiticity.** A Hermitian operator has a Hermitian matrix in every orthonormal basis, $Q_{mn} = Q_{nm}^*$.
 
 **Position and momentum in each representation.**
 
@@ -73,13 +83,13 @@ $$
 \hat Q = \sum_nq_n|e_n\rangle\langle e_n|,\qquad f(\hat Q) = \sum_nf(q_n)\,|e_n\rangle\langle e_n|
 $$
 
-(Problem 3.27). This agrees with the power-series definition $e^{\hat Q} = \sum_k\hat Q^k/k!$, as in [[functions-of-matrices]].
+This agrees with the power-series definition $e^{\hat Q} = \sum_k\hat Q^k/k!$, as in [[functions-of-matrices]].
 
-Example of power-series action (Problem 3.28): with $\hat D = d/dx$, $\sin(\hat D)\,x^5 = 5x^4 - 10x^2 + 1$. Only finitely many terms survive on a polynomial.
+Example of power-series action: with $\hat D = d/dx$, $\sin(\hat D)\,x^5 = 5x^4 - 10x^2 + 1$. Only finitely many terms survive on a polynomial.
 
 ## Changing representation by inserting the identity
 
-**Position to momentum** (Example 3.9). Insert $1 = \int dx\,|x\rangle\langle x|$:
+**Position to momentum**. Insert $1 = \int dx\,|x\rangle\langle x|$:
 
 $$
 \Phi(p,t) = \langle p|\mathcal S\rangle = \int\langle p|x\rangle\langle x|\mathcal S\rangle\,dx = \frac{1}{\sqrt{2\pi\hbar}}\int e^{-ipx/\hbar}\Psi(x,t)\,dx .
@@ -87,17 +97,17 @@ $$
 
 This is the Fourier transform of [[generalized-statistical-interpretation]], obtained in one line.
 
-**The position operator in the momentum basis** (Example 3.10). Insert $1$ to the right of $\hat x$ and use $\hat x|x\rangle = x|x\rangle$:
+**The position operator in the momentum basis**. Insert $1$ to the right of $\hat x$ and use $\hat x|x\rangle = x|x\rangle$:
 
 $$
 \langle p|\hat x|\mathcal S\rangle = \int x\,\langle p|x\rangle\,\Psi\,dx = i\hbar\frac{\partial}{\partial p}\int\langle p|x\rangle\Psi\,dx = i\hbar\frac{\partial\Phi}{\partial p}.
 $$
 
-**Position to energy** (Problem 3.30). $c_n(t) = \int\psi_n^*(x)\,\Psi(x,t)\,dx$, which is Fourier's trick again, with $\langle n|x\rangle = \psi_n^*(x)$.
+**Position to energy**. $c_n(t) = \int\psi_n^*(x)\,\Psi(x,t)\,dx$, which is Fourier's trick again, with $\langle n|x\rangle = \psi_n^*(x)$.
 
 ## Worked example
 
-!!! example "Two-level system (Griffiths Example 3.8)"
+!!! example "Two-level system"
     **Setup.** In the basis $|1\rangle,|2\rangle$, take
 
     $$
@@ -115,7 +125,7 @@ $$
     \qquad P_2(t) = \sin^2(gt/\hbar).
     $$
 
-    The system oscillates fully between $|1\rangle$ and $|2\rangle$ at angular frequency $2g/\hbar$. Griffiths (footnote 34) notes this as a crude model of neutrino oscillations, with the off-diagonal $g$ mixing the flavours. In chemistry the same structure describes a symmetric double well, where tunnelling splits the two localized states by $2g$.
+    The system oscillates fully between $|1\rangle$ and $|2\rangle$ at angular frequency $2g/\hbar$. It is a crude model of neutrino oscillations, with the off-diagonal $g$ mixing the flavours. In chemistry the same structure describes a symmetric double well, where tunnelling splits the two localized states by $2g$.
 
     **Numerical check** ($h=1$, $g=0.3$). $e^{-i\mathsf Ht}$ by matrix exponential agrees with the closed form to $3\times10^{-16}$ at $t = 0.7$ and $3.1$, where $P_2 = 0.043456$ and $0.642595$.
 
@@ -126,3 +136,7 @@ $$
 Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 3.6, Eqs. (3.77)-(3.110), Examples 3.8-3.10, Fig. 3.3 (described); Problems 3.23-3.28, 3.30; footnotes 27-38. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The double-well remark and the $\sin(\hat D)x^5$ result are additions, the latter checked with SymPy from the power series. Numbers from `griffiths/ch03_formalism.py` (section E).
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Sec. 7.10, pp. 187-196 (matrices and matrix representations of operators).
+
+The scope follows Griffiths Sec. 3.6; the neutrino remark is his footnote 34.
+
+Book items referred to in the text (Griffiths): Example 3.8 (Two-level system); Problem 3.23 (Resolutions of the identity); Problem 3.24 (Operators in a basis); Problem 3.27 (Operators in a basis); Problem 3.28 (Operators in a basis); Example 3.9 (Changing representation by inserting the identity); Example 3.10 (Changing representation by inserting the identity); Problem 3.30 (Changing representation by inserting the identity).

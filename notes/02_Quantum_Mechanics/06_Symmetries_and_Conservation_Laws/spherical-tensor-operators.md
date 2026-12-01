@@ -12,6 +12,16 @@ order: 55
 date: 2026-11-15
 ---
 
+## Introduction
+
+[[rotational-selection-rules-and-wigner-eckart]] sorted operators into scalars and vectors. Many quantities in chemistry are neither: the quadrupole moment, the polarizability, the dipolar coupling between nuclear spins. They are tensors, and the right way to classify them is by how they rotate.
+
+**The idea.** A **spherical tensor** of rank $k$ has $2k+1$ components that rotate among themselves exactly like the angular momentum states $|k,q\rangle$. A scalar has rank 0, a vector rank 1, a quadrupole rank 2.
+
+**The result.** The **Wigner–Eckart theorem** in its general form: the matrix elements of a rank-$k$ tensor between angular momentum states equal a Clebsch–Gordan coefficient times a single reduced matrix element. Selection rules follow at once, and so does the **projection theorem** behind the Landé $g$ factor of the Zeeman effect.
+
+**How this note gets there.** It goes from vectors to tensors, defines spherical tensors through their commutators, reduces Cartesian tensors to spherical ones, and proves the Wigner–Eckart theorem and the projection theorem.
+
 ## From vectors to tensors
 
 A **vector operator** is a set of three operators $V_i$ whose expectation values rotate like a vector, $\langle V_i\rangle\to\sum_jR_{ij}\langle V_j\rangle$. In operator form, $\mathcal D^\dagger(R)V_i\mathcal D(R) = \sum_jR_{ij}V_j$, and for infinitesimal rotations

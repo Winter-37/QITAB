@@ -12,6 +12,16 @@ order: 50
 date: 2026-11-14
 ---
 
+## Introduction
+
+Helium's two electrons repel each other, which puts the exact ground state out of analytic reach ([[helium-atom-independent-particle-model]]). This note does the simplest variational calculation on it, and the result carries a physical lesson that runs through all of atomic and molecular structure: **screening**.
+
+**The idea in words.** Start from the independent-particle picture, with both electrons in a hydrogen-like 1s orbital for nuclear charge $Z=2$. But each electron partly shields the nucleus from the other, so each should "see" a smaller charge. Make the charge in the orbital a free parameter $\zeta$ and choose it to minimize the energy.
+
+**The result.** The best value is $\zeta=Z-5/16\approx1.69$: each electron screens about a third of a proton's charge from the other. The energy improves from $-2.75$ to $-2.848$ hartree ($-77.5$ eV), within 2% of the exact $-2.904$ hartree. The remaining error has a name, **electron correlation**: the electrons avoid each other more than any product of two orbitals can describe.
+
+**How this note gets there.** It sets up the problem, computes the energy of the unscreened product, evaluates the repulsion integral, varies the exponent, follows the isoelectronic series from H⁻ to Be²⁺, and interprets the remaining error.
+
 ## The problem
 
 For a nucleus of charge $Z$ at rest, in atomic units ([[atomic-units]]),
@@ -20,7 +30,7 @@ $$
 H = -\tfrac12\nabla_1^2 - \tfrac12\nabla_2^2 - \frac{Z}{r_1} - \frac{Z}{r_2} + \frac{1}{r_{12}} .
 $$
 
-The ground state is a spin singlet with a symmetric spatial function ([[helium-atom-independent-particle-model]]), so only the spatial part is needed. The electron repulsion $V_{ee} = 1/r_{12}$ prevents an exact solution. The accurate nonrelativistic energy for helium is $-2.903724\ E_h = -79.01$ eV; Griffiths quotes the measured $-78.975$ eV and Sakurai $-79.005$ eV.
+The ground state is a spin singlet with a symmetric spatial function ([[helium-atom-independent-particle-model]]), so only the spatial part is needed. The electron repulsion $V_{ee} = 1/r_{12}$ prevents an exact solution. The accurate nonrelativistic energy for helium is $-2.903724\ E_h = -79.01$ eV.
 
 ## Zeroth and first order
 
@@ -52,7 +62,7 @@ $$
 = 4Z^3\Big[\frac{1}{4Z^2} - \frac{1}{32Z^2} - \frac{1}{16Z^2}\Big] = \frac58\,Z .
 $$
 
-Griffiths obtains the same number by integrating over the angle between $\mathbf r_1$ and $\mathbf r_2$ with the law of cosines, and Sakurai by the Legendre expansion of $1/r_{12}$, of which only the $l = 0$ term survives. For helium
+The same number follows by integrating over the angle between $\mathbf r_1$ and $\mathbf r_2$ with the law of cosines, or from the Legendre expansion of $1/r_{12}$, of which only the $l = 0$ term survives. For helium
 
 $$
 \langle H\rangle = -4 + \tfrac54 = -2.75\ E_h = -74.83\ \text{eV} ,
@@ -116,7 +126,7 @@ The trial function is a product of one-electron functions, so it cannot describe
 - The best possible product function is the Hartree-Fock solution. In a large basis its energy is $-2.86163\ E_h$ (computed here; the Hartree-Fock limit is $-2.8617$), only 14 m$E_h$ below the single exponential. A single exponential with $\zeta = 27/16$ is already a fair orbital.
 - The remaining 42 m$E_h$ is the correlation energy. It requires functions that depend on $r_{12}$ or a configuration expansion; see [[coulomb-cusp-and-helium-expansions]]. A full-CI calculation in the aug-cc-pV5Z basis gives $-2.90320\ E_h$, still 0.5 m$E_h$ short because of the slow convergence at the electron-electron cusp.
 
-Griffiths notes that trial functions with more parameters, going back to Hylleraas, reach the measured value to many digits. Sakurai's treatment is identical in content and ends at the same $-77.5$ eV.
+Trial functions with more parameters, going back to Hylleraas, reach the measured value to many digits.
 
 ## Source
 
@@ -127,3 +137,5 @@ Sakurai and Napolitano, *Modern Quantum Mechanics* (3rd ed., Cambridge Universit
 The potential $\Phi(r)$ route to $\langle V_{ee}\rangle$ is my own; the value $5Z/8$ is confirmed symbolically. The series table and the PySCF Hartree-Fock and full-CI energies are computed in `griffiths/ch08_variational.py`. The accurate nonrelativistic energies and the Hartree-Fock limit are standard literature values quoted from memory (to verify against a tabulation).
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Sec. 9.3, pp. 238-242 (perturbation treatment), and Sec. 9.4, pp. 242-245 (variation treatments of the helium ground state).
+
+Griffiths quotes the measured energy as $-78.975$ eV and Sakurai as $-79.005$ eV. The law-of-cosines route to $\langle1/r_{12}\rangle$ is Griffiths's and the Legendre-expansion route Sakurai's; Sakurai's treatment ends at the same $-77.5$ eV. The Hylleraas remark is Griffiths's.

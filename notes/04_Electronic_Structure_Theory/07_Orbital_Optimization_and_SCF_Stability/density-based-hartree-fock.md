@@ -1,7 +1,7 @@
 ---
 id: density-based-hartree-fock
 title: Density-based Hartree-Fock theory - idempotent AO density matrices, the exponential parametrization R(X) = exp(−XS) R exp(SX), McWeeny purification and linear-scaling optimization
-summary: For large systems HJO replace MO coefficients by the AO density matrix. A closed-shell determinant corresponds exactly to an R with R = Rᵀ, Tr RS = N/2 and RSR = R. Such matrices are moved among themselves by R(X) = exp(−XS) R exp(SX), which is redundant only for occupied-occupied and virtual-virtual X. Truncated expansions are repaired by McWeeny purification R ← 3RSR − 2RSRSR. The energy gradient is a commutator of f, R and S, so SCF and Newton steps need only sparse matrix products and Fock builds, which makes linear scaling possible. All identities were checked numerically on water/6-31G, including quadratic purification and the gradient 4(SRf − fRS) against finite differences.
+summary: For large systems the MO coefficients are replaced by the AO density matrix. A closed-shell determinant corresponds exactly to an R with R = Rᵀ, Tr RS = N/2 and RSR = R. Such matrices are moved among themselves by R(X) = exp(−XS) R exp(SX), which is redundant only for occupied-occupied and virtual-virtual X. Truncated expansions are repaired by McWeeny purification R ← 3RSR − 2RSRSR. The energy gradient is a commutator of f, R and S, so SCF and Newton steps need only sparse matrix products and Fock builds, which makes linear scaling possible. All identities were checked numerically on water/6-31G, including quadratic purification and the gradient 4(SRf − fRS) against finite differences.
 status: in-progress
 kind: theory
 level: advanced
@@ -12,9 +12,17 @@ order: 60
 date: 2026-11-04
 ---
 
+## Introduction
+
+For very large molecules, MO coefficients are inconvenient: each orbital spreads over the whole system, so the coefficient matrix is dense. The AO density matrix, in contrast, is sparse for insulators, because electrons far apart are not directly coupled. Writing Hartree–Fock entirely in terms of the density matrix is the route to methods whose cost grows linearly with size.
+
+**The result.** A real symmetric matrix $\mathbf R$ is the density matrix of a closed-shell determinant exactly when $\mathrm{tr}(\mathbf{RS}) = N/2$ and $\mathbf{RSR} = \mathbf R$ (idempotency in the overlap metric). Such matrices are transformed among themselves by $\mathbf R(\mathbf X) = e^{-\mathbf{XS}}\mathbf R\,e^{\mathbf{SX}}$, the density-matrix form of orbital rotations. A truncated expansion of this exponential spoils idempotency, which **McWeeny purification**, $\mathbf R \leftarrow 3\mathbf{RSR} - 2\mathbf{RSRSR}$, restores quadratically. The energy gradient is a commutator of the Fock, density and overlap matrices. SCF and Newton steps then need only sparse matrix products and Fock builds.
+
+**How this note gets there.** It explains the motivation, characterizes valid density matrices, sets up the exponential parametrization and purification, and derives the energy, gradient and SCF step, with checks on water.
+
 ## Why use the density matrix
 
-**The bottleneck (HJO Sec. 10.7).** Roothaan-Hall diagonalization costs $\mathcal O(n^3)$. In large systems the matrices $\mathbf S$, $\mathbf h$, $\mathbf f$ and the density are sparse, and Fock builds can be made linear-scaling ([[multipole-methods-and-integral-screening]]). What remains is to optimize the energy using only matrix additions and multiplications.
+**The bottleneck.** Roothaan-Hall diagonalization costs $\mathcal O(n^3)$. In large systems the matrices $\mathbf S$, $\mathbf h$, $\mathbf f$ and the density are sparse, and Fock builds can be made linear-scaling ([[multipole-methods-and-integral-screening]]). What remains is to optimize the energy using only matrix additions and multiplications.
 
 **Energy as a function of the density.** With the scaled AO density $\mathbf R = \mathbf C\boldsymbol\rho\mathbf C^{\mathsf T}$ ($\rho$ = 1 for occupied and 0 for virtual MOs, so $\mathbf D^{\text{AO}} = 2\mathbf R$),
 
@@ -54,7 +62,7 @@ This maps idempotent densities to idempotent densities. It follows from $\exp(\m
 
 **The problem.** A truncated BCH series, or any approximate step, gives an $\mathbf R$ that is only nearly idempotent.
 
-**McWeeny's fix.** Minimizing $\mathrm{Tr}[(\mathbf P + \delta\mathbf P)^2 - (\mathbf P + \delta\mathbf P)]^2$ to first order gives the condition $4\mathbf P^3 - 6\mathbf P^2 + 2\mathbf P = \mathbf 0$ (HJO 10.7.57). Turned into a fixed-point iteration:
+**McWeeny's fix.** Minimizing $\mathrm{Tr}[(\mathbf P + \delta\mathbf P)^2 - (\mathbf P + \delta\mathbf P)]^2$ to first order gives the condition $4\mathbf P^3 - 6\mathbf P^2 + 2\mathbf P = \mathbf 0$. Turned into a fixed-point iteration:
 
 $$
 \mathbf P_{n+1} = 3\mathbf P_n^2 - 2\mathbf P_n^3,\qquad\text{i.e.}\qquad \mathbf R_{n+1} = 3\mathbf R_n\mathbf S\mathbf R_n - 2\mathbf R_n\mathbf S\mathbf R_n\mathbf S\mathbf R_n .
@@ -71,14 +79,14 @@ Symmetry and trace need no separate treatment: averaging symmetrizes, and idempo
 
 **Gradient.** Expanding $E(\mathbf X)$ to second order, the gradient with respect to the independent $X_{\mu\nu}$ ($\mu>\nu$) is the antisymmetric matrix built from $\mathbf{SRf} - \mathbf{fRS}$, with $\mathbf f = \mathbf h + \mathbf G(\mathbf R)$. At convergence $\mathbf{fRS} = \mathbf{SRf}$, which in the MO basis reads $\mathbf f\boldsymbol\rho = \boldsymbol\rho\mathbf f$: the Fock and density matrices commute.
 
-**Density-based SCF (HJO Secs. 10.7.9-10.7.10).** Solving the Roothaan-Hall equations for fixed $\mathbf f_n$ is equivalent to minimizing $E_0(\mathbf X) = 2\,\mathrm{Tr}\,\mathbf R(\mathbf X)\mathbf f_n$, the sum of occupied orbital energies. That minimization can be done:
+**Density-based SCF.** Solving the Roothaan-Hall equations for fixed $\mathbf f_n$ is equivalent to minimizing $E_0(\mathbf X) = 2\,\mathrm{Tr}\,\mathbf R(\mathbf X)\mathbf f_n$, the sum of occupied orbital energies. That minimization can be done:
 
-- **by second order**, iterating the linear equations $[\mathbf f\mathbf R\mathbf S]_A = [\mathbf f\mathbf X\mathbf S\mathbf R\mathbf S]_A - [[\mathbf f\mathbf R\mathbf S]_S\mathbf X\mathbf S]_A$ (HJO 10.7.106; $[\cdot]_S$ and $[\cdot]_A$ are the symmetric and antisymmetric parts);
+- **by second order**, iterating the linear equations $[\mathbf f\mathbf R\mathbf S]_A = [\mathbf f\mathbf X\mathbf S\mathbf R\mathbf S]_A - [[\mathbf f\mathbf R\mathbf S]_S\mathbf X\mathbf S]_A$ ($[\cdot]_S$ and $[\cdot]_A$ are the symmetric and antisymmetric parts);
 - **or by conjugate gradients.**
 
 Either way, it produces the same SCF sequence as diagonalization, and DIIS still applies.
 
-**Newton in the density formulation (HJO Sec. 10.8.2).** The Hessian times a trial matrix $\mathbf b$ needs only matrix products plus one Fock-like build $\mathbf G([\mathbf R\mathbf S\mathbf b]_S)$. Second-order optimization also scales linearly.
+**Newton in the density formulation.** The Hessian times a trial matrix $\mathbf b$ needs only matrix products plus one Fock-like build $\mathbf G([\mathbf R\mathbf S\mathbf b]_S)$. Second-order optimization also scales linearly.
 
 **Where linear scaling comes from.**
 
@@ -86,7 +94,7 @@ Either way, it produces the same SCF sequence as diagonalization, and DIIS still
 2. Fock builds scale linearly: FMM for the Coulomb part, and density sparsity for exchange.
 3. Every optimization step is a sparse product or sum.
 
-!!! example "Numerical checks, water/6-31G at HJO's reference geometry (computed for this note)"
+!!! example "Numerical checks, water/6-31G at the reference geometry (computed for this note)"
     $\mathbf R$ is the converged RHF density. $\mathbf X = 0.1(\mathbf A - \mathbf A^{\mathsf T})$ with $\mathbf A$ random normal.
 
     - **Validity of $\mathbf R(\mathbf X)$.** Symmetry error $2\times10^{-16}$; $\mathrm{Tr}\,\mathbf{RS} - 5 = 9\times10^{-16}$; idempotency error $4\times10^{-16}$.
@@ -99,3 +107,7 @@ Either way, it produces the same SCF sequence as diagonalization, and DIIS still
 ## Source
 
 Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, Chichester, 2000), Secs. 10.7 and 10.8.2, pp. 465-478 and 480-481, Eqs. (10.7.1)-(10.7.107) and (10.8.9)-(10.8.15), Fig. 10.1. HJO's references [8] (McWeeny) and [9, 11-15] are not re-checked here. Checks computed for this note with NumPy, SciPy and PySCF 2.14 (`hjo/c10/dens.py`).
+
+Book items referred to in the text (HJO): Sec. 10.7 (Why use the density matrix); Secs. 10.7.9-10.7.10 (Energy, gradient and the density-based SCF step); Sec. 10.8.2 (Energy, gradient and the density-based SCF step).
+
+The purification condition is Helgaker, Jørgensen and Olsen, Eq. (10.7.57), and the second-order equations their Eq. (10.7.106); the water geometry is their reference geometry.

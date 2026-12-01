@@ -12,6 +12,16 @@ order: 30
 date: 2026-11-15
 ---
 
+## Introduction
+
+A particle can pass through a barrier higher than its energy ([[one-dimensional-scattering-and-transfer-matrix]]). For real barriers, whose height varies smoothly, the exact transmission is rarely available, but WKB gives a simple and accurate estimate.
+
+**The result.** The transmission probability is approximately $e^{-2\gamma}$, with $\gamma=\frac1\hbar\int\sqrt{2m(V-E)}\,dx$ across the forbidden region. Being the exponential of an integral, tunnelling is extremely sensitive to the barrier's width and height and to the particle's mass: doubling the width squares an already small probability. That is why electrons tunnel readily, protons sometimes (in proton-transfer and enzyme chemistry), and heavier atoms hardly at all.
+
+**A famous application.** In 1928 Gamow explained alpha decay as an alpha particle tunnelling out through the Coulomb barrier of the nucleus. The model accounts for an enormous range of lifetimes, from fractions of a second to billions of years, from modest changes in energy.
+
+**How this note gets there.** It derives the WKB transmission, tests it against exact results for rectangular, Eckart and parabolic barriers, applies Gamow's theory to five nuclides, and lists other uses.
+
 ## Transmission through a barrier
 
 A particle of energy $E$ meets a barrier that is classically forbidden between $x_1$ and $x_2$ ($V>E$ there). To the left $\psi = Ae^{ikx} + Be^{-ikx}$, to the right $\psi = Fe^{ikx}$, and the transmission probability is $T = |F|^2/|A|^2$ ([[one-dimensional-scattering-and-transfer-matrix]]). Inside the barrier the WKB solution of [[wkb-approximation]] is
@@ -120,7 +130,7 @@ Because $\gamma$ is large, $\ln\tau$ is dominated by $2K_1Z/\sqrt E$: the logari
 
 !!! example "Five alpha emitters"
 
-    Take $r_1 = (1.07\ \text{fm})A^{1/3}$ (Griffiths' value), $v$ from $E = \tfrac12mv^2$, and the approximate $\gamma$ above. $Z$ is the daughter's charge.
+    Take $r_1 = (1.07\ \text{fm})A^{1/3}$, $v$ from $E = \tfrac12mv^2$, and the approximate $\gamma$ above. $Z$ is the daughter's charge.
 
     | parent | $E$ (MeV) | $Z$ | $r_1$ (fm) | $r_2$ (fm) | $\gamma$ | $\tau$ model (s) | $\tau$ measured (s) | $\log_{10}$ ratio |
     |---|---|---|---|---|---|---|---|---|
@@ -149,3 +159,5 @@ Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge
 Not from Griffiths or Sakurai: the Eckart transmission formula and the statement that $1/(1 + e^{2\gamma})$ is exact for the parabolic barrier. Both were checked here by numerical integration of the Schrödinger equation. Original references, quoted from memory and to verify: C. Eckart, Phys. Rev. 35, 1303 (1930); E. C. Kemble, Phys. Rev. 48, 549 (1935); G. Gamow, Z. Phys. 51, 204 (1928); R. W. Gurney and E. U. Condon, Nature 122, 439 (1928).
 
 All numbers are computed in `griffiths/ch09_wkb.py` (sections C, D and F).
+
+The nuclear radius $r_1 = (1.07\ \text{fm})A^{1/3}$ is Griffiths's value.

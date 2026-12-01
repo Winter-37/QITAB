@@ -13,6 +13,16 @@ order: 60
 date: 2026-11-07
 ---
 
+## Introduction
+
+CCSD is the workhorse of accurate quantum chemistry and the basis of CCSD(T). Turning the formal projections into a working program requires explicit equations, organized so that the cost is as low as possible. This note gives the equations in the form used by most spin-orbital codes.
+
+**The setting.** The coupled-cluster equations are projections of the similarity-transformed Hamiltonian. With singles and doubles, writing them out directly gives many terms, some of which look as though they cost $o^4v^4$ or more.
+
+**The result.** The energy is $E = \sum f_{ia}t_i^a + \tfrac14\sum\langle ij\|ab\rangle t_{ij}^{ab} + \tfrac12\sum\langle ij\|ab\rangle t_i^at_j^b$, and there are two residual equations, one for singles and one for doubles. Grouping terms with **effective doubles** $\tau$, $\tilde\tau$ and the **Stanton–Gauss intermediates** ($F$ and $W$ arrays) turns every expensive-looking product into a sequence of contractions. The most expensive costs $o^2v^4$ (the particle–particle ladder), so CCSD scales as $n^6$. The equations hold in any spin-orbital basis, canonical or not.
+
+**How this note gets there.** It states the equations, defines the intermediates, writes the residuals, analyses the cost, and checks an independent implementation against PySCF.
+
 ## The equations to be solved
 
 **Setup.** Notation as in [[normal-ordering-and-wicks-theorem]]: spin orbitals, $\langle pq||rs\rangle$ antisymmetrized physicists' integrals, Fock matrix $f_{pq}$ of the reference.

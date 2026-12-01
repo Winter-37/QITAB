@@ -12,6 +12,16 @@ order: 14
 date: 2026-11-14
 ---
 
+## Introduction
+
+An electric field pulls the electron and the nucleus of an atom in opposite directions, distorting the charge cloud and shifting the energy levels: the **Stark effect**. How easily the cloud distorts is measured by the **polarizability**, which controls refractive indices, dispersion forces between molecules and the response of molecules to light.
+
+**The familiar picture.** A spring stretched by a force stores an energy proportional to the force squared. An atom without a permanent dipole behaves the same way: the field induces a dipole proportional to the field, and the energy drops by an amount proportional to the field squared.
+
+**The result.** By parity, the ground state of hydrogen has no first-order shift; its shift is second order, $-\tfrac12\alpha\mathcal E^2$, with $\alpha=\tfrac92a_0^3$ (in units of $4\pi\varepsilon_0$), obtained here exactly. The $n=2$ level is different. Because 2s and 2p have the same energy, the field mixes them and the shift is *linear* in the field, as for a molecule with a permanent dipole.
+
+**How this note gets there.** It sets up the perturbation and its selection rules, computes the ground-state polarizability exactly and by summing over states, treats the $n=2$ level with degenerate perturbation theory, and lists caveats.
+
 ## Setup and selection rules
 
 A uniform field $\boldsymbol{\mathcal E} = \mathcal E\,\hat{\mathbf z}$ adds the potential energy of the electron (charge $-e$)
@@ -67,7 +77,7 @@ $$
 \alpha = \frac92\,a_0^3\ \ (\text{Gaussian units})\qquad\text{or}\qquad \alpha = \frac92\,(4\pi\varepsilon_0)\,a_0^3 = 7.42\times10^{-41}\ \mathrm{C\,m^2/V} ,
 $$
 
-a polarizability volume of $0.667$ Å$^3$. This closed-form route is often called the Dalgarno-Lewis method; Griffiths sets it as a problem and Sakurai quotes the result.
+a polarizability volume of $0.667$ Å$^3$. This closed-form route is often called the Dalgarno-Lewis method.
 
 ### How the sum over states converges
 
@@ -129,7 +139,7 @@ $L_z$ commutes with $H'$, which is why $m$ stays a good quantum number and the $
 ## Caveats
 
 - With the field on, the potential $-e^2/(4\pi\varepsilon_0r) + e\mathcal Ez$ falls without limit for $z\to-\infty$. No state is strictly bound: the electron can tunnel out, and the perturbation series is asymptotic. For laboratory fields the ionization rate of low levels is negligible.
-- For $n = 3$ the same method gives a $9\times9$ matrix that splits into blocks of fixed $m$ (Griffiths' Problem 7.46).
+- For $n = 3$ the same method gives a $9\times9$ matrix that splits into blocks of fixed $m$.
 
 ## Source
 
@@ -138,3 +148,5 @@ Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge
 Sakurai and Napolitano, *Modern Quantum Mechanics* (3rd ed., Cambridge University Press, 2021), Sec. 5.1, Eqs. (5.62)-(5.72), pp. 297-299 (quadratic effect, bounds and the exact polarizability), and Sec. 5.2, Eqs. (5.89)-(5.94), pp. 303-304 (linear effect for $n = 2$).
 
 The first-order wave function, $\langle200|z|210\rangle$, the closed form for $|\langle n10|z|100\rangle|^2$ (checked against direct integration for $n = 2$) and the table of partial sums are computed in `griffiths/ch07_perturbation.py` (section E) with SymPy. The closed form itself is a standard result, not quoted from either book.
+
+Griffiths sets the closed-form polarizability as a problem and Sakurai quotes the result; the $n = 3$ case is Griffiths Problem 7.46.

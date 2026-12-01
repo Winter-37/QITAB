@@ -12,6 +12,16 @@ order: 30
 date: 2026-11-15
 ---
 
+## Introduction
+
+Most time-dependent problems cannot be solved exactly, but often the time-dependent part is weak: the electric field of ordinary light acting on a molecule is tiny compared with the fields inside it. The transition amplitudes can then be expanded in powers of the perturbation.
+
+**The idea in words.** Start in a stationary state $i$. To first order, the amplitude to be found later in state $n$ is the matrix element of the perturbation between the two states, times its Fourier component at the transition frequency $(E_n-E_i)/\hbar$. A perturbation can drive a transition only if it contains a frequency matching the energy gap.
+
+**The result.** For light this is the resonance condition of spectroscopy: a sinusoidal perturbation of frequency $\omega$ causes absorption when $\hbar\omega\approx E_n-E_i$ and stimulated emission when $\hbar\omega\approx E_i-E_n$. The transition probability rises sharply as the frequency approaches resonance, until first-order theory breaks down.
+
+**How this note gets there.** It sets up the expansion from the Dyson series, works a constant perturbation switched on suddenly and a sinusoidal one, states when the approximation is valid, and tests it on the forced harmonic oscillator, which has an exact answer.
+
 ## The expansion
 
 Let $H = H_0 + V(t)$ with $H_0|n\rangle = E_n|n\rangle$, and let the system be in $|i\rangle$ at time $t_0$. The amplitude to be found in $|n\rangle$ at time $t$ is $c_n(t) = \langle n|U_I(t,t_0)|i\rangle$, and the Dyson series of [[interaction-picture-and-dyson-series]] gives $c_n = c_n^{(0)} + c_n^{(1)} + c_n^{(2)} + \cdots$ with
@@ -75,7 +85,7 @@ $$
 P_{i\to n}(t)\approx\frac{4|\mathcal V_{ni}|^2}{\hbar^2}\,\frac{\sin^2[(\omega_{ni}\mp\omega)t/2]}{(\omega_{ni}\mp\omega)^2} .
 $$
 
-For a real perturbation $V\cos\omega t$, $\mathcal V = V/2$ and this is Griffiths' $P = |V_{ab}|^2\sin^2[(\omega_0 - \omega)t/2]/[\hbar^2(\omega_0 - \omega)^2]$.
+For a real perturbation $V\cos\omega t$, $\mathcal V = V/2$ and this gives $P = |V_{ab}|^2\sin^2[(\omega_0 - \omega)t/2]/[\hbar^2(\omega_0 - \omega)^2]$.
 
 Since $|\mathcal V_{ni}|^2 = |\mathcal V^\dagger_{in}|^2$, the probability of $i\to n$ by emission equals that of $n\to i$ by absorption: **detailed balance**.
 
@@ -118,3 +128,5 @@ Sakurai and Napolitano, *Modern Quantum Mechanics* (3rd ed., Cambridge Universit
 The Gaussian-pulse example and its numbers are my own (the exactness of the Poisson distribution is the content of Griffiths' Problem 11.36), computed in `griffiths/ch11_dynamics.py` (section B).
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Sec. 9.8, pp. 256-258 (time-dependent perturbation theory).
+
+The resonance formula in this form is Griffiths's.

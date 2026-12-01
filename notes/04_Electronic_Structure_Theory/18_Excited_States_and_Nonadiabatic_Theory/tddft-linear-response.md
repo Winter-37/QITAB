@@ -1,7 +1,7 @@
 ---
 id: tddft-linear-response
 title: TDDFT linear response - the Kohn-Sham quasienergy, the adiabatic approximation, the exchange-correlation kernel in the A and B matrices, and why beryllium's triplet is stable in B3LYP but not in Hartree-Fock
-summary: Time-dependent Kohn-Sham response has the same structure as TDHF. The linear response function is −Ω[1]†(E[2] − ωS[2])⁻¹V[1], but the Hessian comes from a Kohn-Sham quasienergy functional. Exact exchange is scaled by the hybrid fraction c_x, and an exchange-correlation kernel f_xc = δ²E_xc/δρδρ is added. In the adiabatic approximation f_xc is the second derivative of the ground-state functional, local in time. For closed shells and LDA the singlet A and B matrices get 2∫f_xc φ_iφ_aφ_jφ_b in addition to 2(ia|jb), and the triplet ones ∫(f↑↑ − f↑↓)φ_iφ_aφ_jφ_b; both verified against PySCF to 10⁻¹⁵. For beryllium/6-31G the kernel removes the HF triplet instability: B3LYP puts the 2p ³P state at 2.08 eV and 2p ¹P at 5.30 eV (NRS: 2.05 and 5.30; experiment 2.32 and 5.28).
+summary: Time-dependent Kohn-Sham response has the same structure as TDHF. The linear response function is −Ω[1]†(E[2] − ωS[2])⁻¹V[1], but the Hessian comes from a Kohn-Sham quasienergy functional. Exact exchange is scaled by the hybrid fraction c_x, and an exchange-correlation kernel f_xc = δ²E_xc/δρδρ is added. In the adiabatic approximation f_xc is the second derivative of the ground-state functional, local in time. For closed shells and LDA the singlet A and B matrices get 2∫f_xc φ_iφ_aφ_jφ_b in addition to 2(ia|jb), and the triplet ones ∫(f↑↑ − f↑↓)φ_iφ_aφ_jφ_b; both verified against PySCF to 10⁻¹⁵. For beryllium/6-31G the kernel removes the HF triplet instability: B3LYP puts the 2p ³P state at 2.08 eV and 2p ¹P at 5.30 eV (published: 2.05 and 5.30; experiment 2.32 and 5.28).
 status: in-progress
 kind: theory
 level: advanced
@@ -13,6 +13,18 @@ key: tddftab
 order: 10
 date: 2026-11-24
 ---
+
+## Introduction
+
+Time-dependent DFT is by far the most widely used method for electronic excitation energies of medium and large molecules. In its linear-response form it has the same structure as time-dependent Hartree–Fock, with the exchange term modified by the exchange–correlation functional.
+
+**The familiar picture.** TDHF gives excitation energies from the electronic Hessian, a matrix pair $\mathbf A$ and $\mathbf B$ built from orbital-energy differences and two-electron integrals. Kohn–Sham DFT replaces exact exchange by an approximate exchange–correlation potential.
+
+**The result.** The TDDFT linear response function has the same form as in TDHF, with the Hessian taken from a Kohn–Sham quasienergy functional. Exact exchange is scaled by the hybrid fraction $c_x$, and an **exchange–correlation kernel** $f_{xc} = \delta^2E_{xc}/\delta\rho\,\delta\rho$ is added. In the **adiabatic approximation** the kernel is the second derivative of the ground-state functional, local in time. For closed shells, singlet and triplet excitations get different kernel terms. The kernel cures a classic TDHF failure, the triplet instability of beryllium. Charge-transfer excitations, Rydberg states and double excitations remain hard.
+
+**How this note gets there.** It goes from TDHF to TDDFT, writes the $\mathbf A$ and $\mathbf B$ matrices with a kernel, explains the beryllium triplet, works an example, and lists the limitations.
+
+## Units and notation
 
 Atomic units; closed-shell Kohn-Sham reference with real spatial orbitals $\phi_p$, $i,j$ occupied, $a,b$ virtual, orbital energies $\varepsilon_p$. $(pq|rs)$ are chemists' integrals. $c_x$ is the fraction of exact exchange ($c_x = 0$ for LDA/GGA, $0.2$ for B3LYP, $1$ for HF). Matrices use unit-normalized singlet and triplet excitation operators (NRS's are larger by 2).
 
@@ -65,8 +77,8 @@ This is the modern sign of $\mathbf B$, as in [[polarization-propagator-rpa]]; N
 
 ## Worked example
 
-!!! example "Beryllium, 6-31G, B3LYP (NRS Tables 7.3-7.4; recomputed for this note with PySCF 2.15.1)"
-    KS orbital energies: −4.0645 (1s), −0.2238 (2s), −0.0361 (2p), 0.2882 (3p), 0.3156 (3s). NRS list −4.0608, −0.2206, −0.0330, 0.2911 and 0.3186. The 3 mEh shift was not traced; it is presumably a difference in the B3LYP definition or grid. Blocks for $2s\to2p_z,3p_z$ in NRS's normalization and sign (NRS in parentheses; off-diagonal signs depend on orbital phases):
+!!! example "Beryllium, 6-31G, B3LYP (recomputed for this note with PySCF 2.15.1)"
+    KS orbital energies: −4.0645 (1s), −0.2238 (2s), −0.0361 (2p), 0.2882 (3p), 0.3156 (3s). The published values are −4.0608, −0.2206, −0.0330, 0.2911 and 0.3186. The 3 mEh shift was not traced; it is presumably a difference in the B3LYP definition or grid. Blocks for $2s\to2p_z,3p_z$ in NRS's normalization and sign (published in parentheses; off-diagonal signs depend on orbital phases):
 
     | | $\mathbf A$ | $\mathbf B$ |
     |---|---|---|
@@ -76,7 +88,7 @@ This is the modern sign of $\mathbf B$, as in [[polarization-propagator-rpa]]; N
     - **Stability.** The triplet $\mathbf A-\mathbf B$ (NRS sign) has eigenvalues 0.0856 and 0.8069, both positive: stable, unlike HF ($-0.0274$).
     - **$\mathbf A+\mathbf B$.** It has eigenvalues 0.2704 and 0.9037 in both spin cases, as the structure above requires.
 
-    | State | TDDFT/B3LYP (this note) | NRS 6-31G | NRS t-aug-cc-pVTZ | TDHF 6-31G | Experiment |
+    | State | TDDFT/B3LYP (this note) | Published 6-31G | Published t-aug-cc-pVTZ | TDHF 6-31G | Experiment |
     |---|---:|---:|---:|---:|---:|
     | $2p\ {}^3P^o$ | 2.077 eV | 2.05 | 2.08 | imaginary | 2.32 |
     | $2p\ {}^1P^o$ | 5.300 eV | 5.30 | 4.89 | 5.158 | 5.28 |
@@ -90,7 +102,7 @@ This is the modern sign of $\mathbf B$, as in [[polarization-propagator-rpa]]; N
 
 ## Limitations
 
-These are general knowledge, not covered by NRS's section; mark for verification against a TDDFT text.
+These are general knowledge (to verify against a TDDFT text).
 
 - **Adiabatic kernel.** A frequency-independent kernel cannot describe states of dominant double-excitation character.
 - **Charge transfer.** With semilocal functionals, long-range charge-transfer excitations are strongly underestimated, because the kernel decays too fast and $\varepsilon_a-\varepsilon_i$ is too small. Range-separated hybrids are the usual remedy.
@@ -99,3 +111,5 @@ These are general knowledge, not covered by NRS's section; mark for verification
 ## Source
 
 Norman, Ruud and Saue, *Principles and Practices of Molecular Properties: Theory, Modeling, and Simulations* (Wiley, 2018), Sec. 7.3.1, Eqs. (7.114)–(7.120); Sec. 7.3.4, Tables 7.3–7.4 and Fig. 7.8. The closed-shell singlet and triplet kernel expressions of Eq. [[#tddftab]] are derived here and checked numerically; Casida's form is general knowledge. The calculations are in `Claude outputs/part4_response_batchA.py`, section H.
+
+The beryllium example is Norman, Ruud and Saue, Tables 7.3-7.4; the limitations are not covered in their section.

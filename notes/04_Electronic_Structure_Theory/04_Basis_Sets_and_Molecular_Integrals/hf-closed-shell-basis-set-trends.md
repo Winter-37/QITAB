@@ -1,7 +1,7 @@
 ---
 id: hf-closed-shell-basis-set-trends
 title: Hartree-Fock basis-set trends for small closed-shell molecules
-summary: RHF total energies, Koopmans ionization potentials, dipole moments, and hydrogenation energies for H2, N2, CO, CH4, NH3, H2O, FH with STO-3G, 4-31G, 6-31G*, 6-31G**, recomputed with PySCF at Szabo's standard geometries and compared with his tables and Hartree-Fock limits.
+summary: RHF total energies, Koopmans ionization potentials, dipole moments, and hydrogenation energies for H2, N2, CO, CH4, NH3, H2O, FH with STO-3G, 4-31G, 6-31G*, 6-31G**, recomputed with PySCF at standard geometries and compared with published tables and Hartree-Fock limits.
 status: in-progress
 kind: reference
 level: intermediate
@@ -12,9 +12,19 @@ order: 60
 date: 2026-11-03
 ---
 
+## Introduction
+
+Seeing how results change from basis to basis is the quickest way to learn what a basis set can and cannot do. This note runs seven closed-shell molecules through four Pople basis sets and compares their total and reaction energies.
+
+**The setting.** By now the Hartree–Fock method and the Pople basis sets have both been introduced. What remains is to see which properties need which functions.
+
+**The result.** Total energies fall steadily with each larger basis but stay well above the Hartree–Fock limit, even with 6-31G**. Some steps change nothing for some molecules: H₂ has no heavy atom for the first star to polarize, and N₂ and CO have no hydrogens for the second. For hydrogenation energies, Hartree–Fock predicts both reactions exothermic, but the errors change size and even order from basis to basis. Small basis sets can give right-looking numbers through error cancellation, and converging the basis does not converge to experiment, because the correlation contribution to reaction energies that break bonds is large.
+
+**How this note gets there.** It fixes the molecules and geometries, tabulates total energies and reaction energies in each basis (ionization potentials and dipoles are in the notes on Koopmans' theorem and population analysis), and gives the code.
+
 ## Setup
 
-**Calculations.** RHF in PySCF 2.14 with Cartesian $d$ functions (as in the original Pople 6-31G* definition). The geometries are Szabo Table 3.10 (bohr):
+**Calculations.** RHF in PySCF 2.14 with Cartesian $d$ functions (as in the original Pople 6-31G* definition). The geometries are (bohr):
 
 | Molecule | $R$ (bohr) | Angle |
 |---|---|---|
@@ -26,11 +36,11 @@ date: 2026-11-03
 | H$_2$O | 1.809 | HOH 104.52° |
 | FH | 1.733 | |
 
-**Purpose.** This reproduces Szabo Sec. 3.7 with a modern code, so the numbers can be regenerated and extended to other basis sets.
+**Purpose.** This reproduces a classic set of basis-set comparisons with a modern code, so the numbers can be regenerated and extended to other basis sets.
 
 ## Total energies (hartree)
 
-| Molecule | STO-3G | 4-31G | 6-31G* | 6-31G** | HF limit (Szabo) |
+| Molecule | STO-3G | 4-31G | 6-31G* | 6-31G** | HF limit (quoted) |
 |---|---:|---:|---:|---:|---:|
 | H$_2$ | −1.117 | −1.127 | −1.127 | −1.131 | −1.134 |
 | N$_2$ | −107.496 | −108.754 | −108.943 | −108.943 | −108.997 |
@@ -40,14 +50,14 @@ date: 2026-11-03
 | H$_2$O | −74.963 | −75.907 | −76.011 | −76.023 | −76.065 |
 | FH | −98.571 | −99.887 | −100.003 | −100.011 | −100.071 |
 
-**Agreement with Szabo.** Every entry agrees with Szabo Tables 3.11-3.13 to the three decimals printed. The one exception is N$_2$/6-31G*: −108.943 here vs −108.942 printed, a last-digit rounding difference.
+**Agreement with the published tables.** Every entry agrees to the three decimals printed. The one exception is N$_2$/6-31G*: −108.943 here vs −108.942 printed, a last-digit rounding difference.
 
 **Duplicate columns.** Two pairs of columns are identical by construction:
 
 - H$_2$ 6-31G* = 4-31G: no heavy atoms to polarize, and no core for the 6-primitive contraction to improve.
 - N$_2$, CO 6-31G** = 6-31G*: no hydrogens.
 
-The Hartree-Fock-limit column is quoted from Szabo's tables (Schulman-Kaufman 1970; Hariharan-Pople 1973) and was not recomputed.
+The Hartree-Fock-limit column is quoted (Schulman-Kaufman 1970; Hariharan-Pople 1973) and was not recomputed.
 
 ## Koopmans ionization potentials and dipoles
 
@@ -55,16 +65,16 @@ See [[koopmans-theorem]] (first IPs) and [[population-analysis]] (dipoles) for t
 
 ## Reaction energies
 
-Hydrogenation energies $\Delta E$ (electronic, no zero-point or thermal corrections), kcal/mol, using 1 hartree = 627.5095 kcal/mol (Szabo Ex. 3.32):
+Hydrogenation energies $\Delta E$ (electronic, no zero-point or thermal corrections), kcal/mol, using 1 hartree = 627.5095 kcal/mol:
 
 | Reaction | STO-3G | 4-31G | 6-31G* | 6-31G** | HF limit |
 |---|---:|---:|---:|---:|---:|
 | CO + 3H$_2\to$ CH$_4$ + H$_2$O | −72.2 | −71.9 | −55.3 | −58.8 | −60.9 |
 | N$_2$ + 3H$_2\to$ 2NH$_3$ | −39.0 | −44.5 | −28.4 | −33.8 | −32.0 |
 
-The HF-limit column uses Szabo's tabulated limit energies.
+The HF-limit column uses the same quoted limit energies.
 
-**Comparison with experiment.** The experimental 0 K reaction enthalpies are −45.894 (CO) and −18.604 (N$_2$) kcal/mol (as quoted in Szabo). These include zero-point energy, which must be added to $\Delta E$ before comparing. Hartree-Fock predicts both reactions exothermic, with errors that change size and even ordering with the basis. Small basis sets give right-looking numbers partly through error cancellation. Converging the basis does not converge to experiment, because the correlation contribution to bond-breaking reaction energies is large.
+**Comparison with experiment.** The experimental 0 K reaction enthalpies are −45.894 (CO) and −18.604 (N$_2$) kcal/mol (quoted). These include zero-point energy, which must be added to $\Delta E$ before comparing. Hartree-Fock predicts both reactions exothermic, with errors that change size and even ordering with the basis. Small basis sets give right-looking numbers partly through error cancellation. Converging the basis does not converge to experiment, because the correlation contribution to bond-breaking reaction energies is large.
 
 ## Code
 
@@ -83,3 +93,7 @@ for basis in ["sto-3g", "4-31g", "6-31g*", "6-31g**"]:
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 3.7, pp. 190-205, Tables 3.10-3.13, Ex. 3.32. All values in the first four columns computed for this note.
+
+Book items referred to in the text (Szabo): Ex. 3.32 (Reaction energies).
+
+The geometries are Szabo and Ostlund's Table 3.10; the calculations reproduce their Sec. 3.7 and Tables 3.11-3.13, and the Hartree-Fock limits and experimental reaction enthalpies are as quoted there.

@@ -16,7 +16,7 @@ The chapter is about computing $f$ from $V$. There are two routes: an exact one 
 
 - **Scattering is how interactions are measured.** The nucleus was discovered through the angular distribution of scattered α particles. Much of what is known about interatomic and nuclear forces comes from cross sections, not spectra.
 - **It is the other half of the spectrum.** A Hamiltonian with bound states usually also has a continuum above them. Molecules have one above the ionization threshold. Resonances are states that sit in that continuum for a finite time, and their widths are lifetimes.
-- **Its tools reappear in many-body theory.** Scattering is first rewritten with the outgoing Green's function $(E-\hat H_0+i\epsilon)^{-1}$. The result is an integral equation, the Lippmann–Schwinger equation $|\psi\rangle = |\phi\rangle + \hat G_0^{(+)}\hat V|\psi\rangle$. It has the same structure as the Dyson equation for the many-electron Green's function (Part 4, Chapter 17), and iterating it (the Born series) is perturbation theory in $\hat V$.
+- **Its tools reappear in many-body theory.** Scattering is first rewritten with the outgoing Green's function $(E-\hat H_0+i\epsilon)^{-1}$. The result is an integral equation, the Lippmann–Schwinger equation $|\psi\rangle = |\phi\rangle + \hat G_0^{(+)}\hat V|\psi\rangle$. It has the same structure as the Dyson equation for the many-electron Green's function (Part 4, Chapter 16), and iterating it (the Born series) is perturbation theory in $\hat V$.
 
 ## Where it shows up for a chemist
 
@@ -37,6 +37,6 @@ The chapter is about computing $f$ from $V$. There are two routes: an exact one 
 
 **Needs.** Chapter 4 (central potentials, spherical harmonics, angular momentum). One-dimensional scattering and the finite well from Chapter 2. The single-particle Green's function from Chapter 8. Spherical Bessel functions (Part 0, Chapter 6: [[spherical-bessel-functions|spherical Bessel functions]]). Chapter 9 (WKB) supplies the tunnelling picture of resonance widths.
 
-**Leads to.** The golden rule of Chapter 11 ([[fermi-golden-rule-and-decay-width|golden rule]]) gives the Born cross section by another route. Green's functions and propagators return in Part 4, Chapter 17.
+**Leads to.** The golden rule of Chapter 11 ([[fermi-golden-rule-and-decay-width|golden rule]]) gives the Born cross section by another route. Green's functions and propagators return in Part 4, Chapter 16.
 
 **Planned sections:** identical-particle scattering; the eikonal approximation; Coulomb scattering treated exactly.

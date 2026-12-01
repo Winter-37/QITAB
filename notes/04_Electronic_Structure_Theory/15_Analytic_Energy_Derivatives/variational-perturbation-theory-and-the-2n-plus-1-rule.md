@@ -14,6 +14,18 @@ order: 110
 date: 2026-11-24
 ---
 
+## Introduction
+
+Why do second derivatives of a variational energy need only first-order wave-function response, and third derivatives too? Differentiating the stationarity condition order by order gives a general answer, Wigner's $2n+1$ rule, and it says which expressions for the derivatives are most accurate.
+
+**The familiar picture.** In perturbation theory the first-order wave function gives the energy through third order. The same structure appears for any energy that is stationary in its parameters.
+
+**The result.** If an energy is stationary in its parameters at every perturbation strength, differentiating the stationarity condition gives one linear response equation per order, all with the same Hessian. The second derivative needs only first-order parameters. It can be written asymmetrically, with an error linear in the error of the parameters, or symmetrically, with an error quadratic in it. The third derivative still needs only first-order parameters, the fourth needs second-order ones: $n$th-order parameters fix derivatives through order $2n+1$. For non-variational energies, the Lagrangian multipliers obey a $2n+2$ rule.
+
+**How this note gets there.** It distinguishes total and partial derivatives, derives the response equations and energy derivatives, extends the rule to non-variational energies, and checks it numerically.
+
+## Notation
+
 $E(\boldsymbol\lambda,\boldsymbol\varepsilon)$ is an energy function of variational parameters $\boldsymbol\lambda$ (orbital rotations, CI coefficients) and perturbation strengths $\boldsymbol\varepsilon$ (fields, nuclear displacements). Subscripts on $E$ denote partial derivatives, e.g. $E_{A i} = \partial^2E/\partial\varepsilon_A\partial\lambda_i$, with $A, B, C, D$ for perturbations and $i, j, k, l$ for parameters, summed when repeated. A prime on $\lambda$ denotes a derivative of the optimal parameters, $\lambda^A_i = \partial\lambda_i/\partial\varepsilon_A$. All derivatives are taken at $\boldsymbol\varepsilon = 0$.
 
 ## Total and partial derivatives
@@ -63,7 +75,7 @@ With exact $\boldsymbol\lambda^A$ the two agree: insert Eq. [[#first]] into the 
 - **Asymmetric form.** The error is $E_{Ai}\delta_i$, linear in the error of the response.
 - **Symmetric form.** For $A = B$ the error is exactly $\boldsymbol\delta^{\mathsf T}\mathbf E_{\lambda\lambda}\boldsymbol\delta$, quadratic, since Eq. [[#sym]] is stationary in $\boldsymbol\lambda^A$.
 
-NRS cite H. Sellers, Int. J. Quantum Chem. 30, 433 (1986) for the higher accuracy of the symmetric form.
+The higher accuracy of the symmetric form is shown by H. Sellers, Int. J. Quantum Chem. 30, 433 (1986).
 
 **Third order: only first-order parameters.** Differentiating Eq. [[#asym]] brings in $\lambda^{BC}$ through the term $E_{Ai}\lambda^{BC}_i$. By Eq. [[#first]], $E_{Ai} = -E_{ij}\lambda^A_j$, so this term becomes $-\lambda^A_jE_{ji}\lambda^{BC}_i$. Eq. [[#second]] (for the pair $B, C$) then replaces $E_{ij}\lambda^{BC}_i$ by terms with first-order parameters only. The result is
 
@@ -87,7 +99,7 @@ the third derivative of the energy along the *straight line* through parameter s
 
 ## Non-variational energies and the 2n + 2 rule
 
-**Lagrangian.** When the energy is not stationary in all parameters (CI on HF orbitals, MP2, coupled cluster), it is made stationary with multipliers $\bar{\boldsymbol\lambda}$, as in [[lagrangian-for-nonvariational-energies]]. For CI with HF orbitals NRS write $L = E_{CI}(\mathbf R,\boldsymbol\kappa) + \bar\kappa_{pq}\,\partial E_{HF}/\partial\kappa_{pq}$. Stationarity gives:
+**Lagrangian.** When the energy is not stationary in all parameters (CI on HF orbitals, MP2, coupled cluster), it is made stationary with multipliers $\bar{\boldsymbol\lambda}$, as in [[lagrangian-for-nonvariational-energies]]. For CI with HF orbitals, $L = E_{CI}(\mathbf R,\boldsymbol\kappa) + \bar\kappa_{pq}\,\partial E_{HF}/\partial\kappa_{pq}$. Stationarity gives:
 
 - the CI conditions;
 - the HF conditions;
@@ -95,7 +107,7 @@ the third derivative of the energy along the *straight line* through parameter s
 
 **First derivative.** $dL/d\varepsilon_A = \partial E_{CI}/\partial\varepsilon_A + \bar\kappa_{pq}\,\partial^2E_{HF}/\partial\varepsilon_A\partial\kappa_{pq}$, with zeroth-order multipliers only.
 
-**2n + 2 rule.** In the second derivative of $L$, the first-order multipliers multiply the left-hand side of the first-order HF response equation, which vanishes. So multipliers through order $n$ give derivatives through order $2n+2$. The second derivative needs first-order parameters but only zeroth-order multipliers. NRS cite Helgaker et al., Chem. Rev. 112, 543 (2012) for the proof.
+**2n + 2 rule.** In the second derivative of $L$, the first-order multipliers multiply the left-hand side of the first-order HF response equation, which vanishes. So multipliers through order $n$ give derivatives through order $2n+2$. The second derivative needs first-order parameters but only zeroth-order multipliers. The proof is in Helgaker et al., Chem. Rev. 112, 543 (2012).
 
 ## Worked example
 
@@ -115,3 +127,5 @@ the third derivative of the energy along the *straight line* through parameter s
 ## Source
 
 Norman, Ruud and Saue, *Principles and Practices of Molecular Properties: Theory, Modeling, and Simulations* (Wiley, 2018), Appendix H, pp. 445–450, Eqs. (H.1)–(H.25), and Sec. 5.5, Eqs. (5.171) and (5.190) for the time-dependent analogue. The line form, Eq. [[#line]], is an observation made here; it is equivalent to Eq. (H.17) for a single linear perturbation. The calculations are in `Claude outputs/part4_response_batchA.py`, section F (PySCF 2.15.1).
+
+The Sellers and Helgaker et al. references are as cited by Norman, Ruud and Saue (to verify).

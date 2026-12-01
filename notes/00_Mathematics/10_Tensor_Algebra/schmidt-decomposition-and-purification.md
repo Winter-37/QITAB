@@ -12,6 +12,16 @@ order: 20
 date: 2026-11-17
 ---
 
+## Introduction
+
+Every pure state of a system divided into two parts can be written in a special, simplest form: a single sum of products of matched pairs of states, one from each side. This is the **Schmidt decomposition**, and it is the mathematical heart of entanglement, of the natural-orbital picture, and of tensor-network methods such as DMRG.
+
+**The idea.** Arrange the state's coefficients as a matrix, one index for each part, and take its singular value decomposition. The singular values are the **Schmidt coefficients**: one nonzero coefficient means a product state, several mean entanglement, and their distribution measures how much.
+
+**The result.** Both parts have reduced density matrices with the same nonzero eigenvalues. Conversely, any mixed state of one system can be viewed as part of a pure state of a larger one, its **purification**.
+
+**How this note gets there.** It proves the theorem, draws its consequences, constructs purifications, and shows why no such decomposition exists in general for three parts.
+
 ## The theorem
 
 **Theorem (Schmidt decomposition).** For any pure state $|\psi\rangle$ of a composite system $AB$ there are orthonormal states $|i_A\rangle$ of $A$ and $|i_B\rangle$ of $B$ such that
@@ -44,7 +54,7 @@ The two reduced density operators ([[tensor-products-and-partial-trace]]) have t
 
 **Entanglement.** The state is a product state if and only if its Schmidt number is 1. The **entanglement entropy** $S = -\sum_i\lambda_i^2\ln\lambda_i^2$, the von Neumann entropy of either reduced state ([[density-operators-and-mixed-states]]), measures how entangled a pure bipartite state is. Schmidt coefficients cannot be changed by unitaries acting on $A$ and $B$ separately, so these are properties of the state, not of a basis.
 
-!!! example "Three two-qubit states (Nielsen and Chuang, Exercise 2.79)"
+!!! example "Three two-qubit states"
 
     | state | Schmidt coefficients | Schmidt number | entropy of $\rho^A$ |
     |---|---|---|---|
@@ -83,3 +93,5 @@ $\rho^{AB}$ has eigenvalues $\tfrac23$ and $\tfrac13$, and the eigenvector for $
 Nielsen and Chuang, *Quantum Computation and Quantum Information* (10th anniversary ed., Cambridge University Press, 2010), Sec. 2.5, pp. 109-111: Theorem 2.7 (Schmidt decomposition) and its proof via the singular value decomposition, Eqs. (2.202)-(2.206); Schmidt number; purification, Eqs. (2.207)-(2.211); Exercises 2.76 (unequal dimensions), 2.77 (no tripartite form), 2.79 (the three states), 2.81 (freedom in purifications). Page numbers are those printed in the book.
 
 The W-state argument for Exercise 2.77, the truncation remark and the connection to natural orbitals are my additions; all numbers are computed in `mathematics/part0_batch5.py` (section I).
+
+Book items referred to in the text (Nielsen and Chuang): and Chuang, Exercise 2.79 (Three two-qubit states).

@@ -13,9 +13,19 @@ order: 50
 date: 2026-11-04
 ---
 
+## Introduction
+
+Standard CCSD uses Hartree–Fock orbitals and treats the singles as amplitudes. Several variants change this choice, or simplify the equations, or extend them to open shells. They are worth knowing because they appear in the literature and in programs.
+
+**The setting.** The singles in CCSD mainly relax the orbitals. The same effect could come from optimizing the orbitals directly.
+
+**The result.** **Orbital-optimized CC** replaces the singles by variational orbital rotations. **Brueckner CC** chooses the orbitals so that the singles amplitudes vanish. Both avoid problems caused by Hartree–Fock instabilities, but for ordinary molecules they hardly differ from CCSD: Brueckner CCD for water lies within 0.13 m$E_h$ of CCSD. **QCISD** drops some terms of CCSD; it is size-extensive and costs the same, but it is no better and cannot be used for excited states with EOM-CC. **Spin-restricted open-shell CC** imposes the spin conditions on the amplitudes, so that the wave function stays close to a pure spin state.
+
+**How this note gets there.** It treats orbital-optimized and Brueckner CC, quadratic CI and spin-restricted open-shell CC in turn, with water examples.
+
 ## Orbital-optimized and Brueckner CC
 
-**Two ways to treat single excitations (HJO Sec. 13.8.1).** $e^{\hat T_1}$ and the orbital rotation $e^{-\hat\kappa}$ (with $\kappa_{AI}$ nonredundant occupied-virtual parameters) generate the same state to first order.
+**Two ways to treat single excitations.** $e^{\hat T_1}$ and the orbital rotation $e^{-\hat\kappa}$ (with $\kappa_{AI}$ nonredundant occupied-virtual parameters) generate the same state to first order.
 
 - **$e^{\hat T_1}$.** It changes only the occupied orbitals, nonunitarily.
 - **$e^{-\hat\kappa}$.** It rotates occupied and virtual orbitals together, unitarily.
@@ -33,11 +43,11 @@ $$
 
 **Brueckner CC (BCC).** Keep the singles projections $\langle\mu_1|e^{-\hat T_0}\tilde H e^{\hat T_0}|\text{RHF}\rangle = 0$, but satisfy them by rotating orbitals until $\hat T_1 = 0$. No multipliers are needed.
 
-**When it matters.** Both choose orbitals together with the correlation treatment, in an MCSCF-like way. For ordinary molecules they hardly change the energy: HJO's Fig. 13.5 shows no systematic gain of OCCD over CCSD for water. But where RHF has a singlet instability, as in the allyl radical ([[rhf-instabilities-and-multiple-solutions]]), standard CC inherits the problem and OCC/BCC do not.
+**When it matters.** Both choose orbitals together with the correlation treatment, in an MCSCF-like way. For ordinary molecules they hardly change the energy: published water results show no systematic gain of OCCD over CCSD for water. But where RHF has a singlet instability, as in the allyl radical ([[rhf-instabilities-and-multiple-solutions]]), standard CC inherits the problem and OCC/BCC do not.
 
 ## Quadratic CI
 
-**Definition (HJO Sec. 13.8.2).** Start from the linked CCSD equations and drop:
+**Definition.** Start from the linked CCSD equations and drop:
 
 - every commutator quadratic or higher in $\hat T_1$;
 - additionally, from the doubles equations, $[[\hat H, \hat T_1], \hat T_2]$.
@@ -61,9 +71,9 @@ $$
 
 Dropping the quadratic terms gives CISD and loses extensivity. That history explains the name.
 
-**Verdict (HJO).** QCISD costs the same as CCSD and gives similar energies, slightly worse when singles are large. Its CC Jacobian does not have the EOM structure, so EOM-CC cannot be built on it ([[eom-ccsd-and-size-extensivity]]). HJO see "few compelling reasons" to keep it.
+**Verdict.** QCISD costs the same as CCSD and gives similar energies, slightly worse when singles are large. Its CC Jacobian does not have the EOM structure, so EOM-CC cannot be built on it ([[eom-ccsd-and-size-extensivity]]). There are "few compelling reasons" to keep it.
 
-!!! example "Water/cc-pVDZ, $E - E_{\text{FCI}}$ ($E_h$; HJO FCI; computed for this note)"
+!!! example "Water/cc-pVDZ, $E - E_{\text{FCI}}$ ($E_h$; published FCI; computed for this note)"
     | | $R_{\text{ref}}$ | $2R_{\text{ref}}$ |
     |---|---:|---:|
     | CCSD | 0.003744 | 0.022032 |
@@ -71,12 +81,12 @@ Dropping the quadratic terms gives CISD and loses extensivity. That history expl
     | BCCD (Brueckner, $\max|t_1| < 4\times10^{-8}$) | 0.003872 | 0.022120 |
     | max $|t_i^a|$ in CCSD | 0.008 | 0.106 |
 
-    - **Spread.** All three lie within 0.3 m$E_h$ of each other at both geometries, even at $2R_{\text{ref}}$ where the CCSD singles are sizeable. This is consistent with HJO's statement that the variants mostly coincide unless the reference is unstable.
-    - **OCCD.** PySCF has no OCCD, so HJO's Fig. 13.5 itself was not reproduced. BCCD is the closely related Brueckner variant.
+    - **Spread.** All three lie within 0.3 m$E_h$ of each other at both geometries, even at $2R_{\text{ref}}$ where the CCSD singles are sizeable. This is consistent with the published statement that the variants mostly coincide unless the reference is unstable.
+    - **OCCD.** PySCF has no OCCD, so the published Fig. 13.5 itself was not reproduced. BCCD is the closely related Brueckner variant.
 
 ## Spin-restricted open-shell CC
 
-**The problem (HJO Sec. 13.9.1).** A truncated CC state cannot satisfy the Schrödinger equation and both spin equations in the full projection manifold. There are $3N_D$ equations for $N_D$ amplitudes.
+**The problem.** A truncated CC state cannot satisfy the Schrödinger equation and both spin equations in the full projection manifold. There are $3N_D$ equations for $N_D$ amplitudes.
 
 - **Spin-unrestricted CC.** Solves the $N_D$ Schrödinger projections and ignores spin, so it is spin-contaminated.
 - **Spin-restricted CC.** Starts from a high-spin RHF (ROHF) reference.
@@ -84,9 +94,9 @@ Dropping the quadratic terms gives CISD and loses extensivity. That history expl
   - **Partition.** Diagonalizing $\hat S^2$ in the projection manifold splits it into CSFs $|{}^S\mu\rangle$ of the right spin ($N_S$ of them) and the rest $|{}^Q\mu\rangle$ ($N_Q$).
   - **Equations.** Solve the $N_Q$ spin equations $\langle{}^Q\mu|[\hat S^2]^{\hat T}|\text{RHF}\rangle = 0$ together with the $N_S$ Schrödinger projections onto $|{}^S\mu\rangle$. The Schrödinger projections onto $|{}^Q\mu\rangle$ are not satisfied.
 
-**Total spin (HJO Sec. 13.9.2).** The resulting wave function is not an $\hat S^2$ eigenfunction. But its Lagrangian expectation value is exactly $S(S+1)$, by a Hellmann-Feynman argument with $\alpha\hat S^2$ as the perturbation.
+**Total spin.** The resulting wave function is not an $\hat S^2$ eigenfunction. But its Lagrangian expectation value is exactly $S(S+1)$, by a Hellmann-Feynman argument with $\alpha\hat S^2$ as the perturbation.
 
-**Cost.** In the spin-orbital form it is no cheaper than unrestricted CC. Savings require exploiting the spin equations to remove parameters (HJO Sec. 13.9.4, spin-adapted CCSD).
+**Cost.** In the spin-orbital form it is no cheaper than unrestricted CC. Savings require exploiting the spin equations to remove parameters.
 
 !!! example "Spin contamination in CN radical, cc-pVDZ, $R$ = 2.214 bohr (computed for this note)"
     | Method | $E$ ($E_h$) | $\langle\hat S^2\rangle$ (exact 0.75) |
@@ -96,8 +106,12 @@ Dropping the quadratic terms gives CISD and loses extensivity. That history expl
     | UCCSD on ROHF (unrestricted amplitudes) | −92.480319 | 0.7511 |
 
     - **What UCCSD does.** It removes almost all of UHF's large contamination, since $e^{\hat T}$ partly undoes the spin polarization. A small residue remains.
-    - **What this is not.** It is a comparison point, not HJO's spin-restricted CC, which PySCF does not implement in this form.
+    - **What this is not.** It is a comparison point, not the published spin-restricted CC, which PySCF does not implement in this form.
 
 ## Source
 
 Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, Chichester, 2000), Secs. 13.8-13.9, pp. 698-712, Eqs. (13.8.1)-(13.9.59), Fig. 13.5. Recomputed for this note with PySCF 2.14 (`qcisd`, `bccd`, UCCSD with `spin_square`) in `hjo/c13/misc.py` and `hjo/c13/spincc.py`. HJO's FCI energies are quoted.
+
+Book items referred to in the text (HJO): Sec. 13.8.1 (Orbital-optimized and Brueckner CC); Sec. 13.8.2 (Quadratic CI); Sec. 13.9.1 (Spin-restricted open-shell CC); Sec. 13.9.2 (Spin-restricted open-shell CC); Sec. 13.9.4, spin-adapted CCSD (Spin-restricted open-shell CC).
+
+The OCCD comparison (Fig. 13.5), the QCISD verdict ("few compelling reasons") and the FCI energies are Helgaker, Jørgensen and Olsen's; their spin-restricted CC is not implemented in PySCF.

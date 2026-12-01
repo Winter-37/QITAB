@@ -13,13 +13,19 @@ order: 50
 date: 2026-11-21
 ---
 
-## Overview
+## Introduction
 
-When only some eigenvalues are needed, for example the lowest few or all in a window, the QR iteration does too much work. **Bisection** finds any chosen eigenvalue by counting. **Inverse iteration** then supplies its eigenvector. Both work on the tridiagonal $\mathbf T$ (diagonal $\alpha_i$, off-diagonal $\beta_i\ne0$) produced by [[householder-tridiagonalization]].
+When only some eigenvalues are needed, for example the lowest few or all in a window, QR iteration does too much work. **Bisection** finds any chosen eigenvalue of a tridiagonal $\mathbf T$ by counting, and **inverse iteration** then supplies its eigenvector.
+
+**The familiar picture.** The bisection method for a root of a continuous function: halve an interval that contains a sign change until it is small enough.
+
+**The result.** The signs of the pivots in $\mathbf T-\mu\mathbf 1=\mathbf L\mathbf D\mathbf L^{\mathsf T}$ count the eigenvalues below $\mu$, by Sylvester's law of inertia. That count, the **Sturm count**, costs $O(n)$, and bisection uses it to locate any chosen eigenvalue to one more bit per step. **Inverse iteration** solves $(\mathbf T-\lambda\mathbf 1)\mathbf x=\mathbf v$ with the computed eigenvalue as shift. One or two $O(n)$ solves give the eigenvector, because the near-singular system amplifies exactly the wanted direction. Clustered eigenvalues spoil the orthogonality of the eigenvectors, which then needs explicit Gram–Schmidt.
+
+**How this note gets there.** It derives the Sturm count, gives bisection, power and inverse iteration with their convergence, and works a Sturm table and a near-degenerate example.
 
 ## Counting eigenvalues below μ
 
-For $\mu\in\mathbb R$ define (Lang Eq. (21))
+For $\mu\in\mathbb R$ define
 
 $$
 \delta_1 = \alpha_1-\mu,\qquad
@@ -45,7 +51,7 @@ $$
 \Big[\min_i(\alpha_i-\rho_i),\ \max_i(\alpha_i+\rho_i)\Big],\qquad \rho_i = |\beta_i|+|\beta_{i+1}|\quad(\beta_1 = \beta_{n+1} := 0).
 $$
 
-## Bisection (Lang Algorithm 9)
+## Bisection
 
 Suppose $\nu(a) < k\le\nu(b)$, so that $\lambda_k\in[a,b)$. Evaluate $\nu$ at the midpoint $c$:
 
@@ -56,11 +62,11 @@ Each step costs one $O(n)$ evaluation of Eq. [[#sturm]] and gains exactly one bi
 
 Bisection uses no orthogonal transformations; it is related to Gaussian elimination without pivoting, which is unstable in general. It is nevertheless a stable algorithm with a very small backward error. Disjoint sets of eigenvalues can be computed on different processors.
 
-Its weakness is linear convergence. In practice bisection is used only to **isolate** each eigenvalue in its own interval, and a superlinear root finder (Newton, or Brent's zeroin) finishes the job. If more than about a third of the spectrum is wanted, Lang finds QR-type methods faster on a serial machine.
+Its weakness is linear convergence. In practice bisection is used only to **isolate** each eigenvalue in its own interval, and a superlinear root finder (Newton, or Brent's zeroin) finishes the job. If more than about a third of the spectrum is wanted, QR-type methods are faster on a serial machine.
 
 ## Power iteration and inverse iteration
 
-**Power iteration** (Lang Algorithm 10) repeats $\tilde{\mathbf v} = \mathbf T\mathbf v$, $\mathbf v = \tilde{\mathbf v}/\|\tilde{\mathbf v}\|$. The normalization prevents overflow. If one eigenvalue $\lambda_{\max}$ dominates in modulus, $\pm\mathbf v$ tends to its eigenvector. The error shrinks linearly with factor $|\lambda_{\max,2}/\lambda_{\max}|$, where $\lambda_{\max,2}$ is the eigenvalue of second-largest modulus.
+**Power iteration** repeats $\tilde{\mathbf v} = \mathbf T\mathbf v$, $\mathbf v = \tilde{\mathbf v}/\|\tilde{\mathbf v}\|$. The normalization prevents overflow. If one eigenvalue $\lambda_{\max}$ dominates in modulus, $\pm\mathbf v$ tends to its eigenvector. The error shrinks linearly with factor $|\lambda_{\max,2}/\lambda_{\max}|$, where $\lambda_{\max,2}$ is the eigenvalue of second-largest modulus.
 
 **Inverse iteration** is power iteration on $(\mathbf T-\mu\mathbf 1)^{-1}$. That matrix has the same eigenvectors as $\mathbf T$, with eigenvalues $1/(\lambda_i-\mu)$. If $\mu$ is a good approximation to $\lambda_i$, then $1/(\lambda_i-\mu)$ dominates by the factor $\min_{j\ne i}|\lambda_j-\mu|/|\lambda_i-\mu|$, which is very large. One step is
 
@@ -80,7 +86,7 @@ If $\lambda_i\approx\lambda_{i+1}\approx\dots\approx\lambda_j$, the shifted syst
 
 The explicit orthogonalization costs up to $O(n^3)$ for large clusters. Neither remedy rules out the rarer failure of matching a vector to the wrong eigenvalue.
 
-When Lang wrote, a variant of inverse iteration that gives orthogonal vectors without explicit orthogonalization was being developed (Dhillon's thesis, Lang ref. 12). This became the MRRR algorithm behind LAPACK's `dsyevr`, which is SciPy's default `eigh` driver *(link to MRRR from LAPACK documentation; to verify against the LAPACK Users' Guide)*. LAPACK's `dsyevx` (SciPy `driver="evx"`) is bisection plus inverse iteration.
+Around 2000, a variant of inverse iteration that gives orthogonal vectors without explicit orthogonalization was being developed (Dhillon's thesis). This became the MRRR algorithm behind LAPACK's `dsyevr`, which is SciPy's default `eigh` driver *(link to MRRR from LAPACK documentation; to verify against the LAPACK Users' Guide)*. LAPACK's `dsyevx` (SciPy `driver="evx"`) is bisection plus inverse iteration.
 
 !!! example "Worked example: the 4×4 T of [[householder-tridiagonalization]]"
     The matrix is $\boldsymbol\alpha = (4, \tfrac{10}3, -\tfrac{33}{25}, \tfrac{149}{75})$, $\boldsymbol\beta = (-3, -\tfrac53, \tfrac{68}{75})$, with eigenvalues $-2.197517$, $1.084364$, $2.268531$, $6.844621$. Gershgorin gives the interval $[-3.893333,\ 8.000000]$.
@@ -112,4 +118,8 @@ When Lang wrote, a variant of inverse iteration that gives orthogonal vectors wi
 
 Grotendorst, *Modern Methods and Algorithms of Quantum Chemistry* (NIC Series Vol. 3, 2nd ed., John von Neumann Institute for Computing, Jülich, 2000): chapter by B. Lang, "Direct Solvers for Symmetric Eigenvalue Problems", pp. 231-257, Secs. 5.2, 5.3, pp. 249-251, Eq. (21), Algorithms 9-10.
 
-The $\mathbf L\mathbf D\mathbf L^{\mathsf T}$ derivation of Eq. [[#sturm]] is mine (Lang states the result). The remark that the near-singular solve is harmless is the standard argument, not in Lang. Numbers: `Claude outputs/part7_ch1_numerical_linear_algebra.py`, section E.
+The $\mathbf L\mathbf D\mathbf L^{\mathsf T}$ derivation of Eq. [[#sturm]] is worked out here (Lang states the result). The remark that the near-singular solve is harmless is the standard argument, not in Lang. Numbers: `Claude outputs/part7_ch1_numerical_linear_algebra.py`, section E.
+
+Book items referred to in the text (Lang): Eq. (21); Algorithm 9; Algorithm 10.
+
+The crossover at about a third of the spectrum and the reference to Dhillon's thesis (ref. 12) are from Lang's chapter.

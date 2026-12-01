@@ -1,7 +1,7 @@
 ---
 id: numerov-method
 title: The Numerov method for one-dimensional bound states
-summary: Shooting solution of ψ'' = G(x)ψ with the three-point Numerov recursion (local error O(s⁶), eigenvalue error O(s⁴)), node counting to bracket each level, and dimensionless variables. Checked on the harmonic oscillator, the hydrogen radial equation, and Levine's Morse-potential model of H₂, whose six lowest levels (2169.96 … 20388.94 cm⁻¹) and ⟨R⟩ values it reproduces.
+summary: Shooting solution of ψ'' = G(x)ψ with the three-point Numerov recursion (local error O(s⁶), eigenvalue error O(s⁴)), node counting to bracket each level, and dimensionless variables. Checked on the harmonic oscillator, the hydrogen radial equation, and a Morse-potential model of H₂, whose six lowest levels (2169.96 … 20388.94 cm⁻¹) and ⟨R⟩ values it reproduces.
 status: in-progress
 kind: algorithm
 level: intermediate
@@ -11,6 +11,16 @@ related: [diatomic-vibration-and-anharmonicity, rigid-rotor-and-rovibrational-le
 order: 30
 date: 2026-11-17
 ---
+
+## Introduction
+
+Only a handful of potentials, such as the harmonic oscillator and the hydrogen atom, give a Schrödinger equation with a closed-form solution. A real diatomic potential curve, a torsional profile or any computed potential has to be solved numerically. The **Numerov method** is the standard way to do it in one dimension: simple, accurate and easy to program.
+
+**The familiar picture.** A classical trajectory is found by stepping Newton's equation forward in small time steps. A wave function can be found the same way, by stepping the Schrödinger equation forward in small steps of position. The catch is that only special energies give a wave function that stays finite at both ends.
+
+**The result.** Combining Taylor expansions with the differential equation itself gives a three-term recursion that is very accurate for its cost: the energy error falls as the fourth power of the step size. To find the allowed energies one **shoots**: pick a trial energy, step across the grid, and watch the far end. Away from an eigenvalue the solution blows up there, and its sign flips as the trial energy passes one. The number of nodes of the trial function tells how many levels lie below it, which brackets each level for a root search.
+
+**How this note gets there.** It derives the recursion, sets out the shooting procedure and dimensionless variables, and checks the method on the harmonic oscillator, a Morse model of H₂ and the hydrogen radial equation.
 
 ## The problem
 
@@ -63,7 +73,7 @@ which is exact through $s^5$ in each step (local error $O(s^6)$). Over the $\sim
 
     The ratio near 16 confirms the $O(s^4)$ eigenvalue error. For $v = 3$ the ratio is distorted (74) because the finite interval, not the step, starts to limit the accuracy.
 
-!!! example "Morse model of H₂ (Levine Sec. 13.2)"
+!!! example "Morse model of H₂"
     With $D_e/hc = 38\,297$ cm$^{-1}$ and $\nu_e/c = 4403.2$ cm$^{-1}$: $A = 253.129\,hc$ cm$^{-1}$, $B = 0.514\,12$ Å, $D_{e,r} = 151.294$. The grid runs from $x_r = -1.44$ ($R = 0$) to $2.8$ with $s = 0.02$.
 
     | $v$ | Numerov $E_{\text{vib}}/hc$ (cm$^{-1}$) | exact Morse | harmonic | $\langle R\rangle$ (Å) |
@@ -75,7 +85,7 @@ which is exact through $s^5$ in each step (local error $O(s^6)$). Over the $\sim
     | 4 | 17251.41 | 17251.47 | 19814.4 | 0.978 |
     | 5 | 20388.94 | 20389.02 | 24217.6 | 1.043 |
 
-    The reduced energies agree with Levine's spreadsheet values to $10^{-4}$ and the exact Morse levels to 0.1 cm$^{-1}$. A three-point finite-difference diagonalization on the same grid is off by up to 32 cm$^{-1}$. The growth of $\langle R\rangle$ with $v$ is the anharmonic lengthening of the bond.
+    The reduced energies agree with the published spreadsheet values to $10^{-4}$ and the exact Morse levels to 0.1 cm$^{-1}$. A three-point finite-difference diagonalization on the same grid is off by up to 32 cm$^{-1}$. The growth of $\langle R\rangle$ with $v$ is the anharmonic lengthening of the bond.
 
 !!! example "Hydrogen radial equation"
     $V_{\text{eff}} = \ell(\ell+1)/2r^2 - 1/r$ (atomic units) on $(0, 60]$, $s = 0.01$. For $\ell = 0$ the three lowest roots are $-0.499\,965$, $-0.124\,996$, $-0.055\,554$ against $-1/2n^2$; for $\ell = 1$ the error is $10^{-6}$. The $\ell = 0$ error is larger because $F\sim r$ and the Coulomb singularity make the first few steps less accurate.

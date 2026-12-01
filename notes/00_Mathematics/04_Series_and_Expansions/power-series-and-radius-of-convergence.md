@@ -13,11 +13,23 @@ order: 20
 date: 2026-11-25
 ---
 
+## Introduction
+
+A **power series**, $\sum a_n(x-x_0)^n$, is a polynomial that never ends. Most functions used in physics can be written this way near a point, and power series are how differential equations like those of the oscillator and the hydrogen atom are solved.
+
+**The familiar picture.** $1+x+x^2+x^3+\cdots$ equals $1/(1-x)$ for $|x|<1$ and blows up beyond. There is a sharp boundary.
+
+**The result.** Every power series converges inside an interval $|x-x_0|<R$ and diverges outside it; the **radius of convergence** $R$ follows from the ratio or root test, and the endpoints need separate checking. Inside, a power series can be added, multiplied, differentiated and integrated term by term like a polynomial. The radius is set by the nearest point, possibly in the complex plane, where the function misbehaves: that is why $1/(1+x^2)$, perfectly smooth for all real $x$, has a series that fails beyond $|x|=1$.
+
+**How this note gets there.** It finds the radius of convergence, lists the operations allowed on power series, explains the role of complex singularities, and works examples.
+
+## Units and notation
+
 $x_0$ is the expansion point; the series is written $\sum_{n\ge0}a_n(x - x_0)^n$. Everything holds unchanged for a complex variable $z$, where the interval becomes a disc.
 
 ## The radius of convergence
 
-**Statement.** For every power series there is an $R\in[0,\infty]$ such that the series converges absolutely for $|x - x_0| < R$ and diverges for $|x - x_0| > R$ (Arfken Sec. 5.7). From the root test (Cauchy–Hadamard) and, when the limit exists, the ratio test:
+**Statement.** For every power series there is an $R\in[0,\infty]$ such that the series converges absolutely for $|x - x_0| < R$ and diverges for $|x - x_0| > R$. From the root test (Cauchy–Hadamard) and, when the limit exists, the ratio test:
 
 $$
 \frac1R = \limsup_{n\to\infty}|a_n|^{1/n} = \lim_{n\to\infty}\Big|\frac{a_{n+1}}{a_n}\Big| .
@@ -42,7 +54,7 @@ $$
 
 ## Working with power series
 
-**Uniform convergence inside.** On any closed interval $|x - x_0|\le r < R$ the series converges uniformly, by the M-test with $M_n = |a_n|r^n$ ([[sequences-series-and-convergence]]). Hence the sum is continuous there and (Arfken Sec. 5.7):
+**Uniform convergence inside.** On any closed interval $|x - x_0|\le r < R$ the series converges uniformly, by the M-test with $M_n = |a_n|r^n$ ([[sequences-series-and-convergence]]). Hence the sum is continuous there and:
 
 - **Term-by-term differentiation.** $f'(x) = \sum na_n(x - x_0)^{n-1}$, with the same radius $R$;
 - **Term-by-term integration.** $\int_{x_0}^xf = \sum a_n(x - x_0)^{n+1}/(n + 1)$, also with radius $R$.
@@ -55,7 +67,7 @@ Repeated differentiation gives $a_n = f^{(n)}(x_0)/n!$. So a convergent power se
 
 - **Sum and product.** Two series add and multiply (Cauchy product $c_n = \sum_ka_kb_{n-k}$) within the smaller radius.
 - **Division.** $1/f$ is found by solving $f\cdot g = 1$ order by order, provided $f(x_0)\ne0$.
-- **Inversion (reversion).** If $y = \sum_{n\ge1}a_nx^n$ with $a_1\ne0$, the inverse $x = \sum b_ny^n$ starts $b_1 = 1/a_1$, $b_2 = -a_2/a_1^3$ (Arfken Sec. 5.7).
+- **Inversion (reversion).** If $y = \sum_{n\ge1}a_nx^n$ with $a_1\ne0$, the inverse $x = \sum b_ny^n$ starts $b_1 = 1/a_1$, $b_2 = -a_2/a_1^3$.
 
 ## Analytic functions and complex singularities
 
@@ -94,3 +106,5 @@ This explains radii that look strange on the real line:
 ## Source
 
 Arfken and Weber, *Mathematical Methods for Physicists* (Elsevier, 2005), Sec. 5.7 (power series: convergence, uniform and absolute convergence, continuity, differentiation and integration, uniqueness, inversion). The link between $R$ and complex singularities is Arfken Sec. 6.5 (Laurent expansion). The Møller–Plesset remark is general knowledge. Calculations in `Claude outputs/part0_math_batchE.py`, section C.
+
+Book items referred to in the text (Arfken): Sec. 5.7 (The radius of convergence); Sec. 5.7 (Working with power series); Sec. 5.7 (Working with power series).

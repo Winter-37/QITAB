@@ -12,11 +12,15 @@ order: 20
 date: 2026-11-17
 ---
 
-## Overview
+## Introduction
 
-Textbook phase estimation uses $t$ ancilla qubits and an inverse QFT. Early fault-tolerant devices will have few logical qubits, so the ancilla register matters. Iterative phase estimation (IPEA) needs **one** ancilla. It measures one bit per round and uses the bits already found to choose a phase correction for the next round.
+Textbook phase estimation uses $t$ ancilla qubits and an inverse QFT. Early fault-tolerant devices will have few logical qubits, so the size of the ancilla register matters.
 
-Its origins are Kitaev's single-qubit eigenvalue-measurement procedure (1995) and the observation that the inverse QFT followed by measurement can be done "semiclassically", with classically controlled single-qubit rotations instead of controlled two-qubit gates. Dobšíček et al. (2007) gave the arbitrary-precision iterative form used here.
+**The familiar picture.** Reading a number one digit at a time, using the digits already read to interpret the next one.
+
+**The result.** **Iterative phase estimation** needs one ancilla, reused $t$ times, and reads the bits of $\varphi$ from least to most significant. Each round applies a controlled power of $U$ and a feedback rotation built from the bits already measured. The feedback performs the inverse QFT semiclassically, so the output distribution is identical to that of textbook QPE. The method goes back to Kitaev's single-qubit eigenvalue measurement (1995); the arbitrary-precision iterative form is due to Dobšíček et al. (2007). It needs mid-circuit measurement with feed-forward, and $t$ sequential rounds.
+
+**How this note gets there.** It derives the rounds and the feedback angle, checks the output distribution against textbook QPE, and runs the H₂ energy measurement with one ancilla.
 
 ## The algorithm
 

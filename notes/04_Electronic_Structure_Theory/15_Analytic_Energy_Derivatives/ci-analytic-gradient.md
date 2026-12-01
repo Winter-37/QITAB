@@ -13,11 +13,23 @@ order: 70
 date: 2026-11-07
 ---
 
+## Introduction
+
+A CI calculation on Hartree–Fock orbitals is variational in its CI coefficients but not in its orbitals, which were optimized for a different wave function. Its analytic gradient therefore keeps part of the orbital response, and that part is the main cost.
+
+**The familiar picture.** For RHF the orbital response drops out of the gradient because the orbitals minimize the energy. A CI energy is minimized with respect to its coefficients, but the orbitals came from the SCF, not from the CI.
+
+**The result.** The CI energy can be written with the one- and two-particle density matrices and the MO integrals. Variationality in CI space removes the coefficient derivatives (Hellmann–Feynman in the CI space). The orbital response stays, contracted with the **generalized Fock matrix** of the CI wave function. Only its antisymmetric part, the CI orbital gradient, couples to the CPHF solution. Formally this needs one CPHF solve per nuclear coordinate. The Z-vector method removes that cost.
+
+**How this note gets there.** It writes the CI energy with densities, shows that the CI coefficients drop out but the orbital response does not, discusses the cost, and checks determinant CISD on water against finite differences.
+
+## Notation
+
 Notation: [[derivative-integrals-and-u-matrices]]. Here $I,J$ label CI configurations (determinants or CSFs), $p,q,r,s,m$ are general MOs, $i$ occupied and $a$ virtual in the SCF reference, and $x$ is a nuclear coordinate.
 
 ## CI energy in terms of density matrices
 
-**Energy (YOGS Eqs. 6.1-6.8).** With $\Psi = \sum_IC_I\Phi_I$ and $\sum_IC_I^2 = 1$:
+**Energy.** With $\Psi = \sum_IC_I\Phi_I$ and $\sum_IC_I^2 = 1$:
 
 $$
 E_{\text{el}} = \sum_{IJ}C_IC_JH_{IJ},\qquad
@@ -35,7 +47,7 @@ with spin summed. **Variational condition:** $\sum_J(H_{IJ} - \delta_{IJ}E_{\tex
 
 ## The CI coefficients drop out
 
-**Hellmann-Feynman in the CI space (YOGS Eqs. 6.11-6.16).** Differentiate $E = \mathbf C^{\mathsf T}\mathbf H\mathbf C$:
+**Hellmann-Feynman in the CI space.** Differentiate $E = \mathbf C^{\mathsf T}\mathbf H\mathbf C$:
 
 $$
 \frac{\partial E_{\text{el}}}{\partial x} = 2\sum_{IJ}\frac{\partial C_I}{\partial x}H_{IJ}C_J + \sum_{IJ}C_IC_J\frac{\partial H_{IJ}}{\partial x}
@@ -52,7 +64,7 @@ YOGS call this "deceptively simple". $\partial H_{IJ}/\partial x$ is a total der
 
 ## The orbital response does not
 
-**MO-integral derivatives (YOGS Eqs. 6.17-6.24).** Insert the MO-integral derivatives of [[derivative-integrals-and-u-matrices]]. Use the index symmetries of $D$, $d$ and the integrals to collect all four $U$-terms of the two-electron part into one:
+**MO-integral derivatives.** Insert the MO-integral derivatives of [[derivative-integrals-and-u-matrices]]. Use the index symmetries of $D$, $d$ and the integrals to collect all four $U$-terms of the two-electron part into one:
 
 $$
 \frac{\partial E_{\text{el}}}{\partial x} = \sum_{pq}D_{pq}h^x_{pq} + \frac12\sum_{pqrs}d_{pqrs}(pq|rs)^x + 2\sum_{pq}U^x_{pq}X_{pq},
@@ -64,7 +76,7 @@ $$
 
 $\mathbf X$ is YOGS's CI Lagrangian matrix. It is the transpose of the generalized Fock matrix $F_{mn} = \sum_qD_{mq}h_{nq} + \sum_{qrs}d_{mqrs}g_{nqrs}$ of [[generalized-fock-matrix-and-orbital-hessian]].
 
-**Reduce to independent pairs (YOGS Eqs. 6.29-6.37, symmetrized).** Write $U^x = K^x - \tfrac12S^x$, so that $K^x$ is antisymmetric by orthonormality. Then
+**Reduce to independent pairs.** Write $U^x = K^x - \tfrac12S^x$, so that $K^x$ is antisymmetric by orthonormality. Then
 
 $$
 2\sum_{pq}U^x_{pq}X_{pq} = 2\sum_{p>q}K^x_{pq}\big(X_{pq} - X_{qp}\big) - \sum_{pq}S^x_{pq}W_{pq},
@@ -75,10 +87,10 @@ $$
 - **MCSCF.** That gradient vanishes, and the gradient needs no response (as for RHF).
 - **Which pairs remain.** Only pairs with $X_{pq}\neq X_{qp}$ need CPHF.
     - **CISD with all electrons correlated.** Invariant to occupied-occupied and virtual-virtual rotations, so only the occupied-virtual $K^x_{ai} = U^x_{ai} + \tfrac12S^x_{ai}$ survives.
-    - **Frozen core.** Core-valence occupied pairs also enter, so canonical $U^x_{ij}$ is needed (YOGS Eq. 10.26).
+    - **Frozen core.** Core-valence occupied pairs also enter, so canonical $U^x_{ij}$ is needed.
     - **Selected CI.** A truncated list of determinants is invariant to no rotation, so oo and vv pairs enter too ([[selected-ci-analytic-gradient]]).
 
-**Final gradient (cf. YOGS Eq. 6.37).**
+**Final gradient.**
 
 $$
 \frac{\mathrm dE}{\mathrm dx} = \sum_{\mu\nu}D^{\text{AO}}_{\mu\nu}\frac{\partial h_{\mu\nu}}{\partial x}
@@ -123,3 +135,7 @@ with $D^{\text{AO}} = \mathbf C\mathbf D\mathbf C^{\mathsf T}$, $W^{\text{AO}} =
 ## Source
 
 Yamaguchi, Osamura, Goddard and Schaefer, *A New Dimension to Quantum Chemistry* (Oxford University Press, New York, 1994), Ch. 6, Secs. 6.1-6.4, Eqs. (6.1)-(6.48), pp. 83-90. Equations read from the page images. The identification $X = F^{\mathsf T}$ with the notebook's generalized Fock matrix and the symmetrized form with $K^x$ are my own restatements, both checked numerically. Z-vector reference: N. C. Handy and H. F. Schaefer III, *J. Chem. Phys.* **81**, 5031 (1984), doi:10.1063/1.447489. Computations: PySCF 2.15 (integrals, RHF, `fci` string routines for the determinant CISD), `gradients/ci_grad.py`.
+
+Book items referred to in the text (YOGS): Eqs. 6.1-6.8 (CI energy in terms of density matrices); Eqs. 6.11-6.16 (The CI coefficients drop out); Eqs. 6.17-6.24 (The orbital response does not); Eqs. 6.29-6.37, symmetrized (The orbital response does not); Eq. 10.26 (The orbital response does not).
+
+The final gradient corresponds to YOGS Eq. (6.37).

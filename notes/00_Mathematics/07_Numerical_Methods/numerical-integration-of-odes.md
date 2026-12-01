@@ -13,6 +13,18 @@ order: 40
 date: 2026-11-26
 ---
 
+## Introduction
+
+Few differential equations can be solved exactly, so most are solved step by step on a computer: from the state at one time, estimate the state a short time later, and repeat. Molecular dynamics, chemical kinetics and wave-packet propagation all work this way.
+
+**The familiar picture.** Navigating by dead reckoning: from your current position, speed and heading, work out where you will be in ten minutes, then repeat. Small errors at each step add up, and shorter steps help, at a cost.
+
+**The result.** The simplest method (Euler's) uses only the current slope; its error shrinks only in proportion to the step size. **Runge–Kutta** methods sample the slope several times within each step and are far more accurate for the same work. Two further issues decide which method to use: **stiffness**, when the equation contains very fast and very slow processes together, and long-time behaviour, where methods that respect the structure of Hamiltonian mechanics conserve energy far better.
+
+**How this note gets there.** It derives one-step methods and their errors, discusses stability and stiffness, examines long-time behaviour for Hamiltonian systems, and works examples.
+
+## Units and notation
+
 Initial value problem $y' = f(t, y)$, $y(t_0) = y_0$, with $y$ a scalar or a vector; step $h$, $t_n = t_0 + nh$, $y_n\approx y(t_n)$. A higher-order equation is first written as a first-order system, as in $q'' = F(q)/m$ with $(q, p)$ ([[first-order-differential-equations]]).
 
 ## One-step methods and their error

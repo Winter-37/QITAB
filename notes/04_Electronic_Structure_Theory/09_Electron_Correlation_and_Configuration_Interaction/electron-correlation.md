@@ -12,6 +12,16 @@ order: 10
 date: 2026-11-03
 ---
 
+## Introduction
+
+Hartree–Fock treats each electron as moving in the average field of the others. Real electrons also avoid each other instantaneously, and the energy lost by ignoring this is small but chemically decisive. It is the **correlation energy**, and recovering it is the purpose of every method that follows.
+
+**The familiar picture.** Hartree–Fock gives about 99% of a molecule's total energy, yet reaction energies, bond energies and barrier heights are small differences of large totals. The remaining 1% is comparable to them.
+
+**The result.** The correlation energy is defined as the exact nonrelativistic energy minus the Hartree–Fock limit. In a finite basis, full CI minus Hartree–Fock in the same basis gives the **basis-set correlation energy**. A single determinant correlates electrons of the same spin through antisymmetry but not electrons of opposite spin. It also fails completely when two or more configurations are nearly degenerate, as when a bond is broken (**static correlation**). For H₂ the correlation energy is about 0.04 hartree, roughly 1 eV, and the basis-set value approaches it slowly.
+
+**How this note gets there.** It gives the definition, analyses what one determinant misses, and shows the size of the correlation energy and its basis-set convergence for H₂.
+
 ## Definition
 
 The **correlation energy** is
@@ -47,7 +57,7 @@ where full CI ([[full-ci]]) is exact within the $N$-electron space spanned by th
 Correlation energies are a small fraction of total energies, about 1% for first-row molecules. They are, however, of the same order as chemical bond energies and reaction energies, and they are essential for:
 
 - dissociation energies,
-- the ordering of ionized states (Szabo's N$_2$ example in [[koopmans-theorem]]),
+- the ordering of ionized states (the N$_2$ example in [[koopmans-theorem]]),
 - weak interactions,
 - small dipole moments such as that of CO ([[population-analysis]]).
 
@@ -67,8 +77,10 @@ Correlation energies are a small fraction of total energies, about 1% for first-
 
     **The correlation energy converges slowly.** It still changes by 1 mHa from TZ to QZ. The approach to the complete-basis limit goes roughly as $X^{-3}$ in the cardinal number $X$. This is a consequence of the $r_{12}$ cusp, which products of one-electron functions represent poorly.
 
-    The 6-31G** value is the one Szabo quotes (Sec. 4.5). Higher-quality basis sets are not in Szabo.
+    The 6-31G** value is the one usually quoted for this basis.
 
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Ch. 4 introduction, pp. 231-232, Eq. (4.1); Sec. 4.1, p. 234 (basis-set correlation energy). The dynamic/static terminology, the cusp argument and the $X^{-3}$ convergence are standard material not taken from Szabo. Numbers computed for this note.
+
+The 6-31G** value is the one Szabo and Ostlund quote (Sec. 4.5).

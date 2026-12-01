@@ -13,6 +13,18 @@ order: 80
 date: 2026-11-07
 ---
 
+## Introduction
+
+A correlated gradient on SCF orbitals seems to need one CPHF solve for every nuclear coordinate, $3N$ in all. Handy and Schaefer's **Z-vector method** reduces this to a single solve, independent of the number of coordinates. That is what makes correlated gradients affordable.
+
+**The familiar picture.** In linear algebra, $\mathbf a^T\mathbf M^{-1}\mathbf b$ can be computed either by solving for $\mathbf M^{-1}\mathbf b$ or by solving for $\mathbf a^T\mathbf M^{-1}$. If there are many $\mathbf b$'s but one $\mathbf a$, the second way is much cheaper.
+
+**The result.** The orbital-response term of a correlated gradient has the form $\mathbf L\cdot\mathbf U^x$ with $\mathbf U^x = \mathbf M^{-1}\mathbf B^x$. Solving once for $\mathbf z$ in $\mathbf M^T\mathbf z = \mathbf L$ gives $\mathbf L\cdot\mathbf U^x = \mathbf z\cdot\mathbf B^x$ for every perturbation. Folding $\mathbf z$ into the densities gives the **relaxed** one-particle density and a modified energy-weighted density. The gradient then becomes a plain contraction of AO derivative integrals, as for RHF. The relaxed density also gives orbital-relaxed one-electron properties, such as the dipole moment. For second derivatives, $\mathbf z$ removes the second-order response but not the first.
+
+**How this note gets there.** It states the idea, builds the relaxed densities, gives the algorithm, discusses second derivatives, and verifies a CISD gradient and relaxed dipole for water.
+
+## Notation
+
 Notation: [[derivative-integrals-and-u-matrices]] and [[cphf-closed-shell]]. Here $i,j,k,l$ are occupied, $a$ virtual and $p,q$ general MOs. $\mathbf M$ is the CPHF matrix and $\mathbf B^x$ the CPHF right-hand side, so that $\mathbf{MU}^x = \mathbf B^x$.
 
 ## The idea
@@ -26,7 +38,7 @@ $$
 
 $\mathbf L$ depends on the CI density but not on $x$. $\mathbf U^x$ depends on $x$ but not on the CI. Computing $\mathbf U^x$ for each of the $3N$ coordinates costs $3N$ CPHF solves.
 
-**The trick (YOGS Eqs. 18.7-18.14).** Since $\mathbf U^x = \mathbf M^{-1}\mathbf B^x$,
+**The trick.** Since $\mathbf U^x = \mathbf M^{-1}\mathbf B^x$,
 
 $$
 \mathbf L^{\mathsf T}\mathbf U^x = \mathbf L^{\mathsf T}\mathbf M^{-1}\mathbf B^x = \mathbf z^{\mathsf T}\mathbf B^x,
@@ -35,7 +47,7 @@ $$
 $$
 
 - **One solve.** The **Z vector** is obtained from one linear system of CPHF dimension, independent of the perturbation. Every gradient component then costs only the dot product $\mathbf z\cdot\mathbf B^x$, built from skeleton integrals.
-- **Symmetry.** For closed-shell RHF $\mathbf M$ is symmetric, so $\mathbf M^{\mathsf T}\mathbf z = \mathbf M\mathbf z$. For other references the transpose matters (YOGS Eq. 18.24).
+- **Symmetry.** For closed-shell RHF $\mathbf M$ is symmetric, so $\mathbf M^{\mathsf T}\mathbf z = \mathbf M\mathbf z$. For other references the transpose matters.
 - **YOGS's convention.** YOGS write $\mathbf A^{\mathsf T}\mathbf Z = \mathbf X$ with their sign convention for $\mathbf A$; the content is the same.
 
 **Gradient with the Z vector.**
@@ -44,7 +56,7 @@ $$
 \frac{\mathrm dE}{\mathrm dx} = \sum_{pq}D_{pq}h^x_{pq} + \frac12\sum_{pqrs}d_{pqrs}(pq|rs)^x - \sum_{pq}W_{pq}S^x_{pq} + \frac12\sum_{ai}L_{ai}S^x_{ai} + \sum_{ai}z_{ai}B^x_{ai} + \frac{\partial V_{\text{nn}}}{\partial x}.
 $$
 
-**Why it is general (YOGS Sec. 18.1, Eq. 18.23).** Any energy whose only non-variational parameters are SCF orbitals has a response term of the form $\sum\mathbf L\cdot\mathbf U^p$, for any perturbation $p$. So the same $\mathbf z$ gives nuclear gradients, dipole moments, and any other first-order property.
+**Why it is general.** Any energy whose only non-variational parameters are SCF orbitals has a response term of the form $\sum\mathbf L\cdot\mathbf U^p$, for any perturbation $p$. So the same $\mathbf z$ gives nuclear gradients, dipole moments, and any other first-order property.
 
 - **Other non-variational methods.** For MP2 or coupled cluster, the amplitudes are also non-variational. They get their own multipliers, the $\Lambda$ equations, and $\mathbf L$ then depends on those multipliers.
 - **Lagrangian formulation.** [[lagrangian-for-nonvariational-energies]] states the same construction as Lagrange multipliers for $F_{ai} = 0$. $\mathbf z$ is the vector of those multipliers, up to sign and normalization conventions.
@@ -82,7 +94,7 @@ and $W'^{\text{AO}} = \mathbf CW'\mathbf C^{\mathsf T}$.
 - **Relaxed density.** $\mathbf D - \tilde{\mathbf z}$ is the **relaxed (response) one-particle density**. Any one-electron property computed with it equals the analytic derivative of the CI energy, orbital relaxation included.
 - **Separable two-particle term.** The $Z\otimes P$ term adds a separable piece to the two-particle density.
 - **In practice.** Codes build $D'$, $d'$ and $W'$ once and then loop over derivative integrals exactly as in [[rhf-analytic-gradient]].
-- **Status.** The arrangement of $W'$ above is my own bookkeeping (YOGS stop at Eq. 18.14). It is verified numerically below.
+- **Status.** The arrangement of $W'$ above is bookkeeping done here (the published derivation stops at Eq. 18.14). It is verified numerically below.
 
 ## Algorithm
 
@@ -93,7 +105,7 @@ and $W'^{\text{AO}} = \mathbf CW'\mathbf C^{\mathsf T}$.
 
 The CI part costs about as much as one energy calculation, and the orbital-response part about one CPHF solve. Before 1984 the response part cost $3N$ CPHF solves.
 
-## Second derivatives (YOGS Sec. 18.2)
+## Second derivatives
 
 **Terms in the CI Hessian.** It contains $2\sum_{pq}U^{xy}_{pq}X_{pq}$, which normally needs second-order CPHF for all $3N(3N+1)/2$ pairs. By the same trick,
 
@@ -101,11 +113,11 @@ $$
 2\sum_{pq}U^{xy}_{pq}X_{pq} \to \mathbf z^{\mathsf T}\mathbf B^{xy} + (\text{overlap terms}),
 $$
 
-with the *same* $\mathbf z$ (YOGS Eqs. 18.35-18.40).
+with the *same* $\mathbf z$.
 
 **What remains.** The terms bilinear in $\mathbf U^x$, $\mathbf U^y$ and the CPCI term in $\partial C_I/\partial x$ still need all $3N$ first-order solutions ([[cpci-and-ci-hessian]]). The Z vector removes the highest-order response, not all of it. Handy and Schaefer's abstract states this: for second and third CI derivatives only first-order coupled-perturbed equations are needed.
 
-**Electric fields (YOGS Eqs. 18.15-18.22, 18.41-18.50).** For a uniform field with field-independent basis functions, $S^F = 0$ and $\mathbf B^F_{ai} = -(r_k)_{ai}$ ([[cphf-closed-shell]]).
+**Electric fields.** For a uniform field with field-independent basis functions, $S^F = 0$ and $\mathbf B^F_{ai} = -(r_k)_{ai}$ ([[cphf-closed-shell]]).
 
 - **Dipole.** The relaxed dipole is $\mathbf z\cdot\mathbf B^F$ plus the expectation value, the same as using the relaxed density.
 - **Polarizability.** The Z vector removes the second-order CPHF solutions $\mathbf U^{FG}$ from it.
@@ -117,7 +129,7 @@ with the *same* $\mathbf z$ (YOGS Eqs. 18.35-18.40).
 
     | Route to the 9 gradient components | CPHF solves | max deviation from finite differences ($E_h$/bohr) |
     |---|---:|---:|
-    | Explicit $\mathbf U^x$ (YOGS Eq. 6.23) | 9 | $1.6\times10^{-9}$ |
+    | Explicit $\mathbf U^x$ | 9 | $1.6\times10^{-9}$ |
     | $\mathbf z\cdot\mathbf B^x$ (Eq. 18.14 form above) | 1 | $1.6\times10^{-9}$ |
     | Relaxed densities $D'$, $Z\otimes P$, $W'$, AO contraction only | 1 | $1.6\times10^{-9}$ |
 
@@ -128,8 +140,10 @@ with the *same* $\mathbf z$ (YOGS Eqs. 18.35-18.40).
     | R = 1.95 bohr, 110° | 1.660745 | 1.660273 | 1.660273 |
     | R = 1.809 bohr, 104.52° | 1.577728 | 1.576961 | 1.576961 (from the Lagrangian note) |
 
-    The second row reproduces, digit for digit, the unrelaxed and Lagrangian values of [[lagrangian-for-nonvariational-energies]], which were computed independently with HJO's multipliers. The Z vector and the Lagrange multipliers are the same object. (The 1.809 bohr, 104.52° geometry reproduces that note's numbers. I took it to be Szabo's water geometry, which that note uses.)
+    The second row reproduces, digit for digit, the unrelaxed and Lagrangian values of [[lagrangian-for-nonvariational-energies]], which were computed independently with Lagrange multipliers. The Z vector and the Lagrange multipliers are the same object. (The 1.809 bohr, 104.52° geometry reproduces that note's numbers. It is taken to be the standard water geometry, which that note uses.)
 
 ## Source
 
 Yamaguchi, Osamura, Goddard and Schaefer, *A New Dimension to Quantum Chemistry* (Oxford University Press, New York, 1994), Ch. 18, Secs. 18.1-18.2, Eqs. (18.1)-(18.53), pp. 355-362. Equations read from the page images. Original paper: N. C. Handy and H. F. Schaefer III, "On the evaluation of analytic energy derivatives for correlated wave functions", *J. Chem. Phys.* **81**, 5031 (1984), doi:10.1063/1.447489. I have not read the paper itself; its content is stated as in YOGS and its abstract. The relaxed-density bookkeeping ($D - \tilde z$, $Z\otimes P$, $W'$) is my own and verified numerically. Computations: PySCF 2.15, `gradients/ci_grad.py`, `gradients/szabo_dip.py`.
+
+Book items referred to in the text (YOGS): Eqs. 18.7-18.14 (The idea); Eq. 18.24 (The idea); Sec. 18.1, Eq. 18.23 (The idea); Sec. 18.2 (Second derivatives); Eqs. 18.35-18.40 (Second derivatives); Eqs. 18.15-18.22, 18.41-18.50 (Second derivatives); Eq. 6.23 (CISD, water, STO-3G (computed for this note)).

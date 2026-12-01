@@ -13,17 +13,19 @@ order: 20
 date: 2026-11-17
 ---
 
-## Overview
+## Introduction
 
-Qubit counts are tight. Every spatial orbital costs two qubits under Jordan–Wigner, and the Hamiltonian's 1-norm grows quickly with the number of orbitals ([[qpe-cost-and-resource-estimates]]). Almost every quantum chemistry calculation on quantum hardware therefore works in an **active space**:
+Qubit counts are tight. Every spatial orbital costs two qubits under Jordan–Wigner, and the Hamiltonian's 1-norm grows quickly with the number of orbitals. Almost every chemistry calculation on quantum hardware therefore works in an **active space**, with core orbitals kept doubly occupied and high virtuals kept empty.
 
-- **core** orbitals, kept doubly occupied ("frozen");
-- **virtual** orbitals, kept empty;
-- the **active** orbitals in between, which are treated exactly on the quantum device.
+**The familiar picture.** CASCI and CASSCF treat a few active orbitals exactly and freeze the rest ([[mcscf-and-gvb]]).
 
-This note derives the Hamiltonian that acts on the active space, verifies it against CASCI, and quantifies what freezing costs in energy and saves in qubits and $\lambda$. The same construction, with a different choice of orbitals, gives the DMET embedding Hamiltonian ([[dmet-embedding-hamiltonian]]).
+**The result.** Restricting the wave function to determinants with a filled core and empty discarded virtuals gives an active-space Hamiltonian of the original form. Its constant $E_{\rm core}$ is the energy of the frozen closed shell plus nuclear repulsion. Its one-electron operator is the **core Fock operator**: the bare one-electron operator plus the Coulomb and exchange field of the core electrons. In STO-3G, freezing the 1s cores costs under 0.3 m$E_h$, saves two qubits per orbital, and lowers $\lambda$ sharply, because the core integrals are the largest. Small valence active spaces save more qubits but lose tens of m$E_h$ of correlation. A quantum algorithm on this Hamiltonian returns the CASCI energy, not the full-space FCI energy. With a different choice of orbitals, the same construction gives the DMET embedding Hamiltonian ([[dmet-embedding-hamiltonian]]).
 
-**Notation.** $i,j$ are core spatial orbitals, $t,u,v,w$ active, and $p,q$ general. $h_{pq}$ and $(pq|rs)$ are MO integrals ([[molecular-hamiltonian-in-the-mo-basis]]).
+**How this note gets there.** It derives the active-space Hamiltonian, checks it against PySCF CASCI, and quantifies frozen cores and valence active spaces for LiH, H₂O and N₂.
+
+## Notation
+
+$i,j$ are core spatial orbitals, $t,u,v,w$ active, and $p,q$ general. $h_{pq}$ and $(pq|rs)$ are MO integrals ([[molecular-hamiltonian-in-the-mo-basis]]).
 
 ## The active-space Hamiltonian
 
@@ -87,7 +89,7 @@ A small active space with fixed RHF orbitals (CASCI) captures static correlation
 All the quantum methods of this part (VQE, SQD, QPE, DMET with quantum solvers) act on $\hat H_{\text{act}}$:
 
 - **The energy reported is CASCI (or CASSCF) quality**, $E_{\text{core}}$ plus the active-space eigenvalue, not the full-space FCI energy. "Exact" QPE in an active space is exact only for the active-space problem.
-- **Qubits:** $2n_{\text{act}}$ under Jordan–Wigner, fewer with symmetry tapering (Chapter 2, planned).
+- **Qubits:** $2n_{\text{act}}$ under Jordan–Wigner, fewer with symmetry tapering ([[qubit-tapering]]).
 - **Electron count in the active space:** $N_{\text{act}}=N-2n_{\text{core}}$. The quantum calculation must be restricted to that sector, which is automatic if the input state has the right number of electrons.
 - **Embedding is the same construction.** DMET's "core" is the unentangled environment and its "active space" is fragment plus bath. The embedding Hamiltonian has exactly the form above, with an extra chemical-potential term ([[dmet-embedding-hamiltonian]]).
 

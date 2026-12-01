@@ -12,7 +12,19 @@ order: 10
 date: 2026-11-08
 ---
 
-Notation: $N_{\rm MO}$ spatial orbitals, $M = 2N_{\rm MO}$ qubits; a bit string $x = x_\downarrow x_\uparrow$ is a determinant ([[jordan-wigner-mapping]]). $\tilde{\mathcal X}$ is the multiset of measured strings, $\mathcal S$ a set of determinants, $\hat P_{\mathcal S} = \sum_{x\in\mathcal S}|x\rangle\langle x|$.
+## Introduction
+
+VQE needs many energy measurements, a cost that grows quickly with molecule size. Measuring a Jordan–Wigner register directly gives something else: determinants. **Sample-based quantum diagonalization** (SQD) uses the quantum computer only to propose determinants, and a classical computer to diagonalize.
+
+**The familiar picture.** Selected CI diagonalizes the Hamiltonian in a list of important determinants chosen by a classical criterion ([[determinant-strings-and-direct-ci]]).
+
+**The result.** SQD collects the sampled bit strings, repairs those with wrong electron counts by **self-consistent configuration recovery**, closes the set under spin inversion, and diagonalizes the Hamiltonian in the product space of the sampled α and β strings. The energy is a variational upper bound and needs no energy measurement on the device. Its quality depends entirely on whether the sampler hits the support of the ground state, so a fair test compares samplers at equal subspace size against random strings. For water, ideal samples beat uniform random strings by one to two orders of magnitude. For a fixed determinant list SQD is a selected CI, so its nuclear gradient is the selected-CI gradient.
+
+**How this note gets there.** It sets out the method, configuration recovery and the published experiments, explains what the sampler must do, connects SQD to the selected-CI gradient, and tests samplers on water.
+
+## Notation
+
+$N_{\rm MO}$ spatial orbitals, $M = 2N_{\rm MO}$ qubits; a bit string $x = x_\downarrow x_\uparrow$ is a determinant ([[jordan-wigner-mapping]]). $\tilde{\mathcal X}$ is the multiset of measured strings, $\mathcal S$ a set of determinants, $\hat P_{\mathcal S} = \sum_{x\in\mathcal S}|x\rangle\langle x|$.
 
 ## The method
 

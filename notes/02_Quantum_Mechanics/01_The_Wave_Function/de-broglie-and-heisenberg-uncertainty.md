@@ -12,6 +12,16 @@ order: 40
 date: 2026-11-04
 ---
 
+## Introduction
+
+In 1924 de Broglie proposed that matter has wave properties, with wavelength $\lambda = h/p$; electron diffraction from crystals confirmed it a few years later. If a particle is a wave, an old fact about waves becomes a statement about particles.
+
+**The familiar picture.** A note held for a long time on a violin has a sharp pitch, a single frequency, but it is spread out in time. A short click is sharply located in time but contains a broad mixture of frequencies. You cannot have both: the shorter the sound, the wider the range of frequencies it is made of. The same holds in space. A wave confined to a small region must be built from a wide range of wavelengths.
+
+**The result.** Through $p = h/\lambda$, a wide range of wavelengths is a wide range of momenta. So no state of a particle can have both a sharp position and a sharp momentum. Heisenberg's uncertainty principle makes this quantitative: the standard deviations of position and momentum satisfy $\sigma_x\sigma_p\ge\hbar/2$. It is a property of the state itself, not a limitation of measuring instruments. It also explains why quantum effects matter for electrons and not for baseballs: the de Broglie wavelength of a macroscopic object is far too small to show.
+
+**How this note gets there.** It states the wave trade-off and the inequality, explains what $\sigma_x$ and $\sigma_p$ mean, tests the bound on three explicit states (one of which saturates it), and estimates when de Broglie wavelengths are long enough for quantum mechanics to be needed.
+
 ## The trade-off for any wave
 
 A long sinusoidal wave has a well-defined wavelength but no well-defined position. A short pulse has a well-defined position but no single wavelength. Fourier analysis makes this precise: a function concentrated in a small $\Delta x$ needs a superposition of wavenumbers spread over $\Delta k \gtrsim 1/\Delta x$.
@@ -28,7 +38,7 @@ $$
 \sigma_x\,\sigma_p \ge \frac{\hbar}{2} .
 $$
 
-Here $\sigma_x$ and $\sigma_p$ are the standard deviations of position and momentum in the state $\Psi$. The proof, for any pair of observables, is in [[generalized-uncertainty-principle]] (Griffiths Ch. 3). Griffiths takes de Broglie's relation as motivation here and derives it later from $\hat p = -i\hbar\,\partial_x$ (his footnote 21).
+Here $\sigma_x$ and $\sigma_p$ are the standard deviations of position and momentum in the state $\Psi$. The proof, for any pair of observables, is in [[generalized-uncertainty-principle]]. De Broglie's relation is used here as motivation; Chapter 3 derives it from the momentum operator $\hat p = -i\hbar\,\partial_x$.
 
 ## What the inequality means
 
@@ -57,11 +67,11 @@ The last form of $\langle p^2\rangle$ follows from $-\hbar^2\int\Psi^*\Psi''dx$ 
 | Parabola $A(a^2-x^2)$ on $[-a,a]$ | $a/\sqrt7$ | $\sqrt{5/2}\,\hbar/a$ | $\sqrt{5/14} = 0.5976$ |
 | Cusp $\sqrt\lambda\,e^{-\lambda|x|}$ | $1/(\sqrt2\lambda)$ | $\hbar\lambda$ | $1/\sqrt2 = 0.7071$ |
 
-The Gaussian saturates the bound; Griffiths Sec. 3.5.2 shows that only Gaussians (allowing a shift in position and a linear phase) do. Sharper features (corners, kinks) cost momentum spread.
+The Gaussian saturates the bound, and only Gaussians (allowing a shift in position and a linear phase) do; the proof is in [[generalized-uncertainty-principle]]. Sharper features (corners, kinks) cost momentum spread.
 
 ## Worked examples
 
-!!! example "Gaussian state (Griffiths Problem 1.9)"
+!!! example "Gaussian state"
     $\Psi(x,t) = A\,e^{-a\left(mx^2/\hbar + it\right)}$ with $a>0$.
 
     **Normalization.** $|\Psi|^2 = A^2e^{-2amx^2/\hbar}$, so $A = (2am/\pi\hbar)^{1/4}$.
@@ -87,7 +97,7 @@ The Gaussian saturates the bound; Griffiths Sec. 3.5.2 shows that only Gaussians
     \qquad \sigma_x\sigma_p = \frac{\hbar}{2}.
     $$
 
-!!! example "Parabolic state (Griffiths Problem 1.16)"
+!!! example "Parabolic state"
     $\Psi = A(a^2-x^2)$ for $|x|\le a$ and zero outside.
 
     **Normalization.** $\int_{-a}^{a}(a^2-x^2)^2dx = 16a^5/15$, so $A = \sqrt{15}/(4a^{5/2})$.
@@ -110,7 +120,7 @@ The Gaussian saturates the bound; Griffiths Sec. 3.5.2 shows that only Gaussians
     \sigma_x\sigma_p = \sqrt{\frac{a^2}{7}\cdot\frac{5\hbar^2}{2a^2}} = \sqrt{\frac{5}{14}}\,\hbar = 0.59761\,\hbar > \frac{\hbar}{2}.
     $$
 
-!!! example "Cusp state $\sqrt\lambda\,e^{-\lambda|x|}$ and the $\delta$-function pitfall (Griffiths Problem 1.5)"
+!!! example "Cusp state $\sqrt\lambda\,e^{-\lambda|x|}$ and the $\delta$-function pitfall"
     Here $\Psi(0)\neq0$ and $\Psi'$ jumps from $+\lambda^{3/2}$ to $-\lambda^{3/2}$ at $x=0$. Hence
 
     $$
@@ -136,7 +146,7 @@ For an electron of kinetic energy $T$, $\lambda = h/\sqrt{2m_eT}$:
 | Electron, thermal at 300 K | 6.228 nm |
 | ⁴He atom, thermal at 300 K | 0.07291 nm |
 
-**Thermal criterion.** Griffiths's rough test (Problem 1.18) is that quantum mechanics is needed when the thermal wavelength
+**Thermal criterion.** A rough test is that quantum mechanics is needed when the thermal wavelength
 
 $$
 \lambda = \frac{h}{\sqrt{3mk_BT}},
@@ -155,6 +165,6 @@ The order of magnitude, not the prefactor, is the content of this criterion.
 
 ## Source
 
-Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 1.6, Eqs. (1.39)-(1.40), (1.45), footnote 21; Problems 1.5, 1.9, 1.16, 1.18. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The problem answers are derived here, not quoted. The statement that only the Gaussian saturates the bound refers ahead to Sec. 3.5.2. All entries in the tables recomputed with `griffiths/ch01_wave_function.py` (sections C, D, E, H, I; SymPy, SciPy `constants`, CODATA 2018).
+Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 1.6, Eqs. (1.39)-(1.40), (1.45), footnote 21; Problems 1.5, 1.9, 1.16, 1.18. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The problem answers are derived here, not quoted. The statement that only the Gaussian saturates the bound refers ahead to Sec. 3.5.2. All entries in the tables recomputed with `griffiths/ch01_wave_function.py` (sections C, D, E, H, I; SymPy, SciPy `constants`, CODATA 2018). Worked examples: the Gaussian state is Problem 1.9, the parabolic state Problem 1.16, the cusp state Problem 1.5, and the thermal criterion Problem 1.18.
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Secs. 1.2-1.3, pp. 2-7 (historical background, de Broglie, the uncertainty principle).

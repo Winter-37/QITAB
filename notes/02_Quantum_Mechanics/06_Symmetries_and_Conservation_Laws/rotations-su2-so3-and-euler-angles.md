@@ -12,6 +12,16 @@ order: 32
 date: 2026-11-15
 ---
 
+## Introduction
+
+Two rotations done in different orders give different results: turn a book by 90° about a vertical axis and then about a horizontal one, then try the opposite order. Rotations do not commute, and that is exactly what forces the commutation relations of angular momentum.
+
+**What spin adds.** For spin ½ a rotation is a $2\times2$ matrix, and a rotation by 360° multiplies the state by $-1$; it takes 720° to get back. This is not a mathematical curiosity: it has been seen in neutron interference experiments. The $2\times2$ rotation matrices form the group **SU(2)**, and every ordinary rotation corresponds to two of them, differing in sign.
+
+**Labelling rotations.** Any rotation can be built from three successive rotations about coordinate axes, specified by three **Euler angles**. They are the standard way to describe the orientation of a molecule, and they label the rotation matrices of the next note.
+
+**How this note gets there.** It shows that rotations do not commute and what that implies for their generators, builds the spin-½ rotation operator, relates SU(2) to the rotation group SO(3), and introduces the Euler angles.
+
 ## Rotations do not commute
 
 A rotation of a vector in three dimensions is a real $3\times3$ orthogonal matrix of determinant one, $R^{\rm T}R = \mathbb 1$; these form the group SO(3). About the $z$ axis,
@@ -52,7 +62,7 @@ $$
 
 **The $2\pi$ sign.** At $\phi = 2\pi$ the formula gives $\mathcal D = -\mathbb 1$: a full turn multiplies every spinor by $-1$, and $4\pi$ is needed to return to the identity. Expectation values, being quadratic in the state, are unaffected. The sign becomes visible when one part of a coherent beam is rotated and the other is not. In a spin precessing at angular velocity $\omega$ the state vector has period $4\pi/\omega$, twice the precession period.
 
-This was observed with neutrons. A beam is split in a single-crystal interferometer, one path passes through a magnetic field region of length $l$ where the spin precesses, and the beams are recombined. The intensity oscillates with the field, and the field change between successive maxima corresponds to a precession angle of $4\pi$, not $2\pi$. Sakurai gives the period as $\Delta B = 4\pi\hbar c/(eg_n\lambda l)$ in Gaussian units ($g_n$ the neutron $g$ factor, $\lambda$ the neutron wavelength).
+This was observed with neutrons. A beam is split in a single-crystal interferometer, one path passes through a magnetic field region of length $l$ where the spin precesses, and the beams are recombined. The intensity oscillates with the field, and the field change between successive maxima corresponds to a precession angle of $4\pi$, not $2\pi$. The period is $\Delta B = 4\pi\hbar c/(eg_n\lambda l)$ in Gaussian units ($g_n$ the neutron $g$ factor, $\lambda$ the neutron wavelength).
 
 ## SU(2) and its relation to SO(3)
 
@@ -76,7 +86,7 @@ Topologically, SU(2) is the unit sphere $S^3$ in four dimensions ($|a|^2 + |b|^2
 
 ## Euler angles
 
-Any rotation can be built from three rotations about coordinate axes. In the convention used by Sakurai (and by most of quantum mechanics):
+Any rotation can be built from three rotations about coordinate axes. In the convention used here (and by most of quantum mechanics):
 
 1. Rotate the body by $\alpha$ about the space $z$ axis. Its $y$ axis moves to $y'$.
 2. Rotate by $\beta$ about $y'$. Its $z$ axis moves to $z'$.
@@ -101,3 +111,5 @@ This is a matrix of the Cayley-Klein form, and every element of SU(2) can be wri
 Sakurai and Napolitano, *Modern Quantum Mechanics* (3rd ed., Cambridge University Press, 2021), Sec. 3.1, pp. 151-155 (finite versus infinitesimal rotations, the commutator of small rotations, Eqs. (3.1)-(3.21)); Sec. 3.2, pp. 155-162 (spin-$\tfrac12$ rotation operator, the $2\pi$ sign (3.33), spin precession (3.38)-(3.39), neutron interferometry (3.40)-(3.43), the two-component closed form (3.62)); Sec. 3.3, pp. 163-168 (SO(3), SU(2) and the Cayley-Klein form (3.77), the double covering, Euler rotations (3.85)-(3.91)). The neutron experiments, as cited by Sakurai: H. Rauch et al., Phys. Lett. A 54, 425 (1975); S. A. Werner et al., Phys. Rev. Lett. 35, 1053 (1975).
 
 The trace formula for $R_{kl}$ and the remark on the topology of the two groups are my additions. Checks are in `sakurai/companions_ch2_ch4.py` (section B).
+
+The neutron-interferometry period and the Euler-angle convention are Sakurai's.

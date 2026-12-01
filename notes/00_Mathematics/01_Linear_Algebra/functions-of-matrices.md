@@ -12,6 +12,14 @@ order: 50
 date: 2026-11-03
 ---
 
+## Introduction
+
+Quantum mechanics constantly needs functions of operators: the time-evolution operator $e^{-iHt/\hbar}$, the inverse square root of an overlap matrix to orthogonalize orbitals, the inverse $(E-H)^{-1}$ that defines a Green's function. What does it mean to take the exponential or the square root of a matrix?
+
+**The idea.** For a function with a power series, such as $e^x=1+x+x^2/2+\cdots$, replace $x$ by the matrix: powers of a matrix are well defined. In practice there is a much easier route. In the basis of its eigenvectors a Hermitian matrix is diagonal, and a function of a diagonal matrix simply acts on each diagonal entry. So diagonalize, apply the function to the eigenvalues, and transform back: $f(\mathbf A)=\mathbf Uf(\mathbf a)\mathbf U^\dagger$.
+
+**How this note gets there.** It defines $f(\mathbf A)$ by its series, evaluates it by diagonalization, and draws the consequences: square roots, inverses, the determinant and trace from the eigenvalues, and the resolvent.
+
 ## Definition
 
 For a Hermitian matrix $\mathbf A$, a function $f(\mathbf A)$ is defined through the Taylor series of $f$:
@@ -44,7 +52,7 @@ The recipe: diagonalize, apply $f$ to each eigenvalue, transform back. Check for
 
 If some $f(a_i)$ is infinite, $f(\mathbf A)$ does not exist. Example: $\mathbf A^{-1}$ fails when an eigenvalue is zero.
 
-## Consequences (Szabo Ex. 1.12)
+## Consequences
 
 With $\mathbf A\mathbf c^\alpha = a_\alpha\mathbf c^\alpha$:
 
@@ -66,7 +74,7 @@ $$
 
 This gives the solution of $(\omega\mathbf 1 - \mathbf A)\mathbf x = \mathbf c$ for all $\omega$ after one diagonalization, $x_i = \sum_{j\alpha}U_{i\alpha}U_{j\alpha}^*c_j/(\omega - a_\alpha)$, instead of one matrix inversion per $\omega$. The poles of $\mathbf G$ sit at the eigenvalues; the same structure reappears in the one-particle Green's function.
 
-!!! example "A symmetric 2x2 matrix with equal diagonal (Szabo Ex. 1.13)"
+!!! example "A symmetric 2x2 matrix with equal diagonal"
     $\mathbf A = \begin{pmatrix}a&b\\b&a\end{pmatrix}$ has eigenvalues $a\pm b$ with eigenvectors $2^{-1/2}(1,\pm1)^{\mathsf T}$. With $\mathbf U = 2^{-1/2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ (columns for $a+b$ and $a-b$),
     $$
     f(\mathbf A) = \tfrac12\begin{pmatrix}
@@ -89,3 +97,5 @@ This gives the solution of $(\omega\mathbf 1 - \mathbf A)\mathbf x = \mathbf c$ 
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 1.1.7, pp. 21-24, Eqs. (1.108)-(1.115), Ex. 1.12-1.13.
+
+Book items referred to in the text (Szabo): Ex. 1.12 (Consequences); Ex. 1.13 (A symmetric 2x2 matrix with equal diagonal).

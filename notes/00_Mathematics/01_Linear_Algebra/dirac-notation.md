@@ -12,6 +12,16 @@ order: 20
 date: 2026-11-03
 ---
 
+## Introduction
+
+Quantum mechanics describes a state as a vector, and Dirac introduced a compact notation for vectors and their products that is now universal. Learning it early pays off: almost every equation in quantum chemistry is written in it.
+
+**The familiar picture.** An arrow in space is written through its components along three perpendicular unit vectors, $\vec a=a_1\hat e_1+a_2\hat e_2+a_3\hat e_3$, and the dot product of two arrows is $\sum_ia_ib_i$. Nothing changes in principle when the number of directions grows to $N$, or when the components become complex numbers.
+
+**The notation.** A vector is written as a **ket**, $|a\rangle$. To each ket belongs a **bra**, $\langle a|$, the row of its complex-conjugated components. A bra followed by a ket gives a number, the scalar product $\langle a|b\rangle$; a ket followed by a bra, $|a\rangle\langle b|$, gives an operator. The single most useful identity is **completeness**: the sum of $|i\rangle\langle i|$ over a basis is the identity, so it can be inserted anywhere to turn an abstract equation into one about components and matrices.
+
+**How this note gets there.** It goes from three-dimensional vectors to kets, defines bras and scalar products, introduces completeness, represents operators as matrices, and defines adjoint and Hermitian operators.
+
 ## From 3D vectors to kets
 
 In three dimensions a vector is a linear combination of orthonormal unit vectors $\hat e_i$:
@@ -108,7 +118,7 @@ $$
 
 Its eigenvalues are real and its eigenvectors can be chosen orthonormal (see [[matrix-eigenvalue-problem]]).
 
-!!! example "Commutator and anticommutator of two symmetric matrices (Szabo Ex. 1.2)"
+!!! example "Commutator and anticommutator of two symmetric matrices"
     $$
     \mathbf A = \begin{pmatrix}1&1&0\\1&2&2\\0&2&-1\end{pmatrix},
     \qquad
@@ -120,8 +130,12 @@ Its eigenvalues are real and its eigenvectors can be chosen orthonormal (see [[m
     \qquad
     \{\mathbf A,\mathbf B\} = \begin{pmatrix}0&0&-2\\0&-2&3\\-2&3&-2\end{pmatrix}.
     $$
-    Check: for real symmetric $\mathbf A,\mathbf B$, $(\mathbf{AB})^{\mathsf T} = \mathbf{BA}$, so the commutator must be antisymmetric and the anticommutator symmetric. Both are. Since $[\mathbf A,\mathbf B]\ne 0$, the product $\mathbf{AB}$ is not symmetric (compare Szabo Ex. 1.4d). Numbers checked with NumPy.
+    Check: for real symmetric $\mathbf A,\mathbf B$, $(\mathbf{AB})^{\mathsf T} = \mathbf{BA}$, so the commutator must be antisymmetric and the anticommutator symmetric. Both are. Since $[\mathbf A,\mathbf B]\ne 0$, the product $\mathbf{AB}$ is not symmetric. Numbers checked with NumPy.
 
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 1.1.1 and 1.1.4, pp. 2-12, Eqs. (1.1)-(1.61), Ex. 1.1-1.2.
+
+The symmetric-matrix check compares with Szabo Ex. 1.4(d).
+
+Book items referred to in the text (Szabo): Ex. 1.2 (Commutator and anticommutator of two symmetric matrices).

@@ -13,7 +13,17 @@ order: 20
 date: 2026-11-21
 ---
 
-## Overview
+## Introduction
+
+A line-search method picks a descent direction and then a step length. Each trial step costs one energy (and usually gradient) evaluation, which in quantum chemistry is a full electronic-structure calculation, so the step must be chosen with few trials.
+
+**The familiar picture.** Minimizing $f$ exactly along the line, as in the textbook steepest-descent method.
+
+**The result.** An exact line minimization is expensive and unnecessary. Global convergence only needs a step that gives enough decrease and is not too short. **Sufficient decrease** (the Armijo condition) and a **curvature condition** together form the **Wolfe conditions**, and acceptable steps always exist. **Zoutendijk's theorem** then guarantees that the gradient goes to zero, provided the direction does not become orthogonal to it. Goldstein conditions and simple backtracking are alternatives. In practice, quadratic or cubic interpolation proposes trial steps, and a bracketing-plus-zoom algorithm finds a point satisfying the strong Wolfe conditions.
+
+**How this note gets there.** It states the conditions and proves that acceptable steps exist, proves Zoutendijk's theorem, covers the alternatives, interpolation and the first trial step, and traces the strong-Wolfe algorithm on Rosenbrock.
+
+## Line-search iterations
 
 A line-search method iterates
 
@@ -42,9 +52,9 @@ $$
 \label{curv}
 $$
 
-The slope at $\alpha$ must be less negative than $c_2$ times the initial slope. If $\phi$ is still falling steeply, a longer step would pay. Together, Eqs. [[#armijo]] and [[#curv]] with $0<c_1<c_2<1$ are the **Wolfe conditions** (N&W Eq. (3.6)).
+The slope at $\alpha$ must be less negative than $c_2$ times the initial slope. If $\phi$ is still falling steeply, a longer step would pay. Together, Eqs. [[#armijo]] and [[#curv]] with $0<c_1<c_2<1$ are the **Wolfe conditions**.
 
-The **strong Wolfe conditions** (Eq. (3.7)) replace Eq. [[#curv]] by
+The **strong Wolfe conditions** replace Eq. [[#curv]] by
 
 $$
 |\mathbf g(\mathbf x_k+\alpha\mathbf p_k)^{\mathsf T}\mathbf p_k|\le c_2\,|\mathbf g_k^{\mathsf T}\mathbf p_k| ,
@@ -58,7 +68,7 @@ Typical values for $c_2$:
 - 0.9 for Newton and quasi-Newton directions;
 - 0.1 for nonlinear conjugate gradients, which need a more accurate search ([[nonlinear-conjugate-gradient]]).
 
-**Existence** (Lemma 3.1). Let $\phi$ be smooth and bounded below on $\alpha>0$, with $\mathbf p_k$ a descent direction. Then intervals of $\alpha$ satisfying the Wolfe and strong Wolfe conditions exist.
+**Existence**. Let $\phi$ be smooth and bounded below on $\alpha>0$, with $\mathbf p_k$ a descent direction. Then intervals of $\alpha$ satisfying the Wolfe and strong Wolfe conditions exist.
 
 *Proof.* The Armijo line $l(\alpha) = \phi(0)+c_1\alpha\phi'(0)$ decreases without bound while $\phi$ is bounded below, so they intersect. Let $\alpha'$ be the smallest positive intersection; all $\alpha<\alpha'$ satisfy Eq. [[#armijo]]. By the mean value theorem there is $\alpha''\in(0,\alpha')$ with
 
@@ -70,7 +80,7 @@ So $\alpha''$ satisfies both conditions strictly. Since $\phi'(\alpha'')<0$, it 
 
 **Scale invariance.** Multiplying $f$ by a constant, or making an affine change of variables, does not change which $\alpha$ satisfy the Wolfe conditions.
 
-**Goldstein conditions** (Eq. (3.11)):
+**Goldstein conditions**:
 
 $$
 f_k+(1-c)\alpha\,\mathbf g_k^{\mathsf T}\mathbf p_k\le f(\mathbf x_k+\alpha\mathbf p_k)\le f_k+c\,\alpha\,\mathbf g_k^{\mathsf T}\mathbf p_k,\qquad 0<c<\tfrac12 .
@@ -88,7 +98,7 @@ $$
 \cos\theta_k = \frac{-\mathbf g_k^{\mathsf T}\mathbf p_k}{\|\mathbf g_k\|\,\|\mathbf p_k\|}.
 $$
 
-**Theorem 3.2 (Zoutendijk).** Assume:
+**Theorem (Zoutendijk).** Assume:
 
 - $f$ is bounded below and $C^1$ on a neighbourhood of the level set $\{f\le f(\mathbf x_0)\}$;
 - $\mathbf g$ is Lipschitz there, with constant $L$;
@@ -118,13 +128,13 @@ The line search alone does not guarantee a good rate. It guarantees that the ite
 
 ## Choosing α: interpolation and the first trial
 
-**Interpolation** (Sec. 3.4). From $\phi(0)$, $\phi'(0)$ and a rejected $\phi(\alpha_0)$, take the minimizer of the interpolating quadratic,
+**Interpolation**. From $\phi(0)$, $\phi'(0)$ and a rejected $\phi(\alpha_0)$, take the minimizer of the interpolating quadratic,
 
 $$
 \alpha_1 = -\frac{\phi'(0)\,\alpha_0^2}{2[\phi(\alpha_0)-\phi(0)-\phi'(0)\alpha_0]} .
 $$
 
-From values and slopes at two points $\alpha_{i-1},\alpha_i$, the cubic interpolant has its minimizer at (N&W Eq. (3.43))
+From values and slopes at two points $\alpha_{i-1},\alpha_i$, the cubic interpolant has its minimizer at
 
 $$
 \alpha_{i+1} = \alpha_i-(\alpha_i-\alpha_{i-1})\frac{\phi'(\alpha_i)+d_2-d_1}{\phi'(\alpha_i)-\phi'(\alpha_{i-1})+2d_2},
@@ -132,14 +142,14 @@ $$
 
 where $d_1 = \phi'(\alpha_{i-1})+\phi'(\alpha_i)-3\dfrac{\phi(\alpha_{i-1})-\phi(\alpha_i)}{\alpha_{i-1}-\alpha_i}$ and $d_2 = \operatorname{sign}(\alpha_i-\alpha_{i-1})\sqrt{d_1^2-\phi'(\alpha_{i-1})\phi'(\alpha_i)}$.
 
-Trial values too close to an endpoint are replaced by a bisection (safeguarding). Levine's description of the line search in molecular geometry optimization, which fits a cubic or quartic to the energies and gradients at two geometries, is this step ([[geometry-optimization]]).
+Trial values too close to an endpoint are replaced by a bisection (safeguarding). The line search of molecular geometry optimization, which fits a cubic or quartic to the energies and gradients at two geometries, is this step ([[geometry-optimization]]).
 
 **First trial step.**
 
 - For Newton and quasi-Newton directions, always try $\alpha = 1$ first. Otherwise the fast local rate never appears.
 - For steepest descent and CG, the direction carries no scale. Take $\alpha_0 = \alpha_{k-1}\mathbf g_{k-1}^{\mathsf T}\mathbf p_{k-1}/\mathbf g_k^{\mathsf T}\mathbf p_k$ (same first-order decrease as last time), or $\alpha_0 = 2(f_k-f_{k-1})/\phi'(0)$.
 
-## An algorithm for the strong Wolfe conditions (Algorithms 3.2 and 3.3)
+## An algorithm for the strong Wolfe conditions
 
 1. **Bracketing.** Increase trial steps $\alpha_1<\alpha_2<\dots$ (e.g. by doubling, up to $\alpha_{\max}$). Stop and accept $\alpha_i$ if it satisfies Eq. [[#wolfe]]. The interval between $\alpha_{i-1}$ and $\alpha_i$ contains acceptable points as soon as any of these holds: $\alpha_i$ violates Eq. [[#armijo]]; $\phi(\alpha_i)\ge\phi(\alpha_{i-1})$; or $\phi'(\alpha_i)\ge0$. Then call **zoom**.
 2. **zoom($\alpha_{lo}$, $\alpha_{hi}$).** $\alpha_{lo}$ is the best point so far that satisfies Eq. [[#armijo]], and $\phi'(\alpha_{lo})(\alpha_{hi}-\alpha_{lo})<0$. Repeat:
@@ -147,7 +157,7 @@ Trial values too close to an endpoint are replaced by a bisection (safeguarding)
     - if it violates Eq. [[#armijo]] or $\phi(\alpha_j)\ge\phi(\alpha_{lo})$, set $\alpha_{hi} = \alpha_j$;
     - otherwise accept $\alpha_j$ if Eq. [[#wolfe]] holds; if $\phi'(\alpha_j)(\alpha_{hi}-\alpha_{lo})\ge0$ set $\alpha_{hi} = \alpha_{lo}$; then set $\alpha_{lo} = \alpha_j$.
 
-Near convergence, $f_k$ and $f_{k-1}$ may agree to machine precision. Practical codes therefore stop after about ten trials, or when the relative change in $\mathbf x$ reaches machine accuracy. N&W recommend established implementations (Moré–Thuente) over one's own. For a loose search ($c_1 = 10^{-4}$, $c_2 = 0.9$) they find the strong and ordinary Wolfe conditions about equally expensive.
+Near convergence, $f_k$ and $f_{k-1}$ may agree to machine precision. Practical codes therefore stop after about ten trials, or when the relative change in $\mathbf x$ reaches machine accuracy. Established implementations (Moré–Thuente) are preferable to one's own. For a loose search ($c_1 = 10^{-4}$, $c_2 = 0.9$) the strong and ordinary Wolfe conditions are about equally expensive.
 
 !!! example "Worked example: the first steepest-descent step on Rosenbrock"
     At $\mathbf x_0 = (-1.2,1)$, $\mathbf p = -\mathbf g_0 = (215.6, 88.0)$, $\phi(0) = 24.2$, $\phi'(0) = -54227.36$. The exact minimizer along $\mathbf p$ is $\alpha^* = 7.880\times10^{-4}$, with $\phi = 4.1281$.
@@ -162,7 +172,7 @@ Near convergence, $f_k$ and $f_{k-1}$ may agree to machine precision. Practical 
 
     The ordinary curvature condition still holds at $\alpha = 2\times10^{-3}$, far past the minimizer, where $\phi'>0$. The strong form excludes such points.
 
-    **Algorithms 3.2/3.3 from $\alpha_1 = 1$** ($\phi(1) = 2.1\times10^{11}$):
+    **The bracketing-and-zoom algorithm from $\alpha_1 = 1$** ($\phi(1) = 2.1\times10^{11}$):
 
     - the bracket is immediate;
     - zoom tries $0.338$, $0.117$, $0.0432$, $0.0186$, $0.0101$, $1.78\times10^{-3}$;
@@ -181,3 +191,7 @@ Near convergence, $f_k$ and $f_{k-1}$ may agree to machine precision. Practical 
 Nocedal and Wright, *Numerical Optimization* (Springer, New York, 1999), Ch. 3, Secs. 3.1-3.2, 3.4, pp. 36-46, 55-61, Lemma 3.1, Thm. 3.2, Procedure 3.1, Algorithms 3.2-3.3, Eqs. (3.4)-(3.18), (3.40)-(3.44). Levine, *Quantum Chemistry* (7th ed., Pearson, 2014), Sec. 15.10, pp. 486-488 (line search in molecular geometry optimization).
 
 Numbers: `Claude outputs/part7_ch2_numerical_optimization.py`, section B.
+
+Book items referred to in the text (Nocedal and Wright): Eq. (3.6); Eq. (3.7); Lemma 3.1; Eq. (3.11); Sec. 3.4; Eq. (3.43); Algorithms 3.2 and 3.3.
+
+Zoutendijk's theorem is Nocedal and Wright's Thm. 3.2; the advice on implementations and the cost comparison are theirs. The geometry-optimization line search is described by Levine, Sec. 15.10.

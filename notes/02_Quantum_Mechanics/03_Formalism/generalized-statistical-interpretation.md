@@ -12,6 +12,16 @@ order: 30
 date: 2026-11-04
 ---
 
+## Introduction
+
+Born's rule ([[wave-function-and-statistical-interpretation]]) says how likely each *position* is. Experiments measure energy, momentum and angular momentum just as often, so we need the rule for any observable.
+
+**The idea in words.** Expand the state in the eigenfunctions of the observable being measured, the way a vector is resolved into components along chosen axes. A measurement returns one of the eigenvalues; the probability of each is the squared size of the corresponding component; and immediately afterwards the state is that eigenfunction (the **collapse**). For position this is exactly Born's rule.
+
+**The result.** For momentum the components form a function of $p$, the **momentum-space wave function** $\Phi(p,t)$, which is the Fourier transform of $\Psi(x,t)$. The position and momentum descriptions carry exactly the same information.
+
+**How this note gets there.** It states the postulate for discrete and continuous spectra, checks that it is consistent (probabilities add to one, averages come out right), sets up momentum space and its operators, and works examples, including what happens when incompatible observables are measured one after the other.
+
 ## The postulate
 
 A measurement of an observable $Q(x,p)$ on a particle in state $\Psi(x,t)$ always yields **one of the eigenvalues** of $\hat Q = Q(x,-i\hbar\,d/dx)$.
@@ -30,7 +40,7 @@ $$
 
 **After the measurement** the wave function collapses to the corresponding eigenstate. For a continuous spectrum it collapses to a narrow range set by the resolution of the apparatus.
 
-**Wording.** Griffiths warns (footnote 18) against saying "$|c_n|^2$ is the probability that the particle is in $f_n$". The particle is in the state $\Psi$. $|c_n|^2$ is the probability that a measurement *returns* $q_n$, after which the particle *will be* in $f_n$.
+**Wording.** Avoid saying "$|c_n|^2$ is the probability that the particle is in $f_n$". The particle is in the state $\Psi$. $|c_n|^2$ is the probability that a measurement *returns* $q_n$, after which the particle *will be* in $f_n$.
 
 ## Consistency checks
 
@@ -76,15 +86,15 @@ $$
 \end{cases}
 $$
 
-In particular $\langle x\rangle = \int\Phi^*(i\hbar\,\partial_p)\Phi\,dp$ (Problem 3.13).
+In particular $\langle x\rangle = \int\Phi^*(i\hbar\,\partial_p)\Phi\,dp$.
 
 **Numerical check.** For a Gaussian with $\langle x\rangle = 1.3$ and $\langle p\rangle = 0.7$, FFT to $\Phi$ followed by $i\hbar\,\partial_p$ gives $\langle x\rangle = 1.29987$, matching the position-space value 1.30000 to the accuracy of the finite-difference derivative.
 
-**Free particle** (Problem 3.12). $\Phi(p,t) = \phi(p/\hbar)\,e^{-ip^2t/2m\hbar}/\sqrt\hbar$, so $|\Phi(p,t)|^2$ is time independent: momentum is conserved. This is why the Gaussian packet in [[free-particle-and-wave-packets]] spreads in $x$ with constant $\sigma_p$.
+**Free particle**. $\Phi(p,t) = \phi(p/\hbar)\,e^{-ip^2t/2m\hbar}/\sqrt\hbar$, so $|\Phi(p,t)|^2$ is time independent: momentum is conserved. This is why the Gaussian packet in [[free-particle-and-wave-packets]] spreads in $x$ with constant $\sigma_p$.
 
 ## Worked examples
 
-!!! example "Momentum distribution of the delta-well bound state (Griffiths Example 3.4)"
+!!! example "Momentum distribution of the delta-well bound state"
     **State.** $\psi = (\sqrt{m\alpha}/\hbar)\,e^{-m\alpha|x|/\hbar^2}$. With $p_0 \equiv m\alpha/\hbar$:
 
     $$
@@ -101,7 +111,7 @@ In particular $\langle x\rangle = \int\Phi^*(i\hbar\,\partial_p)\Phi\,dp$ (Probl
 
     **FFT check** ($p_0=1$, $2^{16}$ points on a 400-wide box). $\int|\Phi|^2 = 1.000012$, and $|\Phi_{\rm FFT}|$ agrees with the Lorentzian to $4.4\times10^{-6}$. Summing the grid density for $p>1$ gives 0.0913; the difference from 0.0908 is the grid's $\Delta p = 0.016$ resolution at the edge of the interval.
 
-!!! example "Lorentzian in position (Griffiths Problem 3.36)"
+!!! example "Lorentzian in position"
     **State.** $\Psi(x,0) = A/(x^2+a^2)$.
 
     **Position.** $A = \sqrt{2a^3/\pi}$, $\langle x\rangle = 0$, $\langle x^2\rangle = a^2$, so $\sigma_x = a$.
@@ -122,7 +132,7 @@ In particular $\langle x\rangle = \int\Phi^*(i\hbar\,\partial_p)\Phi\,dp$ (Probl
 
     The FFT reproduces $e^{-|p|}$ to $3\times10^{-3}$; the error is truncation of the slow $1/x^2$ tail on the finite box.
 
-!!! example "Oscillator ground state in momentum space (Griffiths Problem 3.11)"
+!!! example "Oscillator ground state in momentum space"
     $\Phi_0(p) = (\pi m\omega\hbar)^{-1/4}\,e^{-p^2/2m\omega\hbar}$: a Gaussian again, with the roles of $x$ and $p$ swapped up to scale. The classical momentum range at $E_0$ is $|p|\le\sqrt{m\hbar\omega}$, so
 
     $$
@@ -131,7 +141,7 @@ In particular $\langle x\rangle = \int\Phi^*(i\hbar\,\partial_p)\Phi\,dp$ (Probl
 
     the same as the position result in [[harmonic-oscillator-analytic-solution]].
 
-!!! example "Sequential measurements of incompatible observables (Griffiths Problem 3.33)"
+!!! example "Sequential measurements of incompatible observables"
     **Setup.** $\hat A$ has eigenstates $\psi_{1,2}$ (eigenvalues $a_{1,2}$), and $\hat B$ has eigenstates $\phi_{1,2}$, with
 
     $$
@@ -155,3 +165,7 @@ In particular $\langle x\rangle = \int\Phi^*(i\hbar\,\partial_p)\Phi\,dp$ (Probl
 Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 3.4, Eqs. (3.43)-(3.58), Example 3.4; Problems 3.11-3.13, 3.33, 3.36; footnotes 15-18. Page numbers are not given because the PDF used is an e-book rendering without print pagination. Problem answers are worked here, not quoted; Example 3.4's 0.0908 is the book's and is reproduced exactly. Numbers from `griffiths/ch03_formalism.py` (section B).
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Sec. 7.6, pp. 172-177 (measurement and superposition), and Sec. 7.8, pp. 180-184 (the postulates of quantum mechanics).
+
+The wording caveat is Griffiths's footnote 18.
+
+Book items referred to in the text (Griffiths): Example 3.4 (Momentum distribution of the delta-well bound state); Problem 3.36 (Lorentzian in position); Problem 3.11 (Oscillator ground state in momentum space); Problem 3.33 (Sequential measurements of incompatible observables); Problem 3.13 (Momentum space); Problem 3.12 (Momentum space).

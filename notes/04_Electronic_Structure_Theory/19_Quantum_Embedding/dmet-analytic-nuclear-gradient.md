@@ -13,7 +13,19 @@ order: 50
 date: 2026-11-08
 ---
 
-Notation: Li et al. 2023 throughout, mapped to this notebook. $c=\{c_I\}$ are the impurity solutions (CI vectors for FCI), $C$ the global MO coefficients, $A$ the AO integrals (one- and two-electron, overlap). $X(\mu,c,C,A)=0$ are the solver equations, $M(C,A)=0$ the HF equations, $N(c)=\operatorname{tr}\Gamma'$ the assembled electron count. Embedding orbitals carry a tilde in Li et al.; here they are $p,q,r,t$.
+## Introduction
+
+An analytic gradient turns DMET from a single-point energy method into one that can optimize geometries, locate transition states and drive molecular dynamics. Finite differences would cost two full DMET calculations per nuclear coordinate.
+
+**The familiar picture.** For a variational energy the gradient needs no wave-function response. For non-variational methods such as MP2, a Lagrangian with multipliers removes that response, so a single extra linear solve serves every coordinate.
+
+**The result.** The DMET energy depends on the nuclear positions through the AO integrals, the global HF orbitals, the bath built from them, the Löwdin orthogonalization and the impurity solutions, and it is stationary in none of the last four. Li et al. (2023) add each defining condition to the energy with a multiplier: $\lambda$ for the solver equations, $z$ for the electron count, $\alpha$ for the Hartree–Fock equations. Fixing the multipliers takes a few response solves per fragment and one global CPHF solve, independent of the number of coordinates. The gradient then becomes contractions of densities with derivative integrals, and all solver-specific detail goes into **auxiliary density matrices**.
+
+**How this note gets there.** It explains why Hellmann–Feynman fails, builds the Lagrangian, gives the order of the multiplier solves, the auxiliary RDMs and the overlap terms, and checks the mean-field limit numerically.
+
+## Notation
+
+The notation is that of Li et al. 2023, mapped to this notebook's conventions. $c=\{c_I\}$ are the impurity solutions (CI vectors for FCI), $C$ the global MO coefficients, $A$ the AO integrals (one- and two-electron, overlap). $X(\mu,c,C,A)=0$ are the solver equations, $M(C,A)=0$ the HF equations, $N(c)=\operatorname{tr}\Gamma'$ the assembled electron count. Embedding orbitals carry a tilde in Li et al.; here they are $p,q,r,t$.
 
 ## Why the gradient is not Hellmann-Feynman
 

@@ -12,6 +12,16 @@ order: 20
 date: 2026-11-05
 ---
 
+## Introduction
+
+Every atom, and many molecules, look the same when every point is reflected through the centre, $\mathbf r\to-\mathbf r$. This **inversion** symmetry is the origin of the labels g and u on the orbitals of homonuclear diatomic molecules, and of one of the most useful rules in spectroscopy.
+
+**The familiar picture.** A function of $x$ can be even, like $x^2$, or odd, like $x$. The integral of an odd function over a symmetric range is zero, with no calculation needed.
+
+**The result.** The **parity operator** $\hat\Pi$ performs the inversion. Its eigenvalues are $+1$ (even) and $-1$ (odd). When the Hamiltonian is unchanged by inversion, stationary states can be chosen even or odd, and parity is conserved. An atomic state with orbital angular momentum $\ell$ has parity $(-1)^\ell$. Because the dipole operator $\mathbf r$ is odd, light can connect only states of opposite parity. This is **Laporte's rule**; it forbids, for example, transitions between d orbitals in a centrosymmetric complex.
+
+**How this note gets there.** It defines $\hat\Pi$ and its properties, sorts operators by how they behave under inversion, derives parity conservation, and obtains the parity selection rules, checked on hydrogen.
+
 ## The parity operator
 
 **Definition.** In one dimension $\hat\Pi\psi(x) = \psi(-x)$; in three, $\hat\Pi\psi(\mathbf r) = \psi(-\mathbf r)$. Applying it twice is the identity, and $\langle f|\hat\Pi g\rangle = \int f^*(\mathbf r)g(-\mathbf r)\,d^3r = \langle\hat\Pi f|g\rangle$ (substitute $\mathbf r\to-\mathbf r$). Hence
@@ -22,7 +32,7 @@ $$
 
 **Eigenvalues.** From $\hat\Pi^2 = 1$, any eigenvalue $\lambda$ satisfies $\lambda^2 = 1$, so $\lambda = \pm1$: even and odd functions.
 
-**Geometry.** In 3D, inversion equals a mirror reflection through a plane followed by a rotation by $\pi$ about the normal to that plane (Problem 6.1a). In spherical coordinates $\mathbf r\to-\mathbf r$ is $(r,\theta,\phi)\to(r,\pi-\theta,\phi+\pi)$. In 2D, $(x,y)\to(-x,-y)$ is just a rotation by $\pi$, so "parity" is reserved for 1D and 3D.
+**Geometry.** In 3D, inversion equals a mirror reflection through a plane followed by a rotation by $\pi$ about the normal to that plane. In spherical coordinates $\mathbf r\to-\mathbf r$ is $(r,\theta,\phi)\to(r,\pi-\theta,\phi+\pi)$. In 2D, $(x,y)\to(-x,-y)$ is just a rotation by $\pi$, so "parity" is reserved for 1D and 3D.
 
 ## How operators transform
 
@@ -34,7 +44,7 @@ $$
 \hat\Pi^\dagger\hat Q(\hat{\mathbf r},\hat{\mathbf p})\hat\Pi = \hat Q(-\hat{\mathbf r},-\hat{\mathbf p}).
 $$
 
-**Angular momentum is even.** $\hat{\mathbf L}' = (-\hat{\mathbf r})\times(-\hat{\mathbf p}) = \hat{\mathbf L}$ (Example 6.2). Spin is taken to behave the same way, $[\hat\Pi,\hat{\mathbf S}] = 0$. On a two-component spinor $\hat\Pi$ then commutes with all three Pauli matrices, so it is a multiple of the identity on spin space, and the conventional choice is $+1$: parity does not touch the spin part (Problem 6.12).
+**Angular momentum is even.** $\hat{\mathbf L}' = (-\hat{\mathbf r})\times(-\hat{\mathbf p}) = \hat{\mathbf L}$. Spin is taken to behave the same way, $[\hat\Pi,\hat{\mathbf S}] = 0$. On a two-component spinor $\hat\Pi$ then commutes with all three Pauli matrices, so it is a multiple of the identity on spin space, and the conventional choice is $+1$: parity does not touch the spin part.
 
 **Classification.** Combining the behaviour under parity with that under rotations ([[rotation-operator-and-rotational-symmetry]]):
 
@@ -45,7 +55,7 @@ $$
 | true scalar | $[\hat\Pi,\hat f] = 0$ | $[\hat L_i,\hat f] = 0$ | $\hat{\mathbf r}\cdot\hat{\mathbf r}$ |
 | pseudoscalar | $\{\hat\Pi,\hat f\} = 0$ | $[\hat L_i,\hat f] = 0$ | $\hat{\mathbf p}\cdot\hat{\mathbf S}$ |
 
-The anticommutator rows follow from $\hat\Pi^\dagger\hat V\hat\Pi = -\hat V$ by multiplying on the left by $\hat\Pi$ (Problem 6.9). With spin present, replace $\hat L_i$ by $\hat J_i = \hat L_i+\hat S_i$.
+The anticommutator rows follow from $\hat\Pi^\dagger\hat V\hat\Pi = -\hat V$ by multiplying on the left by $\hat\Pi$. With spin present, replace $\hat L_i$ by $\hat J_i = \hat L_i+\hat S_i$.
 
 ## Inversion symmetry and conservation
 
@@ -54,7 +64,7 @@ The anticommutator rows follow from $\hat\Pi^\dagger\hat V\hat\Pi = -\hat V$ by 
 **Consequences.**
 
 - $\hat H$ and $\hat\Pi$ have a common eigenbasis, so the stationary states can be chosen even or odd (in a degenerate level, *chosen*; a single eigenfunction need not have definite parity).
-- $\hat\Pi$ has no explicit time dependence, so $d\langle\hat\Pi\rangle/dt = (i/\hbar)\langle[\hat H,\hat\Pi]\rangle = 0$; by [[symmetry-conservation-and-degeneracy]] the probabilities of the outcomes $\pm1$ are constant too. An even initial state of the oscillator stays even forever (Griffiths Fig. 6.7, a $\xi^2e^{-\xi^2/2}$ packet).
+- $\hat\Pi$ has no explicit time dependence, so $d\langle\hat\Pi\rangle/dt = (i/\hbar)\langle[\hat H,\hat\Pi]\rangle = 0$; by [[symmetry-conservation-and-degeneracy]] the probabilities of the outcomes $\pm1$ are constant too. An even initial state of the oscillator stays even forever (for example a $\xi^2e^{-\xi^2/2}$ packet).
 
 **Central potentials.** With $\psi_{n\ell m} = R_{n\ell}(r)Y_\ell^m(\theta,\phi)$, only the angular factor feels the inversion, and
 
@@ -84,11 +94,11 @@ $$
 \langle n'\ell'm'|\hat{\mathbf p}_e|n\ell m\rangle = 0\quad\text{if } \ell+\ell' \text{ is even.}
 $$
 
-Electric-dipole transitions connect states of opposite parity only. For an even operator (any pseudovector such as $\hat{\mathbf L}$, or any true scalar) the rule reverses: matrix elements vanish unless $\ell+\ell'$ is even (Problem 6.11). Rotational selection rules then sharpen these ([[rotational-selection-rules-and-wigner-eckart]]).
+Electric-dipole transitions connect states of opposite parity only. For an even operator (any pseudovector such as $\hat{\mathbf L}$, or any true scalar) the rule reverses: matrix elements vanish unless $\ell+\ell'$ is even. Rotational selection rules then sharpen these ([[rotational-selection-rules-and-wigner-eckart]]).
 
-**Permanent dipoles.** A nondegenerate state of definite parity has $\langle\hat{\mathbf p}_e\rangle = 0$ (take $a = b$). The hydrogen ground state therefore has no dipole moment, with no calculation needed (Problem 6.13a). A *degenerate* level can mix parities, and then a dipole is allowed.
+**Permanent dipoles.** A nondegenerate state of definite parity has $\langle\hat{\mathbf p}_e\rangle = 0$ (take $a = b$). The hydrogen ground state therefore has no dipole moment, with no calculation needed. A *degenerate* level can mix parities, and then a dipole is allowed.
 
-!!! example "Hydrogen n = 2: a state with a dipole moment (Problems 6.13, 6.25)"
+!!! example "Hydrogen n = 2: a state with a dipole moment"
     **Laporte checks** (exact symbolic integrals with SymPy's hydrogen functions, $a$ = Bohr radius):
 
     - $\langle200|z|200\rangle = \langle210|z|210\rangle = \langle211|z|211\rangle = 0$;
@@ -115,3 +125,7 @@ Electric-dipole transitions connect states of opposite parity only. For an even 
 Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 6.4 (6.4.1–6.4.3), Eqs. (6.16)–(6.27), Example 6.2, Table 6.1 (classification table, reproduced in content), Fig. 6.7 (described); Problems 6.1, 6.8–6.13, 6.25. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The $Y_\ell^m$ parity check and the hydrogen matrix elements are computed in `griffiths/ch06_symmetry.py` (section C). The Stark-effect remark is an addition.
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Sec. 7.5, pp. 170-172 (parity).
+
+The even oscillator packet is Griffiths Fig. 6.7.
+
+Book items referred to in the text (Griffiths): Problem 6.1a (The parity operator); Example 6.2 (How operators transform); Problem 6.12 (How operators transform); Problem 6.9 (How operators transform); Problem 6.11 (Parity selection rules); Problem 6.13a (Parity selection rules); Problems 6.13, 6.25 (Hydrogen n = 2: a state with a dipole moment).

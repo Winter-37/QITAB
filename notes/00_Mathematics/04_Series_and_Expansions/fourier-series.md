@@ -13,6 +13,18 @@ order: 50
 date: 2026-11-25
 ---
 
+## Introduction
+
+Any periodic signal, a musical note, an alternating current, the potential in a crystal, can be built from pure sine and cosine waves of the right frequencies. A **Fourier series** finds the recipe: how much of each frequency the signal contains.
+
+**The familiar picture.** A sound analyser shows a note as a set of peaks: a fundamental and its overtones. The heights of the peaks are the Fourier coefficients.
+
+**The result.** Because sines and cosines of different frequencies are orthogonal over a period, each coefficient is found by projection, just like the component of a vector along an axis. For reasonably smooth functions the series converges to the function. At a jump it converges to the midpoint, with a persistent overshoot, the **Gibbs phenomenon**. **Parseval's identity** says that the total "energy" of the signal is the sum of the squares of the coefficients. Letting the period grow without limit turns the series into the Fourier transform.
+
+**How this note gets there.** It sets up the series and its coefficients, discusses convergence and the Gibbs phenomenon, proves Parseval's identity, passes from series to transform, and works examples.
+
+## Units and notation
+
 Period $2\pi$ on the interval $(-\pi,\pi)$; for period $2L$ replace $nx$ by $n\pi x/L$ and $\frac1\pi\int_{-\pi}^\pi$ by $\frac1L\int_{-L}^L$. Arfken uses $(0, 2\pi)$, which gives the same coefficients for a $2\pi$-periodic $f$.
 
 ## The series
@@ -27,7 +39,7 @@ $$
 
 and $\int\cos^20x = 2\pi$. The functions $1,\cos nx,\sin nx$ are an orthogonal basis of square-integrable functions on the interval: they are the eigenfunctions of $-d^2/dx^2$ with periodic boundary conditions ([[sturm-liouville-theory]]).
 
-**The expansion.** If $f$ has period $2\pi$ (Arfken Eqs. 14.1–14.3),
+**The expansion.** If $f$ has period $2\pi$,
 
 $$
 f(x) = \frac{a_0}2 + \sum_{n=1}^\infty(a_n\cos nx + b_n\sin nx),\qquad
@@ -37,7 +49,7 @@ $$
 
 The coefficients follow by multiplying both sides by $\cos mx$ or $\sin mx$ and integrating: orthogonality kills every term but one. This is projection onto a basis, as in [[orthonormal-functions-and-operators]]. The factor $\tfrac12$ on $a_0$ lets the same formula serve $n = 0$.
 
-**Complex form.** With $\cos nx = \frac12(e^{inx} + e^{-inx})$ (Arfken Eq. 14.4):
+**Complex form.** With $\cos nx = \frac12(e^{inx} + e^{-inx})$:
 
 $$
 f(x) = \sum_{n=-\infty}^\infty c_ne^{inx},\qquad c_n = \frac1{2\pi}\int_{-\pi}^\pi f(x)\,e^{-inx}dx,\qquad c_{\pm n} = \tfrac12(a_n\mp ib_n).
@@ -49,7 +61,7 @@ For real $f$, $c_{-n} = c_n^*$.
 
 ## Convergence
 
-**Dirichlet's theorem.** If $f$ is piecewise smooth (finitely many jumps and extrema in a period), the series converges at every $x$ (Arfken Sec. 14.1):
+**Dirichlet's theorem.** If $f$ is piecewise smooth (finitely many jumps and extrema in a period), the series converges at every $x$:
 
 - to $f(x)$ where $f$ is continuous;
 - to $\tfrac12[f(x^+) + f(x^-)]$ at a jump.
@@ -71,7 +83,7 @@ This is the reason plane-wave codes converge quickly for smooth pseudopotentials
 
 ## The Gibbs phenomenon
 
-**The overshoot.** Near a jump the partial sums $S_N$ overshoot (Arfken Sec. 14.5). As $N\to\infty$ the overshoot moves toward the jump but does not shrink. For a jump of height $J$ its limit is
+**The overshoot.** Near a jump the partial sums $S_N$ overshoot. As $N\to\infty$ the overshoot moves toward the jump but does not shrink. For a jump of height $J$ its limit is
 
 $$
 \frac{J}{2}\Big[\frac2\pi\mathrm{Si}(\pi) - 1\Big] = 0.0895\,J,\qquad \mathrm{Si}(\pi) = \int_0^\pi\frac{\sin t}tdt = 1.8519 .
@@ -88,7 +100,7 @@ $$
 \label{parseval}
 $$
 
-This is the Pythagorean theorem in an orthonormal basis (Arfken Sec. 14.4, Exercise 14.4.2, a special case of the completeness relation). Applied to simple functions it sums series: the square wave below gives $\sum_{\rm odd}n^{-2} = \pi^2/8$, and from there $\zeta(2) = \pi^2/6$.
+This is the Pythagorean theorem in an orthonormal basis. Applied to simple functions it sums series: the square wave below gives $\sum_{\rm odd}n^{-2} = \pi^2/8$, and from there $\zeta(2) = \pi^2/6$.
 
 ## From series to transform
 
@@ -115,3 +127,5 @@ This is the Pythagorean theorem in an orthonormal basis (Arfken Sec. 14.4, Exerc
 ## Source
 
 Arfken and Weber, *Mathematical Methods for Physicists* (Elsevier, 2005), Sec. 14.1 (general properties, Eqs. 14.1–14.4, Dirichlet conditions, convergence in the mean), Secs. 14.2–14.3 (uses and applications: square wave, sawtooth), Sec. 14.4 (properties, Parseval's identity, Exercise 14.4.2), Sec. 14.5 (Gibbs phenomenon). The remark on plane-wave codes is general knowledge. Calculations in `Claude outputs/part0_math_batchE.py`, section C.
+
+Book items referred to in the text (Arfken): Eqs. 14.1–14.3 (The series); Eq. 14.4 (The series); Sec. 14.1 (Convergence); Sec. 14.5 (The Gibbs phenomenon); Exercise 14.4.2, a special case of the completeness relation (Parseval's identity); Sec. 14.4 (Parseval's identity).

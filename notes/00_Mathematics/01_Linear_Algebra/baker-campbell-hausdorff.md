@@ -12,6 +12,14 @@ order: 60
 date: 2026-11-03
 ---
 
+## Introduction
+
+Quantum chemistry often transforms an operator by sandwiching it between exponentials, $e^{A}Be^{-A}$: rotating orbitals, applying a coupled-cluster transformation, evolving in time. Expanding such expressions is a recurring chore, and one tool handles it.
+
+**The idea.** If $A$ and $B$ commuted, $e^ABe^{-A}$ would simply be $B$. How much it differs is controlled by the **commutator** $[A,B]=AB-BA$, and the result is a series of nested commutators, $B+[A,B]+\tfrac12[A,[A,B]]+\cdots$. A companion result, the **Baker–Campbell–Hausdorff** formula, writes the logarithm of a product of exponentials the same way. Often the series stops after a few terms; that termination is what makes coupled-cluster theory practical.
+
+**How this note gets there.** It collects product rules for commutators and anticommutators, shows how commutators lower the rank of second-quantized operators, derives the nested-commutator series and the BCH formula, explains when the series terminate, and applies them to the second-order energy of a unitary transformation.
+
 ## Why this note
 
 Three results in second-quantized quantum chemistry rest on one tool:
@@ -20,11 +28,11 @@ Three results in second-quantized quantum chemistry rest on one tool:
 2. The second-order energy expansion that defines MCSCF gradients and Hessians ([[mcscf-second-order-optimization]]).
 3. The coupled-cluster similarity transform $e^{-\hat T}\hat He^{\hat T}$ ([[coupled-cluster-second-quantization]]).
 
-In each case an exponential of an operator acts by conjugation, and the result is a series of nested commutators. Jørgensen and Simons use this series at the end of their Ch. 1 (Eq. 1.41) and throughout Ch. 2 (Eq. 2.24) and Ch. 4 (Eq. 4.13) without naming it. This note collects the algebra in one place.
+In each case an exponential of an operator acts by conjugation, and the result is a series of nested commutators. This note collects the algebra in one place.
 
 Notation: $[A,B] = AB - BA$, $[A,B]_+ = AB + BA$. The nested commutators are $[A,B]_0 = B$ and $[A,B]_n = [A,[A,B]_{n-1}]$.
 
-## Product rules (J-S Problem 1.1)
+## Product rules
 
 For any operators $A$, $B$, $C$:
 
@@ -42,9 +50,9 @@ $$
 
 Each follows by adding and subtracting one term, e.g. $ABC - CAB = (ABC - ACB) + (ACB - CAB)$. The mixed commutator/anticommutator forms are the useful ones for fermion operators, because the elementary relations are anticommutators: $[a_r, a_s^\dagger]_+ = \delta_{rs}$, $[a_r, a_s]_+ = [a_r^\dagger, a_s^\dagger]_+ = 0$ ([[creation-and-annihilation-operators]]).
 
-**Jacobi identity.** $[A,[B,C]] + [B,[C,A]] + [C,[A,B]] = 0$. With $B = H$ and $A = C = \lambda$ it gives $[\lambda,[H,\lambda]] = [[\lambda,H],\lambda]$. This is J-S Eq. (2.32), which lets the MCSCF Hessian be written with a symmetrized double commutator.
+**Jacobi identity.** $[A,[B,C]] + [B,[C,A]] + [C,[A,B]] = 0$. With $B = H$ and $A = C = \lambda$ it gives $[\lambda,[H,\lambda]] = [[\lambda,H],\lambda]$. This lets the MCSCF Hessian be written with a symmetrized double commutator.
 
-## Rank lowering (J-S Problem 1.2)
+## Rank lowering
 
 **Basic commutators.** Using the product rules with the anticommutators:
 
@@ -64,7 +72,7 @@ $$
 [a_s, a_i^\dagger a_j^\dagger a_l]_+ = \delta_{si}a_j^\dagger a_l - \delta_{sj}a_i^\dagger a_l .
 $$
 
-**The rule.** Every elementary contraction removes one creator and one annihilator. A commutator of an operator string of $m$ creation/annihilation operators with one of $n$ has at most $m + n - 2$ operators. In J-S's three examples the particle rank is lowered by one, two and two:
+**The rule.** Every elementary contraction removes one creator and one annihilator. A commutator of an operator string of $m$ creation/annihilation operators with one of $n$ has at most $m + n - 2$ operators. In the three examples below the particle rank is lowered by one, two and two:
 
 - **Example 1.** $[i^\dagger j, k^\dagger l]$: two one-body operators give a one-body operator.
 - **Example 2.** $[s, [i^\dagger j^\dagger lk, r^\dagger]]_+$: a two-body operator nested with two single operators gives a one-body operator.
@@ -97,7 +105,7 @@ The Taylor series of $f$ at $\lambda = 0$, evaluated at $\lambda = 1$, is the re
 
 ## The BCH formula for products of exponentials
 
-**Statement (general knowledge; not in J-S).** For small $A$, $B$, $e^Ae^B = e^Z$ with
+**Statement.** For small $A$, $B$, $e^Ae^B = e^Z$ with
 
 $$
 Z = A + B + \frac12[A,B] + \frac1{12}\big([A,[A,B]] - [B,[A,B]]\big) - \frac1{24}[B,[A,[A,B]]] + \cdots
@@ -105,7 +113,7 @@ $$
 
 Every term beyond $A + B$ is a nested commutator, so $e^Ae^B = e^{A+B}$ whenever $[A,B] = 0$.
 
-**Uses.** It tells when two parametrizations are equivalent to a given order. For example, $e^{i\hat\lambda}e^{i\hat S}$ (orbital rotation followed by state rotation) and $e^{i(\hat\lambda + \hat S)}$ agree to first order but differ at second order by $\tfrac12[i\hat\lambda, i\hat S]$. This is one reason J-S fix the order of the two exponentials in MCSCF (Eq. 2.18). The BCH formula is also behind the Trotter splitting $e^{A+B}\approx e^Ae^B$ used in time propagation and quantum algorithms.
+**Uses.** It tells when two parametrizations are equivalent to a given order. For example, $e^{i\hat\lambda}e^{i\hat S}$ (orbital rotation followed by state rotation) and $e^{i(\hat\lambda + \hat S)}$ agree to first order but differ at second order by $\tfrac12[i\hat\lambda, i\hat S]$. This is one reason the order of the two exponentials is fixed in MCSCF. The BCH formula is also behind the Trotter splitting $e^{A+B}\approx e^Ae^B$ used in time propagation and quantum algorithms.
 
 ## When the series collapses
 
@@ -115,11 +123,11 @@ $$
 e^{\hat\kappa}a_q^\dagger e^{-\hat\kappa} = \sum_p a_p^\dagger\,[e^{\boldsymbol\kappa}]_{pq}.
 $$
 
-This is J-S Eqs. (1.41)-(1.44), the last step of their Ch. 1. The operator problem on the $2^n$-dimensional Fock space is reduced to an $n\times n$ matrix exponential ([[orbital-rotations]]).
+The operator problem on the $2^n$-dimensional Fock space is reduced to an $n\times n$ matrix exponential ([[orbital-rotations]]).
 
 **Terminating series.** If $[A,B]_k = 0$ for some $k$, the series is a finite polynomial. In coupled-cluster theory, $\hat H$ has at most four operators and each commutator with the excitation operator $\hat T$ removes at least one, so $[\hat H, \hat T]_5 = 0$ ([[coupled-cluster-second-quantization]]).
 
-**Two-by-two rotation (J-S Problem 1.5).** With $\boldsymbol\kappa = \begin{pmatrix}0 & -\kappa\\ \kappa & 0\end{pmatrix}$, $\boldsymbol\kappa^2 = -\kappa^2\mathbf 1$, so the exponential series splits into even and odd parts:
+**Two-by-two rotation.** With $\boldsymbol\kappa = \begin{pmatrix}0 & -\kappa\\ \kappa & 0\end{pmatrix}$, $\boldsymbol\kappa^2 = -\kappa^2\mathbf 1$, so the exponential series splits into even and odd parts:
 
 $$
 e^{-\boldsymbol\kappa} = \mathbf 1\Big(1 - \frac{\kappa^2}{2!} + \cdots\Big) + \begin{pmatrix}0 & 1\\ -1 & 0\end{pmatrix}\Big(\kappa - \frac{\kappa^3}{3!} + \cdots\Big) = \begin{pmatrix}\cos\kappa & \sin\kappa\\ -\sin\kappa & \cos\kappa\end{pmatrix}.
@@ -135,14 +143,14 @@ $$
 E(\kappa) = \langle0|e^{-\hat\kappa}\hat He^{\hat\kappa}|0\rangle = E_0 + \langle0|[\hat H, \hat\kappa]|0\rangle + \tfrac12\langle0|[[\hat H, \hat\kappa], \hat\kappa]|0\rangle + O(\kappa^3).
 $$
 
-**Gradient and Hessian.** With $\hat\kappa = \sum_{p>q}\kappa_{pq}(a_p^\dagger a_q - a_q^\dagger a_p)$, the linear term gives the gradient and the double commutator gives the Hessian. J-S's Eqs. (2.24)-(2.31) are this formula, with orbital and state rotations together and the double commutator symmetrized ([[mcscf-second-order-optimization]]).
+**Gradient and Hessian.** With $\hat\kappa = \sum_{p>q}\kappa_{pq}(a_p^\dagger a_q - a_q^\dagger a_p)$, the linear term gives the gradient and the double commutator gives the Hessian. The MCSCF gradient and Hessian are this formula, with orbital and state rotations together and the double commutator symmetrized ([[mcscf-second-order-optimization]]).
 
 **Why the expansion is exact in form.** The expansion is a Taylor series of an exactly unitary parametrization. Every truncation still describes a normalized state; only the energy model is approximate. That is what makes Newton steps on $\kappa$ well defined ([[scf-second-order-and-stability]]).
 
 !!! example "Numerical checks (computed for this note)"
     - **Hadamard series.** Random $6\times6$ matrices ($A$ scaled by 0.3): $e^ABe^{-A}$ against the commutator series summed to 30 terms agrees to $1.3\times10^{-15}$.
     - **BCH formula.** Random $6\times6$ matrices scaled by 0.05: the error of $\log(e^Ae^B)$ against the BCH series truncated after first, second, third and fourth order is $1.3\times10^{-2}$, $6.0\times10^{-4}$, $2.5\times10^{-5}$ and $8.5\times10^{-7}$. Each order gains a factor of about 25.
-    - **Rank lowering.** All of J-S's Problem 1.2 identities, checked as $16\times16$ Fock-space matrices (Jordan-Wigner), hold exactly.
+    - **Rank lowering.** All of the rank-lowering identities, checked as $16\times16$ Fock-space matrices (Jordan-Wigner), hold exactly.
     - **Jacobi form of Eq. (2.32).** $\langle0|[\lambda,[H,\lambda]]|0\rangle - \langle0|[[\lambda,H],\lambda]|0\rangle = 0$ to machine precision for random symmetric $H$, antisymmetric $\lambda$ and a random state.
     - **Problem 1.5.** $e^{-\boldsymbol\kappa}$ for $\kappa = 10^\circ$ is $\begin{pmatrix}0.9848 & 0.1736\\ -0.1736 & 0.9848\end{pmatrix}$.
 
@@ -160,3 +168,9 @@ z3 = A + B + comm(A, B) / 2 + (comm(A, comm(A, B)) - comm(B, comm(A, B))) / 12
 ## Source
 
 Jørgensen and Simons, *Second Quantization-Based Methods in Quantum Chemistry* (Academic Press, New York, 1981), Ch. 1, Sec. D, Eqs. (1.40)-(1.44), pp. 10-11; Problems and Solutions 1.1, 1.2 and 1.5, pp. 13-17; Ch. 2, Eqs. (2.24)-(2.32), p. 23; Ch. 4, Eq. (4.13), p. 93. The derivation of the Hadamard series and the BCH formula for $\log(e^Ae^B)$ are general knowledge, not from J-S. Numerical checks computed for this note.
+
+Jørgensen and Simons use the nested-commutator series at the end of their Ch. 1 (Eq. 1.41) and in Ch. 2 (Eq. 2.24) and Ch. 4 (Eq. 4.13) without naming it.
+
+Book items referred to in the text (J-S): Problem 1.1 (Product rules); Problem 1.2 (Rank lowering); Problem 1.5 (When the series collapses).
+
+Jørgensen–Simons locations: the Jacobi form is their Eq. (2.32); the three rank-lowering examples and the identities checked are from Problem 1.2; the fixed order of exponentials in MCSCF is Eq. (2.18); the rotated creation operator is Eqs. (1.41)-(1.44), the last step of Ch. 1; the MCSCF gradient and Hessian are Eqs. (2.24)-(2.31). The BCH formula itself is general knowledge, not in J-S.

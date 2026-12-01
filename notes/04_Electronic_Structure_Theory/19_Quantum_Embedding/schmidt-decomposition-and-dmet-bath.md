@@ -12,7 +12,19 @@ order: 10
 date: 2026-11-08
 ---
 
-Notation: per-spin quantities throughout; the closed-shell density is $2\gamma$. Orbitals $i,j$ are orthonormal localized orbitals (LOs). A fragment (impurity) $I$ is a set of $n_I$ LOs; the other $n_E$ LOs are its environment $E$. Block indices $II$, $EI$, $EE$ refer to this split.
+## Introduction
+
+Correlated methods accurate enough for strongly correlated systems are limited to small orbital spaces, while the molecules of interest are large. Embedding treats a small fragment accurately and the rest more cheaply. Density matrix embedding theory (DMET) decides which part of the environment must be kept with the fragment by asking which environment states are entangled with it.
+
+**The familiar picture.** An active space is usually chosen by hand: a few orbitals near the Fermi level, the rest frozen. For a localized fragment it is not obvious which environment orbitals belong in that space.
+
+**The result.** Any state of fragment plus environment has a **Schmidt decomposition**: however large the environment, at most as many environment states as the fragment has are entangled with it. For a Slater determinant these states are spanned by **bath orbitals**, read off from the singular value decomposition of the environment–fragment block of the one-particle density matrix. Idempotency of that matrix fixes the singular values at $\sqrt{n_k(1-n_k)}$. It pairs each partly occupied fragment natural orbital with one bath orbital, the two holding one electron per spin between them, and splits the rest of the environment into an unentangled **core** and empty virtuals. A fragment of $n$ orbitals therefore needs an embedding space of at most $2n$ orbitals holding an integer number of electrons.
+
+**How this note gets there.** It states the Schmidt decomposition, constructs the bath from a determinant, derives the three identities that follow from idempotency, discusses the choice of localized orbitals and thresholds, and verifies each step on an H₆ ring.
+
+## Notation
+
+Per-spin quantities throughout; the closed-shell density is $2\gamma$. Orbitals $i,j$ are orthonormal localized orbitals (LOs). A fragment (impurity) $I$ is a set of $n_I$ LOs; the other $n_E$ LOs are its environment $E$. Block indices $II$, $EI$, $EE$ refer to this split.
 
 ## Schmidt decomposition of a many-body state
 
@@ -99,4 +111,4 @@ an integer, and the embedded density $C^{\mathsf T}\gamma C$ is itself idempoten
 - S. Wouters, C. A. Jiménez-Hoyos, Q. Sun, G. K.-L. Chan, "A practical guide to density matrix embedding theory in quantum chemistry", *J. Chem. Theory Comput.* **12**, 2706 (2016), doi:10.1021/acs.jctc.6b00316. Sections 2.1-2.2: Schmidt decomposition, bath orbitals, the four orbital classes.
 - S. Wouters, C. A. Jiménez-Hoyos, G. K.-L. Chan, "Five years of density matrix embedding theory", Chapter 8 in *Fragmentation: Toward Accurate Calculations on Complex Molecular Systems*, ed. M. S. Gordon (Wiley, 2017). Same construction, Eqs. 8.1-8.11.
 - G. Knizia, G. K.-L. Chan, *Phys. Rev. Lett.* **109**, 186404 (2012), doi:10.1103/PhysRevLett.109.186404: the original DMET (cited by Wouters et al. 2016; not read directly here).
-- The three idempotency identities are written out here in my own derivation; the SVD form of the bath follows Li et al., *J. Chem. Phys.* **158**, 134105 (2023), Eqs. 1-2.
+- The three idempotency identities are derived here; the SVD form of the bath follows Li et al., *J. Chem. Phys.* **158**, 134105 (2023), Eqs. 1-2.

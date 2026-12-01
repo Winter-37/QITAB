@@ -12,6 +12,16 @@ order: 15
 date: 2026-11-14
 ---
 
+## Introduction
+
+The Bohr formula $E_n=-13.6\ \text{eV}/n^2$ is not the whole story: high-resolution spectra show each hydrogen line split into closely spaced components. The splittings are about $10^{-4}$ of the level spacings, small enough for perturbation theory.
+
+**Where they come from.** The electron in hydrogen moves at about $1/137$ of the speed of light, so relativity makes a small correction to its kinetic energy. And in the electron's own frame the proton circles around it, producing a magnetic field that acts on the electron's spin: **spin–orbit coupling**. Both effects are of the same size, $\alpha^2$ times the Bohr energies.
+
+**The result.** Adding the two in first-order perturbation theory gives a formula that depends only on $n$ and the total angular momentum $j$, $E_{fs}=(E_n^2/2mc^2)\,[3-4n/(j+\tfrac12)]$, in agreement with the exact relativistic (Dirac) theory to this order. In heavier atoms spin–orbit coupling is much larger, and it governs much of their spectroscopy and chemistry.
+
+**How this note gets there.** It sets out the hierarchy of corrections, computes the relativistic and spin–orbit terms with the right good states, combines them, explains the Darwin term needed for $l=0$, and compares with the Dirac levels.
+
 ## Hierarchy of corrections
 
 The Bohr Hamiltonian $H^0 = p^2/2m - e^2/(4\pi\varepsilon_0 r)$ gives $E_n = -\tfrac12\alpha^2mc^2/n^2$, where
@@ -134,7 +144,7 @@ H'_D = \frac{\pi\hbar^2}{2m^2c^2}\,\frac{e^2}{4\pi\varepsilon_0}\,\delta^3(\math
 E^1_D = \frac{E_n^2}{mc^2}\,2n\quad(l = 0\ \text{only}),
 $$
 
-using $|\psi_{n00}(0)|^2 = 1/(\pi n^3a^3)$. Adding it to $E^1_r$ at $l = 0$ gives $(E_n^2/2mc^2)(3 - 4n)$, which is the boxed formula with $j = \tfrac12$. The fine-structure formula is therefore right for all $l$, although the spin-orbit derivation alone does not justify it at $l = 0$. The Darwin term is a standard result that neither book derives; Sakurai points to it and Griffiths notes that the formula happens to hold.
+using $|\psi_{n00}(0)|^2 = 1/(\pi n^3a^3)$. Adding it to $E^1_r$ at $l = 0$ gives $(E_n^2/2mc^2)(3 - 4n)$, which is the boxed formula with $j = \tfrac12$. The fine-structure formula is therefore right for all $l$, although the spin-orbit derivation alone does not justify it at $l = 0$. The Darwin term is a standard result, not derived here.
 
 ## Comparison with the Dirac levels
 
@@ -174,3 +184,5 @@ Sakurai and Napolitano, *Modern Quantum Mechanics* (3rd ed., Cambridge Universit
 The Darwin term and the Dirac energy formula are standard results quoted from memory, not from either book; both were checked numerically against the fine-structure formula. Expectation values (SymPy, $n\le3$), the table and the splitting are computed in `griffiths/ch07_perturbation.py` (section B) with SciPy CODATA constants.
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Sec. 10.2, p. 268 (spin and the hydrogen atom), and Sec. 11.6, pp. 316-318 (spin–orbit interaction).
+
+Neither Griffiths nor Sakurai derives the Darwin term: Sakurai points to it, and Griffiths notes that the formula happens to hold at $l = 0$.

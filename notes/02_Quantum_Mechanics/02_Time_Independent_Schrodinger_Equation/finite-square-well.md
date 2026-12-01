@@ -12,6 +12,16 @@ order: 70
 date: 2026-11-04
 ---
 
+## Introduction
+
+The walls of the [[infinite-square-well]] cannot be penetrated at all. Real confining potentials, such as the one holding an electron in a quantum dot, have walls of finite height, and the difference matters. The finite well is the first problem in which the wave function extends into regions where classical mechanics says the particle can never be.
+
+**The classical picture.** A particle with energy below the rim of the well bounces between the walls and never leaves. One with energy above the rim passes over the well, speeding up while it is inside.
+
+**What quantum mechanics changes.** Bound states still exist, but the wave function does not stop at the wall: it decays exponentially into the region outside. There is a real probability of finding the particle where classically it has negative kinetic energy, the effect behind *tunnelling*. The number of bound states is finite and depends on the depth and width of the well, and there is always at least one, however shallow the well. The energies come from a transcendental equation that is solved graphically or numerically. For a wide, deep well the infinite well comes back; for a very narrow, very deep one, the delta well.
+
+**How this note gets there.** It sets up the potential, matches even and odd solutions at the edge to get the energy conditions, studies the limits, works examples (including one in which the bound particle is more likely outside the well than inside), and treats the scattering states above the rim.
+
 ## Setup
 
 $$
@@ -57,12 +67,12 @@ $$
 N = \left\lceil \frac{2z_0}{\pi}\right\rceil .
 $$
 
-There is always at least one (even) bound state, however shallow or narrow the well. The first odd state appears when $z_0>\pi/2$ (Griffiths Problem 2.29).
+There is always at least one (even) bound state, however shallow or narrow the well. The first odd state appears when $z_0>\pi/2$.
 
 **Limits.**
 
 - **Wide, deep well** ($z_0\to\infty$). The roots approach $z = n\pi/2$, so $E_n + V_0 \to n^2\pi^2\hbar^2/2m(2a)^2$, the [[infinite-square-well]] of width $2a$. Even states give odd $n$ and odd states give even $n$.
-- **Delta limit** (Problem 2.31). Let $a\to0$ and $V_0\to\infty$ with $2aV_0 = \alpha$ fixed. Then $z_0\to0$, a single even state survives, and $E\to-m\alpha^2/2\hbar^2$, the [[delta-function-potential]] result:
+- **Delta limit.** Let $a\to0$ and $V_0\to\infty$ with $2aV_0 = \alpha$ fixed. Then $z_0\to0$, a single even state survives, and $E\to-m\alpha^2/2\hbar^2$, the [[delta-function-potential]] result:
 
 | $a$ | $V_0$ | $E$ |
 |---|---|---|
@@ -89,7 +99,7 @@ Units: $\hbar=m=\alpha=1$.
 
     $\lceil 16/\pi\rceil = 6$. The finite-difference values drift by up to about $5\times10^{-3}$ for the top state. The step in $V$ makes the three-point scheme converge more slowly than for smooth potentials.
 
-!!! example "More likely outside than inside (Griffiths Problem 2.48)"
+!!! example "More likely outside than inside"
     **Potential.** $V=\infty$ for $x<0$, $V = -32\hbar^2/ma^2$ for $0\le x\le a$, and $V=0$ for $x>a$.
 
     **Reduction to the symmetric well.** The wall forces $\psi(0)=0$, so the states are exactly the *odd* states of the symmetric well with $z_0 = a\sqrt{2m\cdot32\hbar^2/ma^2}/\hbar = 8$. That gives three bound states.
@@ -100,7 +110,7 @@ Units: $\hbar=m=\alpha=1$.
     P(x>a) = 0.542041 .
     $$
 
-    This agrees with the book's 0.542. The particle is bound, yet more likely to be found outside the well than inside.
+    The particle is bound, yet more likely to be found outside the well than inside.
 
 ## Scattering states
 
@@ -129,6 +139,6 @@ These are the infinite-well levels of width $2a$: the well becomes transparent w
 
 ## Source
 
-Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 2.6, Eqs. (2.148)-(2.174), Figs. 2.16-2.18 (described); Problems 2.29, 2.31, 2.32, 2.48. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The bound-state count formula, the mention of the Ramsauer–Townsend effect and all numerical tables are additions or computed answers, not quotations. Recomputed with `griffiths/ch02_tise.py` (section G).
+Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 2.6, Eqs. (2.148)-(2.174), Figs. 2.16-2.18 (described); Problems 2.29, 2.31, 2.32, 2.48. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The bound-state count formula, the mention of the Ramsauer–Townsend effect and all numerical tables are additions or computed answers, not quotations. Recomputed with `griffiths/ch02_tise.py` (section G). The odd-state threshold is Problem 2.29, the delta limit Problem 2.31, and the outside-probability example Problem 2.48, whose computed value agrees with the book's 0.542.
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Sec. 2.4, pp. 28-30 (particle in a rectangular well).

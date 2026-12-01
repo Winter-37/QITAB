@@ -12,6 +12,16 @@ order: 30
 date: 2026-11-04
 ---
 
+## Introduction
+
+The hydrogen atom is the one atom whose Schrödinger equation can be solved exactly, and it is the foundation of the chemist's picture of atoms: the orbitals 1s, 2s, 2p and so on, their shapes and their energies, all come from this solution. Before quantum mechanics, the sharp lines of the hydrogen spectrum had been explained only by Bohr's model, in which the electron moves on circular orbits with angular momentum quantized by assumption.
+
+**The setting.** A proton at the origin attracts an electron with the Coulomb potential $-e^2/4\pi\epsilon_0r$. This is a central potential, so the angular part of the wave function is a spherical harmonic ([[central-potentials-and-spherical-harmonics]]) and only a radial equation remains.
+
+**The result.** The radial equation is solved by power series, exactly as for the oscillator. The series must terminate for the wave function to stay finite, and that forces the energies $E_n=-13.6\ \text{eV}/n^2$: Bohr's energies, now derived rather than assumed. Each level holds $n^2$ states (spin aside), and transitions between levels give the Rydberg formula for the spectral lines.
+
+**How this note gets there.** It sets up the radial equation, solves it by power series, writes the wave functions with associated Laguerre polynomials, computes average radii, derives the spectrum, and lists what the exact solution leaves out.
+
 ## Setup
 
 **Model.** A proton is fixed at the origin and an electron (mass $m_e$, charge $-e$) moves in the Coulomb potential. The radial equation for $u = rR$ is
@@ -82,9 +92,9 @@ $$
 L_q(x) = \frac{e^x}{q!}\frac{d^q}{dx^q}\left(e^{-x}x^q\right),\qquad L_q^p(x) = (-1)^p\frac{d^p}{dx^p}L_{p+q}(x),
 $$
 
-the modern convention, the same as SciPy's `genlaguerre`. Older texts, including the 2nd edition of Griffiths, use unnormalized Laguerre polynomials and a correspondingly different prefactor, so do not mix formulas between editions.
+the modern convention, the same as SciPy's `genlaguerre`. Older texts use unnormalized Laguerre polynomials and a correspondingly different prefactor, so do not mix formulas between editions.
 
-**Check.** The radial part of the formula above was evaluated symbolically and agrees *exactly* with Griffiths Table 4.7 for every $(n,\ell)$ with $n\le4$. For example:
+**Check.** The radial part of the formula above was evaluated symbolically and agrees *exactly* with the tabulated radial functions for every $(n,\ell)$ with $n\le4$. For example:
 
 $$
 R_{10} = \frac{2}{a^{3/2}}e^{-r/a},\qquad
@@ -98,7 +108,7 @@ $$
 \psi_{100} = \frac{1}{\sqrt{\pi a^3}}\,e^{-r/a}.
 $$
 
-Its radial density $r^2|R_{10}|^2\propto r^2e^{-2r/a}$ peaks at $r=a$ (Problem 4.16). This is the most probable radius, distinct from $\langle r\rangle = 3a/2$.
+Its radial density $r^2|R_{10}|^2\propto r^2e^{-2r/a}$ peaks at $r=a$. This is the most probable radius, distinct from $\langle r\rangle = 3a/2$.
 
 **Degeneracy.** For given $n$, $\ell = 0,\ldots,n-1$ and $m = -\ell,\ldots,\ell$, so
 
@@ -106,7 +116,7 @@ $$
 d(n) = \sum_{\ell=0}^{n-1}(2\ell+1) = n^2,
 $$
 
-or $2n^2$ with spin. Energy is independent of $\ell$. This extra degeneracy, beyond $2\ell+1$, comes from a hidden symmetry: the conserved Laplace–Runge–Lenz vector (Griffiths Ch. 6).
+or $2n^2$ with spin. Energy is independent of $\ell$. This extra degeneracy, beyond $2\ell+1$, comes from a hidden symmetry: the conserved Laplace–Runge–Lenz vector.
 
 **Nodes.**
 
@@ -187,7 +197,7 @@ $$
 
 Wavelengths are vacuum values. The reduced-mass shift ($\mu/m_e = 0.99946$) is about 0.05%, far larger than the spectrometer resolution, so it matters in practice.
 
-**Hydrogenic ions** (Problem 4.19). Replace $e^2\to Ze^2$: $E_n(Z) = Z^2E_n$, $a(Z) = a/Z$, $\mathcal R(Z) = Z^2\mathcal R$.
+**Hydrogenic ions**. Replace $e^2\to Ze^2$: $E_n(Z) = Z^2E_n$, $a(Z) = a/Z$, $\mathcal R(Z) = Z^2\mathcal R$.
 
 | Ion | $E_1$ | $a/Z$ | Lyman $\alpha$ | Series limit |
 |---|---|---|---|---|
@@ -198,10 +208,14 @@ Both fall in the extreme ultraviolet.
 
 ## What the exact solution does not include
 
-Fine structure (relativity and spin–orbit coupling), the Lamb shift and hyperfine splitting are all perturbations on top of the Bohr levels (Griffiths Ch. 7). The Coulomb cusp, $\partial\ln\psi/\partial r = -1/a$ at $r=0$, is exact here; for many-electron atoms see [[coulomb-cusp-and-helium-expansions]].
+Fine structure (relativity and spin–orbit coupling), the Lamb shift and hyperfine splitting are all perturbations on top of the Bohr levels. The Coulomb cusp, $\partial\ln\psi/\partial r = -1/a$ at $r=0$, is exact here; for many-electron atoms see [[coulomb-cusp-and-helium-expansions]].
 
 ## Source
 
 Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 4.2, Eqs. (4.52)-(4.94), Tables 4.5-4.7, Figs. 4.6-4.10 (described); Problems 4.12-4.19, 4.54. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The general moment formulas are standard results, here verified symbolically for $n\le4$, not quoted from Griffiths. Reduced-mass wavelengths, hydrogenic tables and finite-difference spectra are computed in `griffiths/ch04_3d.py` (section C) with SciPy CODATA constants.
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Secs. 6.5-6.6, pp. 128-143 (the hydrogen atom; the bound-state wave functions).
+
+The radial functions were checked against Griffiths Table 4.7. Griffiths's 2nd edition is one of the older texts with unnormalized Laguerre polynomials.
+
+Book items referred to in the text (Griffiths): Ch. 6 (Wave functions); Ch. 7 (What the exact solution does not include); Problem 4.16 (Wave functions); Problem 4.19 (Spectrum).

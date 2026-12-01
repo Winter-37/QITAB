@@ -13,6 +13,16 @@ date: 2026-11-07
 conventions: [ia-letters, chemists-integrals]
 ---
 
+## Introduction
+
+RHF and UHF restrict each orbital to pure $\alpha$ or pure $\beta$ spin. **Generalized Hartree–Fock** (GHF) drops that restriction: each orbital can be a mixture of both spins, with its spin pointing in a direction that varies from orbital to orbital.
+
+**Why it matters.** Frustrated magnetic systems, such as three spins on a triangle, cannot be described by spins that are only up or down. GHF also completes the hierarchy of Hartree–Fock solutions, so its lower energy shows when a UHF solution is not the true minimum.
+
+**The result.** Each orbital is a two-component spinor, and the coefficient matrix doubles in size. In the GHF Fock matrix the diagonal spin blocks are the UHF ones. The off-diagonal blocks are exchange terms, which couple $\alpha$ and $\beta$ through the spin-mixing part of the density. When those terms vanish, GHF reduces to UHF. A GHF solution is genuinely noncollinear only if its magnetization cannot be rotated to a single axis, which can be tested from the density.
+
+**How this note gets there.** It defines the ansatz, the density and magnetization, and the GHF Roothaan–Hall equations, places GHF in the variational hierarchy, and gives the collinearity test and practical advice.
+
 ## The ansatz
 
 **Notation.** $K$ spatial AOs $\phi_\mu$ (real), $N$ electrons, spin functions $\alpha(\omega)$ and $\beta(\omega)$, and $\mathbf x = (\mathbf r,\omega)$. Atomic units throughout.
@@ -162,7 +172,7 @@ equals $\mathbf n\mathbf n^{\mathsf T}\,\mathrm{Tr}(\mathbf M\mathbf S\mathbf M\
     - **Fock matrix and energy.** The blocked Fock matrix above reproduces PySCF's GHF Fock matrix to $3\times10^{-16}$. $\tfrac12\mathrm{Tr}[(\mathbf H_2+\mathbf F)\mathbf P]+V_{nn}$ equals the SCF energy exactly.
     - **Local moments.** Mulliken-partitioned spin moments are $(0,0,0.439)$, $(0.380,0,-0.219)$ and $(-0.380,0,-0.219)$. All have length 0.439, are 120° apart, and sum to zero: the classic frustrated triangle.
     - **Gram test.** The Gram matrix has rank 2 (coplanar, non-collinear), while the UHF determinant embedded in GHF form gives rank 1 (eigenvalues 0, 0, 0.546).
-    - **Spatial symmetry.** The occupied GHF spinor energies are $-0.5279$ (twice) and $-0.3084$. The pair degeneracy is consistent with the 120° state keeping the triangle's symmetry when each spatial rotation is combined with a matching spin rotation, which UHF cannot do (my interpretation, not checked group-theoretically).
+    - **Spatial symmetry.** The occupied GHF spinor energies are $-0.5279$ (twice) and $-0.3084$. The pair degeneracy is consistent with the 120° state keeping the triangle's symmetry when each spatial rotation is combined with a matching spin rotation, which UHF cannot do (an interpretation, not checked group-theoretically).
 
     **What the numbers say.**
 

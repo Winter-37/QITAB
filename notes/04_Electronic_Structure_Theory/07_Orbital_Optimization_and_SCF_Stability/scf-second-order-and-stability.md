@@ -13,6 +13,16 @@ order: 40
 date: 2026-11-03
 ---
 
+## Introduction
+
+The Roothaan iteration converges linearly at best. A Newton method in the orbital-rotation parameters converges quadratically, and its Hessian also answers a question the Roothaan iteration cannot: is the converged solution a true minimum?
+
+**The familiar picture.** Newton's method finds a minimum by fitting a parabola to the function at each step: the step is minus the gradient divided by the curvature. Near the solution, the number of correct digits roughly doubles each iteration.
+
+**The result.** Hartree–Fock is the one-configuration case of orbital optimization. A Newton step solves one linear system, with the orbital Hessian $\mathbf A - \mathbf B$ and the orbital gradient, for the occupied–virtual rotations. The Brillouin-theorem route builds a Fock operator whose occupied–virtual block is fixed by stationarity while its diagonal blocks are free. This is why orbital energies are a convention. At convergence the Hessian decides **stability**. If it has a negative eigenvalue, the solution is a saddle point and a lower one exists. For minimal-basis H₂ the restricted solution becomes unstable toward UHF at $R = 2.18$ bohr.
+
+**How this note gets there.** It treats Hartree–Fock as one-configuration orbital optimization, derives the Fock operator from the Brillouin theorem, and analyses stability, with Newton and Roothaan iterations compared for water.
+
 ## Hartree-Fock as the one-configuration MCSCF
 
 With a single configuration there are no state rotations ($\mathbf P$ and $\mathbf V$ disappear) and the second-order equations of [[mcscf-second-order-optimization]] reduce to
@@ -23,7 +33,7 @@ $$
 W_{rs} = \langle0|[a_s^\dagger a_r, \hat H]|0\rangle .
 $$
 
-Only rotations between occupied and unoccupied spin orbitals are nonredundant ([[orbital-rotations]]). Iterating this Newton step converges quadratically. Its drawback, as J-S note, is that each step needs a partial transformation of the two-electron integrals, and the procedure produces no orbital energies.
+Only rotations between occupied and unoccupied spin orbitals are nonredundant ([[orbital-rotations]]). Iterating this Newton step converges quadratically. Its drawback is that each step needs a partial transformation of the two-electron integrals, and the procedure produces no orbital energies.
 
 ## The Brillouin-theorem route to a Fock operator
 
@@ -41,16 +51,16 @@ $$
 V_{rs}(\nu_r - \nu_s) = \frac12\sum_{pqt}\Big(\langle sq||pt\rangle\langle0|a_r^\dagger a_q^\dagger a_t a_p|0\rangle + \langle tq||pr\rangle\langle0|a_t^\dagger a_q^\dagger a_p a_s|0\rangle\Big)
 $$
 
-(J-S Eq. 2.89 with the factor ½ restored; $\langle pq||rs\rangle = \langle pq|rs\rangle - \langle pq|sr\rangle$ as in their Eq. 2.87). The potential is **determined only where $\nu_r\ne\nu_s$**: between orbitals of different occupation.
+($\langle pq||rs\rangle = \langle pq|rs\rangle - \langle pq|sr\rangle$; note the factor ½). The potential is **determined only where $\nu_r\ne\nu_s$**: between orbitals of different occupation.
 
-!!! example "Correction to J-S Eq. (2.89): a missing factor ½ (checked for this note)"
-    **Derivation.** With J-S's own two-electron operator $\hat W = \tfrac12\sum\langle rs|tu\rangle a_r^\dagger a_s^\dagger a_ua_t$ (their Eq. 1.16), expanding $\langle0|[a_r^\dagger a_s, \hat W]|0\rangle$ gives two pairs of equal terms. The result is $\tfrac12$ times the bracket printed in J-S Eqs. (2.86) and (2.89), where the factor is missing. The one-body terms of Eq. (2.86) give $V_{rs}(\nu_r - \nu_s)$ as stated, so the printed (2.89) is too large by a factor 2.
+!!! example "The factor ½ in the Brillouin potential (checked for this note)"
+    **Derivation.** With the two-electron operator $\hat W = \tfrac12\sum\langle rs|tu\rangle a_r^\dagger a_s^\dagger a_ua_t$, expanding $\langle0|[a_r^\dagger a_s, \hat W]|0\rangle$ gives two pairs of equal terms. The result is $\tfrac12$ times the bracket $T_{rs}$, which is easy to drop. The one-body terms give $V_{rs}(\nu_r - \nu_s)$.
 
     **Numerical test.** Linear H$_4$ (STO-3G, 8 spin orbitals), Fock-space matrices, exact $\langle0|[a_r^\dagger a_s, \hat W]|0\rangle$ against the printed bracket $T_{rs}$:
 
     - **A closed-shell determinant in randomly rotated orbitals:** $\max|T - 2C| = 4\times10^{-16}$, while $T - C$ and $T + C$ are of order 0.15-0.45.
     - **An open-shell singlet CSF** with occupations ½: $\max|T - 2C| = 1\times10^{-15}$.
-    - **Consistency with J-S Eq. (2.90).** For a determinant, $C_{rs} = (\nu_r - \nu_s)\sum_i\langle ri||si\rangle$ to $5\times10^{-16}$. J-S's own Eq. (2.90) therefore requires the factor ½ in (2.89).
+    - **Consistency with the determinant form.** For a determinant, $C_{rs} = (\nu_r - \nu_s)\sum_i\langle ri||si\rangle$ to $5\times10^{-16}$. The determinant form therefore requires the factor ½.
 
 **Closed-shell determinant.** For occupied $i, j$ and unoccupied $a$, the condition fixes $V_{ai} = \sum_j\langle aj||ij\rangle$, the usual Hartree-Fock potential in the occupied-virtual block. The occupied-occupied and virtual-virtual blocks are free.
 
@@ -102,14 +112,14 @@ using $\varepsilon_1 = h_{11} + J_{11}$ and $\varepsilon_2 = h_{22} + 2J_{12} - 
     | 2.4 | −0.0797 |
     | 3.0 | −0.2505 |
 
-    The root is $R_c = 2.1797$ bohr: beyond it RHF is a saddle point and a lower UHF solution exists. Szabo quotes "in the vicinity of 2.3 a.u." from his tabulated integrals; the analytic root with PySCF integrals is 2.180, matching the value in [[h2-dissociation-rhf-uhf]]. The two expressions for the curvature agree at every R (ratio exactly 4).
+    The root is $R_c = 2.1797$ bohr: beyond it RHF is a saddle point and a lower UHF solution exists. The published estimate, from tabulated integrals, is about 2.3 bohr; the analytic root with PySCF integrals is 2.180, matching the value in [[h2-dissociation-rhf-uhf]]. The two expressions for the curvature agree at every R (ratio exactly 4).
 
     The same quantity is the triplet $A + B$ of the RPA (TDHF) equations. As it passes through zero, the triplet excitation energy becomes imaginary: the instability shows up in the response calculation as well ([[polarization-propagator-rpa]]).
 
-!!! example "HeH⁺ in a minimal Slater basis: J-S Problems 2.1-2.2 recomputed"
-    **First order.** Roothaan SCF from the guess $\phi_1 = 1s_{\text{He}}$ converges linearly, with energy errors shrinking by a factor of about 6 per step in J-S's formula-(C) energies.
+!!! example "HeH⁺ in a minimal Slater basis, first and second order"
+    **First order.** Roothaan SCF from the guess $\phi_1 = 1s_{\text{He}}$ converges linearly, with energy errors shrinking by a factor of about 6 per step in the formula-(C) energies.
 
-    **Second order.** The $e^{-\boldsymbol\kappa}$ Newton scheme uses the closed-shell matrices $W = -0.2882$, $A_{11} = 1.8716$, $B_{11} = -0.1532$ (J-S −0.2880, 1.8713, −0.1530). It converges quadratically: −2.80512857, −2.84313838, −2.84352780, −2.84352782.
+    **Second order.** The $e^{-\boldsymbol\kappa}$ Newton scheme uses the closed-shell matrices $W = -0.2882$, $A_{11} = 1.8716$, $B_{11} = -0.1532$ (published −0.2880, 1.8713, −0.1530). It converges quadratically: −2.80512857, −2.84313838, −2.84352780, −2.84352782.
 
     Explicit closed-shell formulas for $A_{11}$, $B_{11}$ and $W$, and all numbers, are in [[heh-plus-minimal-basis-model]].
 
@@ -118,3 +128,5 @@ using $\varepsilon_1 = h_{11} + J_{11}$ and $\varepsilon_2 = h_{22} + 2J_{12} - 
 ## Source
 
 Jørgensen and Simons, *Second Quantization-Based Methods in Quantum Chemistry* (Academic Press, New York, 1981), Ch. 2, Sec. C "Single-Configuration Self-Consistent Field Methods", pp. 35-39, Eqs. (2.80)-(2.92); Problems 2.1-2.2, pp. 48-52; symmetry of rotation operators, Sec. B.8, pp. 30-31. Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 3.8.7, pp. 221-229, Ex. 3.42-3.43 (instability point). The stability classification is general knowledge. All numbers computed for this note with PySCF 2.14.
+
+The Brillouin-theorem route follows Jørgensen and Simons, Ch. 2. Their Eqs. (2.86) and (2.89) print the bracket without the factor ½: their own two-electron operator (Eq. 1.16) and their determinant form (Eq. 2.90) both require it, and the formula here is their Eq. (2.89) with the factor restored (antisymmetrized integrals as in their Eq. 2.87). The HeH⁺ example is their Problems 2.1-2.2. The 2.3 a.u. estimate is Szabo and Ostlund's.

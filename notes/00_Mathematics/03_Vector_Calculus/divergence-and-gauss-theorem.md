@@ -13,6 +13,18 @@ order: 30
 date: 2026-11-25
 ---
 
+## Introduction
+
+Does a vector field spread out from a point, like water from a spring, or converge into it, like water into a drain? The **divergence** measures this. It is how electric fields are tied to charges, and how conservation laws, from charge to probability, are written as equations.
+
+**The familiar picture.** Surround a region of a flowing river with an imaginary net and count the water leaving minus the water entering. If more leaves than enters, there is a source inside.
+
+**The result.** The divergence $\nabla\cdot\mathbf V$ is the net outflow per unit volume at a point. **Gauss's theorem** turns the counting into an identity: the total outflow through a closed surface equals the integral of the divergence over the volume inside. It underlies Gauss's law in electrostatics, the continuity equation of quantum mechanics, and integration by parts in three dimensions (Green's theorems), used constantly to rewrite kinetic-energy integrals.
+
+**How this note gets there.** It defines flux, derives the divergence from a small box, proves Gauss's theorem, obtains Green's theorems, and works examples, including the delta function hidden in $\nabla^2(1/r)$.
+
+## Units and notation
+
 Cartesian coordinates. $d\boldsymbol\sigma = \hat{\mathbf n}\,d\sigma$ is the outward-pointing surface element, $d\tau$ the volume element, $\partial V$ the closed surface bounding the volume $V$.
 
 ## Flux
@@ -21,13 +33,13 @@ Cartesian coordinates. $d\boldsymbol\sigma = \hat{\mathbf n}\,d\sigma$ is the ou
 
 ## The divergence
 
-**Definition.** Acting on a vector field with $\nabla\cdot$ gives a scalar field (Arfken Sec. 1.7):
+**Definition.** Acting on a vector field with $\nabla\cdot$ gives a scalar field:
 
 $$
 \nabla\cdot\mathbf V = \frac{\partial V_x}{\partial x} + \frac{\partial V_y}{\partial y} + \frac{\partial V_z}{\partial z} = \partial_iV_i .
 $$
 
-**Meaning.** Arfken counts the flow through the six faces of a small box $dx\,dy\,dz$. The net outflow is $\nabla\cdot(\rho\mathbf v)\,dx\,dy\,dz$ (Arfken Eq. 1.66). The divergence is therefore the outflow per unit volume:
+**Meaning.** Count the flow through the six faces of a small box $dx\,dy\,dz$. The net outflow is $\nabla\cdot(\rho\mathbf v)\,dx\,dy\,dz$. The divergence is therefore the outflow per unit volume:
 
 $$
 \nabla\cdot\mathbf V = \lim_{\Delta V\to0}\frac1{\Delta V}\oint_{\partial(\Delta V)}\mathbf V\cdot d\boldsymbol\sigma .
@@ -40,7 +52,7 @@ $$
 
 **Product rule.** $\nabla\cdot(f\mathbf V) = \nabla f\cdot\mathbf V + f\,\nabla\cdot\mathbf V$.
 
-**Radial fields.** $\nabla\cdot\mathbf r = 3$, and for $\mathbf V = r^n\mathbf r$ (Arfken Examples 1.7.1–1.7.2):
+**Radial fields.** $\nabla\cdot\mathbf r = 3$, and for $\mathbf V = r^n\mathbf r$:
 
 $$
 \nabla\cdot(r^n\mathbf r) = (n + 3)\,r^n .
@@ -51,7 +63,7 @@ For $n = -3$ this vanishes: the inverse-square field $\mathbf r/r^3$ has zero di
 
 ## Gauss's theorem
 
-**Statement.** For a volume $V$ bounded by a closed surface $\partial V$ and a field with continuous first derivatives (Arfken Eq. 1.101a),
+**Statement.** For a volume $V$ bounded by a closed surface $\partial V$ and a field with continuous first derivatives,
 
 $$
 \oint_{\partial V}\mathbf V\cdot d\boldsymbol\sigma = \int_V\nabla\cdot\mathbf V\,d\tau .
@@ -75,9 +87,9 @@ $$
 \label{delta}
 $$
 
-(Arfken Sec. 1.14 and Eq. 1.170). This is Gauss's law for a point charge, $\nabla\cdot\mathbf E = \rho/\varepsilon_0$, and the reason $1/(4\pi r)$ is the Green's function of the Laplacian ([[vector-identities-and-the-laplacian]]).
+This is Gauss's law for a point charge, $\nabla\cdot\mathbf E = \rho/\varepsilon_0$, and the reason $1/(4\pi r)$ is the Green's function of the Laplacian ([[vector-identities-and-the-laplacian]]).
 
-**Other forms.** Applying Eq. [[#gauss]] to $\varphi\mathbf a$ and $\mathbf P\times\mathbf a$ with a constant $\mathbf a$ gives $\oint\varphi\,d\boldsymbol\sigma = \int\nabla\varphi\,d\tau$ and $\oint d\boldsymbol\sigma\times\mathbf P = \int\nabla\times\mathbf P\,d\tau$ (Arfken Eqs. 1.109–1.110).
+**Other forms.** Applying Eq. [[#gauss]] to $\varphi\mathbf a$ and $\mathbf P\times\mathbf a$ with a constant $\mathbf a$ gives $\oint\varphi\,d\boldsymbol\sigma = \int\nabla\varphi\,d\tau$ and $\oint d\boldsymbol\sigma\times\mathbf P = \int\nabla\times\mathbf P\,d\tau$.
 
 ## Green's theorems
 
@@ -89,7 +101,7 @@ $$
 \oint(u\nabla v - v\nabla u)\cdot d\boldsymbol\sigma = \int(u\nabla^2v - v\nabla^2u)\,d\tau
 $$
 
-(Arfken Eqs. 1.104–1.105). For functions that decay fast enough the surface terms vanish. Then $\int u\nabla^2v = -\int\nabla u\cdot\nabla v$, which is why the kinetic energy can be written as $\tfrac12\int|\nabla\psi|^2$. And $\int u\nabla^2v = \int v\nabla^2u$, which is why $\nabla^2$ is Hermitian.
+For functions that decay fast enough the surface terms vanish. Then $\int u\nabla^2v = -\int\nabla u\cdot\nabla v$, which is why the kinetic energy can be written as $\tfrac12\int|\nabla\psi|^2$. And $\int u\nabla^2v = \int v\nabla^2u$, which is why $\nabla^2$ is Hermitian.
 
 ## Worked examples
 
@@ -103,3 +115,5 @@ $$
 ## Source
 
 Arfken and Weber, *Mathematical Methods for Physicists* (Elsevier, 2005), Sec. 1.7 (divergence, Eq. 1.66, Examples 1.7.1–1.7.2), Sec. 1.11 (Gauss's theorem, Eq. 1.101a; Green's theorem, Eqs. 1.104–1.105; alternate forms, Eqs. 1.109–1.110), Sec. 1.14 (Gauss's law), Sec. 1.15 (Eq. 1.170). Calculations in `Claude outputs/part0_math_batchE.py`, section B.
+
+Book items referred to in the text (Arfken): Sec. 1.7 (The divergence); Eq. 1.66 (The divergence); Examples 1.7.1–1.7.2 (The divergence); Eq. 1.101a (Gauss's theorem); Sec. 1.14 and Eq. 1.170 (Gauss's theorem); Eqs. 1.109–1.110 (Gauss's theorem); Eqs. 1.104–1.105 (Green's theorems).

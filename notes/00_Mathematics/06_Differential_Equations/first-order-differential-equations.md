@@ -13,6 +13,18 @@ order: 10
 date: 2026-11-25
 ---
 
+## Introduction
+
+A differential equation relates a quantity to its own rate of change. Chemical kinetics is the clearest example: the rate at which a reactant disappears depends on how much of it there is. Most laws of physics are differential equations, and solving them is a basic skill.
+
+**The familiar picture.** A first-order reaction loses a fixed fraction of its reactant per unit time, $dA/dt=-kA$, so its concentration decays exponentially, with a half-life that does not depend on the starting amount.
+
+**The result.** First-order equations $y'=f(x,y)$ are solved by a small set of methods: separating the variables, recognizing an exact differential, using an integrating factor for linear equations, and a few substitutions. A theorem guarantees that, under mild conditions, there is exactly one solution through each starting point.
+
+**How this note gets there.** It classifies differential equations, gives the methods for first-order equations, states the existence and uniqueness theorem, applies it all to rate laws, and works examples.
+
+## Units and notation
+
 $y = y(x)$ (or $y(t)$), $y' = dy/dx$. $C$ denotes an integration constant fixed by an initial condition $y(x_0) = y_0$.
 
 ## Classification
@@ -28,8 +40,6 @@ It is **homogeneous** if $f = 0$. For linear homogeneous equations, any linear c
 **Counting constants.** The general solution of an $n$-th order ODE contains $n$ arbitrary constants, fixed by $n$ initial or boundary conditions.
 
 ## Methods for first-order equations
-
-Arfken Sec. 9.2 treats these methods.
 
 **Separable equations.** $y' = f(x)g(y)$. Divide and integrate:
 
@@ -50,7 +60,7 @@ y(x) = \frac1{\alpha(x)}\Big[\int\alpha(x)q(x)\,dx + C\Big],\qquad \alpha = e^{\
 \label{linear1}
 $$
 
-The solution is a particular solution plus $C/\alpha$, the general solution of the homogeneous equation. That structure holds for every linear equation ([[second-order-linear-differential-equations]]). Arfken derives it as Eqs. 9.25–9.31 and applies it to an $RL$ circuit.
+The solution is a particular solution plus $C/\alpha$, the general solution of the homogeneous equation. That structure holds for every linear equation ([[second-order-linear-differential-equations]]).
 
 **Substitutions.**
 
@@ -93,3 +103,7 @@ The solution is a particular solution plus $C/\alpha$, the general solution of t
 ## Source
 
 Arfken and Weber, *Mathematical Methods for Physicists* (Elsevier, 2005), Sec. 9.2 (first-order ODEs: separable variables, exact differential equations, integrating factors, the linear first-order equation with the circuit example, Eqs. 9.16–9.31). The Bernoulli substitution, the Picard–Lindelöf statement and the rate laws are standard material not taken from Arfken. Calculations in `Claude outputs/part0_math_batchE.py`, section E.
+
+Arfken derives the linear-equation solution as Eqs. 9.25–9.31 and applies it to an $RL$ circuit.
+
+The methods follow Arfken Sec. 9.2.

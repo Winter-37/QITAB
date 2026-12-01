@@ -13,7 +13,19 @@ order: 20
 date: 2026-11-08
 ---
 
-Notation: as in [[schmidt-decomposition-and-dmet-bath]]. LOs $i,j,k,l$; embedding orbitals of one fragment $p,q,r,t$; $C$ (LO × embedding) holds the impurity columns first, then the bath. Integrals in chemists' notation. For a per-spin density $D$ the closed-shell mean-field potential is $v[D] = 2J[D]-K[D]$, with $J[D]_{ij} = \sum_{kl}(ij|kl)D_{kl}$ and $K[D]_{ij} = \sum_{kl}(ik|jl)D_{kl}$. $v_{\rm emb}$ is the same operator built from the embedding integrals.
+## Introduction
+
+Once the bath is known, the fragment needs a Hamiltonian in the embedding space that a correlated solver can treat. That Hamiltonian must carry the effect of the electrons left outside, in the core.
+
+**The familiar picture.** In a frozen-core active-space calculation the core electrons are fixed in a determinant and act on the active electrons through their Coulomb and exchange field.
+
+**The result.** Projecting the full Hamiltonian onto determinants of the form (embedding determinant) × (core determinant) gives exactly such a frozen-core Hamiltonian, with one-body part $h_{\rm emb}+v_{\rm core}$. Hartree–Fock inside the embedding space reproduces the global RHF energy, so DMET loses nothing at the mean-field level. The same one-body operator can be written as $C^{\mathsf T}FC - v_{\rm emb}[\gamma_{\rm emb}]$, called **Form B** here. It never builds the core density and is the form to differentiate. A global chemical potential on the impurity orbitals enters only the solver.
+
+**How this note gets there.** It derives the projected Hamiltonian and Form B, discusses the chemical potential and the interacting versus non-interacting bath, and checks the mean-field limit on the H₆ ring.
+
+## Notation
+
+As in [[schmidt-decomposition-and-dmet-bath]]. LOs $i,j,k,l$; embedding orbitals of one fragment $p,q,r,t$; $C$ (LO × embedding) holds the impurity columns first, then the bath. Integrals in chemists' notation. For a per-spin density $D$ the closed-shell mean-field potential is $v[D] = 2J[D]-K[D]$, with $J[D]_{ij} = \sum_{kl}(ij|kl)D_{kl}$ and $K[D]_{ij} = \sum_{kl}(ik|jl)D_{kl}$. $v_{\rm emb}$ is the same operator built from the embedding integrals.
 
 ## The projected Hamiltonian
 

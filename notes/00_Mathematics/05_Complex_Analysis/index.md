@@ -37,7 +37,7 @@ Quantum mechanics is written in complex numbers, and many real problems are easi
 
 - Second-order ODEs with oscillatory solutions (Chapter 6).
 - Kramers–Kronig relations and dispersion (Part 1, Chapter 2).
-- Response functions and Green's functions (Part 4, Chapter 17).
+- Response functions and Green's functions (Part 4, Chapter 16).
 - Scattering theory (Part 2, Chapter 10).
 - Rate equations and their solution (Part 3); reduced-scaling MP2 (Part 4, Chapter 10).
 

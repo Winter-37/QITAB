@@ -12,11 +12,19 @@ order: 30
 date: 2026-11-17
 ---
 
-## Overview
+## Introduction
 
-The qubit Hamiltonian acts on all $2^M$ occupation states, but the electronic ground state lies in one symmetry sector: fixed electron numbers $N_\alpha$ and $N_\beta$, and one irreducible representation of the molecular point group ([[symmetry-conservation-and-degeneracy]]). Each **$\mathbb Z_2$ symmetry**, a Pauli string with eigenvalues $\pm1$ that commutes with $\hat H$, can be used to remove one qubit exactly (Bravyi, Gambetta, Mezzacapo and Temme 2017). This note gives the construction, the algorithm for finding the symmetries, and the result for small molecules. Freezing orbitals ([[frozen-core-and-active-space-hamiltonians]]) changes the physics; tapering is exact.
+The qubit Hamiltonian acts on all $2^M$ occupation states, but the electronic ground state lies in one symmetry sector: fixed $N_\alpha$ and $N_\beta$, and one irreducible representation of the point group. Each such symmetry can remove one qubit exactly. Unlike freezing orbitals ([[frozen-core-and-active-space-hamiltonians]]), tapering does not change the physics.
 
-**Conventions.** Jordan–Wigner with interleaved spin orbitals ([[jordan-wigner-mapping]]). A Pauli string is written $X^{\mathbf x}Z^{\mathbf z}$ up to phase, with $\mathbf x,\mathbf z\in\{0,1\}^M$. Two strings commute iff $\mathbf x\cdot\mathbf z'+\mathbf z\cdot\mathbf x'=0$ (mod 2).
+**The familiar picture.** A CI calculation restricted to one symmetry block of the Hamiltonian gives the same eigenvalues as the full calculation, in a smaller space.
+
+**The result.** A **$\mathbb Z_2$ symmetry** is a Pauli string $\tau$ with eigenvalues $\pm1$ that commutes with every term of $\hat H$. Spin parities and abelian point-group operations give $Z$-type strings of this kind, found as a kernel over GF(2). The Clifford $U=(X_q+\tau)/\sqrt2$ turns $\tau$ into $X_q$, which is replaced by its eigenvalue, and qubit $q$ is removed (Bravyi, Gambetta, Mezzacapo and Temme 2017). Small molecules lose 3 to 5 qubits with the FCI energy unchanged, but for larger ones $\lambda$ and the number of terms barely change. Point-group symmetries appear only with symmetry-adapted orbitals.
+
+**How this note gets there.** It identifies the symmetries, constructs the Clifford rotation, tapers molecules from H₂ to N₂, derives the two-qubit reduction of the parity mapping as a special case, and lists practical points.
+
+## Notation
+
+Jordan–Wigner with interleaved spin orbitals ([[jordan-wigner-mapping]]). A Pauli string is written $X^{\mathbf x}Z^{\mathbf z}$ up to phase, with $\mathbf x,\mathbf z\in\{0,1\}^M$. Two strings commute iff $\mathbf x\cdot\mathbf z'+\mathbf z\cdot\mathbf x'=0$ (mod 2).
 
 ## Where the symmetries come from
 

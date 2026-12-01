@@ -12,6 +12,16 @@ order: 10
 date: 2026-11-03
 ---
 
+## Introduction
+
+Every equation of quantum chemistry is cluttered in SI units by $\hbar$, $m_e$, $e$ and $4\pi\varepsilon_0$. They multiply every term without changing any physics. **Atomic units** remove them by measuring each quantity in the natural scale of the hydrogen atom.
+
+**The familiar picture.** Chemists already use convenient units: ångströms for bond lengths, electronvolts or kJ/mol for energies, debyes for dipole moments. Each matches the size of the thing being measured. Atomic units do the same thing systematically.
+
+**The result.** Setting $\hbar = m_e = e = 4\pi\varepsilon_0 = 1$ makes the hydrogen Schrödinger equation free of constants. The unit of length is then the **bohr** $a_0 \approx 0.529$ Å, the most probable electron–nucleus distance in hydrogen. The unit of energy is the **hartree** $E_h \approx 27.21$ eV, twice the hydrogen ionization energy. Every other atomic unit (time, field, dipole moment) follows from these. Results computed in atomic units are converted to laboratory units at the end with a short table of factors.
+
+**How this note gets there.** It derives $a_0$ and $E_h$ by making the hydrogen equation dimensionless, then lists the conversion factors and the non-SI units common in the literature.
+
 ## Origin
 
 In SI units the hydrogen-atom Schrödinger equation is
@@ -46,7 +56,7 @@ Equivalently, atomic units set $\hbar = m_e = e = 4\pi\varepsilon_0 = 1$. A quan
 
 ## Conversion table
 
-Values are CODATA 2022 as provided by `scipy.constants` (SciPy 1.18), rounded. Szabo's Table 2.1 lists older values that agree to the digits shown there.
+Values are CODATA 2022 as provided by `scipy.constants` (SciPy 1.18), rounded. Older tabulations agree to the digits they show.
 
 | Quantity | Atomic unit $X$ | SI value |
 |---|---|---|
@@ -77,3 +87,5 @@ The molar values use the Avogadro constant and 1 kcal = 4.184 kJ (thermochemical
 ## Source
 
 Szabo and Ostlund, *Modern Quantum Chemistry* (Dover, 1996; reprint of the revised first edition, McGraw-Hill, 1989), Sec. 2.1.1, pp. 41-43, Eqs. (2.3)-(2.9), Table 2.1. Numerical values: CODATA 2022 via `scipy.constants`.
+
+The older values compared are those of Szabo and Ostlund's Table 2.1.

@@ -13,6 +13,18 @@ order: 13
 date: 2026-11-20
 ---
 
+## Introduction
+
+In the independent-particle model of helium ([[helium-atom-independent-particle-model]]) the excited configurations 1s2s and 1s2p all have the same energy: eight states, counting spin, at one level. The real spectrum shows four distinct levels. The repulsion between the electrons splits them, and degenerate perturbation theory says how.
+
+**The idea.** An $8\times8$ secular determinant looks daunting, but symmetry cuts it into four $2\times2$ blocks: states of different parity, or of different behaviour under a reflection, cannot mix.
+
+**The result.** Each block gives two levels, $J\pm K$, where $J$ is the classical Coulomb repulsion between the two orbitals and $K$ the exchange integral. The triplet always lies below the singlet of the same configuration, and 1s2s lies below 1s2p. The first-order numbers are only qualitative, and the note shows what higher orders and configuration interaction change.
+
+**How this note gets there.** It shows how symmetry simplifies a secular equation, sets up the eightfold level, derives the five Coulomb and exchange integrals exactly, and compares the first-order levels with better values.
+
+## Units and notation
+
 Atomic units, infinite nuclear mass. $\hat H^0 = \sum_{i=1,2}(-\tfrac12\nabla_i^2 - Z/r_i)$ and $\hat H' = 1/r_{12}$, with $Z = 2$. Orbitals are the real hydrogenlike functions of [[real-hydrogenlike-orbitals]]. Spin is ignored until the end: $\hat H$ contains no spin, so the spatial and spin problems separate.
 
 ## Using symmetry to simplify a secular equation
@@ -78,11 +90,11 @@ this gives $J_{1s2s} = R^0(1s2s;1s2s)$, $K_{1s2s} = R^0(1s2s;2s1s)$, $J_{1s2p} =
 | $J_{1s2p}$ | $59Z/243$ | 13.21 |
 | $K_{1s2p}$ | $112Z/6561$ | 0.93 |
 
-All five agree exactly with Levine.
+All five agree exactly with the literature values (see Source).
 
 ## First-order levels and what they get wrong
 
-| Level | $E^{(0)} + E^{(1)}$ | Spatial function | First order (eV) | CI (eV) | Levine, through $E^{(3)}$ (eV) |
+| Level | $E^{(0)} + E^{(1)}$ | Spatial function | First order (eV) | CI (eV) | Through $E^{(3)}$, literature (eV) |
 |---|---|---|---:|---:|---:|
 | 2³S | $E^{(0)} + J_{1s2s} - K_{1s2s}$ | $2^{-1/2}[1s2s - 2s1s]$ | −57.80 | −59.19 | −59.2 |
 | 2¹S | $E^{(0)} + J_{1s2s} + K_{1s2s}$ | $2^{-1/2}[1s2s + 2s1s]$ | −55.41 | −58.39 | −58.4 |
@@ -100,3 +112,5 @@ All five agree exactly with Levine.
 ## Source
 
 Levine, *Quantum Chemistry* (7th ed., Pearson, 2014), Sec. 9.6, pp. 248-250 (diagonal and block-diagonal secular determinants, Eqs. (9.88)-(9.91); choosing unperturbed functions as eigenfunctions of an operator commuting with $\hat H^0$ and $\hat H'$). Sec. 9.7, pp. 250-256 (unperturbed level (9.92)-(9.93); parity and reflection arguments; Coulomb and exchange integrals (9.97)-(9.100); roots (9.102)-(9.109); integral values; Figs. 9.3-9.4 with the Knight–Scherr higher-order results; the three kinds of degeneracy; penetration). Calculations in `part2_levine_gaps.py`, section B (SymPy for the integrals; NumPy/PySCF integrals for the CI).
+
+The five integrals agree exactly with Levine's, and the third-order values in the table are quoted from Levine.

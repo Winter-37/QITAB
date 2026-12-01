@@ -13,6 +13,18 @@ order: 40
 date: 2026-11-26
 ---
 
+## Introduction
+
+Electrons are identical, so the Hamiltonian of a molecule is unchanged by any permutation of them. The group of all permutations of $N$ objects, the **symmetric group**, therefore controls how spin and spatial wave functions combine.
+
+**The familiar picture.** Three objects can be rearranged in six ways. Arrangements with the same pattern of cycles (swap two and leave one; rotate all three) belong together, and those patterns are labelled by ways of breaking $N$ into a sum of whole numbers, drawn as rows of boxes, the **Young diagrams**.
+
+**The result.** Each Young diagram labels an irreducible representation, and its dimension follows from a counting rule. For electrons, the pattern of the spin part determines the total spin, and the spatial part must have the "transposed" pattern so that the whole is antisymmetric. This is the systematic version of the singlet–triplet rule for two electrons, and it underlies spin-adapted configuration functions.
+
+**How this note gets there.** It labels classes and irreducible representations by Young diagrams, states Schur–Weyl duality, builds spin states with the branching diagram, and shows that space is the transpose of spin for electrons.
+
+## Units and notation
+
 $S_N$ is the group of all $N!$ permutations of $N$ objects. A **partition** $\lambda\vdash N$ is a non-increasing list of positive integers $\lambda_1\ge\lambda_2\ge\dots$ summing to $N$. Its **Young diagram** has $\lambda_i$ boxes in row $i$, left-aligned. The **conjugate** (transposed) diagram $\tilde\lambda$ has the column lengths of $\lambda$ as its row lengths. Box $(i,j)$ sits in row $i$ and column $j$, counted from 1.
 
 ## Classes and irreps
@@ -72,7 +84,7 @@ $$
 
 where $S^\lambda$ is the $S_N$ irrep $\lambda$ and $V^{U(n)}_\lambda$ is an irrep of $U(n)$ labelled by the same diagram. Diagrams with more than $n$ rows do not occur. A column longer than $n$ would require antisymmetry in more than $n$ states.
 
-The $U(n)$ dimension is the **hook-content formula** (Arfken and Weber, Eq. (4.125)). Write $n+j-i$ in box $(i,j)$ (that is, $n$ on the diagonal, $n+1$ above it and $n-1$ below it), multiply these numbers and divide by the product of hooks:
+The $U(n)$ dimension is the **hook-content formula**. Write $n+j-i$ in box $(i,j)$ (that is, $n$ on the diagonal, $n+1$ above it and $n-1$ below it), multiply these numbers and divide by the product of hooks:
 
 $$
 \dim V^{U(n)}_\lambda=\prod_{(i,j)\in\lambda}\frac{n+j-i}{h(i,j)} .
@@ -155,3 +167,5 @@ Which parts are from where:
 - **Derived here.** The two-row form of the hook-length formula and the transposition argument for the spatial diagram.
 
 Every number is computed in `Claude outputs/part0_math_batchH.py`, section E.
+
+Book items referred to in the text (Arfken and Weber): and Weber, Eq. (4.125) (Schur–Weyl duality).

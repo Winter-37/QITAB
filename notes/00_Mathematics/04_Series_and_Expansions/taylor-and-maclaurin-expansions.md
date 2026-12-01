@@ -13,11 +13,23 @@ order: 30
 date: 2026-11-25
 ---
 
+## Introduction
+
+Near any point, a smooth function looks like a straight line; a little further away, like a parabola; further still, a cubic. **Taylor's theorem** makes this precise, and it is perhaps the most used approximation in physics: the harmonic approximation to a bond, the linear response of a molecule to a field, every perturbation expansion.
+
+**The idea.** Match the function's value, slope, curvature and higher derivatives at one point with a polynomial. The result is the **Taylor series** $f(a)+f'(a)(x-a)+\tfrac12f''(a)(x-a)^2+\cdots$, called a **Maclaurin series** when $a=0$. Keeping only the first few terms gives an approximation whose error is controlled by the **remainder** term.
+
+**The result.** The standard series ($e^x$, $\sin x$, $\cos x$, $\ln(1+x)$, $(1+x)^\alpha$) are worth knowing by heart. Expanding a potential about its minimum gives the harmonic oscillator, and the Taylor series written as $e^{a\,d/dx}f(x)=f(x+a)$ shows that the derivative generates translations, an idea used in quantum mechanics.
+
+**How this note gets there.** It states Taylor's theorem with the remainder, derives the standard Maclaurin series, introduces the translation operator, expands about a minimum, and works examples.
+
+## Units and notation
+
 Real functions with as many continuous derivatives as each statement needs. $f^{(n)}$ is the $n$-th derivative, $f^{(0)} = f$.
 
 ## Taylor's theorem
 
-**Statement.** If $f$ has $n$ continuous derivatives on an interval containing $a$ and $x$ (Arfken Eqs. 5.82–5.85),
+**Statement.** If $f$ has $n$ continuous derivatives on an interval containing $a$ and $x$,
 
 $$
 f(x) = \sum_{k=0}^{n-1}\frac{f^{(k)}(a)}{k!}(x - a)^k + R_n,\qquad R_n = \frac{f^{(n)}(\xi)}{n!}(x - a)^n
@@ -26,7 +38,7 @@ $$
 
 for some $\xi$ between $a$ and $x$.
 
-**Proof idea.** Arfken obtains Eq. [[#taylor]] by integrating $f^{(n)}$ $n$ times from $a$ to $x$. That gives the remainder as an $n$-fold integral. The mean value theorem of integral calculus turns it into the Lagrange form.
+**Proof idea.** Obtain Eq. [[#taylor]] by integrating $f^{(n)}$ $n$ times from $a$ to $x$. That gives the remainder as an $n$-fold integral. The mean value theorem of integral calculus turns it into the Lagrange form.
 
 **Integral form.** Equivalently, $R_n = \frac1{(n - 1)!}\int_a^x(x - t)^{n-1}f^{(n)}(t)\,dt$. This form is useful when $f^{(n)}$ is easier to integrate than to bound.
 
@@ -36,7 +48,7 @@ $$
 f(x) = \sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(x - a)^n .
 $$
 
-For $a = 0$ this is the **Maclaurin series** (Arfken Eq. 5.88). A function can have a convergent Taylor series that converges to something else ($e^{-1/x^2}$ at 0, [[power-series-and-radius-of-convergence]]). Checking $R_n\to0$, or analyticity, is what rules this out.
+For $a = 0$ this is the **Maclaurin series**. A function can have a convergent Taylor series that converges to something else ($e^{-1/x^2}$ at 0, [[power-series-and-radius-of-convergence]]). Checking $R_n\to0$, or analyticity, is what rules this out.
 
 **What the remainder is for.** For a truncated expansion, $|R_n|\le\max|f^{(n)}|\,|x - a|^n/n!$ is a rigorous error bound. It also shows that the error of an $n$-term expansion is $O((x - a)^n)$ as $x\to a$, which is how "first-order" and "second-order" approximations are compared.
 
@@ -53,9 +65,9 @@ For $a = 0$ this is the **Maclaurin series** (Arfken Eq. 5.88). A function can h
 | $\tan x$ | $x + x^3/3 + 2x^5/15 + \cdots$ | $|x| < \pi/2$ |
 | $(1 + x)^\alpha$ | $\sum\binom\alpha nx^n$ | $|x| < 1$ |
 
-Arfken derives $e^x$ and $\ln(1 + x)$ with their remainders in Eqs. 5.90–5.96. For $e^x$, $|R_n|\le|x|^ne^{|x|}/n!\to0$ for every $x$.
+For $e^x$, $|R_n|\le|x|^ne^{|x|}/n!\to0$ for every $x$.
 
-**The binomial series.** For any real (or complex) $\alpha$ (Arfken Sec. 5.6),
+**The binomial series.** For any real (or complex) $\alpha$,
 
 $$
 (1 + x)^\alpha = \sum_{n=0}^\infty\binom\alpha nx^n,\qquad \binom\alpha n = \frac{\alpha(\alpha - 1)\cdots(\alpha - n + 1)}{n!},\qquad |x| < 1 .
@@ -122,3 +134,9 @@ Keeping the quadratic term gives the harmonic oscillator ([[harmonic-oscillator-
 ## Source
 
 Arfken and Weber, *Mathematical Methods for Physicists* (Elsevier, 2005), Sec. 5.6 (Taylor's expansion: Eqs. 5.79–5.88 for the theorem and remainder, Eqs. 5.89–5.96 for $e^x$ and $\ln(1 + x)$, the binomial theorem), Exercise 4.2.4 (operator form, referred to in Sec. 5.6). The Morse parameters are illustrative, not fitted. Calculations in `Claude outputs/part0_math_batchE.py`, section C.
+
+Arfken derives $e^x$ and $\ln(1 + x)$ with their remainders in Eqs. 5.90–5.96.
+
+Book items referred to in the text (Arfken): Eqs. 5.82–5.85 (Taylor's theorem); Eq. 5.88 (Taylor's theorem); Sec. 5.6 (The standard Maclaurin series).
+
+The proof idea is Arfken's.

@@ -12,6 +12,16 @@ order: 55
 date: 2026-11-17
 ---
 
+## Introduction
+
+Not every matrix can be diagonalized by a unitary change of basis, and a rectangular matrix cannot be diagonalized at all. Two decompositions work for every matrix, and both appear constantly in quantum chemistry and data analysis.
+
+**The familiar picture.** Any linear transformation of the plane, however skewed, can be done in two steps: a stretch along two perpendicular axes, then a rotation. That is the **polar decomposition**, $\mathbf A=\mathbf U\mathbf J$: a unitary matrix (the rotation) times a positive one (the stretch).
+
+**The singular value decomposition** writes any matrix as rotation, stretch, rotation: $\mathbf A=\mathbf U\boldsymbol\Sigma\mathbf V^\dagger$. The stretch factors, the **singular values**, say how important each direction is, and keeping only the largest ones gives the best low-rank approximation of the matrix. This underlies the Schmidt decomposition of entangled states, tensor-network compression, and Löwdin's symmetric orthogonalization of atomic orbitals.
+
+**How this note gets there.** It proves both decompositions from the spectral theorem, works a $2\times2$ example, relates the singular values to the eigenvalues of $\mathbf A^\dagger\mathbf A$, derives the optimal low-rank approximation, and shows Löwdin orthogonalization as a polar decomposition.
+
 ## Why another decomposition
 
 The spectral theorem ([[spectral-decomposition-and-normal-operators]]) covers normal operators only, and only square ones. The polar and singular value decompositions cover every operator, by splitting it into pieces that are well understood: unitary operators, which rotate, and positive operators, which stretch along orthogonal axes.

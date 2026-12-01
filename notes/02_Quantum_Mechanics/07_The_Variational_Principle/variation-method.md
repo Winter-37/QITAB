@@ -12,9 +12,13 @@ order: 20
 date: 2026-10-31
 ---
 
-## Overview
+## Introduction
 
-Exact solutions of the time-independent Schrödinger equation are available only for the simplest systems, so we need approximate solutions. The variational principle says that any approximate wavefunction gives an energy that is never below the true ground-state energy. Lowering the energy therefore always moves the approximation closer to the answer.
+This note restates the variational principle ([[variational-principle]]) in the form used in practice, as a *method*. Choose a family of trial functions with adjustable parameters, compute the energy as a function of the parameters, and minimize it.
+
+**Why it works.** Every trial energy lies at or above the true ground-state energy, so lowering the energy can only bring the approximation closer to the answer, and two approximate wave functions can be ranked by their energies alone. This is the logic behind almost every method of quantum chemistry: the better wave function is the one with the lower energy.
+
+**How this note gets there.** It sets up the notation, states and derives the key results, interprets them, works an example, and ends with the limitations, including why a single Gaussian can never reach the exact hydrogen energy.
 
 ## Notation and definitions
 

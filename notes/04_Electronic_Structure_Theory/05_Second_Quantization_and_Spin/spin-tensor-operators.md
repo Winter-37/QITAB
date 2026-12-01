@@ -12,6 +12,16 @@ order: 40
 date: 2026-11-03
 ---
 
+## Introduction
+
+The Hamiltonian commutes with the total spin, so the excitation operators used in correlated methods should be classified by spin too. **Spin tensor operators** are the second-quantized operators with definite spin, and they are the building blocks of spin-adapted theories.
+
+**The familiar picture.** Two spin-½ electrons couple to a singlet or a triplet. The same coupling rules should apply to the operators that create and destroy electrons.
+
+**The result.** The spin operators $\hat S_z$ and $\hat S_\pm$ are one-body operators in second quantization. Their commutators with the creation operators show that $a_{p\alpha}^\dagger$ and $a_{p\beta}^\dagger$ form a spin doublet, like the spin states of a single electron. Coupling two creation operators, or a creation and an annihilation operator, then gives operators of spin 0 and 1. The most important is the **singlet excitation operator** $E_{pq} = a_{p\alpha}^\dagger a_{q\alpha} + a_{p\beta}^\dagger a_{q\beta}$, which moves an electron between spatial orbitals without changing the spin state. It generates spin-adapted orbital rotations.
+
+**How this note gets there.** It writes the spin operators, shows the doublet property, couples pairs to singlets and triplets, and applies the result to the Fermi contact Hamiltonian.
+
 ## Spin operators
 
 Let $p,q,\ldots$ label spatial orbitals and $\sigma = \alpha,\beta$ the spin, with $a_{p\sigma}^\dagger$ creating an electron in $\phi_p\sigma$ (atomic units, $\hbar = 1$). Writing $S_z = \sum_{rs}\langle\phi_r|s_z|\phi_s\rangle a_r^\dagger a_s$ over spin orbitals and integrating over space with orthonormal $\phi_p$:
@@ -74,7 +84,7 @@ $$
 
 These are exactly J-S's operators: their $q_{rs}^\dagger(0,0) = 2^{-1/2}\hat E_{rs}$, $q_{rs}^\dagger(1,1) = -a_{r\alpha}^\dagger a_{s\beta}$, $q_{rs}^\dagger(1,-1) = a_{r\beta}^\dagger a_{s\alpha}$ and $q_{rs}^\dagger(1,0) = 2^{-1/2}(a_{r\alpha}^\dagger a_{s\alpha} - a_{r\beta}^\dagger a_{s\beta})$ (Eq. 1.35, checked on the page image), and their pair operators of Eqs. (1.33)-(1.34). Other texts use other phases for the $M = \pm1$ components; these ones satisfy $[\hat S_+, \hat T(1,0)] = \sqrt2\,\hat T(1,1)$.
 
-**Proving the tensor property (J-S Problem 1.3).** For the $M = 0$ component, using $[a_{j\alpha}^\dagger a_{j\beta}, a_{r\sigma}^\dagger a_{s\sigma'}] = \delta_{jr}\delta_{\beta\sigma}a_{j\alpha}^\dagger a_{s\sigma'} - \delta_{js}\delta_{\sigma'\alpha}a_{r\sigma}^\dagger a_{j\beta}$:
+**Proving the tensor property.** For the $M = 0$ component, using $[a_{j\alpha}^\dagger a_{j\beta}, a_{r\sigma}^\dagger a_{s\sigma'}] = \delta_{jr}\delta_{\beta\sigma}a_{j\alpha}^\dagger a_{s\sigma'} - \delta_{js}\delta_{\sigma'\alpha}a_{r\sigma}^\dagger a_{j\beta}$:
 
 $$
 [\hat S_z, q_{rs}^\dagger(1,0)] = 0,\qquad [\hat S_+, q_{rs}^\dagger(1,0)] = \sqrt2\,q_{rs}^\dagger(1,1),\qquad [\hat S_-, q_{rs}^\dagger(1,0)] = \sqrt2\,q_{rs}^\dagger(1,-1),
@@ -96,7 +106,7 @@ which are the defining relations $[\hat J_\pm, T_M^L] = [L(L+1) - M(M\pm1)]^{1/2
     - $[\hat S_+, \hat T_{21}(1,0)] = \sqrt2\,\hat T_{21}(1,1)$ to $2\times10^{-16}$.
     - Acting on the closed shell $|1\alpha1\beta\rangle$: $\hat E_{21}$ gives $\langle\hat S^2\rangle = 0$ and $\hat T_{21}(1,0)$ gives $\langle\hat S^2\rangle = 2$. $\hat P_{21}^\dagger(0,0)|\text{vac}\rangle$ has $\langle\hat S^2\rangle = 0$.
 
-## Example: the Fermi contact Hamiltonian (J-S Problem 1.4)
+## Example: the Fermi contact Hamiltonian
 
 **First-quantized form.** For nuclei $a$ with spins $\mathbf I^a$,
 
@@ -127,11 +137,11 @@ HJO use the same operators with a few differences in normalization and some addi
 - **Singlet:** $\hat S_{pq}^{0,0} = \tfrac1{\sqrt2}(a_{p\alpha}^\dagger a_{q\alpha} + a_{p\beta}^\dagger a_{q\beta}) = E_{pq}/\sqrt2$, so $E_{pq} = \sqrt2\,\hat S_{pq}^{0,0}$.
 - **Triplet:** $\hat T_{pq}^{1,1} = -a_{p\alpha}^\dagger a_{q\beta}$, $\hat T_{pq}^{1,0} = \tfrac1{\sqrt2}(a_{p\alpha}^\dagger a_{q\alpha} - a_{p\beta}^\dagger a_{q\beta})$, $\hat T_{pq}^{1,-1} = a_{p\beta}^\dagger a_{q\alpha}$, identical to the $\hat T_{pq}(1,M)$ above.
 - **No permutational symmetry in $p$, $q$.** Both are nonzero for $p = q$. Instead, conjugation reverses the excitation: $\hat S_{pq}^{0,0\dagger} = \hat S_{qp}^{0,0}$ and $\hat T_{pq}^{1,M\dagger} = (-1)^M\hat T_{qp}^{1,-M}$.
-- **Cartesian triplets.** $\hat T_{pq}^x = \tfrac12(-\hat T_{pq}^{1,1} + \hat T_{pq}^{1,-1})$, $\hat T_{pq}^y = -\tfrac1{2i}(\hat T_{pq}^{1,1} + \hat T_{pq}^{1,-1})$, $\hat T_{pq}^z = \hat T_{pq}^{1,0}/\sqrt2$, with the simpler conjugation $\hat T_{pq}^{\mu\dagger} = \hat T_{qp}^\mu$ (HJO Eq. 2.3.27).
+- **Cartesian triplets.** $\hat T_{pq}^x = \tfrac12(-\hat T_{pq}^{1,1} + \hat T_{pq}^{1,-1})$, $\hat T_{pq}^y = -\tfrac1{2i}(\hat T_{pq}^{1,1} + \hat T_{pq}^{1,-1})$, $\hat T_{pq}^z = \hat T_{pq}^{1,0}/\sqrt2$, with the simpler conjugation $\hat T_{pq}^{\mu\dagger} = \hat T_{qp}^\mu$.
 
 **Spin operators from triplet excitations.** $\hat S_+ = -\sum_p\hat T_{pp}^{1,1}$, $\hat S_z = \tfrac1{\sqrt2}\sum_p\hat T_{pp}^{1,0}$ and $\hat S_- = \sum_p\hat T_{pp}^{1,-1}$; equivalently $\sum_p\hat T_{pp}^\mu = \hat S_\mu$. The spin-orbit operator becomes $\hat V_{\mathrm{SO}} = \sum_{pq}(V_{pq}^+\hat T_{pq}^{1,-1} + \sqrt2V_{pq}^z\hat T_{pq}^{1,0} - V_{pq}^-\hat T_{pq}^{1,1})$, each term changing $M$ by a definite amount.
 
-**Singlet excitations on a closed shell (HJO Eqs. 2.3.39-2.3.43).** With the singlet pair creator $\hat Q_{pq}^{0,0} = \hat P_{pq}^\dagger(0,0)$ and $[E_{pq},\hat Q_{rs}^{S,M}] = \hat Q_{ps}^{S,M}\delta_{qr} + \hat Q_{rp}^{S,M}\delta_{sq}$:
+**Singlet excitations on a closed shell.** With the singlet pair creator $\hat Q_{pq}^{0,0} = \hat P_{pq}^\dagger(0,0)$ and $[E_{pq},\hat Q_{rs}^{S,M}] = \hat Q_{ps}^{S,M}\delta_{qr} + \hat Q_{rp}^{S,M}\delta_{sq}$:
 
 $$
 \hat Q_{qq}^{0,0}|\text{vac}\rangle = \sqrt2\,a_{q\alpha}^\dagger a_{q\beta}^\dagger|\text{vac}\rangle\ \xrightarrow{E_{pq}}\ 2\hat Q_{pq}^{0,0}|\text{vac}\rangle\ \xrightarrow{E_{pq}}\ 2\hat Q_{pp}^{0,0}|\text{vac}\rangle\ \xrightarrow{E_{pq}}\ 0 .
@@ -154,3 +164,5 @@ Repeated application of a singlet excitation takes a closed shell to the open-sh
 ## Source
 
 Jørgensen and Simons, *Second Quantization-Based Methods in Quantum Chemistry* (Academic Press, New York, 1981), Ch. 1, Sec. C "Tensor Operators", pp. 8-10, Eqs. (1.23)-(1.35); Problems and Solutions 1.3-1.4, pp. 14-17. The rank-reduction remark is from the same section; the uses in orbital rotations and stability analysis connect to J-S Ch. 2, Sec. B.8 (pp. 30-31), where the rotation operators are required to be totally symmetric tensor operators. Numerical checks computed for this note. Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, Chichester, 2000), Secs. 2.2-2.3, pp. 35-46, Eqs. (2.2.1)-(2.3.43); equations read from the page images.
+
+Book items referred to in the text: J-S Problem 1.3 (Coupling to singlets and triplets); J-S Problem 1.4 (Example: the Fermi contact Hamiltonian); HJO Eq. 2.3.27 (Helgaker, Jørgensen and Olsen's spin tensor operators); HJO Eqs. 2.3.39-2.3.43 (Helgaker, Jørgensen and Olsen's spin tensor operators).

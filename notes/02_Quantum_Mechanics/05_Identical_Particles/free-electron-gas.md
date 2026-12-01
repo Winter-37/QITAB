@@ -12,6 +12,16 @@ order: 60
 date: 2026-11-05
 ---
 
+## Introduction
+
+Metals conduct electricity, reflect light and resist compression, and a surprisingly simple model explains much of this. The outer electrons of a metal are only loosely held by their atoms, so treat them as completely free, moving in a box the size of the sample, and keep only one rule: no two electrons in the same state.
+
+**The familiar picture.** Think of a stadium filled from the front, one person per seat: however orderly the crowd, the last arrivals end up far from the field. Electrons fill the lowest energy states two at a time (one of each spin), and with some $10^{23}$ of them the last ones reach a high energy, the **Fermi energy**, a few electron volts in a typical metal.
+
+**The result.** This filled "Fermi sea" is present even at absolute zero, and squeezing the electrons into a smaller volume raises all their energies. The result is a pressure that owes nothing to repulsion or temperature, the **degeneracy pressure**, and it accounts for a good part of the resistance of metals to compression.
+
+**How this note gets there.** It sets up the model, fills the Fermi sphere in momentum space, derives the Fermi energy, the total energy and the pressure, works numbers for copper, helium-3 and a two-dimensional gas, checks the formulas against direct counting, and lists what the model cannot explain.
+
 ## Model
 
 **Assumptions.** Valence electrons move freely in a rectangular box $l_x\times l_y\times l_z$ with impenetrable walls. All forces are ignored except the walls: no ions and no electron–electron repulsion. Only the Pauli principle is kept.
@@ -46,7 +56,7 @@ $$
 $$
 E_{\rm tot} = \frac{\hbar^2V}{2\pi^2m}\int_0^{k_F}k^4dk = \frac{\hbar^2(3\pi^2Nd)^{5/3}}{10\pi^2m}V^{-2/3},
 \qquad
-\frac{E_{\rm tot}}{Nd} = \frac35E_F \quad\text{(Problem 5.20)}.
+\frac{E_{\rm tot}}{Nd} = \frac35E_F \quad\text{}.
 $$
 
 ## Degeneracy pressure
@@ -57,13 +67,13 @@ $$
 P = -\frac{dE_{\rm tot}}{dV} = \frac23\frac{E_{\rm tot}}{V} = \frac{(3\pi^2)^{2/3}\hbar^2}{5m}\rho^{5/3}.
 $$
 
-**Origin.** This pressure exists at zero temperature and with no interactions. It comes purely from antisymmetry (Griffiths prefers "exclusion pressure"), and it is a partial answer to why cold solids do not collapse.
+**Origin.** This pressure exists at zero temperature and with no interactions. It comes purely from antisymmetry (also called "exclusion pressure"), and it is a partial answer to why cold solids do not collapse.
 
-**Bulk modulus** (Problem 5.23). $B = -V\,dP/dV = \tfrac53P$.
+**Bulk modulus**. $B = -V\,dP/dV = \tfrac53P$.
 
 ## Worked examples
 
-!!! example "Copper (Griffiths Problems 5.21, 5.23)"
+!!! example "Copper"
     **Inputs.** Density 8.96 g/cm³, atomic weight 63.5 g/mol, $d = 1$:
 
     | Quantity | Value |
@@ -79,9 +89,9 @@ $$
     **Reading the results.**
 
     - $T_F$ is far above copper's melting point (1356 K), so the electron gas is always "cold": almost every electron sits in its ground-state level.
-    - The observed bulk modulus (quoted by Griffiths) is $13.4\times10^{10}$ N/m². A model with no ions and no interactions is within a factor of 2, which is surprisingly close.
+    - The observed bulk modulus is $13.4\times10^{10}$ N/m². A model with no ions and no interactions is within a factor of 2, which is surprisingly close.
 
-!!! example "Helium-3 and two dimensions (Problems 5.22, 5.30)"
+!!! example "Helium-3 and two dimensions"
     **Helium-3.** ³He is a spin-½ fermion. As a Fermi gas at 82 kg/m³, with one atom per "electron" and the ³He mass in place of $m_e$, it has $T_F = 4.96$ K.
 
     **Two dimensions.** Filling a quarter disc of $k$-space with $\sigma$ electrons per unit area gives
@@ -101,11 +111,11 @@ $$
     | 20 000 | 755.0 | 714.5 | 0.609 |
     | 200 000 | 3402.0 | 3316.4 | 0.604 |
 
-    **Convergence.** Agreement improves slowly, as $N^{-1/3}$. Hard walls exclude the $n_i = 0$ planes, a surface correction to the continuum count. The ratio tends to 3/5. With periodic boundary conditions (Problem 5.39) the bulk results are the same.
+    **Convergence.** Agreement improves slowly, as $N^{-1/3}$. Hard walls exclude the $n_i = 0$ planes, a surface correction to the continuum count. The ratio tends to 3/5. With periodic boundary conditions the bulk results are the same.
 
 ## Limitations
 
-The model has every solid conducting, since there are no gaps in its spectrum. The periodic ionic potential is what produces bands and gaps ([[band-structure-and-the-dirac-comb]]). Griffiths's further problems extend the model:
+The model has every solid conducting, since there are no gaps in its spectrum. The periodic ionic potential is what produces bands and gaps ([[band-structure-and-the-dirac-comb]]). Extensions of the model:
 
 - unequal spin populations and Pauli paramagnetism (5.32-5.33);
 - a crude exchange term giving the Stoner criterion for ferromagnetism (5.34);
@@ -116,3 +126,7 @@ They are not worked here.
 ## Source
 
 Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Sec. 5.3.1, Eqs. (5.46)-(5.57), Figs. 5.2-5.3 (described); Problems 5.20-5.23, 5.30, 5.39 (mentioned). Page numbers are not given because the PDF used is an e-book rendering without print pagination. The observed bulk modulus is quoted from Griffiths. All other numbers are computed with SciPy CODATA constants in `griffiths/ch05_identical.py` (section F).
+
+The measured bulk modulus is as quoted by Griffiths; the listed extensions are his further problems.
+
+Book items referred to in the text (Griffiths): Problem 5.20 (Fermi sphere); Problem 5.23 (Degeneracy pressure); Problems 5.21, 5.23 (Copper); Problems 5.22, 5.30 (Helium-3 and two dimensions); Problem 5.39 (Brute-force counting in a cube).

@@ -12,6 +12,16 @@ order: 40
 date: 2026-11-05
 ---
 
+## Introduction
+
+Helium, with two electrons, is the simplest atom that hydrogen cannot describe and the first where the repulsion between electrons matters. That repulsion makes the Schrödinger equation unsolvable exactly, for helium and for every other atom and molecule. All of quantum chemistry is, one way or another, about dealing with it.
+
+**The first idea.** Ignore the repulsion. Each electron then moves independently in the field of a nucleus of charge 2, and the solution is a product of two hydrogen-like orbitals with $Z=2$. This **independent-particle model** is simple, but its ground-state energy is $-108.8$ eV against the measured $-79.0$ eV: far too low, because the electrons do push each other apart.
+
+**Improving it.** Adding the average repulsion between the two electron clouds as a first correction gives $-74.8$ eV, much closer. The model also explains the two families of excited states in helium's spectrum, singlet *parahelium* and triplet *orthohelium*, and why the triplets lie lower.
+
+**How this note gets there.** It writes the atomic Hamiltonian, solves it without repulsion, adds the repulsion to first order, treats the excited states and their exchange splitting, and applies the same model to doubly excited states, He⁺ and lithium.
+
 ## Hamiltonian
 
 For an atom with nuclear charge $Ze$ and $Z$ electrons:
@@ -34,9 +44,9 @@ $$
 
 **Spin.** $\psi_0$ is spatially symmetric, so the spin state must be the singlet. The real ground state is indeed a singlet.
 
-**Comparison with experiment.** Griffiths quotes $-78.975$ eV. The 30 eV error is the neglected positive repulsion.
+**Comparison with experiment.** The measured value is $-78.975$ eV. The 30 eV error is the neglected positive repulsion.
 
-## First-order repulsion (Griffiths Problem 5.15)
+## First-order repulsion
 
 **Integral.** In $\psi_0$, put the polar axis along $\mathbf r_1$ and integrate over $\mathbf r_2$ first. The angular integral of $1/|\mathbf r_1-\mathbf r_2|$ gives $1/\max(r_1,r_2)$, and the remaining radial integrals give
 
@@ -53,7 +63,7 @@ V_{ee} = \frac{e^2}{4\pi\epsilon_0}\frac{5}{4a} = \frac52|E_1| = 34.01\ \text{eV
 \qquad E_0+V_{ee} = -74.83\ \text{eV}.
 $$
 
-This overshoots the experimental value: the frozen $Z=2$ orbitals are too compact. Letting the effective charge relax is the variational fix ($-77.5$ eV, Griffiths Ch. 8; [[variational-principle]]). The remaining error is electron correlation ([[electron-correlation]], [[coulomb-cusp-and-helium-expansions]]).
+This overshoots the experimental value: the frozen $Z=2$ orbitals are too compact. Letting the effective charge relax is the variational fix ($-77.5$ eV; [[helium-ground-state-variational]]). The remaining error is electron correlation ([[electron-correlation]], [[coulomb-cusp-and-helium-expansions]]).
 
 ## Excited states: parahelium and orthohelium
 
@@ -62,7 +72,7 @@ This overshoots the experimental value: the frozen $Z=2$ orbitals are too compac
 - **Parahelium:** symmetric space with the spin singlet.
 - **Orthohelium:** antisymmetric space with the spin triplet.
 
-**Ordering.** The antisymmetric spatial function keeps the electrons apart (exchange hole, [[bosons-fermions-and-exchange-forces]]), so their repulsion is smaller. **Orthohelium levels lie below the corresponding parahelium levels**, as observed (Griffiths Fig. 5.1). This is Hund's first rule in its simplest setting.
+**Ordering.** The antisymmetric spatial function keeps the electrons apart (exchange hole, [[bosons-fermions-and-exchange-forces]]), so their repulsion is smaller. **Orthohelium levels lie below the corresponding parahelium levels**, as observed. This is Hund's first rule in its simplest setting.
 
 **First-order exchange splitting.** For the configuration $1s\,n\ell$:
 
@@ -72,15 +82,15 @@ J = \left\langle\psi_a\psi_b\left|\tfrac{e^2}{4\pi\epsilon_0r_{12}}\right|\psi_a
 K = \left\langle\psi_a\psi_b\left|\tfrac{e^2}{4\pi\epsilon_0r_{12}}\right|\psi_b\psi_a\right\rangle .
 $$
 
-The upper sign is the singlet. For real orbitals $K>0$ (a standard result, not shown in Griffiths Ch. 5), so the triplet lies $2K$ below the singlet. These $J$ and $K$ are the Coulomb and exchange integrals of [[hartree-fock-equations]].
+The upper sign is the singlet. For real orbitals $K>0$ (a standard result, not proved here), so the triplet lies $2K$ below the singlet. These $J$ and $K$ are the Coulomb and exchange integrals of [[hartree-fock-equations]].
 
-## Doubly excited states and He⁺ (Griffiths Problem 5.13)
+## Doubly excited states and He⁺
 
 **Both electrons in $n=2$.** Without repulsion the energy is $2\times4E_2 = 2E_1 = -27.2$ eV. This is above the He⁺ ground state ($4E_1 = -54.4$ eV). One electron can drop to 1s and eject the other with kinetic energy **27.2 eV**: **autoionization**. Repulsion shifts these numbers, but the picture stands.
 
 **He⁺.** It is hydrogenic with $Z=2$, so $1/\lambda = 4\mathcal R(1/n_f^2-1/n_i^2)$.
 
-## Lithium in the same model (Griffiths Problem 5.16)
+## Lithium in the same model
 
 **Configuration.** Pauli blocks a third 1s electron, so the ground configuration is $1s^2\,2s$.
 
@@ -99,3 +109,7 @@ $$
 Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Secs. 5.2-5.2.1, Eqs. (5.36)-(5.43), Fig. 5.1 (described); Problems 5.13-5.16. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The experimental $-78.975$ eV is quoted from Griffiths and not independently checked. The first-order $J\pm K$ formula and the sign of $K$ are standard results added here, not taken from Griffiths Ch. 5. Numbers are recomputed in `griffiths/ch05_identical.py` (section D).
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Sec. 9.3, pp. 238-242 (perturbation treatment of the helium ground state), and Sec. 10.4, pp. 271-273 (spin functions of helium).
+
+The measured energy is as quoted by Griffiths; $K>0$ is not shown in his Ch. 5.
+
+Book items referred to in the text (Griffiths): Problem 5.15 (First-order repulsion); Fig. 5.1 (Excited states: parahelium and orthohelium); Problem 5.13 (Doubly excited states and He⁺); Problem 5.16 (Lithium in the same model).

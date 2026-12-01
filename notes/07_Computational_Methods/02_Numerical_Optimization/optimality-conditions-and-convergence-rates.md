@@ -13,13 +13,15 @@ order: 10
 date: 2026-11-21
 ---
 
-## Overview
+## Introduction
 
-Geometry optimization, orbital optimization and the classical outer loop of VQE all minimize a smooth function $f:\mathbb R^n\to\mathbb R$ without constraints. The rest of this chapter is about algorithms. This note fixes three things first:
+Geometry optimization, orbital optimization and the classical outer loop of VQE all minimize a smooth function $f:\mathbb R^n\to\mathbb R$ without constraints. Before discussing algorithms, three things must be fixed: what counts as a solution, the ways algorithms move toward one, and how their speed is measured.
 
-- what counts as a solution;
-- the two ways algorithms move toward one;
-- how their speed is measured.
+**The familiar picture.** In one variable, a minimum has $f'(x)=0$ and $f''(x)>0$.
+
+**The result.** In $n$ variables a local minimizer must have $\nabla f=0$ (**first-order necessary**) and a positive semidefinite Hessian (**second-order necessary**). A zero gradient with a positive definite Hessian is enough (**second-order sufficient**). All of this follows from Taylor's theorem. Algorithms either choose a direction and then a step length (**line search**) or choose a maximum step and then the best step within it (**trust region**). The standard directions are steepest descent, Newton and quasi-Newton. Their speed is classified as **Q-linear**, **Q-superlinear** or **Q-quadratic** convergence.
+
+**How this note gets there.** It proves the optimality conditions, describes the two strategies and the search directions, and defines the convergence rates, with Rosenbrock's function as the running example.
 
 ## Notation
 
@@ -32,28 +34,28 @@ Geometry optimization, orbital optimization and the classical outer loop of VQE 
 
 A point $\mathbf x^*$ is a **local minimizer** if $f(\mathbf x^*)\le f(\mathbf x)$ for all $\mathbf x$ in a neighbourhood of $\mathbf x^*$. It is **strict** if the inequality is strict for $\mathbf x\ne\mathbf x^*$, and **global** if it holds for all $\mathbf x$. Algorithms in this chapter find local minimizers only. For a molecular potential energy surface there may be very many of them.
 
-Everything rests on Taylor's theorem (N&W Thm. 2.1). For twice continuously differentiable $f$ and some $t\in(0,1)$:
+Everything rests on Taylor's theorem. For twice continuously differentiable $f$ and some $t\in(0,1)$:
 
 $$
 f(\mathbf x+\mathbf p) = f(\mathbf x) + \mathbf g(\mathbf x)^{\mathsf T}\mathbf p + \tfrac12\mathbf p^{\mathsf T}\nabla^2f(\mathbf x+t\mathbf p)\,\mathbf p .
 \label{taylor}
 $$
 
-**First-order necessary condition** (Thm. 2.2). If $\mathbf x^*$ is a local minimizer and $f$ is $C^1$ near it, then $\mathbf g(\mathbf x^*) = 0$.
+**First-order necessary condition**. If $\mathbf x^*$ is a local minimizer and $f$ is $C^1$ near it, then $\mathbf g(\mathbf x^*) = 0$.
 
 *Proof.* Suppose $\mathbf g^* = \mathbf g(\mathbf x^*)\ne0$ and take $\mathbf p = -\mathbf g^*$. Then $\mathbf p^{\mathsf T}\mathbf g^* = -\|\mathbf g^*\|^2<0$, and by continuity $\mathbf p^{\mathsf T}\mathbf g(\mathbf x^*+t\mathbf p)<0$ for all $t\in[0,T]$. By the first-order form of Eq. [[#taylor]], $f(\mathbf x^*+\bar t\mathbf p)<f(\mathbf x^*)$ for every $\bar t\in(0,T]$, a contradiction. $\square$
 
 A point with $\mathbf g = 0$ is a **stationary point**.
 
-**Second-order necessary condition** (Thm. 2.3). If $\mathbf x^*$ is a local minimizer and $\nabla^2f$ is continuous near it, then $\mathbf g^* = 0$ and $\nabla^2f(\mathbf x^*)$ is PSD. The proof is the same, along a direction with $\mathbf p^{\mathsf T}\nabla^2f\,\mathbf p<0$, using Eq. [[#taylor]].
+**Second-order necessary condition**. If $\mathbf x^*$ is a local minimizer and $\nabla^2f$ is continuous near it, then $\mathbf g^* = 0$ and $\nabla^2f(\mathbf x^*)$ is PSD. The proof is the same, along a direction with $\mathbf p^{\mathsf T}\nabla^2f\,\mathbf p<0$, using Eq. [[#taylor]].
 
-**Second-order sufficient condition** (Thm. 2.4). If $\mathbf g^* = 0$ and $\nabla^2f(\mathbf x^*)$ is PD, then $\mathbf x^*$ is a strict local minimizer.
+**Second-order sufficient condition**. If $\mathbf g^* = 0$ and $\nabla^2f(\mathbf x^*)$ is PD, then $\mathbf x^*$ is a strict local minimizer.
 
 *Proof.* The Hessian stays PD on a small ball around $\mathbf x^*$. For any $\mathbf p\ne0$ in that ball, Eq. [[#taylor]] gives $f(\mathbf x^*+\mathbf p) = f(\mathbf x^*)+\tfrac12\mathbf p^{\mathsf T}\nabla^2f(\mathbf z)\mathbf p>f(\mathbf x^*)$. $\square$
 
 The sufficient condition is not necessary: $f = x^4$ has a strict minimizer at 0, where $f'' = 0$.
 
-**Convex functions** (Thm. 2.5): every local minimizer is global, and every stationary point is a global minimizer.
+**Convex functions**: every local minimizer is global, and every stationary point is a global minimizer.
 
 On a potential energy surface the same eigenvalue test classifies stationary points ([[stationary-points-and-reaction-paths]]). A PD Hessian (after removing translations and rotations) means a minimum; exactly one negative eigenvalue means a first-order saddle point. The algorithms here look for $\mathbf g = 0$. Whether they find a minimum depends on keeping the model Hessian PD or on checking curvature.
 
@@ -96,7 +98,7 @@ $$
 \label{q-linear}
 $$
 
-Quadratic implies superlinear, and superlinear implies linear. Linear convergence gains a fixed number of digits per iteration ($-\log_{10}r$). Quadratic convergence roughly doubles the number of correct digits per iteration. N&W also define R-rates, which bound $e_k$ by a sequence that converges at the corresponding Q-rate. They are needed when $e_k$ itself is not monotone.
+Quadratic implies superlinear, and superlinear implies linear. Linear convergence gains a fixed number of digits per iteration ($-\log_{10}r$). Quadratic convergence roughly doubles the number of correct digits per iteration. R-rates bound $e_k$ by a sequence that converges at the corresponding Q-rate. They are needed when $e_k$ itself is not monotone.
 
 !!! example "Worked example: Rosenbrock's function and model sequences"
     $f(x_1,x_2) = 100(x_2-x_1^2)^2+(1-x_1)^2$, the standard test case, with a curved narrow valley.
@@ -118,3 +120,7 @@ Quadratic implies superlinear, and superlinear implies linear. Linear convergenc
 Nocedal and Wright, *Numerical Optimization* (Springer, New York, 1999), Ch. 2, Secs. 2.1-2.2, pp. 13-30, Thms. 2.1-2.5, Eqs. (2.4)-(2.21).
 
 Numbers: `Claude outputs/part7_ch2_numerical_optimization.py`, section A.
+
+Book items referred to in the text (Nocedal and Wright): Thm. 2.1; Thm. 2.2; Thm. 2.3; Thm. 2.4; Thm. 2.5.
+
+R-rates are defined in Nocedal and Wright, Sec. 2.2.

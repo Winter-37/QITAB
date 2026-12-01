@@ -1,7 +1,7 @@
 ---
 id: hydrogen-molecule-ion-exact
 title: The exact solution of H₂⁺ in confocal elliptic coordinates
-summary: H₂⁺ is the one molecule whose clamped-nuclei Schrödinger equation separates exactly. In confocal elliptic coordinates (ξ, η, φ) the wave function factorizes as L(ξ)M(η)e^{imφ}, and E(R) follows from matching the separation constant of two ordinary differential equations. Covers the derivation, the quantum numbers (λ = |m|, g/u), the united-atom and separated-atom limits, and the 1σ_g and 1σ_u curves. Solved numerically here (Legendre basis for η, finite volumes for ξ) - E_el(2.0) = −1.1026345 E_h; R_e = 1.9972 bohr, U(R_e) = −0.60263 E_h, D_e = 2.793 eV, as in Levine. Also the shallow van der Waals minimum of 1σ_u at 12.6 bohr (61 μE_h), the LCAO errors, and the muonic (pμp)⁺ ion.
+summary: H₂⁺ is the one molecule whose clamped-nuclei Schrödinger equation separates exactly. In confocal elliptic coordinates (ξ, η, φ) the wave function factorizes as L(ξ)M(η)e^{imφ}, and E(R) follows from matching the separation constant of two ordinary differential equations. Covers the derivation, the quantum numbers (λ = |m|, g/u), the united-atom and separated-atom limits, and the 1σ_g and 1σ_u curves. Solved numerically here (Legendre basis for η, finite volumes for ξ) - E_el(2.0) = −1.1026345 E_h; R_e = 1.9972 bohr, U(R_e) = −0.60263 E_h, D_e = 2.793 eV, matching the published values. Also the shallow van der Waals minimum of 1σ_u at 12.6 bohr (61 μE_h), the LCAO errors, and the muonic (pμp)⁺ ion.
 status: in-progress
 kind: derivation
 level: intermediate
@@ -12,6 +12,18 @@ conventions: [atomic-units]
 order: 35
 date: 2026-11-20
 ---
+
+## Introduction
+
+H₂⁺, two protons and one electron, is the simplest molecule. It is also the only one whose clamped-nucleus Schrödinger equation can be solved exactly, so it is the benchmark for every approximate picture of the chemical bond.
+
+**The familiar picture.** One electron shared between two protons forms a one-electron bond. The bonding orbital piles up charge between the nuclei, and the antibonding orbital has a node there. Approximating the bonding orbital as a sum of two hydrogen 1s orbitals is the starting point of MO theory.
+
+**The result.** In **confocal elliptic coordinates**, which are built from the distances to the two nuclei, the equation separates into three ordinary differential equations. The energy at each internuclear distance follows from matching their separation constants. The orbitals carry the same labels as approximate MOs: $\lambda = |m|$ ($\sigma$, $\pi$, …) and parity (g or u). As $R\to0$ they become the orbitals of the united atom He⁺, and as $R\to\infty$ those of a separated H atom. The ground $1\sigma_g$ curve has a minimum at about 2.0 bohr, 2.8 eV deep, and the $1\sigma_u$ curve is repulsive at bonding distances.
+
+**How this note gets there.** It separates the equation, solves it numerically, and reads off the quantum numbers, the two limits and the two lowest potential energy curves.
+
+## Units and notation
 
 Atomic units. The protons $a$ and $b$ are clamped a distance $R$ apart on the $z$ axis, with the origin at the midpoint. $r_a$ and $r_b$ are the electron's distances from them. The purely electronic Hamiltonian ([[born-oppenheimer-approximation]]) is
 
@@ -63,7 +75,7 @@ with a common separation constant $A$.
     - **$\xi$ equation.** It is discretized by finite volumes in $t = \xi - 1$ on a grid $t = s^2$ (4000 cells to $t = 50/p$). The flux vanishes at $\xi = 1$, where $\xi^2 - 1 = 0$, and $L = 0$ at the outer edge. Its largest eigenvalue is $A$.
     - **Energy.** $p$ is found by Brent's method where the two separation constants agree.
 
-    | Quantity | This work | Levine |
+    | Quantity | This work | Published |
     |---|---:|---:|
     | $E_{\text{el}}$ at $R = 2.0$ bohr | −1.1026345 $E_h$ | |
     | $R_e$ | 1.9972 bohr = 1.0569 Å | 1.9972 bohr |
@@ -79,7 +91,7 @@ with a common separation constant $A$.
     | $U$, 1σ_u | +0.43519 | −0.16754 | −0.44555 | −0.49861 | −0.50006 |
 
     - **Limits.** As $R\to0$, $E_{\text{el}}$ approaches the united-atom value of He⁺, $-Z^2/2 = -2\,E_h$ ($-1.994$ at $R = 0.05$). As $R\to\infty$, $U$ approaches the separated-atom value of H + H⁺, $-0.5\,E_h$.
-    - **1σ_u.** The curve is repulsive at chemical distances but has a very shallow minimum near $R = 12.6$ bohr, 61 μ$E_h$ deep (Levine: 12.5 bohr and 0.00006 $E_h$). It is attributable to the long-range attraction between H⁺ and the dipole it induces in the H atom.
+    - **1σ_u.** The curve is repulsive at chemical distances but has a very shallow minimum near $R = 12.6$ bohr, 61 μ$E_h$ deep (published: 12.5 bohr and 0.00006 $E_h$). It is attributable to the long-range attraction between H⁺ and the dipole it induces in the H atom.
 
 ## What the exact numbers teach
 
@@ -91,3 +103,5 @@ with a common separation constant $A$.
 ## Source
 
 Levine, *Quantum Chemistry* (7th ed., Pearson, 2014), Sec. 13.4, pp. 353-357: Hamiltonian (13.31)-(13.32); confocal elliptic coordinates (13.33)-(13.35); $\hat L_z$ commutes and $\hat L^2$ does not, (13.36); separated form (13.37); limits; $R_e$ = 1.9972 bohr, $E_{\text{el}}$ = −1.1033, $U$ = −0.6026, $D_e$ = 2.79 eV; Figs. 13.4-13.5 including the 1σ_u minimum at 12.5 bohr; $\lambda$ and g/u labels; muon-catalysed fusion. The Laplacian and the two separated equations are derived here rather than taken from Levine (he omits them), and both were checked by the agreement of the numerical results. Calculations in `part2_levine_gaps.py`, section E (NumPy/SciPy); the LCAO values come from `part3_batchC.py`, section G.
+
+The "published" comparison values are Levine's.

@@ -12,6 +12,16 @@ order: 40
 date: 2026-11-15
 ---
 
+## Introduction
+
+At low energy the wavelength of the incoming particle is longer than the range of the potential, and the scattering loses almost all detail: only the s wave matters, and a single number, the **scattering length** $a_s$, fixes the cross section, $\sigma=4\pi a_s^2$. Collisions of ultracold atoms and of slow neutrons with nuclei are described this way.
+
+**What the scattering length reveals.** It is closely tied to bound states. As a well is deepened, $a_s$ diverges and changes sign each time a new bound state appears, and a large positive $a_s$ signals a shallow bound state just below threshold. When $a_s$ happens to vanish the target becomes nearly transparent: the Ramsauer–Townsend effect seen for slow electrons in noble gases.
+
+**Resonances.** A potential can also hold a particle for a while in a quasi-bound state. Near its energy the cross section has a sharp peak of Breit–Wigner shape, whose width is set by the lifetime.
+
+**How this note gets there.** It explains why low energy is simple, defines the scattering length and the effective range, works the spherical well, and treats resonances.
+
 ## Why low energy is simple
 
 For a potential of range $a$ and $ka\ll1$, the phase shifts fall off as $\delta_l\propto k^{2l+1}$ ([[partial-wave-analysis-and-phase-shifts]]): the centrifugal barrier keeps every wave except $l = 0$ away from the potential. The scattering is then isotropic and described by $\delta_0(k)$ alone,
@@ -85,7 +95,7 @@ a relation between a scattering measurement and a binding energy that makes no r
 | 1.7 | 5.527 | 0.1809 | 0.1993 | 0.0164 | 0.0199 |
 | 2.0 | 2.093 | 0.4779 | 0.6381 | 0.114 | 0.204 |
 
-The estimate is good only while $a_s\gg a$. The effective range repairs it: at $K_0a = 1.6$, $r_0 = 0.982$ and $\kappa = 1/a_s + \tfrac12r_0\kappa^2$ gives $0.0457$. Sakurai's example is the deuteron: the measured triplet neutron-proton scattering length, 5.4 fm, predicts a binding energy of 1.4 MeV against the measured 2.22 MeV, the difference being the effective-range correction.
+The estimate is good only while $a_s\gg a$. The effective range repairs it: at $K_0a = 1.6$, $r_0 = 0.982$ and $\kappa = 1/a_s + \tfrac12r_0\kappa^2$ gives $0.0457$. A classic example is the deuteron: the measured triplet neutron-proton scattering length, 5.4 fm, predicts a binding energy of 1.4 MeV against the measured 2.22 MeV, the difference being the effective-range correction.
 
 **3. Ramsauer-Townsend effect.** When $\tan K_0a = K_0a$ ($K_0a = 4.4934, 7.7253,\dots$) the scattering length vanishes: the interior wave completes just enough extra oscillation that the exterior wave is undisplaced ($\delta_0 = \pi$), and the s wave does not scatter. Since the higher partial waves are still negligible, the target is nearly transparent. For $K_0a = 4.4934$ the full cross section is $\sigma/\pi a^2 = 0.0002,\ 0.013,\ 0.73$ at $ka = 0.1,\ 0.3,\ 1$. This is observed for slow electrons in argon, krypton and xenon.
 
@@ -140,3 +150,5 @@ Sakurai and Napolitano, *Modern Quantum Mechanics* (3rd ed., Cambridge Universit
 Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Problems 10.4 and 10.7 (delta-function shell at low energy and its s-wave phase shift) and Sec. 10.3. Griffiths' text does not develop the scattering length or resonances. Page numbers are not given because the PDF used is an e-book rendering without print pagination.
 
 The leading-order pole position and width of the delta-shell resonances, and the comparison with the attempt-frequency argument, are worked out here and are not quoted from either book. All numbers are computed in `griffiths/ch10_scattering.py` (sections B, D and E).
+
+The deuteron example is Sakurai's.

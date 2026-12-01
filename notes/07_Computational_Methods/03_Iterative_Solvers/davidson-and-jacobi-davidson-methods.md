@@ -1,7 +1,7 @@
 ---
 id: davidson-and-jacobi-davidson-methods
 title: Davidson and Jacobi–Davidson methods - preconditioned subspace updates for a few eigenpairs
-summary: Instead of Krylov directions, add to the subspace an approximate solution of the correction equation (A − θ)q = −r. Davidson's choice M = diag(A) − θ is very effective for diagonally dominant CI matrices. A better M can make things worse, since M = A − θ returns q = −x and adds nothing. Projecting the correction equation orthogonal to x (Jacobi–Davidson; the same step as HJO's quasi-Newton CI step) fixes this: q = −M⁻¹r + εM⁻¹x with ε = xᵀM⁻¹r/xᵀM⁻¹x. Block version, collapse, and a working code tested on model matrices and on a 245 025-determinant FCI of water (3 roots in 14 iterations against 38 without preconditioning).
+summary: Instead of Krylov directions, add to the subspace an approximate solution of the correction equation (A − θ)q = −r. Davidson's choice M = diag(A) − θ is very effective for diagonally dominant CI matrices. A better M can make things worse, since M = A − θ returns q = −x and adds nothing. Projecting the correction equation orthogonal to x (Jacobi–Davidson; the same step as the quasi-Newton CI step) fixes this: q = −M⁻¹r + εM⁻¹x with ε = xᵀM⁻¹r/xᵀM⁻¹x. Block version, collapse, and a working code tested on model matrices and on a 245 025-determinant FCI of water (3 roots in 14 iterations against 38 without preconditioning).
 status: in-progress
 kind: algorithm
 level: advanced
@@ -13,11 +13,19 @@ order: 30
 date: 2026-11-21
 ---
 
-## Overview
+## Introduction
 
-A Krylov method ([[lanczos-and-krylov-subspaces]]) adds $\mathbf A\mathbf q$ to the subspace and knows nothing about $\mathbf A$ beyond products. Many matrices of quantum chemistry are strongly diagonally dominant in a good basis: CI matrices in determinants built on Hartree–Fock orbitals, the response matrices of CPHF and EOM. Approximate-inverse updates exploit that structure (Steffen Sec. 3.2). For such matrices they are, in Steffen's words, the most interesting methods and give the best performance.
+A Krylov method ([[lanczos-and-krylov-subspaces]]) knows nothing about $\mathbf A$ beyond products. Many matrices of quantum chemistry are strongly diagonally dominant in a good basis: CI matrices in determinants built on Hartree–Fock orbitals, and the response matrices of CPHF and EOM. Methods that exploit this structure give the best performance for them.
 
-**Notation.** As in [[rayleigh-ritz-and-harmonic-ritz]]: current Ritz pair $(\theta,\mathbf x)$ with $\|\mathbf x\| = 1$, residual $\mathbf r = \mathbf A\mathbf x-\theta\mathbf x$. $\mathbf M$ is an easily inverted approximation to $\mathbf A-\theta\mathbf1$ (the preconditioner).
+**The familiar picture.** First-order perturbation theory: the correction to an approximate eigenvector is the residual divided by energy differences, $-r_i/(A_{ii}-\theta)$.
+
+**The result.** Instead of a Krylov direction, add to the subspace an approximate solution of the **correction equation** $(\mathbf A-\theta)\mathbf q=-\mathbf r$. **Davidson's** choice $\mathbf M=\mathrm{diag}(\mathbf A)-\theta$ is very effective for diagonally dominant CI matrices. A better $\mathbf M$ can paradoxically make things worse: $\mathbf M=\mathbf A-\theta$ returns $\mathbf q=-\mathbf x$ and adds nothing. Projecting the correction equation orthogonal to $\mathbf x$, the **Jacobi–Davidson** step, fixes this. Block versions treat several roots at once, and a collapse keeps the subspace small.
+
+**How this note gets there.** It derives the correction equation, Davidson's preconditioner and its failure mode, and the Jacobi–Davidson projection, treats blocks and collapse, and tests a working code on model matrices and on a 245 025-determinant FCI of water.
+
+## Notation
+
+As in [[rayleigh-ritz-and-harmonic-ritz]]: current Ritz pair $(\theta,\mathbf x)$ with $\|\mathbf x\| = 1$, residual $\mathbf r = \mathbf A\mathbf x-\theta\mathbf x$. $\mathbf M$ is an easily inverted approximation to $\mathbf A-\theta\mathbf1$ (the preconditioner).
 
 ## The correction equation
 
@@ -52,11 +60,11 @@ $$
 \mathbf M^{-1}\mathbf r = (\mathbf A-\theta\mathbf1)^{-1}(\mathbf A-\theta\mathbf1)\mathbf x = \mathbf x ,
 $$
 
-which is already in $\mathcal V$. The subspace does not grow and the iteration stalls (Steffen Sec. 3.2). For a nearly exact $\mathbf M$ the new direction is nearly $\mathbf x$, and the useful part is lost in rounding. So improving the preconditioner can slow Davidson down, a puzzle that stood until the Jacobi–Davidson analysis.
+which is already in $\mathcal V$. The subspace does not grow and the iteration stalls. For a nearly exact $\mathbf M$ the new direction is nearly $\mathbf x$, and the useful part is lost in rounding. So improving the preconditioner can slow Davidson down, a puzzle that stood until the Jacobi–Davidson analysis.
 
 ## Jacobi–Davidson: project the correction
 
-**Projected equation.** The correction is only needed orthogonal to $\mathbf x$. Restrict Eq. [[#correction]] to $\mathbf x^{\perp}$ with the projector $\mathbf P = \mathbf1-\mathbf x\mathbf x^{\mathsf T}$ (Sleijpen and van der Vorst, cited by Steffen):
+**Projected equation.** The correction is only needed orthogonal to $\mathbf x$. Restrict Eq. [[#correction]] to $\mathbf x^{\perp}$ with the projector $\mathbf P = \mathbf1-\mathbf x\mathbf x^{\mathsf T}$ (Sleijpen and van der Vorst):
 
 $$
 \mathbf P(\mathbf A-\theta\mathbf1)\mathbf P\,\mathbf q = -\mathbf r,\qquad \mathbf q\perp\mathbf x .
@@ -73,15 +81,15 @@ $$
 \label{olsen}
 $$
 
-where $\varepsilon$ is fixed by $\mathbf x^{\mathsf T}\mathbf q = 0$. This is Steffen's formula $\mathbf q = (\varepsilon+\theta)\mathbf M^{-1}\mathbf x-\mathbf M^{-1}\mathbf A\mathbf x$ up to an overall sign, since $\mathbf M^{-1}\mathbf A\mathbf x = \mathbf M^{-1}\mathbf r+\theta\mathbf M^{-1}\mathbf x$. It is exactly HJO's quasi-Newton step for CI, Eq. (11.5.24), with $\mathbf M = \mathbf H_0-E^{(0)}$ ([[ci-optimization-newton-and-davidson]]): HJO reach it from Newton's method, Steffen from the projected correction equation. (Steffen writes $\mathbf B$ both for the approximate inverse and, in this formula, for the approximation to $\mathbf A-\theta\mathbf1$; here $\mathbf M$ always means the latter.)
+where $\varepsilon$ is fixed by $\mathbf x^{\mathsf T}\mathbf q = 0$. This is the published formula $\mathbf q = (\varepsilon+\theta)\mathbf M^{-1}\mathbf x-\mathbf M^{-1}\mathbf A\mathbf x$ up to an overall sign, since $\mathbf M^{-1}\mathbf A\mathbf x = \mathbf M^{-1}\mathbf r+\theta\mathbf M^{-1}\mathbf x$. It is exactly HJO's quasi-Newton step for CI, Eq. (11.5.24), with $\mathbf M = \mathbf H_0-E^{(0)}$ ([[ci-optimization-newton-and-davidson]]): HJO reach it from Newton's method, Steffen from the projected correction equation. (Steffen writes $\mathbf B$ both for the approximate inverse and, in this formula, for the approximation to $\mathbf A-\theta\mathbf1$; here $\mathbf M$ always means the latter.)
 
 **What the projection buys.**
 
 - With the exact $\mathbf M = \mathbf A-\theta\mathbf1$, Eq. [[#olsen]] gives $\mathbf q = -\mathbf x+\varepsilon(\mathbf A-\theta\mathbf1)^{-1}\mathbf x$. Modulo $\mathbf x$ the new direction is the Rayleigh-quotient-iteration vector, and the method converges cubically instead of stalling.
 - With a diagonal $\mathbf M$ the extra term $\varepsilon\mathbf M^{-1}\mathbf x$ is a small change: Davidson and Jacobi–Davidson then behave almost the same.
-- Steffen notes the preconditioner may change during the run: crude (diagonal) at the start, more accurate as $\mathbf x$ improves.
+- The preconditioner may change during the run: crude (diagonal) at the start, more accurate as $\mathbf x$ improves.
 
-**Choosing $\mathbf M$.** Steffen's recommendations:
+**Choosing $\mathbf M$.** Recommendations:
 
 - extract a structurally simpler matrix from $\mathbf A$ and invert it (approximately): for most quantum-chemistry matrices a narrow, possibly tapered band, $\bar a_{pq} = a_{pq}$ for $|p-q|\le k_p$, $k_p\ll n$. Davidson's diagonal is the special case $k = 0$ and is often near optimal;
 - if $\mathbf A$ is available only as a product, solve $(\mathbf A-\theta\mathbf1)\mathbf q = \mathbf r$ approximately by a few CG steps ([[linear-conjugate-gradient-method]]) instead. The projected form Eq. [[#jd]] is what makes such an inner solve safe.
@@ -125,7 +133,7 @@ The cost per iteration is one product per unconverged root. All other work is $O
 
 !!! example "FCI of water (computed for this note)"
 
-    H₂O/6-31G at the HJO reference geometry, RHF orbitals, oxygen 1s frozen: 8 electrons in 12 orbitals, 495 α strings, FCI dimension 245 025. Products $\mathbf H\mathbf c$ from PySCF's string-driven $\sigma$ routine ([[determinant-strings-and-direct-ci]]); the driver is my own block Davidson, three lowest $M_S = 0$ roots, residual tolerance $10^{-6}$, collapse at 60 vectors.
+    H₂O/6-31G at the standard water geometry ([[standard-models-h2-and-water]]), RHF orbitals, oxygen 1s frozen: 8 electrons in 12 orbitals, 495 α strings, FCI dimension 245 025. Products $\mathbf H\mathbf c$ from PySCF's string-driven $\sigma$ routine ([[determinant-strings-and-direct-ci]]); the driver is a block Davidson written for this note, three lowest $M_S = 0$ roots, residual tolerance $10^{-6}$, collapse at 60 vectors.
 
     | update | iterations | $\sigma$ vectors | time |
     |---|---|---|---|
@@ -140,7 +148,7 @@ The cost per iteration is one product per unconverged root. All other work is $O
 - **Converged roots** are kept in $\mathcal V$ but get no new vectors (deflation by locking).
 - **Root flipping.** If the target state is not the lowest in its symmetry, select the Ritz vector by overlap with the previous one or by its character, not by its position in the ordering.
 - **Excited states of non-Hermitian matrices** (EOM-CC, [[eom-ccsd-and-size-extensivity]]) use the same scheme with left and right Ritz vectors.
-- **Relation to Newton.** For a CI state, the Davidson step is HJO's quasi-Newton step with its second term dropped ([[ci-optimization-newton-and-davidson]], HJO Sec. 11.5.3); Eq. [[#olsen]] keeps it.
+- **Relation to Newton.** For a CI state, the Davidson step is the quasi-Newton CI step with its second term dropped ([[ci-optimization-newton-and-davidson]]); Eq. [[#olsen]] keeps it.
 
 ## Checks
 
@@ -149,3 +157,7 @@ The cost per iteration is one product per unconverged root. All other work is $O
 ## Source
 
 Grotendorst, *Modern Methods and Algorithms of Quantum Chemistry* (NIC Series Vol. 3, 2nd ed., John von Neumann Institute for Computing, Jülich, 2000): chapter by B. Steffen, "Subspace Methods for Sparse Eigenvalue Problems", pp. 307-314, Sec. 3.2, pp. 311-312. Steffen cites G. L. G. Sleijpen and H. A. van der Vorst, "A Jacobi-Davidson iteration for linear eigenvalue problems" (title as Steffen gives it), *SIAM J. Matrix Anal. Appl.* **17**, 401 (1996) and E. R. Davidson, *J. Comput. Phys.* **17**, 87 (1975); neither was consulted (to verify). Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, Chichester, 2000), Sec. 11.5.3, Eq. (11.5.24), for the CI form of the step. The derivation of Eq. [[#olsen]] from Eq. [[#jd]] and all calculations are my own.
+
+Book items referred to in the text: Steffen Sec. 3.2; HJO Sec. 11.5.3.
+
+The Jacobi–Davidson formula, the variable preconditioner and the recommendations for $\mathbf M$ follow Steffen; the quasi-Newton CI step is HJO Sec. 11.5.3, and the water geometry is HJO's reference geometry.

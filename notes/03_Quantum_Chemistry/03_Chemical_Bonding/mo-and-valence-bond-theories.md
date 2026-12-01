@@ -1,7 +1,7 @@
 ---
 id: mo-and-valence-bond-theories
 title: Molecular-orbital and valence-bond descriptions of the chemical bond
-summary: Two zeroth-order pictures of the electron-pair bond. The LCAO-MO function of H₂ weights covalent and ionic terms equally and dissociates wrongly. The Heitler–London VB function has no ionic terms. Adding ionic terms to VB (Weinbaum) and doubly excited configurations to MO give the same function, with δ = (1+γ)/(1−γ). The hierarchy Heitler–London < Coulson MO < Wang < Weinbaum < Hartree–Fock < CI is reproduced with a 22-Gaussian Slater 1s (D_e 3.16, 3.49, 3.78, 4.03 eV; δ = 0.264), matching Levine to 0.01 eV. Also covered - closed-shell repulsion (He₂, where MO and VB coincide), the eight-determinant perfect-pairing VB function of N₂ (verified to be a singlet), and ionic–covalent resonance.
+summary: Two zeroth-order pictures of the electron-pair bond. The LCAO-MO function of H₂ weights covalent and ionic terms equally and dissociates wrongly. The Heitler–London VB function has no ionic terms. Adding ionic terms to VB (Weinbaum) and doubly excited configurations to MO give the same function, with δ = (1+γ)/(1−γ). The hierarchy Heitler–London < Coulson MO < Wang < Weinbaum < Hartree–Fock < CI is reproduced with a 22-Gaussian Slater 1s (D_e 3.16, 3.49, 3.78, 4.03 eV; δ = 0.264), matching the literature values to 0.01 eV. Also covered - closed-shell repulsion (He₂, where MO and VB coincide), the eight-determinant perfect-pairing VB function of N₂ (verified to be a singlet), and ionic–covalent resonance.
 status: in-progress
 kind: comparison
 level: introductory
@@ -11,6 +11,18 @@ related: [h2-minimal-basis-correlation-analysis, mcscf-and-gvb, h2-dissociation-
 order: 10
 date: 2026-11-18
 ---
+
+## Introduction
+
+There are two classic ways to describe the bond in H₂, and with them two languages that chemists still use. **Valence-bond (VB) theory** starts from two hydrogen atoms that pair their electrons. **Molecular-orbital (MO) theory** starts from orbitals spread over the whole molecule, each holding two electrons.
+
+**The familiar picture.** The Lewis electron pair is a VB idea: one electron from each atom, shared. The MO diagram of H₂, with a bonding $\sigma_g$ orbital below the atomic levels and an antibonding $\sigma_u^*$ above them, is the MO idea.
+
+**The result.** Written out in atomic orbitals, the simple MO wave function contains equal amounts of **covalent** terms (one electron on each atom) and **ionic** terms (both electrons on one atom, H⁻H⁺). It therefore overweights the ionic structures and dissociates wrongly. The Heitler–London VB function has no ionic terms at all and dissociates correctly, but it underbinds. Improving each theory in the natural way, by adding some ionic character to VB or a doubly excited configuration to MO, gives exactly the same function. The two languages are two starting points for the same exact answer. The dissociation energies of the successive approximations, from Heitler–London (3.16 eV) to Weinbaum's function (4.03 eV), are reproduced here.
+
+**How this note gets there.** It splits the Hamiltonian the MO and the VB way, expands both wave functions, shows when they meet, and extends the comparison to He₂, N₂ and ionic–covalent resonance.
+
+## Units and notation
 
 Atomic units. $a$ and $b$ are 1s Slater orbitals $\pi^{-1/2}\zeta^{3/2}e^{-\zeta r}$ on the two protons, $S = \langle a|b\rangle$. Spatial functions only; the ground state carries the singlet spin factor $2^{-1/2}(\alpha\beta - \beta\alpha)$.
 
@@ -67,7 +79,7 @@ which is $\Phi_{\text{VB,imp}}$ with $\delta = (1+\gamma)/(1-\gamma)$. Weinbaum'
 !!! example "The H₂ hierarchy with a variable Slater exponent"
     **Method.** The Slater 1s is represented by a least-squares fit of 22 Gaussians (H-atom energy $-0.4999997\,E_h$) and scaled by $\zeta$. For each function, $R$ and $\zeta$ are optimized together; $D_e = -1 - E_{\min}$.
 
-    | Function | $R_e$ (Å) | $\zeta$ | $D_e$ (eV) | Levine |
+    | Function | $R_e$ (Å) | $\zeta$ | $D_e$ (eV) | quoted |
     |---|---:|---:|---:|---|
     | Heitler–London ($\zeta = 1$) | 0.869 | 1 | 3.16 | 0.87 Å, 3.15 eV |
     | LCAO-MO (Coulson) | 0.733 | 1.193 | 3.49 | 0.732 Å, 1.197, 3.49 eV |
@@ -76,7 +88,7 @@ which is $\Phi_{\text{VB,imp}}$ with $\delta = (1+\gamma)/(1-\gamma)$. Weinbaum'
     | Hartree–Fock limit (Kolos–Roothaan) | | | | 0.732 Å, 3.64 eV |
     | exact | | | | 0.741 Å, 4.75 eV |
 
-    - **Weinbaum's coefficients.** In normalized MOs the CI vector is $(0.9933, -0.1154)$. With $\sigma_g = (a+b)/\sqrt{2(1+S)}$ and $\sigma_u = (a-b)/\sqrt{2(1-S)}$ this gives $\gamma = -0.582$ and $\delta = 0.264$ (Levine: 0.26).
+    - **Weinbaum's coefficients.** In normalized MOs the CI vector is $(0.9933, -0.1154)$. With $\sigma_g = (a+b)/\sqrt{2(1+S)}$ and $\sigma_u = (a-b)/\sqrt{2(1-S)}$ this gives $\gamma = -0.582$ and $\delta = 0.264$ (quoted: 0.26).
     - **Equivalence checked.** Evaluating the VB function with that $\delta$ directly reproduces the CI energy to $10^{-15}\,E_h$. With $\delta = 1$ it reproduces the LCAO-MO energy.
     - **Readings.** Optimizing $\zeta$ is worth more than the choice of picture. Once $\zeta$ is optimized, the covalent function (3.78 eV) beats the MO function (3.49 eV), because $\delta$ is much nearer 0 than 1. Even Weinbaum's function leaves 0.7 eV, which needs more configurations or $r_{12}$-dependent terms (James–Coolidge 4.72 eV; Kolos–Wolniewicz reproduce $D_0$ to spectroscopic accuracy).
 
@@ -108,3 +120,5 @@ The MO function of N₂ is a single determinant. The economy of one determinant 
 ## Source
 
 Levine, *Quantum Chemistry* (7th ed., Pearson, 2014), Sec. 13.9, pp. 379-382 (Coulson LCAO-MO: 0.732 Å, 3.49 eV, ζ = 1.197; Hartree–Fock limit 3.64 eV; Weinbaum CI 0.757 Å, 4.03 eV; James–Coolidge, Kolos–Wolniewicz); Sec. 13.10, pp. 382-384 (Heitler–London 3.15 eV, 0.87 Å; Wang ζ = 1.166, 3.78 eV, 0.744 Å; Rosen); Sec. 13.11, pp. 384-386 (covalent and ionic terms, Eqs. (13.106)-(13.109), δ = 0.26, equivalence with MO-CI, the two Hamiltonian partitions); Sec. 13.12, pp. 386-389 (He₂, Eqs. (13.110)-(13.113); Li₂ and N₂ VB functions, the perfect-pairing sign rule). Calculations in `part3_batchC.py`, section F (PySCF integrals over the 22-Gaussian Slater fit).
+
+The values in the "quoted" column, and δ = 0.26, are those given in Levine, Secs. 13.9-13.11.

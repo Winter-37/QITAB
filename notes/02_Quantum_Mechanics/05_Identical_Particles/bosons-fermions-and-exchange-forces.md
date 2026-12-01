@@ -12,6 +12,16 @@ order: 20
 date: 2026-11-05
 ---
 
+## Introduction
+
+Two electrons are not merely similar; they are identical in a way no two classical objects are. Two billiard balls can always be told apart, by a scratch or simply by following each one's path. In quantum mechanics there are no paths to follow and nothing distinguishes one electron from another, so a description saying "electron 1 is here and electron 2 is there" draws a distinction no experiment could detect.
+
+**The result.** The wave function of two identical particles must therefore be unchanged, apart from a sign, when the particles are interchanged, and nature uses both signs. **Bosons** (integer spin: photons, ⁴He atoms) have symmetric wave functions; **fermions** (half-integer spin: electrons, protons, neutrons) have antisymmetric ones. For fermions the **Pauli exclusion principle** follows at once: two identical fermions cannot occupy the same state. That is what gives atoms their shell structure.
+
+**A surprising consequence.** Symmetry alone changes how far apart the particles tend to be. In a spatially symmetric state identical particles crowd together; in an antisymmetric one they keep apart, as if a force acted between them although none does. This "exchange force" plays a large part in chemical bonding.
+
+**How this note gets there.** It explains indistinguishability, works two particles in a box as distinguishable particles, as bosons and as fermions, and quantifies the exchange effect on their separation.
+
 ## Indistinguishability
 
 **The classical intuition fails.** Classically one could label particles: paint one red, or follow both trajectories. Quantum mechanically no label survives a measurement, and electrons are identical in principle. A state that says "particle 1 is in $\psi_a$ and particle 2 in $\psi_b$" makes an unobservable distinction.
@@ -22,7 +32,7 @@ $$
 \psi_\pm(\mathbf r_1,\mathbf r_2) = A\left[\psi_a(\mathbf r_1)\psi_b(\mathbf r_2)\pm\psi_b(\mathbf r_1)\psi_a(\mathbf r_2)\right].
 $$
 
-Bosons use $+$ (symmetric under $1\leftrightarrow2$) and fermions use $-$ (antisymmetric). For orthonormal $\psi_a$ and $\psi_b$, $A = 1/\sqrt2$. For bosons with $\psi_a = \psi_b$, the state is just $\psi_a(\mathbf r_1)\psi_a(\mathbf r_2)$ (Problem 5.4).
+Bosons use $+$ (symmetric under $1\leftrightarrow2$) and fermions use $-$ (antisymmetric). For orthonormal $\psi_a$ and $\psi_b$, $A = 1/\sqrt2$. For bosons with $\psi_a = \psi_b$, the state is just $\psi_a(\mathbf r_1)\psi_a(\mathbf r_2)$.
 
 **Spin–statistics connection** (taken as an axiom in non-relativistic quantum mechanics; provable in relativistic quantum field theory):
 
@@ -32,7 +42,7 @@ $$
 
 **Pauli exclusion principle.** For fermions with $\psi_a = \psi_b$, $\psi_- = 0$: there is no state at all. Two identical fermions cannot occupy the same one-particle state. This is a consequence of antisymmetry, not an extra rule.
 
-## Two particles in an infinite well (Griffiths Example 5.1, Problem 5.5)
+## Two particles in an infinite well
 
 **One-particle states.** $\psi_n = \sqrt{2/a}\sin(n\pi x/a)$, with $E_n = n^2K$ and $K = \pi^2\hbar^2/2ma^2$. Ignore spin, or assume both particles are in the same spin state. Enumerating the two-particle states:
 
@@ -67,13 +77,13 @@ $$
 
 Identical bosons sit *closer* together than distinguishable particles in the same two states, and identical fermions sit *farther* apart.
 
-**Interpretation.** No agency pushes or pulls; Griffiths calls it a "geometrical consequence of the symmetrization requirement". The effect exists only where the wave functions overlap. If $\psi_a$ and $\psi_b$ live in different places, $\langle x\rangle_{ab} = 0$ and antisymmetrization changes nothing measurable. This is why chemistry can ignore electrons in other molecules.
+**Interpretation.** No agency pushes or pulls; it is a geometrical consequence of the symmetrization requirement. The effect exists only where the wave functions overlap. If $\psi_a$ and $\psi_b$ live in different places, $\langle x\rangle_{ab} = 0$ and antisymmetrization changes nothing measurable. This is why chemistry can ignore electrons in other molecules.
 
 **Spin.** With spin included, it is the *total* state that is antisymmetric. Electrons in a spin-triplet have an antisymmetric spatial part and avoid each other, while singlet pairs have a symmetric spatial part and come closer. This spatial avoidance, the **Fermi hole**, is the origin of the exchange energy in Hartree–Fock and of Hund's first rule.
 
 ## Worked examples
 
-!!! example "Infinite well, one particle in $\psi_n$ and one in $\psi_l$ (Griffiths Problem 5.6, $a=1$)"
+!!! example "Infinite well, one particle in $\psi_n$ and one in $\psi_l$ ($a=1$)"
     $\langle x\rangle_{nl}$ is non-zero only when $n+l$ is odd: $\psi_n$ and $\psi_l$ must have opposite parity about $a/2$.
 
     | $(n,l)$ | $\langle x\rangle_{nl}$ | $\langle(x_1-x_2)^2\rangle_d$ | Bosons | Fermions |
@@ -84,7 +94,7 @@ Identical bosons sit *closer* together than distinguishable particles in the sam
 
     A direct 2D grid integration (801² points) of the (1,2) densities gives 0.10334, 0.03845 and 0.16823.
 
-!!! example "Oscillator, one particle in $\psi_0$ and one in $\psi_1$ (Griffiths Problem 5.7, units $\hbar/m\omega$)"
+!!! example "Oscillator, one particle in $\psi_0$ and one in $\psi_1$ (units $\hbar/m\omega$)"
     **Inputs.** $\langle x^2\rangle_0 = \tfrac12$, $\langle x^2\rangle_1 = \tfrac32$, $\langle x\rangle_{01} = 1/\sqrt2$.
 
     **Exact results.**
@@ -102,3 +112,7 @@ Identical bosons sit *closer* together than distinguishable particles in the sam
 Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge University Press, 2018), Secs. 5.1.1-5.1.2, Eqs. (5.16)-(5.26), Example 5.1; Problems 5.4-5.7; footnotes 3-5. Page numbers are not given because the PDF used is an e-book rendering without print pagination. The tables and the short-distance probabilities are computed answers in `griffiths/ch05_identical.py` (section B). The Fermi-hole and Hartree–Fock remarks are additions.
 
 Companion reading in Levine, *Quantum Chemistry* (7th ed., Pearson, 2014): Sec. 10.3, pp. 268-271 (the spin–statistics theorem), and Sec. 10.5, pp. 273-277 (the Pauli exclusion principle).
+
+The two worked examples are Problems 5.6 and 5.7; the 'geometrical consequence' wording is Griffiths's.
+
+Book items referred to in the text (Griffiths): Problem 5.4 (Indistinguishability); Example 5.1, Problem 5.5 (Two particles in an infinite well).

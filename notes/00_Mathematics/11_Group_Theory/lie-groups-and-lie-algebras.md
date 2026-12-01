@@ -13,6 +13,18 @@ order: 50
 date: 2026-11-26
 ---
 
+## Introduction
+
+Rotations, unitary orbital transformations and time evolution all form groups whose members depend smoothly on continuous parameters: **Lie groups**. Near the identity, such a group is described completely by a few **generators**, which form a **Lie algebra**.
+
+**The familiar picture.** A finite rotation can be built from many tiny ones. A tiny rotation differs from doing nothing only by a small amount proportional to an angular momentum operator, and exponentiating that generator gives the finite rotation.
+
+**The result.** The algebra is closed under commutators, and its structure mostly determines the group's. The angular momentum commutation relations are the Lie algebra of rotations. Orbital rotations in quantum chemistry are exponentials of anti-Hermitian generators, the excitation operators $a_p^\dagger a_q-a_q^\dagger a_p$, which is why the exponential parametrization works so well.
+
+**How this note gets there.** It relates matrix Lie groups to their algebras, treats su(2) and so(3) as one algebra for two groups, discusses where the exponential map fails, and describes the unitary group in second quantization.
+
+## Units and notation
+
 The previous sections of this chapter treat finite groups. Here the group elements depend smoothly on continuous parameters. Only **matrix Lie groups** are considered: closed subgroups of the invertible complex matrices $GL(n,\mathbb C)$. This covers every group used in this notebook.
 
 $[X,Y]=XY-YX$ is the commutator. $e^X$ is the matrix exponential ([[functions-of-matrices]]).
@@ -50,7 +62,7 @@ $$
 \label{structure}
 $$
 
-(Arfken and Weber, Eq. (4.14)). The $f_{abc}$ are the **structure constants**, antisymmetric in $a$ and $b$. The Jacobi identity $[T_a,[T_b,T_c]]+\text{cyclic}=0$ constrains them further.
+The $f_{abc}$ are the **structure constants**, antisymmetric in $a$ and $b$. The Jacobi identity $[T_a,[T_b,T_c]]+\text{cyclic}=0$ constrains them further.
 
 Near the identity, the structure constants fix the group multiplication completely: BCH expresses $\log(e^Xe^Y)$ through nested commutators alone. The global shape of the group is not fixed, as the next example shows.
 
@@ -67,7 +79,7 @@ Both statements are verified numerically. So $\mathfrak{su}(2)\cong\mathfrak{so}
 
 **The groups differ.** The rotation by $2\pi$ about the axis $(1,2,2)/3$ is $e^{-2\pi i\,\mathbf n\cdot\boldsymbol\sigma/2}=-1$ in $SU(2)$, but $e^{-2\pi i\,\mathbf n\cdot\mathbf L}=+1$ in $SO(3)$. $SU(2)$ covers $SO(3)$ twice. The algebra cannot see this, but the representations can: half-integer spins are representations of $SU(2)$ only.
 
-**Casimir operators.** $C=\sum_aT_aT_a$ (for an orthonormal basis of a compact algebra) commutes with every generator. By Schur's lemma it is a multiple of the identity on each irrep, and its value labels the irrep (Arfken and Weber, Sec. 4.3). For $\mathfrak{su}(2)$, $C=\mathbf J^2$: it is $\tfrac34$ on spin ½ and $2$ on spin 1, which is $j(j+1)$ in both cases.
+**Casimir operators.** $C=\sum_aT_aT_a$ (for an orthonormal basis of a compact algebra) commutes with every generator. By Schur's lemma it is a multiple of the identity on each irrep, and its value labels the irrep. For $\mathfrak{su}(2)$, $C=\mathbf J^2$: it is $\tfrac34$ on spin ½ and $2$ on spin 1, which is $j(j+1)$ in both cases.
 
 Any Hamiltonian that commutes with the generators commutes with $C$. Its levels then form whole multiplets, the continuous-group version of the degeneracy argument in [[projection-operators-and-symmetry-adapted-functions]].
 
@@ -75,7 +87,7 @@ Any Hamiltonian that commutes with the generators commutes with $C$. Its levels 
 
 **Compact connected groups.** For $U(n)$, $SU(n)$ and $SO(n)$, every element is an exponential. A unitary matrix is diagonalized by a unitary, $U=V\operatorname{diag}(e^{i\theta_k})V^\dagger$, so $U=e^X$ with $X=V\operatorname{diag}(i\theta_k)V^\dagger$ anti-Hermitian. Numerically, `logm` of a random $5\times5$ unitary is anti-Hermitian, and `logm` of a random $4\times4$ rotation is real and antisymmetric.
 
-**$O(n)$ has two components.** Exponentials of real antisymmetric matrices give only $\det R=+1$. A reflection, which changes the sign of one orbital, is not of the form $e^{\boldsymbol\kappa}$. For orbital optimization this is harmless. Changing the sign of one orbital only changes the sign of the determinant, and changing the signs of two orbitals is a rotation by $\pi$. So real orbital rotations are parametrized as $e^{-\boldsymbol\kappa}$ with $\boldsymbol\kappa$ real antisymmetric (HJO Sec. 3.1.4; [[orbital-rotations]]).
+**$O(n)$ has two components.** Exponentials of real antisymmetric matrices give only $\det R=+1$. A reflection, which changes the sign of one orbital, is not of the form $e^{\boldsymbol\kappa}$. For orbital optimization this is harmless. Changing the sign of one orbital only changes the sign of the determinant, and changing the signs of two orbitals is a rotation by $\pi$. So real orbital rotations are parametrized as $e^{-\boldsymbol\kappa}$ with $\boldsymbol\kappa$ real antisymmetric ([[orbital-rotations]]).
 
 **Non-compact groups can miss elements.** $M=\operatorname{diag}(-2,-\tfrac12)\in SL(2,\mathbb R)$ is not $e^X$ for any real traceless $X$. Such an $X$ has eigenvalues $\pm\mu$, with $\mu$ real or imaginary. Then $e^X$ has eigenvalues $e^{\pm\mu}$, either two positive numbers or a conjugate pair on the unit circle, and never $\{-2,-\tfrac12\}$.
 
@@ -90,7 +102,7 @@ $$
 \label{gl-n}
 $$
 
-(HJO Eq. (2.3.35)). These are the commutation relations of the $n\times n$ matrix units $e_{pq}$, the matrices with a single 1 at position $pq$. So $e_{pq}\mapsto E_{pq}$ is a representation of $\mathfrak{gl}(n)$ on Fock space. HJO call the $E_{pq}$ the generators of the unitary group.
+These are the commutation relations of the $n\times n$ matrix units $e_{pq}$, the matrices with a single 1 at position $pq$. So $e_{pq}\mapsto E_{pq}$ is a representation of $\mathfrak{gl}(n)$ on Fock space. The $E_{pq}$ are therefore called the generators of the unitary group.
 
 **Rotations.** Exponentiating the representation gives the representation of the group. For anti-Hermitian $\boldsymbol\kappa$, $\hat\kappa=\sum_{pq}\kappa_{pq}E_{pq}$ is anti-Hermitian, and
 
@@ -99,7 +111,7 @@ e^{-\hat\kappa}\,a^\dagger_{p\sigma}\,e^{\hat\kappa}=\sum_qa^\dagger_{q\sigma}\b
 \label{rotation}
 $$
 
-(HJO Eqs. (3.2.1)-(3.2.6), (3.2.16)). The operator $e^{-\hat\kappa}$ on Fock space is the representative of the orbital rotation $U=e^{-\boldsymbol\kappa}$. The derivation by nested commutators is in [[orbital-rotations]].
+The operator $e^{-\hat\kappa}$ on Fock space is the representative of the orbital rotation $U=e^{-\boldsymbol\kappa}$. The derivation by nested commutators is in [[orbital-rotations]].
 
 **Closure.** One-body operators are closed under commutators, because Eq. [[#gl-n]] produces only one-body operators. That is why an orbital rotation, however large, stays an orbital rotation, and can be compiled into $O(n^2)$ two-orbital Givens rotations. Commutators of two-body operators produce three-body and higher terms. Exponentials of two-body generators, as in unitary coupled cluster or LUCJ, have no such small closed algebra ([[variational-and-unitary-coupled-cluster]], [[lucj-ansatz]]).
 
@@ -108,7 +120,7 @@ $$
 **The CSF space is one irrep.** The space of $N$ electrons with spin $S$ and fixed $M_S$ carries a single irrep of $U(n)$. Its Young diagram has two columns, of lengths $N/2+S$ and $N/2-S$, and its dimension is the number of CSFs. Two consequences:
 
 - **The Gelfand–Tsetlin basis.** A basis of this irrep labelled by the subgroup chain $U(n)\supset U(n-1)\supset\cdots$ is the CSF basis of the unitary group approach (GUGA).
-- **Coupling coefficients.** The Hamiltonian is a quadratic polynomial in the $E_{pq}$ (HJO Eq. (2.2.18)). Its matrix elements in that basis are the matrix elements of generators and their products, which the unitary group approach evaluates by graphical rules.
+- **Coupling coefficients.** The Hamiltonian is a quadratic polynomial in the $E_{pq}$. Its matrix elements in that basis are the matrix elements of generators and their products, which the unitary group approach evaluates by graphical rules.
 
 !!! example "Fock-space checks, 3 orbitals and 6 spin orbitals"
     The creation and annihilation operators are built as $64\times64$ Jordan–Wigner matrices, with the anticommutators exact.
@@ -138,3 +150,7 @@ Which parts are from where:
 - **General knowledge, not from these books.** The Gelfand–Tsetlin and GUGA remarks.
 
 Every number is computed in `Claude outputs/part0_math_batchH.py`, section F.
+
+Book items referred to in the text: Arfken and Weber, Eq. (4.14) (Groups and their algebras); Arfken and Weber, Sec. 4.3 (su(2), so(3), and one algebra for two groups); HJO Eq. (2.3.35) (The unitary group in second quantization); HJO Eqs. (3.2.1)-(3.2.6), (3.2.16) (The unitary group in second quantization); HJO Eq. (2.2.18) (The unitary group in second quantization).
+
+The orbital-rotation parametrization is HJO Sec. 3.1.4, and HJO call the $E_{pq}$ the generators of the unitary group.

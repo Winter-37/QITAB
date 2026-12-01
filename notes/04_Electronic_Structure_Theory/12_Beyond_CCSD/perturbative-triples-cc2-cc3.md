@@ -1,7 +1,7 @@
 ---
 id: perturbative-triples-cc2-cc3
-title: Perturbation analysis of the coupled-cluster hierarchy and the hybrid models CC2, CC3 and CCSD(T) (HJO 14.6)
-summary: Counting orders in the fluctuation potential, a CC model truncated at excitation level N has a wave function correct to order N − 1 and an energy correct to order ⌊3N/2⌋. So CCSD is correct to third order and CCSDT to fourth. Hybrid models keep only the lowest-order terms of the next level. CC2 approximates the doubles (n⁵, iterative, energy correct to second order) and CC3 approximates the triples (n⁷ iterative, fourth order). CCSD(T) adds noniteratively the fourth-order triples energy plus a fifth-order singles-triples term, built from CCSD amplitudes with closed-shell bra amplitudes 2t_i^a and 4t_ij^ab − 2t_ij^ba. Recomputed for water/cc-pVDZ against HJO's FCI: MP2, CC2, MP3, CCSD, MP4, CCSD(T) and CCSDT errors (HJO Fig. 14.10; CC3 is not available in PySCF). Added from Crawford's ESQC 2026 lectures: the spin-orbital (T)/[T] working equations with batched triples, CCSD+T(4) versus CCSD[T] versus CCSD(T), the CCSDT-n/CC3/CCSDR(3) family, and a water/6-31G benchmark against FCI. At the 2R_e geometry, [T] overshoots by −6.3 mE_h and the positive E_ST pulls (T) back to −4.8.
+title: Perturbation analysis of the coupled-cluster hierarchy and the hybrid models CC2, CC3 and CCSD(T)
+summary: Counting orders in the fluctuation potential, a CC model truncated at excitation level N has a wave function correct to order N − 1 and an energy correct to order ⌊3N/2⌋. So CCSD is correct to third order and CCSDT to fourth. Hybrid models keep only the lowest-order terms of the next level. CC2 approximates the doubles (n⁵, iterative, energy correct to second order) and CC3 approximates the triples (n⁷ iterative, fourth order). CCSD(T) adds noniteratively the fourth-order triples energy plus a fifth-order singles-triples term, built from CCSD amplitudes with closed-shell bra amplitudes 2t_i^a and 4t_ij^ab − 2t_ij^ba. Recomputed for water/cc-pVDZ against the published FCI: MP2, CC2, MP3, CCSD, MP4, CCSD(T) and CCSDT errors (CC3 is not available in PySCF). Added from Crawford's ESQC 2026 lectures: the spin-orbital (T)/[T] working equations with batched triples, CCSD+T(4) versus CCSD[T] versus CCSD(T), the CCSDT-n/CC3/CCSDR(3) family, and a water/6-31G benchmark against FCI. At the 2R_e geometry, [T] overshoots by −6.3 mE_h and the positive E_ST pulls (T) back to −4.8.
 status: in-progress
 kind: comparison
 level: advanced
@@ -13,22 +13,32 @@ order: 30
 date: 2026-11-04
 ---
 
+## Introduction
+
+CCSD misses the effect of connected triple excitations, which matters for chemical accuracy. Full CCSDT costs $n^8$ and is rarely affordable. Approximations that keep only the leading-order effect of the triples give most of the improvement at a fraction of the cost. The best known, **CCSD(T)**, is often called the gold standard of quantum chemistry.
+
+**The familiar picture.** Each excitation level contributes less than the one below, so a perturbative estimate of the next level should capture most of its effect.
+
+**The result.** Counting orders in the fluctuation potential, a coupled-cluster model truncated at excitation level $N$ has a wave function correct to order $N-1$ and an energy correct to order $\lfloor 3N/2\rfloor$. CCSD is correct to third order, CCSDT to fourth. Hybrid models keep only the lowest-order terms of the next level. **CC2** approximates the doubles at $n^5$ cost. **CC3** approximates the triples at $n^7$ iterative cost. **CCSD(T)** adds, noniteratively from converged CCSD amplitudes, the fourth-order triples energy plus a fifth-order singles–triples term, at a single $n^7$ step.
+
+**How this note gets there.** It derives the order counting, defines CC2 and CC3, derives (T) in closed-shell and spin-orbital form, and compares the other approximate-triples models.
+
 ## How accurate is each CC level?
 
-**Order counting (HJO Sec. 14.6.1).** Compare the projected CC equations level by level.
+**Order counting.** Compare the projected CC equations level by level.
 
 - **CCSD to CCSDT.** Going up a level changes the singles and doubles projections only at third order. The new triples equations are second order.
 - **CCSD.** Its singles and doubles are therefore correct to second order. Its wave function is correct only to first order, because the triples are missing at second. Its energy, built from singles and doubles, is correct to third order.
 - **CCSDT.** Wave function correct to second order, energy to fourth.
-- **General rule.** A level-$N$ CC wave function is correct to order $N-1$ and its energy to order $\lfloor3N/2\rfloor$. CCSDTQ is good to sixth order and CCSDTQ5 to seventh (HJO Table 14.5).
+- **General rule.** A level-$N$ CC wave function is correct to order $N-1$ and its energy to order $\lfloor3N/2\rfloor$. CCSDTQ is good to sixth order and CCSDTQ5 to seventh.
 
 **Beyond order counting.** CCSD and MP3 are both correct to third order, but CCSD is much better. It also satisfies the projected Schrödinger equation in the singles and doubles space, and it is exact for two electrons, whereas MP3, like HF, is exact only for one.
 
-HJO's water plots (Figs. 14.8 and 14.9) show the same thing. Near equilibrium CC and MP converge similarly, with CC uniformly ahead. At $2R_{\text{ref}}$ only CC converges smoothly; MP and CC agree only by sixth order.
+The published water plots (Figs. 14.8 and 14.9) show the same thing. Near equilibrium CC and MP converge similarly, with CC uniformly ahead. At $2R_{\text{ref}}$ only CC converges smoothly; MP and CC agree only by sixth order.
 
 ## Iterative hybrids: CC2 and CC3
 
-**CC2 (HJO Sec. 14.6.2).**
+**CC2.**
 
 - **Equations.** Singles as in CCSD. Doubles only to first order, $\varepsilon_{\mu_2}t_{\mu_2} = -\langle\mu_2|\tilde H|\text{HF}\rangle$ with the $T_1$-transformed Hamiltonian ([[closed-shell-ccsd-t1-transformation]]).
 - **Cost and accuracy.** $n^5$ per iteration; energy correct to second order, like MP2.
@@ -47,7 +57,7 @@ and feed $\hat T_3$ back into the singles and doubles equations.
 
 ## CCSD(T)
 
-**Construction (HJO Sec. 14.6.3).** Instead of iterating CC3, evaluate its lowest-order energy terms once, using converged CCSD amplitudes:
+**Construction.** Instead of iterating CC3, evaluate its lowest-order energy terms once, using converged CCSD amplitudes:
 
 - **Triples amplitudes.** $t^{abc}_{ijk}$ from $\langle\mu_3|[\hat\Phi,\hat T_2]|\text{HF}\rangle/\varepsilon_{\mu_3}$.
 - **Fourth-order triples energy.** $\langle\bar t_2|[\hat\Phi,\hat T_3]|\text{HF}\rangle$, the MP4(T)-like term.
@@ -55,9 +65,9 @@ and feed $\hat T_3$ back into the singles and doubles equations.
 
 In the closed-shell biorthogonal basis the bra amplitudes are $\bar t_i^a = 2t_i^a$ and $\bar t_{ij}^{ab} = 4t_{ij}^{ab} - 2t_{ij}^{ba}$. Without the singles term the method is CCSD[T].
 
-**Cost and judgement.** The cost is $O^3V^4$, like MP4, but paid once. The energy is fourth-order correct and exact for two electrons. HJO call it the method of choice for energies and static properties, while CC3 is preferable for time-dependent properties.
+**Cost and judgement.** The cost is $O^3V^4$, like MP4, but paid once. The energy is fourth-order correct and exact for two electrons. It is often called the method of choice for energies and static properties, while CC3 is preferable for time-dependent properties.
 
-**HJO Tables 14.6-14.7 in brief.**
+**Published comparisons in brief.**
 
 | Model | MP2 | CC2 | MP3 | CCSD | MP4 | CCSD(T) | CC3 | CCSDT |
 |---|---|---|---|---|---|---|---|---|
@@ -65,7 +75,7 @@ In the closed-shell biorthogonal basis the bra amplitudes are $\bar t_i^a = 2t_i
 | Cost | $n^5$ | $n^5$ (iterative) | $n^6$ | $n^6$ (iterative) | $n^7$ | $n^7$ | $n^7$ (iterative) | $n^8$ (iterative) |
 | Exact for $N$ electrons | 1 | | 1 | 2 | 1 | 2 | 2 | 3 |
 
-!!! example "HJO Fig. 14.10 recomputed: water/cc-pVDZ, $E - E_{\text{FCI}}$ ($E_h$; HJO's FCI; computed for this note)"
+!!! example "Water/cc-pVDZ, $E - E_{\text{FCI}}$ ($E_h$; the published FCI; computed for this note)"
     | Method | $R_{\text{ref}}$ (HF weight 0.941) | $2R_{\text{ref}}$ (HF weight 0.589) |
     |---|---:|---:|
     | MP2 | 0.013131 | 0.054730 |
@@ -77,8 +87,8 @@ In the closed-shell biorthogonal basis the bra amplitudes are $\bar t_i^a = 2t_i
     | CC3 | not computed | not computed |
     | CCSDT | 0.000493 | −0.001405 |
 
-    - **At $R_{\text{ref}}$.** The errors fall steadily along HJO's sequence. (T) recovers 95% of the full-triples correction.
-    - **At $2R_{\text{ref}}$.** MP3 is worse than MP2, as HJO note. CCSD(T) overshoots below FCI by 3.8 m$E_h$, more than CCSDT's 1.4 m$E_h$. The perturbative triples become unreliable once the HF weight drops to 0.59.
+    - **At $R_{\text{ref}}$.** The errors fall steadily along the published sequence. (T) recovers 95% of the full-triples correction.
+    - **At $2R_{\text{ref}}$.** MP3 is worse than MP2, as expected. CCSD(T) overshoots below FCI by 3.8 m$E_h$, more than CCSDT's 1.4 m$E_h$. The perturbative triples become unreliable once the HF weight drops to 0.59.
     - **Tools.** MP3 and MP4 come from the λ-scaled-CCSD Taylor coefficients of [[moller-plesset-and-coupled-cluster-perturbation-theory]]. CC2 is PySCF's `rccsd` with `cc2 = True`; CCSDT is `rccsdt`.
 
 ## Spin-orbital (T) and [T], and the other approximate-triples models
@@ -131,7 +141,7 @@ All approximate models are $O(N^7)$ and none store the full $\hat T_3$.
 !!! example "Water/6-31G, all electrons: CCSD+T(4), CCSD[T], CCSD(T) and CCSDT against FCI (computed for this note)"
     **Geometry.** $r_{\text{OH}} = 0.9572$ Å and 104.52°, and the same angle with both OH bonds doubled ($2R_e$). RHF reference.
 
-    **Code check.** The spin-orbital $E_{(T)}$ from my code equals PySCF's `ccsd_t()` to $2\times10^{-13}\,E_h$ (at a slightly different equilibrium geometry; see [[ccsd-spin-orbital-equations]]). CCSDT is PySCF `rccsdt`; FCI is all-electron.
+    **Code check.** The spin-orbital $E_{(T)}$ from the code here equals PySCF's `ccsd_t()` to $2\times10^{-13}\,E_h$ (at a slightly different equilibrium geometry; see [[ccsd-spin-orbital-equations]]). CCSDT is PySCF `rccsdt`; FCI is all-electron.
 
     | | $R_e$ | $2R_e$ |
     |---|---:|---:|
@@ -168,3 +178,7 @@ All approximate models are $O(N^7)$ and none store the full $\hat T_3$.
 Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, Chichester, 2000), Sec. 14.6, pp. 783-796, Eqs. (14.6.1)-(14.6.63), Tables 14.5-14.7, Figs. 14.8-14.10. Recomputed for this note with PySCF 2.14 (`hjo/c14/fig1410.py`, `hjo/c14/mpn.py`, `hjo/c13/ccsdt.py`).
 
 The spin-orbital triples section draws on T. D. Crawford, *Coupled Cluster Theory*, ESQC 2026 lecture slides, part 3 ("Higher excitations", "CCSD(T)", "Other approximate triples methods"), and on T. D. Crawford and H. F. Schaefer, *Rev. Comput. Chem.* **14**, 33 (2000), doi:10.1002/9780470125915.ch2. Original methods: K. Raghavachari, G. W. Trucks, J. A. Pople and M. Head-Gordon, *Chem. Phys. Lett.* **157**, 479 (1989); M. Urban, J. Noga, S. J. Cole and R. J. Bartlett, *J. Chem. Phys.* **83**, 4041 (1985). Water/6-31G numbers recomputed with PySCF 2.15 (`esqc/cc/ccsd_so.py`, `esqc/cc/triples_bench.py`).
+
+Book items referred to in the text (HJO): Sec. 14.6.1 (How accurate is each CC level?); Table 14.5 (How accurate is each CC level?); Sec. 14.6.2 (Iterative hybrids: CC2 and CC3); Sec. 14.6.3 (CCSD(T)).
+
+Follows Helgaker, Jørgensen and Olsen, Sec. 14.6; the water comparison recomputes their Fig. 14.10, and the summary tables are their Tables 14.6-14.7.

@@ -12,9 +12,15 @@ order: 10
 date: 2026-11-17
 ---
 
-## Overview
+## Introduction
 
-The qubit is the unit of quantum information, as the bit is of classical information. Physically it is any two-level system, such as two polarizations of a photon, a spin ½ in a field, or two electronic levels of an atom or a superconducting circuit. Abstractly it is a unit vector in $\mathbb C^2$. This note fixes the notation used throughout Part 5 and introduces the Bloch sphere, the geometric picture of single-qubit states and gates.
+The qubit is the unit of quantum information, as the bit is of classical information. Physically it is any two-level system: two polarizations of a photon, a spin ½ in a field, or two levels of an atom or a superconducting circuit.
+
+**The familiar picture.** A classical bit is either 0 or 1. A spin ½ can point in any direction, and its state is fixed by a direction in space ([[spin-one-half]]).
+
+**The result.** A qubit is a unit vector $\alpha|0\rangle+\beta|1\rangle$ in $\mathbb C^2$. Removing the unobservable global phase leaves two angles, which label a point on the **Bloch sphere**; its **Bloch vector** is the vector of Pauli expectation values. Orthogonal states sit at opposite points, because angles on the sphere are twice the angles in Hilbert space. Mixed states fill the interior. A measurement returns only one bit, although the state has a continuum of values. Several qubits need $2^n$ amplitudes, and most of their states are entangled, so the Bloch picture does not extend to them.
+
+**How this note gets there.** It defines the computational basis, constructs the Bloch sphere and its landmarks, discusses how much information a qubit holds, introduces many-qubit states and the qubit-ordering convention, and links qubits to spin-orbital occupations.
 
 ## One qubit
 
@@ -50,7 +56,7 @@ $$
 
 The second equality, checked for random states, makes $\mathbf r$ the vector of Pauli expectation values. It is the same construction as the spin-½ polarization of [[spin-one-half]].
 
-!!! example "Landmarks (N&C Exercise 4.1)"
+!!! example "Landmarks"
 
     | state | Bloch vector |
     |---|---|
@@ -64,7 +70,7 @@ $$
 |\langle s|t\rangle|^2=\tfrac12\big(1+\mathbf r_s\cdot\mathbf r_t\big),
 $$
 
-so orthogonal states are **antipodal**, not perpendicular. The angle on the sphere is twice the angle in Hilbert space, which is why $\theta/2$ appears in the parametrization and in the rotation operators $e^{-i\theta\,\mathbf n\cdot\boldsymbol\sigma/2}$ ([[single-qubit-gates-and-rotations]]). The identity is my addition, checked numerically.
+so orthogonal states are **antipodal**, not perpendicular. The angle on the sphere is twice the angle in Hilbert space, which is why $\theta/2$ appears in the parametrization and in the rotation operators $e^{-i\theta\,\mathbf n\cdot\boldsymbol\sigma/2}$ ([[single-qubit-gates-and-rotations]]). The identity is checked numerically.
 
 **Measurement along an axis.** Measuring $\mathbf v\cdot\boldsymbol\sigma$ gives $+1$ with probability $(1+\mathbf v\cdot\mathbf r)/2$ ([[projective-and-povm-measurements]]). For $|0\rangle$ this is $(1+v_3)/2$.
 
@@ -100,3 +106,7 @@ Nielsen and Chuang, *Quantum Computation and Quantum Information* (10th annivers
 - Sec. 2.2.5, p. 90: Exercises 2.59–2.61.
 
 Page numbers are those printed in the book. The qubit-ordering remark about Qiskit is from general knowledge of the library, not from the book. Numerical checks are in `nielsen_chuang/part5_batch6.py` (section D).
+
+The overlap identity $|\langle s|t\rangle|^2=\tfrac12(1+\mathbf r_s\cdot\mathbf r_t)$ is not stated in the book.
+
+Book items referred to in the text (Nielsen and Chuang): Exercise 4.1.

@@ -12,11 +12,18 @@ order: 30
 date: 2026-11-17
 ---
 
-## Overview
+## Introduction
 
-A quantum computer does not return $\langle\psi|\hat H|\psi\rangle$. It returns bit strings. Each run of the circuit ends with a projective measurement ([[projective-and-povm-measurements]]), and the energy is an average over many runs ("shots"). The number of shots for a target statistical error $\epsilon$ is the dominant cost of VQE ([[variational-quantum-eigensolver]]). This note derives the shot count, shows how simultaneous measurement of commuting terms reduces it, and computes it exactly for H₂, LiH and H₂O.
+A quantum computer does not return $\langle\psi|\hat H|\psi\rangle$; it returns bit strings. The energy is an average over many runs ("shots"), and the number of shots needed for a given precision is the dominant cost of VQE ([[variational-quantum-eigensolver]]).
 
-**Notation.**
+**The familiar picture.** Estimating a mean from samples: the standard error falls as $\sigma/\sqrt N$, so halving the error costs four times as many samples.
+
+**The result.** With $N_G$ shots on each simultaneously measured group $G$ of Pauli terms, the variance of the energy is $\sum_G\sigma_G^2/N_G$. Allocating shots in proportion to $\sigma_G$ gives $N=(\sum_G\sigma_G)^2/\epsilon^2$, well below the worst case $(\lambda/\epsilon)^2$. Grouping **qubit-wise commuting** or **fully commuting** terms never costs more shots and needs far fewer circuits. For H₂O in STO-3G at chemical accuracy, the count falls from $1.9\times10^8$ shots per energy for separately measured terms to $3\times10^6$ with fully commuting groups. Every count is for one energy evaluation, and an optimization needs many.
+
+**How this note gets there.** It derives the variance and the optimal allocation, adds grouping, computes exact shot counts for H₂, LiH and H₂O, checks the formula by sampling, and lists further reductions.
+
+## Notation
+
 - $\hat H=c_0I+\sum_kc_kP_k$, with Pauli strings $P_k$ from the Jordan–Wigner mapping ([[jordan-wigner-mapping]]).
 - $\lambda=\sum_{k}|c_k|$ excludes the identity.
 - $\epsilon$ is the target standard error; 1.6 m$E_h$ is used throughout.

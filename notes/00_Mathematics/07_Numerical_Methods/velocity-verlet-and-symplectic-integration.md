@@ -13,6 +13,18 @@ order: 50
 date: 2026-11-26
 ---
 
+## Introduction
+
+Molecular dynamics follows atoms for millions of time steps. A general-purpose integrator, however accurate per step, slowly gains or loses energy over such long runs, and the simulated system drifts away from reality. **Velocity Verlet**, the standard algorithm of molecular dynamics, does not, although it is only second order.
+
+**The idea.** Update momenta and positions in a symmetric pattern: half a kick from the force, a free drift, a new force, another half kick. The method is time-reversible and **symplectic**: it preserves the volume of regions in phase space, as exact Hamiltonian dynamics does.
+
+**The result.** A symplectic method follows the exact motion of a slightly different "shadow" Hamiltonian, so its energy error stays bounded and oscillates instead of drifting, however long the run. That is why it is used for both classical and ab initio molecular dynamics.
+
+**How this note gets there.** It states the algorithm, explains why it conserves energy over long times, discusses its use in ab initio molecular dynamics, and works examples.
+
+## Units and notation
+
 Nuclear coordinates $\mathbf R$, momenta $\mathbf P$, masses $M$, forces $\mathbf F(\mathbf R) = -\nabla E(\mathbf R)$ on a potential energy surface $E$; time step $h$ (also written $\delta t$ or $\Delta t$). Hamiltonian $H = \sum P^2/2M + E(\mathbf R)$. Atomic units unless stated; 1 au of time is 0.024189 fs.
 
 ## The algorithm

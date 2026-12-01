@@ -1,7 +1,7 @@
 ---
 id: rigid-rotor-and-rovibrational-levels
 title: Rigid rotor and rovibrational levels of a diatomic molecule
-summary: The two-particle rigid rotor (E = J(J+1)ħ²/2μd², 2J+1-fold degenerate, no zero-point rotation), the rotational constant B and the microwave selection rule ΔJ = ±1, bond lengths from rotational lines, and the corrections for a real molecule - vibration–rotation coupling B_v = B_e − α_e(v+½) and centrifugal distortion −DJ²(J+1)². Levine's CS and CO bond lengths are reproduced, and B₀, α_e and D for H₂ are computed from the FCI/cc-pVQZ curve by solving the radial equation with the centrifugal term.
+summary: The two-particle rigid rotor (E = J(J+1)ħ²/2μd², 2J+1-fold degenerate, no zero-point rotation), the rotational constant B and the microwave selection rule ΔJ = ±1, bond lengths from rotational lines, and the corrections for a real molecule - vibration–rotation coupling B_v = B_e − α_e(v+½) and centrifugal distortion −DJ²(J+1)². The CS and CO bond lengths are obtained from their rotational lines, and B₀, α_e and D for H₂ are computed from the FCI/cc-pVQZ curve by solving the radial equation with the centrifugal term.
 status: in-progress
 kind: theory
 level: intermediate
@@ -11,6 +11,16 @@ related: [numerov-method, two-particle-systems-and-reduced-mass, zero-point-ener
 order: 20
 date: 2026-11-17
 ---
+
+## Introduction
+
+Molecules rotate as well as vibrate, and their rotational spectra, measured in the microwave region, give bond lengths to about 0.001 Å, more precisely than almost any other method. The starting model is the rigid rotor: two masses joined by a rod of fixed length.
+
+**The familiar picture.** A classical dumbbell spinning with angular momentum $L$ has energy $L^2/2I$, where $I$ is its moment of inertia. Any rotation speed is allowed, so any energy is.
+
+**The result.** In quantum mechanics the squared angular momentum is quantized, $J(J+1)\hbar^2$ with $J = 0, 1, 2, \dots$, so the energies are $J(J+1)\hbar^2/2I$. Each level is $(2J+1)$-fold degenerate, and the lowest level has zero energy: there is no rotational zero-point energy. A molecule with a dipole moment absorbs light only between neighbouring levels, so its spectrum is a series of evenly spaced lines, and the spacing gives the moment of inertia and hence the bond length. A real molecule is not rigid. Vibration stretches the bond on average (the rotational constant depends on $v$), and fast rotation stretches it further (**centrifugal distortion**).
+
+**How this note gets there.** It solves the rigid rotor, derives the selection rule and the rotational spectrum, adds the vibration–rotation corrections, and computes bond lengths and rotational constants for CS, CO and H₂.
 
 ## The two-particle rigid rotor
 
@@ -70,10 +80,10 @@ A bond length from $B_0$ is an average over the $v = 0$ vibration ($r_0$), sligh
 
 ## Worked examples
 
-!!! example "Bond lengths from rotational lines (Levine Sec. 6.4)"
+!!! example "Bond lengths from rotational lines"
     - $^{12}$C$^{32}$S, lowest line ($J = 0\to1$) at 48 991.0 MHz: $h\nu = 2\cdot\hbar^2/2\mu d^2$, so $d = [h/(4\pi^2\nu\mu)]^{1/2}$. With $\mu = 1.448\,85\times10^{-26}$ kg, $d = 1.5377$ Å.
     - $^{12}$C$^{16}$O, $J = 1\to2$ at 230.538 GHz ($\nu = 4B$): $d = 1.1309$ Å.
-    - For CO Levine quotes $B_0 = 57\,636$ MHz, $\alpha_e = 540$ MHz and $D = 0.18$ MHz. Then $B_e = B_0 + \alpha_e/2 = 57\,906$ MHz (1.9315 cm$^{-1}$), $r_e = 1.1282$ Å and $r_0 = 1.1309$ Å: the vibrationally averaged length is 0.003 Å longer. The Kratzer estimate $4B_e^3/\nu^2$ with $\nu$ from the 2143 cm$^{-1}$ band gives $D = 0.188$ MHz, close to the quoted 0.18 MHz.
+    - For CO the measured constants are $B_0 = 57\,636$ MHz, $\alpha_e = 540$ MHz and $D = 0.18$ MHz. Then $B_e = B_0 + \alpha_e/2 = 57\,906$ MHz (1.9315 cm$^{-1}$), $r_e = 1.1282$ Å and $r_0 = 1.1309$ Å: the vibrationally averaged length is 0.003 Å longer. The Kratzer estimate $4B_e^3/\nu^2$ with $\nu$ from the 2143 cm$^{-1}$ band gives $D = 0.188$ MHz, close to the quoted 0.18 MHz.
 
 !!! example "H₂: rotational constants from the FCI/cc-pVQZ curve"
     Same curve and Numerov solver as in [[diatomic-vibration-and-anharmonicity]], now with the centrifugal term.

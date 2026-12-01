@@ -12,6 +12,14 @@ order: 40
 date: 2026-11-15
 ---
 
+## Introduction
+
+For a transition into a single state, first-order perturbation theory gives a probability that oscillates in time. But often the final states form a continuum: an electron ionized into free states, a photon emitted in any direction, an excited molecule decaying into a dense set of vibrational levels. Summed over such a continuum, the oscillations wash out.
+
+**The result.** The probability then grows *linearly* in time, so there is a constant transition rate, given by **Fermi's golden rule**: $w=(2\pi/\hbar)|V|^2\rho(E)$, the squared coupling times the density of final states at the right energy. Followed to longer times, the initial state decays exponentially, its energy acquires a width $\Gamma=\hbar w$, and the spectral line has a Lorentzian shape.
+
+**How this note gets there.** It turns the transition probability into a rate and states the window in which this holds, counts the density of states, derives the Born cross section as an application, and follows the initial state to long times, checking each step on a model of one level coupled to a dense band.
+
 ## From probability to rate
 
 For a constant perturbation switched on at $t = 0$, first-order theory gives ([[time-dependent-perturbation-theory]])
@@ -46,7 +54,7 @@ $$
 w_{i\to n} = \frac{2\pi}{\hbar}\,|\mathcal V^\dagger_{ni}|^2\,\delta(E_n - E_i - \hbar\omega)\ \ \text{(absorption)} ,\qquad \frac{2\pi}{\hbar}\,|\mathcal V_{ni}|^2\,\delta(E_n - E_i + \hbar\omega)\ \ \text{(emission)} .
 $$
 
-For a real perturbation $V\cos\omega t$ one has $\mathcal V = V/2$, which is the origin of the factor $|V_{if}/2|^2$ in Griffiths' statement of the rule.
+For a real perturbation $V\cos\omega t$ one has $\mathcal V = V/2$, which is the origin of the factor $|V_{if}/2|^2$ in the usual statement of the rule for oscillating perturbations.
 
 **Window of validity.** Three time scales are involved.
 
@@ -81,7 +89,7 @@ The volume $L^3$ always cancels against the normalization of the states.
 
 ## What happens to the initial state
 
-The golden rule says probability leaves $|i\rangle$ at the rate $w$. If that remains true as the state empties, $|c_i(t)|^2 = e^{-wt}$. A treatment that keeps the second-order amplitude confirms this and adds an energy shift. The result (Sakurai's derivation switches the perturbation on slowly as $e^{\eta t}$ and lets $\eta\to0$) is
+The golden rule says probability leaves $|i\rangle$ at the rate $w$. If that remains true as the state empties, $|c_i(t)|^2 = e^{-wt}$. A treatment that keeps the second-order amplitude confirms this and adds an energy shift. The result (derived by switching the perturbation on slowly as $e^{\eta t}$ and letting $\eta\to0$) is
 
 $$
 c_i(t) = e^{-i\Delta_it/\hbar} ,\qquad \Delta_i = V_{ii} + \sum_{m\ne i}\frac{|V_{mi}|^2}{E_i - E_m + i\hbar\eta} .
@@ -139,3 +147,5 @@ Griffiths and Schroeter, *Introduction to Quantum Mechanics* (3rd ed., Cambridge
 Sakurai and Napolitano, *Modern Quantum Mechanics* (3rd ed., Cambridge University Press, 2021), Sec. 5.7.3, pp. 341-345 (golden rule (5.293)-(5.294), second-order rate (5.296)); Sec. 5.7.4, p. 346, Eqs. (5.302)-(5.303); Sec. 5.9, pp. 355-358, Eqs. (5.364)-(5.381) (slow switching on, level shift (5.370), decay width, lifetime (5.380), Lorentzian line shape).
 
 The band model, the flat-band shift formula and the short-time and revival remarks are my own checks, computed in `griffiths/ch11_dynamics.py` (section C).
+
+The $|V_{if}/2|^2$ form of the rule is Griffiths's; the adiabatic switching derivation is Sakurai's.

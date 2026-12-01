@@ -13,7 +13,17 @@ order: 40
 date: 2026-11-21
 ---
 
-## Overview
+## Introduction
+
+After Phase I, the eigenvalues of a symmetric tridiagonal matrix still have to be found by iteration. The QR iteration has been the standard way to do this since the 1960s.
+
+**The familiar picture.** The power method: repeated multiplication by a matrix makes a vector converge to the dominant eigenvector.
+
+**The result.** One shifted QR step factors $\mathbf T-\sigma\mathbf 1=\mathbf Q\mathbf R$ and forms $\mathbf T'=\mathbf R\mathbf Q+\sigma\mathbf 1=\mathbf Q^{\mathsf T}\mathbf T\mathbf Q$, which is again tridiagonal and similar to $\mathbf T$. In practice the step is done **implicitly**, as a chain of $n-1$ rotations that chase a bulge down the band, at $O(n)$ flop. With **Wilkinson's shift** the last off-diagonal element converges for every matrix, and ultimately cubically. About two sweeps per eigenvalue suffice, so all eigenvalues cost $O(n^2)$, and accumulating the eigenvectors about $6n^3$. Whenever an off-diagonal element becomes negligible, the matrix splits into blocks (**deflation**).
+
+**How this note gets there.** It sets up deflation, derives the QR step and why it preserves tridiagonal form, gives the implicit bulge-chasing form and the Wilkinson shift, counts operations, and tabulates convergence with and without shifts.
+
+## The problem and deflation
 
 After Phase I ([[householder-tridiagonalization]]) the problem is to diagonalize a symmetric tridiagonal $\mathbf T$ with diagonal $\alpha_1,\dots,\alpha_n$ and off-diagonal $\beta_2,\dots,\beta_n$. Assume every $\beta_i\ne0$. If some $\beta_i = 0$, $\mathbf T$ is block diagonal and the blocks are treated separately; this is **deflation**:
 
@@ -22,7 +32,7 @@ $$
 \ \Rightarrow\ \operatorname{spec}\mathbf A = \operatorname{spec}\mathbf A_1\cup\operatorname{spec}\mathbf A_2,
 $$
 
-and the eigenvectors are $\mathbf Q_i\tilde{\mathbf x}$ (Lang Sec. 2.5). The QR iteration drives the $\beta_i$ to zero by orthogonal similarity transformations. Since its invention in the 1960s it has been the standard way to compute all eigenvalues.
+and the eigenvectors are $\mathbf Q_i\tilde{\mathbf x}$. The QR iteration drives the $\beta_i$ to zero by orthogonal similarity transformations. Since its invention in the 1960s it has been the standard way to compute all eigenvalues.
 
 ## One QR step
 
@@ -41,7 +51,7 @@ $$
 
 so $\mathbf T'$ is an orthogonal similarity transform of $\mathbf T$ with the same eigenvalues. It is also tridiagonal. $\mathbf Q$ is the product of $n-1$ adjacent-plane rotations, so it has upper Hessenberg form. Then $\mathbf R\mathbf Q$ is upper Hessenberg, and a symmetric upper Hessenberg matrix is tridiagonal.
 
-## Implicit form: chasing the bulge (Lang Algorithm 8)
+## Implicit form: chasing the bulge
 
 Forming $\mathbf Q$ and $\mathbf R$ is unnecessary. One **sweep** works directly on $\mathbf T$:
 
@@ -52,11 +62,11 @@ Forming $\mathbf Q$ and $\mathbf R$ is unnecessary. One **sweep** works directly
 
 Each rotation costs $O(1)$ on a tridiagonal matrix, so a sweep is $O(n)$ flop.
 
-The first rotation is the same as in the explicit QR factorization of $\mathbf T-\sigma\mathbf 1$, and the rest only restore the tridiagonal form. The result therefore equals the explicit step Eq. [[#qr-step]] up to signs of the rows and columns. The standard justification is the implicit-Q theorem, which Lang does not state; the equality was checked numerically (worked example).
+The first rotation is the same as in the explicit QR factorization of $\mathbf T-\sigma\mathbf 1$, and the rest only restore the tridiagonal form. The result therefore equals the explicit step Eq. [[#qr-step]] up to signs of the rows and columns. The standard justification is the implicit-Q theorem, not proved here; the equality was checked numerically (worked example).
 
 ## Shifts and convergence
 
-**No shift** ($\sigma = 0$). The iteration then converges linearly. Order the eigenvalues by modulus; the last off-diagonal element shrinks by roughly the ratio of the smallest $|\lambda|$ to the next one per sweep, and $\alpha_n$ tends to the eigenvalue of smallest modulus. Lang notes that QR tends to deliver the eigenvalues in order of increasing modulus, but not always.
+**No shift** ($\sigma = 0$). The iteration then converges linearly. Order the eigenvalues by modulus; the last off-diagonal element shrinks by roughly the ratio of the smallest $|\lambda|$ to the next one per sweep, and $\alpha_n$ tends to the eigenvalue of smallest modulus. QR tends to deliver the eigenvalues in order of increasing modulus, but not always.
 
 **Wilkinson's shift.** Take $\sigma$ to be the eigenvalue of the trailing $2\times2$ block $\begin{pmatrix}\alpha_{n-1}&\beta_n\\\beta_n&\alpha_n\end{pmatrix}$ that is closer to $\alpha_n$. With $d = (\alpha_{n-1}-\alpha_n)/2$, the two eigenvalues are $\alpha_n + d\pm\sqrt{d^2+\beta_n^2}$. The one closer to $\alpha_n$, written so that nothing cancels, is
 
@@ -80,7 +90,7 @@ Once $|\beta_n|$ is negligible, set it to zero and read off $\lambda\approx\alph
 
 The work on $\mathbf T$ itself is inherently sequential. The accumulation of $\mathbf V$ parallelizes easily. Because the method uses only rotations, it is backward stable ([[floating-point-and-eigenvalue-perturbation]]).
 
-The same idea works for banded or full matrices. But one sweep then costs $O(b^2n)$, so they are reduced to tridiagonal form first. Lang lists related variants:
+The same idea works for banded or full matrices. But one sweep then costs $O(b^2n)$, so they are reduced to tridiagonal form first. Related variants:
 
 - the LR iteration, built on LU factorizations;
 - the QL iteration, which chases from the bottom up;
@@ -115,3 +125,7 @@ LAPACK `dsteqr` is the implicit QL/QR iteration for a tridiagonal matrix. `dsyev
 Grotendorst, *Modern Methods and Algorithms of Quantum Chemistry* (NIC Series Vol. 3, 2nd ed., John von Neumann Institute for Computing, Jülich, 2000): chapter by B. Lang, "Direct Solvers for Symmetric Eigenvalue Problems", pp. 231-257, Secs. 2.5, 5, 5.1, pp. 238, 247-249, Eq. (7), Algorithm 8.
 
 The similarity and tridiagonality arguments for Eq. [[#qr-step]], the cancellation-free form Eq. [[#wilkinson]] and the unshifted convergence factor are standard but not in Lang; they were checked numerically. The routine names `dsteqr`/`dsyev` are LAPACK's (Lang Sec. 8 names `DSYEV`). Numbers: `Claude outputs/part7_ch1_numerical_linear_algebra.py`, section D.
+
+Book items referred to in the text (Lang): Sec. 2.5; Algorithm 8.
+
+The ordering of converged eigenvalues and the list of variants are from Lang's chapter.

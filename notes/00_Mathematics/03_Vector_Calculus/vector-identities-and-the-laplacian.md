@@ -13,11 +13,21 @@ order: 50
 date: 2026-11-25
 ---
 
+## Introduction
+
+Gradient, divergence and curl can be combined: the divergence of a gradient, the curl of a curl, and so on. Of the five possible double combinations two always vanish, and one is the most important operator in quantum chemistry, the **Laplacian** $\nabla^2$. It is the kinetic-energy operator of the Schrödinger equation, and it appears in Poisson's equation for the electrostatic potential and in the diffusion and wave equations.
+
+**Why the identities matter.** "The curl of a gradient is zero" and "the divergence of a curl is zero" are what allow fields to be written through potentials: an irrotational field as a gradient, a divergence-free field as a curl. Product rules, like those of ordinary calculus, expand compound expressions.
+
+**How this note gets there.** It goes through the successive applications of $\nabla$, defines the Laplacian with its radial form and the delta function in $\nabla^2(1/r)$, lists the product rules, builds scalar and vector potentials, and works examples.
+
+## Units and notation
+
 Cartesian coordinates, $\partial_i = \partial/\partial x_i$, summation over repeated indices. All fields have continuous second derivatives unless a singularity is stated.
 
 ## Successive applications of ∇
 
-**The five combinations.** $\nabla$ can act on a gradient (a vector) by div or curl, and on a curl (a vector) by div or curl, and on a divergence (a scalar) by grad (Arfken Sec. 1.9):
+**The five combinations.** $\nabla$ can act on a gradient (a vector) by div or curl, and on a curl (a vector) by div or curl, and on a divergence (a scalar) by grad:
 
 | combination | result |
 |---|---|
@@ -36,7 +46,7 @@ $$
 \label{curlcurl}
 $$
 
-In Cartesian components $\nabla^2\mathbf V$ is the Laplacian of each component. In curvilinear coordinates it is not, and Eq. [[#curlcurl]] serves as its definition ([[curvilinear-coordinates]]). This identity turns Maxwell's equations into wave equations (Arfken Example 1.9.2).
+In Cartesian components $\nabla^2\mathbf V$ is the Laplacian of each component. In curvilinear coordinates it is not, and Eq. [[#curlcurl]] serves as its definition ([[curvilinear-coordinates]]). This identity turns Maxwell's equations into wave equations.
 
 ## The Laplacian
 
@@ -49,18 +59,18 @@ In Cartesian components $\nabla^2\mathbf V$ is the Laplacian of each component. 
 
 **Harmonic functions.** Solutions of Laplace's equation $\nabla^2\varphi = 0$ have no local maxima or minima inside their domain: the average over any sphere equals the value at the centre. Examples: $1/r$ (for $r\ne0$), $x^2 - y^2$, $r^lY_{lm}$. This is the origin of Earnshaw's theorem: no electrostatic field holds a charge in stable equilibrium.
 
-**Radial functions.** $\nabla^2f(r) = f'' + \frac2rf' = \frac1r\frac{d^2}{dr^2}(rf)$. In particular (Arfken Example 1.9.1),
+**Radial functions.** $\nabla^2f(r) = f'' + \frac2rf' = \frac1r\frac{d^2}{dr^2}(rf)$. In particular,
 
 $$
 \nabla^2r^n = n(n + 1)\,r^{n-2},\qquad \nabla^2\frac1r = -4\pi\,\delta(\mathbf r).
 \label{lapr}
 $$
 
-The first vanishes for $n = 0$ and $n = -1$, the two radial harmonic functions. The delta function in the second comes from the flux argument of [[divergence-and-gauss-theorem]] (Arfken Eq. 1.170).
+The first vanishes for $n = 0$ and $n = -1$, the two radial harmonic functions. The delta function in the second comes from the flux argument of [[divergence-and-gauss-theorem]].
 
 ## Product rules
 
-Each follows from the Leibniz rule in index form (Arfken Secs. 1.7–1.9):
+Each follows from the Leibniz rule in index form:
 
 | identity | |
 |---|---|
@@ -76,7 +86,7 @@ Each follows from the Leibniz rule in index form (Arfken Secs. 1.7–1.9):
 
 **Scalar potential.** On a simply connected region, $\nabla\times\mathbf F = 0$ if and only if $\mathbf F = -\nabla\varphi$ ([[curl-and-stokes-theorem]]). The potential is unique up to a constant.
 
-**Vector potential.** On a region where every closed surface can shrink to a point, $\nabla\cdot\mathbf B = 0$ if and only if $\mathbf B = \nabla\times\mathbf A$ (Arfken Sec. 1.13). $\mathbf A$ is unique only up to a gradient, $\mathbf A\to\mathbf A + \nabla\chi$, since $\nabla\times\nabla\chi = 0$. That is gauge freedom ([[electromagnetic-potentials-and-gauge-freedom]]).
+**Vector potential.** On a region where every closed surface can shrink to a point, $\nabla\cdot\mathbf B = 0$ if and only if $\mathbf B = \nabla\times\mathbf A$. $\mathbf A$ is unique only up to a gradient, $\mathbf A\to\mathbf A + \nabla\chi$, since $\nabla\times\nabla\chi = 0$. That is gauge freedom ([[electromagnetic-potentials-and-gauge-freedom]]).
 
 **Poisson's equation and its Green's function.** Eq. [[#lapr]] says that $G(\mathbf r,\mathbf r') = 1/(4\pi|\mathbf r - \mathbf r'|)$ solves $\nabla^2G = -\delta(\mathbf r - \mathbf r')$. Superposing point sources gives the solution that vanishes at infinity:
 
@@ -87,7 +97,7 @@ $$
 
 This integral is the Hartree (Coulomb) potential of an electron density. Expanding $1/|\mathbf r - \mathbf r'|$ in Legendre polynomials gives the multipole expansion ([[eigenfunction-expansions-and-generating-functions]]).
 
-**Helmholtz's theorem.** A field that vanishes fast enough at infinity is fixed by its divergence and curl. It splits uniquely into an irrotational and a solenoidal part, $\mathbf V = -\nabla\varphi + \nabla\times\mathbf A$ (Arfken Sec. 1.16; worked out for electromagnetism in [[maxwell-equations-and-helmholtz-decomposition]]).
+**Helmholtz's theorem.** A field that vanishes fast enough at infinity is fixed by its divergence and curl. It splits uniquely into an irrotational and a solenoidal part, $\mathbf V = -\nabla\varphi + \nabla\times\mathbf A$ (worked out for electromagnetism in [[maxwell-equations-and-helmholtz-decomposition]]).
 
 ## Worked examples
 
@@ -106,3 +116,7 @@ This integral is the Hartree (Coulomb) potential of an electron density. Expandi
 ## Source
 
 Arfken and Weber, *Mathematical Methods for Physicists* (Elsevier, 2005), Sec. 1.9 (successive applications of ∇, Examples 1.9.1–1.9.2), Secs. 1.7–1.8 (product rules, Eqs. 1.70 and 1.80), Sec. 1.13 (potential theory), Sec. 1.15 (Eq. 1.170), Sec. 1.16 (Helmholtz's theorem). Calculations in `Claude outputs/part0_math_batchE.py`, section B.
+
+Helmholtz's theorem is Arfken Sec. 1.16.
+
+Book items referred to in the text (Arfken): Sec. 1.9 (Successive applications of ∇); Example 1.9.2 (Successive applications of ∇); Example 1.9.1 (The Laplacian); Eq. 1.170 (The Laplacian); Secs. 1.7–1.9 (Product rules); Sec. 1.13 (Potentials).

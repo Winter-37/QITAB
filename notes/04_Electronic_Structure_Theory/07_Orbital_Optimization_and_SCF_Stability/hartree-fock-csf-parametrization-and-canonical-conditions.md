@@ -1,7 +1,7 @@
 ---
 id: hartree-fock-csf-parametrization-and-canonical-conditions
 title: Hartree-Fock theory in second quantization - exp(−κ̂) parametrization of CSFs, redundant rotations, the generalized Brillouin theorem, and canonical versus variational conditions
-summary: HJO build restricted Hartree-Fock as the optimization of one configuration state function (CSF) under exp(−κ̂). Which rotations are redundant (inactive-inactive, virtual-virtual, and active-active for triplets but not open-shell singlets) decides the variables. The gradient and Hessian are expectation values of commutators. Stationarity is the generalized Brillouin theorem. The Fock operator is defined so that its occupied-virtual block is the gradient and its diagonal gives ionization and attachment energies. The canonical conditions use all n(n−1)/2 rotations, the variational ones only OV. Checked on water: ⟨Φ̂⟩ = −V_ee and singlet minus triplet = 2(ai|ia).
+summary: Restricted Hartree-Fock is built as the optimization of one configuration state function (CSF) under exp(−κ̂). Which rotations are redundant (inactive-inactive, virtual-virtual, and active-active for triplets but not open-shell singlets) decides the variables. The gradient and Hessian are expectation values of commutators. Stationarity is the generalized Brillouin theorem. The Fock operator is defined so that its occupied-virtual block is the gradient and its diagonal gives ionization and attachment energies. The canonical conditions use all n(n−1)/2 rotations, the variational ones only OV. Checked on water: ⟨Φ̂⟩ = −V_ee and singlet minus triplet = 2(ai|ia).
 status: in-progress
 kind: derivation
 level: advanced
@@ -13,9 +13,19 @@ order: 20
 date: 2026-11-04
 ---
 
+## Introduction
+
+Hartree–Fock can be derived as an optimization problem: rotate the orbitals of one configuration until the energy is stationary. This view connects Hartree–Fock directly to the orbital-optimization methods that follow, and it clarifies what the Fock operator and the orbital energies are.
+
+**The familiar picture.** The Hartree–Fock equations are an eigenvalue problem for the Fock operator, and Brillouin's theorem says that single excitations do not mix with the converged determinant.
+
+**The result.** The wave function is one configuration state function rotated by $e^{-\hat\kappa}$. Which rotations are **redundant** decides the variables: inactive–inactive and virtual–virtual rotations always, and active–active ones for high-spin states but not for open-shell singlets. The gradient and Hessian are expectation values of commutators of $\hat H$ with the rotation generators. Setting the gradient to zero is the **generalized Brillouin theorem**. The Fock operator is then *defined* so that its occupied–virtual block is the gradient. Its other blocks are a free choice, and making them diagonal gives the **canonical** orbitals and orbital energies.
+
+**How this note gets there.** It sets up the rotated CSF, identifies redundant rotations, expands the energy, states the generalized Brillouin theorem, discusses size-extensivity, and defines the Fock operator, the canonical conditions and the fluctuation potential.
+
 ## The wave function as a rotated CSF
 
-**What RHF optimizes (HJO Sec. 10.1).** The RHF state is one configuration state function, $|\text{CSF}\rangle = \sum_iC_i|i\rangle$. The determinants share one orbital configuration, and their coefficients are fixed by spin symmetry ([[spin-adapted-configurations]]).
+**What RHF optimizes.** The RHF state is one configuration state function, $|\text{CSF}\rangle = \sum_iC_i|i\rangle$. The determinants share one orbital configuration, and their coefficients are fixed by spin symmetry ([[spin-adapted-configurations]]).
 
 **Orbital labels.**
 
@@ -40,7 +50,7 @@ $$
 
 ## Redundant rotations
 
-**Definition (HJO 10.1.10).** HJO call $\kappa_{pq}$ redundant if $\hat E^-_{pq}|\text{CSF}\rangle = 0$. Such a rotation is not needed even to first order. If the redundant operators form a group, dropping them loses nothing to any order.
+**Definition.** $\kappa_{pq}$ is called redundant if $\hat E^-_{pq}|\text{CSF}\rangle = 0$. Such a rotation is not needed even to first order. If the redundant operators form a group, dropping them loses nothing to any order.
 
 | Rotation | Closed shell | Two-open-shell triplet | Two-open-shell singlet |
 |---|---|---|---|
@@ -52,7 +62,7 @@ $$
 
 **Why the open-shell cases differ.** $[\hat E^-_{vw},\hat Q^{S,M\dagger}_{vw}] = \hat Q^{S,M\dagger}_{ww} - \hat Q^{S,M\dagger}_{vv}$. The triplet pair operator is antisymmetric in its orbital labels, so this vanishes for $S = 1$ but not for the singlet.
 
-**Why redundancy matters in practice.** At a stationary point the Hessian rows and columns of redundant parameters vanish, making the Hessian singular. Newton-type optimizers must therefore drop them. HJO's Exercise 10.2 shows that setting them to zero keeps the new orbitals as close as possible (largest overlap) to the old ones.
+**Why redundancy matters in practice.** At a stationary point the Hessian rows and columns of redundant parameters vanish, making the Hessian singular. Newton-type optimizers must therefore drop them. Setting them to zero keeps the new orbitals as close as possible (largest overlap) to the old ones.
 
 ## Energy expansion, gradient and Hessian
 
@@ -86,19 +96,19 @@ Explicit closed-shell forms and their numerical check are in [[generalized-fock-
 
 **Extensivity.** For noninteracting closed-shell fragments, the product of the fragment HF states is stationary, and its energy is $E_A + E_B$. The exponential parametrization makes HF size-extensive automatically.
 
-**A large-system paradox (HJO Eqs. 10.2.29-10.2.31).** If each monomer's exact state has HF weight $C_{\text{HF}}^2 < 1$, then for $m$ noninteracting monomers the HF weight is $C_{\text{HF}}^{2m}\to0$. Yet every monomer, and so the energy per monomer, is described equally well.
+**A large-system paradox.** If each monomer's exact state has HF weight $C_{\text{HF}}^2 < 1$, then for $m$ noninteracting monomers the HF weight is $C_{\text{HF}}^{2m}\to0$. Yet every monomer, and so the energy per monomer, is described equally well.
 
 - **Why there is no contradiction.** The wave function is multiplicatively separable. The energy is additively separable: the Hamiltonian is a sum of local terms, and each term sees one monomer only.
-- **Consequence.** A near-zero HF overlap in a crystal says nothing about the quality of HF energies (compare the Szabo version in [[size-consistency]]).
+- **Consequence.** A near-zero HF overlap in a crystal says nothing about the quality of HF energies (compare [[size-consistency]]).
 
 ## The Fock operator and the canonical conditions
 
-**What HJO require of the Fock operator $\hat f = \sum_{pq}f_{pq}\hat E_{pq}$ (Sec. 10.3).**
+**What to require of the Fock operator $\hat f = \sum_{pq}f_{pq}\hat E_{pq}$.**
 
 1. A diagonal Fock matrix must imply the variational conditions $\langle\text{cs}|[\hat E_{ai},\hat H]|\text{cs}\rangle = 0$.
 2. Without electron interaction, $\hat f$ must reduce to $\hat h$.
 
-**HJO's choice.** Rewriting the gradient as an anticommutator suggests
+**The standard choice.** Rewriting the gradient as an anticommutator suggests
 
 $$
 f_{pq} = \tfrac12\sum_\sigma\langle\text{cs}|[a^\dagger_{q\sigma},[a_{p\sigma},\hat H]]_+|\text{cs}\rangle
@@ -106,14 +116,14 @@ f_{pq} = \tfrac12\sum_\sigma\langle\text{cs}|[a^\dagger_{q\sigma},[a_{p\sigma},\
 f_{pq} = h_{pq} + \sum_i(2g_{pqii} - g_{piiq})\qquad(10.3.24).
 $$
 
-**Not unique.** Any two-electron term added to the occupied-occupied or virtual-virtual blocks satisfies both requirements equally well. HJO justify their choice through the diagonal elements:
+**Not unique.** Any two-electron term added to the occupied-occupied or virtual-virtual blocks satisfies both requirements equally well. The choice is justified by the diagonal elements:
 
 - **Occupied:** $f_{ii} = E^{\text{HF}} - E(\text{electron removed from }i)$.
 - **Virtual:** $f_{aa} = E(\text{electron added to }a) - E^{\text{HF}}$.
 
 These are the Koopmans energies of [[koopmans-theorem]].
 
-**Two ways to fix the orbitals (HJO Sec. 10.3.5).**
+**Two ways to fix the orbitals.**
 
 | Condition | Rotations used | Number of parameters | What it fixes |
 |---|---|---:|---|
@@ -147,7 +157,7 @@ $$
 - **First-order picture.** $E^{\text{HF}} = 2\sum_i\varepsilon_i + \langle\hat\Phi\rangle + h_{\text{nuc}}$: the HF energy is the sum of orbital energies corrected to first order in $\hat\Phi$.
 - **Size of the correction.** Since $2\sum_i\varepsilon_i$ counts the electron repulsion twice, $\langle\hat\Phi\rangle = -V_{ee}$. This is not a small correction.
 
-**Hund's rule for one excitation (HJO Eqs. 10.4.21-10.4.23).** With canonical orbitals,
+**Hund's rule for one excitation.** With canonical orbitals,
 
 $$
 {}^1E_{ai} = E^{\text{HF}} + \varepsilon_a - \varepsilon_i + 2g_{aiia} - g_{aaii},\qquad
@@ -156,7 +166,7 @@ $$
 
 The splitting $2g_{aiia} = 2(ai|ia)$ is an exchange integral, positive because the ERI matrix is positive definite ([[multipole-methods-and-integral-screening]]). So the singlet lies above the triplet.
 
-!!! example "Water, RHF/cc-pVDZ at HJO's reference geometry (computed for this note)"
+!!! example "Water, RHF/cc-pVDZ at the reference geometry (computed for this note)"
     **Geometry.** $R_{\text{OH}}$ = 1.84345 bohr, HOH = 110.565°.
 
     - **Energies.** $E^{\text{HF}} = -76.024039$, $2\sum_i\varepsilon_i = -47.227167$, $h_{\text{nuc}} = 9.009355$, $V_{ee} = 37.806224$ $E_h$.
@@ -167,3 +177,7 @@ The splitting $2g_{aiia} = 2(ai|ia)$ is an exchange integral, positive because t
 ## Source
 
 Helgaker, Jørgensen and Olsen, *Molecular Electronic-Structure Theory* (Wiley, Chichester, 2000), Secs. 10.1-10.4, pp. 433-453, Eqs. (10.1.1)-(10.4.28), Exercises 10.2-10.3. The numbers were computed for this note with PySCF 2.14.
+
+Book items referred to in the text (HJO): Sec. 10.1 (The wave function as a rotated CSF); Eqs. 10.2.29-10.2.31 (Size-extensivity, and why the HF weight vanishes); Sec. 10.3.5 (The Fock operator and the canonical conditions); Eqs. 10.4.21-10.4.23 (Orbital energies, the HF energy and the fluctuation potential).
+
+The redundancy definition is Helgaker, Jørgensen and Olsen, Eq. (10.1.10); the largest-overlap property of dropping redundant parameters is their Exercise 10.2; the requirements on the Fock operator and its choice are their Sec. 10.3. The water geometry is their reference geometry.

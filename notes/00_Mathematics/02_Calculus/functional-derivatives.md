@@ -13,6 +13,16 @@ order: 80
 date: 2026-11-26
 ---
 
+## Introduction
+
+Density functional theory writes the energy of a molecule as a functional of the electron density $\rho(\mathbf r)$: one number determined by a whole function. To minimize it we need its "gradient" with respect to that function, the **functional derivative**.
+
+**The familiar picture.** For a function of many variables, the gradient lists how much the function changes per unit change of each variable. A density has a value at every point in space, so it is like a vector with infinitely many components, one per point. The functional derivative $\delta F/\delta\rho(\mathbf r)$ is how much $F$ changes per unit change of $\rho$ at the point $\mathbf r$.
+
+**How this note gets there.** It defines the functional derivative, collects rules and standard results (local and gradient-dependent functionals, the Coulomb energy), takes derivatives with respect to orbitals, derives the stationarity condition of DFT, and works an example.
+
+## Units and notation
+
 Atomic units. $\rho(\mathbf r)$ is a density (or any function on $\mathbb R^3$), $F[\rho]$ a functional, and $\delta\rho(\mathbf r)$ a small change. Integrals without limits are over all space. The constants $C_F = \tfrac{3}{10}(3\pi^2)^{2/3} = 2.8712$ and $C_x = \tfrac34(3/\pi)^{1/3} = 0.7386$ are the Thomas–Fermi and Dirac (LDA) exchange constants for a spin-unpolarized density.
 
 ## Definition

@@ -13,13 +13,25 @@ order: 40
 date: 2026-11-25
 ---
 
-Real functions. $d\tau = dx\,dy\,dz$ is the volume element, as in Arfken.
+## Introduction
+
+The derivative tells how fast a quantity changes; the integral adds up its changes, or more generally adds up a quantity spread over a range. Total probability, the average position of a particle, the overlap of two orbitals, the energy of a charge distribution: in quantum chemistry nearly every number of interest is an integral.
+
+**The familiar picture.** To find the area of an irregular field, cut it into thin strips, approximate each by a rectangle, and add them up. The thinner the strips, the better the estimate; the **definite integral** is the limit of that sum.
+
+**The result.** The **fundamental theorem of calculus** connects the two halves of calculus: integrating a derivative gives back the change in the original function. Integrals can therefore be found by running differentiation backwards, helped by a few techniques (substitution, integration by parts, partial fractions). Integrals over infinite ranges, such as the normalization of a wave function, need care about convergence, and the **Gamma function**, which generalizes the factorial, appears in many atomic integrals.
+
+**How this note gets there.** It defines the definite integral, collects the main techniques, treats improper integrals, introduces the Gamma and Beta functions, extends to multiple integrals, and works examples.
+
+## Units and notation
+
+Real functions. $d\tau = dx\,dy\,dz$ is the volume element.
 
 ## The definite integral
 
 **Riemann sums.** Divide $[a, b]$ into subintervals of widths $\Delta x_k$ and pick a point $\xi_k$ in each. If the sums $\sum_kf(\xi_k)\Delta x_k$ tend to the same limit as the largest width tends to zero, whatever the choice of points, that limit is $\int_a^bf(x)\,dx$. Every continuous function on a closed interval is integrable, and so is every bounded function with finitely many discontinuities.
 
-**Properties.** Linearity; additivity $\int_a^b + \int_b^c = \int_a^c$; $\int_b^a = -\int_a^b$; monotonicity ($f\le g\Rightarrow\int f\le\int g$); and $|\int f|\le\int|f|$. The mean value theorem for integrals: for continuous $f$ there is a $\xi\in[a, b]$ with $\int_a^bf\,dx = f(\xi)(b - a)$ (Arfken Eq. 5.84).
+**Properties.** Linearity; additivity $\int_a^b + \int_b^c = \int_a^c$; $\int_b^a = -\int_a^b$; monotonicity ($f\le g\Rightarrow\int f\le\int g$); and $|\int f|\le\int|f|$. The mean value theorem for integrals: for continuous $f$ there is a $\xi\in[a, b]$ with $\int_a^bf\,dx = f(\xi)(b - a)$.
 
 **Fundamental theorem of calculus.** If $f$ is continuous, $F(x) = \int_a^xf(t)\,dt$ is differentiable with $F' = f$; and if $G' = f$, then
 
@@ -64,7 +76,7 @@ With fixed limits only the first term remains. Applied to $\int e^{-\alpha x^2}d
 
 ## The Gamma and Beta functions
 
-**Definition.** For $\mathrm{Re}\,z > 0$ (Arfken Sec. 8.1),
+**Definition.** For $\mathrm{Re}\,z > 0$,
 
 $$
 \Gamma(z) = \int_0^\infty t^{z-1}e^{-t}\,dt,\qquad \Gamma(z + 1) = z\,\Gamma(z),\qquad \Gamma(n + 1) = n!,\qquad \Gamma(\tfrac12) = \sqrt\pi .
@@ -79,7 +91,7 @@ $$
 \int_0^\infty r^ne^{-\zeta r}dr = \frac{n!}{\zeta^{n+1}},\qquad \int_0^\infty r^ne^{-\alpha r^2}dr = \frac{\Gamma\big(\frac{n+1}2\big)}{2\alpha^{(n+1)/2}} .
 $$
 
-**Beta function.** $B(p, q) = \int_0^1t^{p-1}(1 - t)^{q-1}dt = \Gamma(p)\Gamma(q)/\Gamma(p + q)$ (Arfken Sec. 8.4). It gives the angular integrals $\int_0^{\pi/2}\sin^{2p-1}\theta\cos^{2q-1}\theta\,d\theta = \tfrac12B(p, q)$.
+**Beta function.** $B(p, q) = \int_0^1t^{p-1}(1 - t)^{q-1}dt = \Gamma(p)\Gamma(q)/\Gamma(p + q)$. It gives the angular integrals $\int_0^{\pi/2}\sin^{2p-1}\theta\cos^{2q-1}\theta\,d\theta = \tfrac12B(p, q)$.
 
 ## Multiple integrals
 
@@ -119,3 +131,5 @@ with the Jacobian of [[differential-calculus]]. Standard cases:
 ## Source
 
 Arfken and Weber, *Mathematical Methods for Physicists* (Elsevier, 2005), Sec. 1.10 (vector integration), Sec. 5.6 (mean value theorem of integral calculus), Secs. 8.1 and 8.4 (Gamma and Beta functions). The Riemann construction, the integration techniques and the Leibniz rule are standard calculus, written for this note. Calculations in `Claude outputs/part0_math_batchE.py`, section A.
+
+Book items referred to in the text (Arfken): Eq. 5.84 (The definite integral); Sec. 8.1 (The Gamma and Beta functions); Sec. 8.4 (The Gamma and Beta functions).
