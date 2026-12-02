@@ -1,103 +1,91 @@
 ---
 id: numerical-integration-of-odes
-title: Numerical integration of ordinary differential equations - Euler and Runge-Kutta methods, local and global error, order, adaptive step control, stability regions, stiffness and implicit methods
-summary: A one-step method advances y' = f(t, y) by approximating the Taylor series of y(t + h). Euler keeps the first-order term and has global error O(h). Runge–Kutta methods combine several evaluations of f per step to match more Taylor terms without derivatives of f: RK2 is O(h²), the classical RK4 O(h⁴). Embedded pairs estimate the local error and adapt the step to a tolerance. Accuracy is not the only constraint. For y' = λy, an explicit method is stable only if hλ lies in a bounded region, so a fast decay forces tiny steps long after it has died out: stiffness. Implicit methods (backward Euler, BDF, Radau) are stable for any step on decaying modes, at the price of a linear solve per step. General-purpose integrators also slowly drift in the energy of a Hamiltonian system. That motivates the symplectic integrators used in molecular dynamics. Worked examples: measured orders, adaptive steps, a stiff consecutive reaction, the explicit stability limit, and RK4 energy drift.
+title: Stiffness, implicit methods and choosing an ODE solver
+summary: The accuracy of an ODE integrator is set by its order, but the largest usable step is often set by stability. For y' = λy every explicit method has a bounded stability region, so a system with decay rates much faster than the time scale of interest (stiff) forces tiny steps long after the fast modes have died out. Implicit methods (backward Euler, BDF, Radau IIA) are stable for any step on decaying modes, at the price of a Newton solve with the Jacobian at each step. General-purpose integrators also drift slowly in the energy of a Hamiltonian system, which motivates symplectic integrators for dynamics. The note ends with a guide to choosing a solver: explicit Runge–Kutta pairs for non-stiff problems, Adams methods when f is expensive and smooth, BDF or Radau for stiff problems, and symplectic methods for long Hamiltonian runs. Worked examples: a stiff consecutive reaction, the explicit stability limit, and RK4 energy drift.
 status: in-progress
 kind: theory
 level: intermediate
-tags: [ode-integration, euler-method, runge-kutta, rk4, local-error, global-error, order-of-accuracy, adaptive-step-size, embedded-runge-kutta, stability-region, stiffness, implicit-euler, bdf, kinetics]
-prerequisites: [first-order-differential-equations, taylor-and-maclaurin-expansions, floating-point-and-numerical-error]
-related: [velocity-verlet-and-symplectic-integration, second-order-linear-differential-equations, laplace-transform, gaussian-quadrature]
-key: rk4
+tags: [ode-integration, stiffness, stability-region, implicit-euler, bdf, radau, a-stability, implicit-methods, newton-iteration, energy-drift, ode-solver-choice, kinetics]
+prerequisites: [runge-kutta-methods, linear-multistep-methods]
+related: [euler-methods-and-convergence, velocity-verlet-and-symplectic-integration, first-order-differential-equations, laplace-transform]
+key: bestab
 order: 40
-date: 2026-11-26
+date: 2026-12-02
 ---
 
 ## Introduction
 
-Few differential equations can be solved exactly, so most are solved step by step on a computer: from the state at one time, estimate the state a short time later, and repeat. Molecular dynamics, chemical kinetics and wave-packet propagation all work this way.
+The previous notes built explicit integrators of increasing order and showed how to control their accuracy. Accuracy, however, is not always what limits the step. In chemical kinetics, in electronic dynamics coupled to nuclei, and in discretized diffusion, the equations contain processes on wildly different time scales, and explicit methods then need absurdly small steps for reasons that have nothing to do with accuracy.
 
-**The familiar picture.** Navigating by dead reckoning: from your current position, speed and heading, work out where you will be in ten minutes, then repeat. Small errors at each step add up, and shorter steps help, at a cost.
+**The familiar picture.** Filming a snail crawling past a hummingbird's feeder: the hummingbird leaves within a second, but if the camera's frame rate is tied to the fastest thing that was ever in the scene, the snail's hour-long journey costs millions of frames.
 
-**The result.** The simplest method (Euler's) uses only the current slope; its error shrinks only in proportion to the step size. **Runge–Kutta** methods sample the slope several times within each step and are far more accurate for the same work. Two further issues decide which method to use: **stiffness**, when the equation contains very fast and very slow processes together, and long-time behaviour, where methods that respect the structure of Hamiltonian mechanics conserve energy far better.
+**The result.** A problem is **stiff** when its fastest decay rate is much larger than the rate at which the solution of interest changes. Every explicit method is then limited by its bounded **stability region**. **Implicit methods**, which evaluate the right-hand side at the new time and solve for it, can be stable for any step on decaying modes (**A-stability**). A separate long-time issue arises for Hamiltonian systems, where non-symplectic methods **drift** in energy. Together these considerations, plus cost and smoothness, decide which solver to use.
 
-**How this note gets there.** It derives one-step methods and their errors, discusses stability and stiffness, examines long-time behaviour for Hamiltonian systems, and works examples.
+**How this note gets there.** It recalls the one-step and multistep methods, analyses stability on the test equation, defines stiffness, introduces implicit methods, discusses long-time behaviour, and closes with a guide to solver choice and worked examples.
 
-## Units and notation
+## The methods so far
 
-Initial value problem $y' = f(t, y)$, $y(t_0) = y_0$, with $y$ a scalar or a vector; step $h$, $t_n = t_0 + nh$, $y_n\approx y(t_n)$. A higher-order equation is first written as a first-order system, as in $q'' = F(q)/m$ with $(q, p)$ ([[first-order-differential-equations]]).
+- **Euler methods** and the convergence argument (local error $O(h^{p+1})$, global error $O(h^p)$, round-off floor): [[euler-methods-and-convergence]].
+- **Runge–Kutta methods**, their order conditions, stability functions and embedded pairs with adaptive steps: [[runge-kutta-methods]].
+- **Linear multistep methods** (Adams, BDF), zero-stability and Dahlquist's barriers: [[linear-multistep-methods]].
 
-## One-step methods and their error
-
-**Euler's method.** Keep the first two terms of the Taylor series $y(t + h) = y + hy' + \tfrac12h^2y'' + \cdots$ ([[taylor-and-maclaurin-expansions]]):
-
-$$
-y_{n+1} = y_n + hf(t_n, y_n) .
-$$
-
-**Local and global error.**
-
-- **Local error.** The error made in one step from exact data is $O(h^{p+1})$ for a method of order $p$; for Euler it is $\tfrac12h^2y''$.
-- **Global error.** Over a fixed interval, $T/h$ local errors accumulate, propagated by the equation's own stability, so the global error is $O(h^p)$. Euler is first order: halving $h$ halves the error.
-- **Round-off.** It adds an error growing like $\varepsilon/h$ per step, so very small steps do not help ([[floating-point-and-numerical-error]]).
-
-**Runge–Kutta methods.** Evaluate $f$ at several points inside the step and combine the slopes so that the result matches the Taylor series to higher order, without derivatives of $f$. The classical fourth-order method:
-
-$$
-\begin{aligned}
-k_1 &= f(t_n, y_n), & k_2 &= f\big(t_n + \tfrac h2, y_n + \tfrac h2k_1\big),\\
-k_3 &= f\big(t_n + \tfrac h2, y_n + \tfrac h2k_2\big), & k_4 &= f(t_n + h, y_n + hk_3),\\
-y_{n+1} &= y_n + \tfrac h6(k_1 + 2k_2 + 2k_3 + k_4) .
-\end{aligned}
-\label{rk4}
-$$
-
-**Related schemes.**
-
-- **Order 2.** The two-stage methods (Heun's, the midpoint rule) are second order.
-- **Relation to quadrature.** For $f$ depending on $t$ only, RK4 reduces to Simpson's rule ([[gaussian-quadrature]]).
-- **Multistep methods** (Adams–Bashforth, Adams–Moulton) reuse past values of $f$ instead of extra stages.
-
-**Adaptive steps.** An embedded pair, such as the Dormand–Prince 5(4) behind `RK45`, computes two estimates of different order from the same stages. Their difference estimates the local error, and the step is enlarged where the solution is smooth and shrunk where it changes fast. The user sets a tolerance, not a step size.
+Notation as there: $y' = f(t, y)$, step $h$, test equation $y' = \lambda y$ with $z = h\lambda$.
 
 ## Stability and stiffness
 
-**The test equation.** Apply a method to $y' = \lambda y$ with $\mathrm{Re}\,\lambda < 0$, whose exact solution decays. Each step multiplies $y$ by an amplification factor $R(h\lambda)$. For Euler, $R = 1 + h\lambda$. The numerical solution decays only if $|R(h\lambda)| < 1$, which defines the method's **stability region** in the complex $h\lambda$ plane. For explicit Euler it is the disc $|1 + h\lambda| < 1$: on the real axis, $h < 2/|\lambda|$. For RK4 the real interval is $h|\lambda| < 2.785$. Every explicit method has a bounded stability region.
+**The test equation.** Applied to $y' = \lambda y$ with $\mathrm{Re}\,\lambda < 0$, whose exact solution decays, a one-step method multiplies $y$ by its stability function $R(z)$ at every step. The numerical solution decays only if $|R(z)| < 1$, which defines the **stability region**. For explicit Euler $R = 1 + z$, a disc of radius 1 around $-1$: on the real axis, $h < 2/|\lambda|$. For RK4 the real interval is $h|\lambda| < 2.785$. Every explicit method has a bounded stability region, because $R$ is a polynomial.
 
-**Stiffness.** A system is stiff when it contains decay rates much faster than the time scale of interest. The fast modes die out almost at once, but an explicit method must still keep $h|\lambda_{\rm max}|$ inside its stability region for the entire run. The step is then set by stability, not accuracy, and the integration costs about $|\lambda_{\rm max}|/|\lambda_{\rm min}|$ times more than accuracy alone would require. Examples:
+**Systems.** For $\mathbf y' = \mathbf A\mathbf y$ with $\mathbf A$ diagonalizable, each eigenvalue $\lambda_i$ gives an independent mode, and $h\lambda_i$ must lie in the stability region for every $i$. For a nonlinear system the eigenvalues of the Jacobian $\partial\mathbf f/\partial\mathbf y$ play this role locally.
+
+**Stiffness.** A system is stiff when it contains decay rates much faster than the time scale of interest. The fast modes die out almost at once, but an explicit method must still keep $h|\lambda_{\max}|$ inside its stability region for the entire run. The step is then set by stability, not accuracy, and the integration costs about $|\lambda_{\max}|/|\lambda_{\min}|$ times more than accuracy alone would require. Examples:
 
 - chemical kinetics with fast pre-equilibria;
 - radical chain mechanisms;
 - the electronic and nuclear time scales in Ehrenfest dynamics;
 - diffusion equations on fine grids, where the fastest mode scales as $1/\Delta x^2$.
 
-**Implicit methods.** Backward Euler evaluates $f$ at the new point:
+A practical symptom: an adaptive explicit solver takes many small steps through a stretch where the solution is visibly smooth.
+
+## Implicit methods
+
+**Backward Euler** evaluates $f$ at the new point:
 
 $$
-y_{n+1} = y_n + hf(t_{n+1}, y_{n+1}),\qquad R(h\lambda) = \frac1{1 - h\lambda} .
+y_{n+1} = y_n + hf(t_{n+1}, y_{n+1}),\qquad R(z) = \frac1{1 - z} .
+\label{bestab}
 $$
 
-$|R| < 1$ for every $h > 0$ when $\mathrm{Re}\,\lambda < 0$ (A-stability). Each step needs the solution of a (nonlinear) system, with a Newton iteration using the Jacobian $\partial f/\partial y$. Production stiff solvers use higher-order implicit families: backward differentiation formulas (BDF, as in Gear's method) and implicit Runge–Kutta (Radau IIA). Backward Euler itself is only first order.
+$|R| < 1$ for every $h > 0$ when $\mathrm{Re}\,\lambda < 0$: the method is **A-stable**. Moreover $R(z)\to0$ as $z\to-\infty$ (**L-stability**), so very fast modes are damped in a single step instead of oscillating. The trapezoid rule is A-stable but has $R\to-1$, so stiff components flip sign from step to step without decaying.
+
+**The price.** Each step requires solving $\mathbf y_{n+1} - h\mathbf f(t_{n+1}, \mathbf y_{n+1}) = \mathbf y_n$, by Newton's method with the matrix $\mathbf I - h\,\partial\mathbf f/\partial\mathbf y$. Production codes reuse the Jacobian and its factorization over many steps. Simple fixed-point iteration would converge only for $|h\lambda|\lesssim1$, defeating the purpose.
+
+**Higher order.** Backward Euler is only first order. Stiff solvers use:
+
+- **BDF** methods of orders 1–5 ([[linear-multistep-methods]]): cheap per step, stable in a wedge around the negative real axis; BDF1 and BDF2 are A-stable.
+- **Implicit Runge–Kutta**, especially Radau IIA (order 5 with three stages): L-stable, more expensive per step, robust for very stiff or oscillatory-stiff problems.
+- **Rosenbrock methods**, which linearize the implicit stages so that each step needs only linear solves.
 
 ## Long-time behaviour of Hamiltonian systems
 
-**Energy drift.** A general-purpose integrator has no reason to respect the structure of Hamilton's equations. For an oscillator, RK4 damps the motion slightly at every step. The energy drifts steadily downward, by an amount that grows linearly in time. Over the millions of steps of a molecular-dynamics run this is unacceptable, even though each step is very accurate. Symplectic integrators, whose energy error stays bounded for exponentially long times, are the subject of [[velocity-verlet-and-symplectic-integration]].
+**Energy drift.** A general-purpose integrator has no reason to respect the structure of Hamilton's equations. For an oscillator RK4 has $|R(i\omega h)| < 1$ ([[runge-kutta-methods]]), so it damps the motion slightly at every step. The energy drifts steadily downward, by an amount that grows linearly in time. Over the millions of steps of a molecular-dynamics run this is unacceptable, even though each step is very accurate. Symplectic integrators, whose energy error stays bounded for exponentially long times, are the subject of [[velocity-verlet-and-symplectic-integration]]; the first-order prototype, symplectic Euler, is in [[euler-methods-and-convergence]].
+
+## Choosing a solver
+
+| situation | method | SciPy `solve_ivp` |
+|---|---|---|
+| non-stiff, moderate accuracy | explicit RK pair, order 5(4) | `RK45` |
+| non-stiff, loose tolerance or cheap $f$ | explicit RK pair, order 3(2) | `RK23` |
+| non-stiff, very tight tolerance | high-order RK pair | `DOP853` |
+| expensive, smooth $f$ | Adams predictor–corrector (variable order) | `LSODA` (non-stiff mode) |
+| stiff | BDF or Radau IIA, with Jacobian | `BDF`, `Radau` |
+| stiffness unknown or changing | automatic switching | `LSODA` |
+| long Hamiltonian dynamics | symplectic, fixed step | velocity Verlet (not in `solve_ivp`) |
+
+Two practical rules: always pass the Jacobian (or its sparsity pattern) to a stiff solver when it is cheap to form; and test a result by tightening the tolerance by a factor of 10 and checking that it changes by about that factor times the tolerance.
 
 ## Worked examples
 
-!!! example "Orders, adaptivity, stiffness and drift (computed for this note)"
-    **Observed orders.** For $y' = -y + \sin t$, $y(0) = 1$, the global error at $t = 1$ for $h = 0.1$, 0.05, 0.025:
-
-    | method | errors | observed order |
-    |---|---|---|
-    | Euler | $3.35\times10^{-2}$, $1.63\times10^{-2}$, $8.07\times10^{-3}$ | 1.04, 1.02 |
-    | RK2 (Heun) | $8.70\times10^{-4}$, $2.06\times10^{-4}$, $5.03\times10^{-5}$ | 2.07, 2.04 |
-    | RK4, Eq. [[#rk4]] | $4.56\times10^{-7}$, $2.68\times10^{-8}$, $1.62\times10^{-9}$ | 4.09, 4.04 |
-
-    At $t = 2$ the RK4 orders come out between 2.8 and 3.8. There the leading error coefficient happens to pass through zero. Measured orders should always be checked at more than one time.
-
-    **Adaptive steps.** `RK45` with relative tolerance $10^{-8}$ covers $t\in[0, 20]$ in 197 steps, between 0.009 and 0.148 long, with final error $6\times10^{-10}$.
-
+!!! example "Stiffness and drift (computed for this note)"
     **A stiff consecutive reaction.** $A\to B$ ($k_1 = 10^4$), $B\to C$ ($k_2 = 1$), integrated to $t = 5$ with tolerance $10^{-6}$:
 
     | method | steps | evaluations of $f$ | error in $[B](5)$ |
@@ -108,10 +96,10 @@ $|R| < 1$ for every $h > 0$ when $\mathrm{Re}\,\lambda < 0$ (A-stability). Each 
 
     The explicit method spends nearly all its steps resolving a decay that ended at $t\approx10^{-3}$.
 
-    **The stability limit.** Explicit Euler with $h = 1.9\times10^{-4}$, just under $2/k_1$, gives $[A](0.02)\approx-2\times10^{-5}$ (oscillating, but bounded). With $h = 2.1\times10^{-4}$ it gives $-8.6\times10^3$. Backward Euler with $h = 0.1$, 500 times the explicit limit, is stable and gives $[B](5) = 0.00852$ against the exact 0.00674: stable, but first-order accurate.
+    **The stability limit.** Explicit Euler with $h = 1.9\times10^{-4}$, just under $2/k_1$, gives $[A](0.02)\approx-2\times10^{-5}$ (oscillating, but bounded). With $h = 2.1\times10^{-4}$ it gives $-8.6\times10^3$. Backward Euler, Eq. [[#bestab]], with $h = 0.1$, 500 times the explicit limit, is stable and gives $[B](5) = 0.00852$ against the exact 0.00674: stable, but first-order accurate.
 
     **RK4 energy drift.** Harmonic oscillator, $\omega = 1$, $h = 0.2$: the energy falls from 0.5 to 0.497794 after 5000 steps ($t = 1000$) and to 0.478371 after 50 000 steps. The drift is steady and grows linearly in time.
 
 ## Source
 
-Standard numerical analysis of ODEs (Runge–Kutta methods, embedded pairs, stability regions, stiffness, BDF and Radau methods), written and checked here. Arfken and Weber, *Mathematical Methods for Physicists* (Elsevier, 2005), Sec. 9.2, covers the analytic methods for first-order equations, not their numerical integration. The solvers used are `scipy.integrate.solve_ivp` (RK45 = Dormand–Prince, Radau IIA order 5, variable-order BDF) and hand-written Euler, RK2 and RK4. Calculations in `Claude outputs/part0_math_batchG.py`, section C.
+Standard numerical analysis of stiff ODEs (stability regions, A- and L-stability, BDF, Radau and Rosenbrock methods), written and checked here. Arfken and Weber, *Mathematical Methods for Physicists* (Elsevier, 2005), Sec. 9.2, covers the analytic methods for first-order equations, not their numerical integration. The solvers used are `scipy.integrate.solve_ivp` (RK45 = Dormand–Prince, Radau IIA order 5, variable-order BDF) and hand-written Euler and RK4. Calculations in `Claude outputs/part0_math_batchG.py`, section C.

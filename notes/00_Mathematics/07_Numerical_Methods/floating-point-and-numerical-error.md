@@ -1,13 +1,13 @@
 ---
 id: floating-point-and-numerical-error
 title: Floating-point arithmetic and numerical error - machine epsilon, round-off, catastrophic cancellation, truncation error, the optimal finite-difference step, conditioning and stability, and Richardson extrapolation
-summary: A double-precision number carries about 16 significant digits, so every operation commits a relative error up to machine epsilon, 2.2 × 10⁻¹⁶. Round-off is harmless until two nearly equal numbers are subtracted. Then the relative error is amplified by the size of the cancellation, which ruins naive formulas such as (1 − cos x)/x² or the small root of a quadratic. Truncation error is the error of the approximation itself: Taylor terms dropped from a finite difference or quadrature rule. The two compete, so a finite-difference derivative has an optimal step near ε^{1/3}. Conditioning measures how a problem amplifies input errors, whatever the algorithm; stability measures whether an algorithm adds more than necessary. A linear solve loses about log₁₀ κ digits. Richardson extrapolation cancels the leading truncation error. Worked examples for each effect, including the Hilbert matrix and Kahan summation.
+summary: A double-precision number carries about 16 significant digits, so every operation commits a relative error up to machine epsilon, 2.2 × 10⁻¹⁶. Round-off is harmless until two nearly equal numbers are subtracted. Then the relative error is amplified by the size of the cancellation, which ruins naive formulas such as (1 − cos x)/x² or the small root of a quadratic. Truncation error is the error of the approximation itself: Taylor terms dropped from a finite difference or quadrature rule. The two compete, so a finite-difference derivative has an optimal step near ε^{1/3}. Conditioning measures how a problem amplifies input errors, whatever the algorithm; stability measures whether an algorithm adds more than necessary. A linear solve loses about log₁₀ κ digits. Richardson extrapolation, which cancels the leading truncation error, has its own note. Worked examples for each effect, including the Hilbert matrix and Kahan summation.
 status: in-progress
 kind: theory
 level: introductory
 tags: [floating-point, machine-epsilon, round-off-error, catastrophic-cancellation, truncation-error, finite-difference, optimal-step, condition-number, numerical-stability, richardson-extrapolation, kahan-summation, ieee-754]
 prerequisites: [taylor-and-maclaurin-expansions, matrices-and-determinants]
-related: [error-analysis-and-propagation-of-uncertainty, floating-point-and-eigenvalue-perturbation, differential-calculus, integral-calculus, asymptotic-expansions, matrix-eigenvalue-problem]
+related: [finite-difference-derivatives, richardson-extrapolation, error-analysis-and-propagation-of-uncertainty, floating-point-and-eigenvalue-perturbation, differential-calculus, integral-calculus, asymptotic-expansions, matrix-eigenvalue-problem]
 key: fdopt
 order: 10
 date: 2026-11-25
@@ -78,7 +78,7 @@ $$
 
 For the forward difference, $h_{\rm opt}\sim\sqrt\varepsilon\approx10^{-8}$ and the best error is about $10^{-8}$. Finite-difference gradients and Hessians of SCF energies need the SCF converged far tighter than the step, or the round-off term dominates.
 
-**Richardson extrapolation.** If $A(h) = A + ch^p + O(h^{p+1})$, then $\frac{2^pA(h/2) - A(h)}{2^p - 1}$ removes the $h^p$ term. Applied to the trapezoid rule ($p = 2$) it gives Simpson's rule, and repeated it gives Romberg integration. The same idea extrapolates basis-set energies to the complete-basis limit.
+**Richardson extrapolation.** Because the truncation error has a known power of $h$, results at two steps can be combined to cancel its leading term; see [[richardson-extrapolation]]. Finite-difference formulas of higher order, and their optimal steps, are in [[finite-difference-derivatives]].
 
 ## Conditioning and stability
 
