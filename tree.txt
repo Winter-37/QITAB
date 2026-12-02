@@ -60,8 +60,8 @@
   13_Multiconfigurational_Methods
   14_Comparing_and_Calibrating_Methods
   15_Analytic_Energy_Derivatives
-  16_Molecular_Properties_and_Potential_Energy_Surfaces
-  17_Greens_Functions_and_Propagators
+  16_Greens_Functions_and_Propagators
+  17_Molecular_Properties_and_Potential_Energy_Surfaces
   18_Excited_States_and_Nonadiabatic_Theory
   19_Quantum_Embedding
   20_Stochastic_and_Tensor_Network_Methods
@@ -99,6 +99,7 @@
   05_High_Performance_Computing
   06_Scientific_Programming
   07_Software_Development
+  08_Molecular_Simulation
 08_Research_and_Literature
   01_Books
   02_Review_Papers

@@ -347,6 +347,9 @@ LOCATION = re.compile(r"\b(Secs?|Sections?|Chs?|Chap|Chapters?|Appendix|App)\.?\
 DOI = re.compile(r"(?:doi:\s*|https?://(?:dx\.)?doi\.org/)(10\.\d{4,9}/[^\s,;)\]]+)", re.I)
 
 
+NAME_PARTICLES = ("van", "der", "den", "de", "von", "du", "la", "le")  # lower-case parts of surnames: van der Eerden
+
+
 def name_run(head):
     """The run of author names that ends a piece of text: 'drawn from T. D. Crawford and H. F. Schaefer'
     gives 'T. D. Crawford and H. F. Schaefer'. Scans words backwards (no regex backtracking)."""
@@ -355,11 +358,11 @@ def name_run(head):
     while i > 0:
         w = words[i - 1]
         core = w.rstrip(",")
-        if w.endswith((":", ";")) or not (core in ("and", "et", "al.", "al") or core[:1].isupper()):
+        if w.endswith((":", ";")) or not (core in ("and", "et", "al.", "al") or core in NAME_PARTICLES or core[:1].isupper()):
             break
         i -= 1
     run = words[i:]
-    while run and run[0].rstrip(",") in ("and", "et", "al.", "al"):
+    while run and run[0].rstrip(",") in ("and", "et", "al.", "al") + NAME_PARTICLES:
         run = run[1:]
     return " ".join(run).rstrip(",") if run else ""
 

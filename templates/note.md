@@ -31,9 +31,12 @@ order: 999
 date: {{date}}
 ---
 
-## Overview
+## Introduction
 
-What is this, what problem does it address, and why does it matter? Two or three sentences.
+Ease the reader in before any notation (see CLAUDE.md, "Introduction first"): what this is and why it
+matters, the problem that forces it, the familiar or classical picture first, the result in words, then
+**How this note gets there.** with the note's steps in order. About 250 words for a foundational note,
+80-150 for an advanced one.
 
 ## Notation and definitions
 
