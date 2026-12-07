@@ -119,7 +119,7 @@ $$
 
 All four are lines (dimensions $1,1,1,1$). In each plane the two lines are **perpendicular**: $(1,2)\cdot(-2,1)=0$ and $(2,1)\cdot(1,-2)=0$. That is no accident; it is the second half of the fundamental theorem. If the last entry changes from 2 to 3, the rank becomes 2, the column and row spaces become all of $\mathbb R^2$, and the two nullspaces shrink to $\{\mathbf 0\}$.
 
-![The four subspaces of A = [[2,4],[1,2]]. In the input space R², the row space (multiples of (1,2)) and the nullspace (multiples of (−2,1)) are perpendicular lines. In the output space R², the column space (multiples of (2,1)) and the left nullspace (multiples of (1,−2)) are perpendicular lines.](four-subspaces-rank-one.png)
+![The four subspaces of the rank-one matrix A with rows (2, 4) and (1, 2). In the input space R², the row space (multiples of (1,2)) and the nullspace (multiples of (−2,1)) are perpendicular lines. In the output space R², the column space (multiples of (2,1)) and the left nullspace (multiples of (1,−2)) are perpendicular lines.](four-subspaces-rank-one.png)
 
 ## Full rank: existence, uniqueness and one-sided inverses
 

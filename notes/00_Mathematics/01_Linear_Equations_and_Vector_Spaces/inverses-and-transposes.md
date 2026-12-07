@@ -280,7 +280,7 @@ Schur complements appear whenever a problem is split into a part that is kept an
 
 ## Where it leads
 
-The determinant, which appeared as $ad-bc$, is developed in [[matrices-and-determinants]], including the cofactor formula for $\mathbf A^{-1}$. One-sided inverses of rectangular matrices and the pseudoinverse belong to [[four-fundamental-subspaces]] and [[pseudoinverse-and-the-svd-subspaces]]. Symmetric and Hermitian matrices are the subject of the eigenvalue chapter ([[matrix-eigenvalue-problem]]), and symmetric matrices with positive pivots of [[positive-definite-matrices]]. Derivatives of $\mathbf A^{-1}$ with respect to a parameter are in [[matrix-calculus]].
+The determinant, which appeared as $ad-bc$, is developed in [[matrices-and-determinants]], and the cofactor formula for $\mathbf A^{-1}$ in [[determinant-formulas-cofactors-and-cramers-rule]]. One-sided inverses of rectangular matrices and the pseudoinverse belong to [[four-fundamental-subspaces]] and [[pseudoinverse-and-the-svd-subspaces]]. Symmetric and Hermitian matrices are the subject of the eigenvalue chapter ([[matrix-eigenvalue-problem]]), and symmetric matrices with positive pivots of [[positive-definite-matrices]]. Derivatives of $\mathbf A^{-1}$ with respect to a parameter are in [[matrix-calculus]].
 
 ## Check yourself
 
