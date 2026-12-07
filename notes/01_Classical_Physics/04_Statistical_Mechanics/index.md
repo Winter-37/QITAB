@@ -32,7 +32,7 @@ A macroscopic system is described by a handful of variables, yet its energy leve
 2. [[fluctuations-and-response-functions]]
 3. [[ergodicity-and-time-correlation-functions]]
 
-**Needs.** Hamiltonian mechanics, phase space and Liouville's theorem (Chapter 1); probability (Part 0, Chapter 8); Fourier transforms for the spectra (Part 0, Chapter 4).
+**Needs.** Hamiltonian mechanics, phase space and Liouville's theorem (Chapter 1); probability (Part 0, Chapter 9); Fourier transforms for the spectra (Part 0, Chapter 5).
 
 **Leads to.** Molecular simulation (Part 7), computational thermochemistry (Part 4, Chapter 17), and the quantum statistical mechanics of density operators (Part 2, Chapter 3).
 

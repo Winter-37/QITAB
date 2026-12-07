@@ -43,7 +43,7 @@ Every SCF iteration diagonalizes a Fock matrix in a non-orthogonal basis. Every 
 6. [[cholesky-and-generalized-eigenproblem]]
 7. [[choosing-a-symmetric-eigensolver]] (the synopsis)
 
-**Needs.** Part 0, Chapter 1 (Hermitian eigenproblem, spectral theorem, functions of matrices). For the generalized problem, the orthogonalization note of Part 4, Chapter 3 ([[basis-orthogonalization]]).
+**Needs.** Part 0, Chapter 2 (Hermitian eigenproblem, spectral theorem, functions of matrices). For the generalized problem, the orthogonalization note of Part 4, Chapter 3 ([[basis-orthogonalization]]).
 
 **Leads to.** Chapter 3 (iterative eigensolvers: Davidson and Lanczos need a dense solver for their subspace matrix). Chapter 5 (BLAS, memory hierarchy). Every SCF and CI code in Parts 4 and 6.
 

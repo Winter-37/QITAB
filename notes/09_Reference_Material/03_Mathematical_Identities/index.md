@@ -8,7 +8,7 @@ Identities used repeatedly in derivations, collected for look-up. Each one is st
 4. [[gaussian-integral-identities]] - Gaussian moments, the product theorem, the Boys function and the Coulomb energy of Gaussian charges.
 5. [[pauli-matrix-identities]] - Pauli algebra and Pauli strings for spin and qubits.
 
-**Needs.** Part 0, Chapter 1 (linear algebra) for the first three; second quantization (Part 4, Chapter 5) for the fermion identities.
+**Needs.** Part 0, Chapters 1 and 2 (linear algebra) for the first three; second quantization (Part 4, Chapter 5) for the fermion identities.
 
 **Leads to.** Analytic derivatives (Part 4, Chapter 15), molecular integrals (Part 4, Chapter 4) and qubit Hamiltonians (Part 6).
 

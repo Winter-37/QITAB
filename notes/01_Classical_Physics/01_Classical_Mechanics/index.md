@@ -33,7 +33,7 @@ The state of a classical system is a point in phase space, and its motion is a f
 2. [[hamiltonian-mechanics-and-phase-space]]
 3. [[numerical-solution-of-classical-systems]]
 
-**Needs.** Part 0: the calculus of variations (Chapter 2) and, for the third note, the ODE integrators of Chapter 7 ([[runge-kutta-methods]], [[velocity-verlet-and-symplectic-integration]]).
+**Needs.** Part 0: the calculus of variations (Chapter 3) and, for the third note, the ODE integrators of Chapter 8 ([[runge-kutta-methods]], [[velocity-verlet-and-symplectic-integration]]).
 
 **Leads to.** Statistical mechanics (Chapter 4), the Hamiltonian and commutators of quantum mechanics (Part 2), and molecular simulation (Part 7).
 

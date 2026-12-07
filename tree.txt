@@ -4,17 +4,18 @@
 # then run:  python3 build.py   (it also creates the matching folders inside notes/).
 # A leading number such as 04_ is shown as the folder number; names without one are fine too.
 00_Mathematics
-  01_Linear_Algebra
-  02_Calculus
-  03_Vector_Calculus
-  04_Series_and_Expansions
-  05_Complex_Analysis
-  06_Differential_Equations
-  07_Numerical_Methods
-  08_Probability_and_Statistics
-  09_Optimization
-  10_Tensor_Algebra
-  11_Group_Theory
+  01_Linear_Equations_and_Vector_Spaces
+  02_Eigenvalues_and_Matrix_Decompositions
+  03_Calculus
+  04_Vector_Calculus
+  05_Series_and_Expansions
+  06_Complex_Analysis
+  07_Differential_Equations
+  08_Numerical_Methods
+  09_Probability_and_Statistics
+  10_Optimization
+  11_Tensor_Algebra
+  12_Group_Theory
 01_Classical_Physics
   01_Classical_Mechanics
   02_Electromagnetism

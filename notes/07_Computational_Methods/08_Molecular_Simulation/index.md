@@ -22,9 +22,10 @@ Both need a potential-energy function cheap enough to evaluate millions of times
 3. **Constraints** (SHAKE, RATTLE) and **multiple time steps** (r-RESPA) for the fastest motions.
 4. **Periodic boundaries and cutoffs:** minimum image, truncated, shifted and force-shifted potentials, tail corrections.
 5. **Neighbour lists and cell lists**, which make the force calculation proportional to $N$.
-6. *(Planned)* Ewald summation, particle-mesh methods and reaction fields for electrostatics.
-7. *(Planned)* Thermostats and barostats; structure, diffusion and statistical errors from trajectories.
-8. *(Planned)* Monte Carlo: importance sampling, Metropolis, other ensembles; complete applications.
+6. **Long-range electrostatics:** Ewald summation, particle-mesh methods, truncation with neutralization and reaction fields.
+7. **Ensembles and analysis:** thermostats and barostats; structure, diffusion and statistical errors from trajectories.
+8. **Monte Carlo:** importance sampling, Metropolis and detailed balance, NPT and grand canonical moves.
+9. **Complete applications:** liquid argon against experiment, a box of rigid water, and size scales and models for nanoparticles, clusters and membranes.
 
 ## How to read it
 
@@ -36,9 +37,23 @@ Both need a potential-energy function cheap enough to evaluate millions of times
 4. [[multiple-time-step-integration]]
 5. [[periodic-boundary-conditions-and-cutoffs]]
 6. [[neighbour-lists-and-cell-lists]]
+7. [[ewald-summation]]
+8. [[particle-mesh-ewald-and-pppm]]
+9. [[reaction-field-and-spherical-truncation]]
+10. [[thermostats]]
+11. [[barostats]]
+12. [[radial-distribution-function-and-structure]]
+13. [[diffusion-msd-and-velocity-autocorrelation]]
+14. [[block-averaging-and-statistical-errors]]
+15. [[monte-carlo-integration-and-importance-sampling]]
+16. [[metropolis-algorithm-and-detailed-balance]]
+17. [[npt-and-grand-canonical-monte-carlo]]
+18. [[lennard-jones-argon-simulation]]
+19. [[water-box-simulation]]
+20. [[molecular-simulation-of-nano-and-bio-systems]]
 
-**Needs.** Lagrangian and Hamiltonian mechanics and the Liouville operator (Part 1, Chapter 1); ensembles, fluctuations and time-correlation functions (Part 1, Chapter 4); velocity Verlet and ODE integrators (Part 0, Chapter 7); the Born–Oppenheimer surface and intermolecular interactions (Part 4, Chapters 1, 14 and 17).
+**Needs.** Lagrangian and Hamiltonian mechanics and the Liouville operator (Part 1, Chapter 1); ensembles, fluctuations and time-correlation functions (Part 1, Chapter 4); velocity Verlet and ODE integrators (Part 0, Chapter 8); the Born–Oppenheimer surface and intermolecular interactions (Part 4, Chapters 1, 14 and 17).
 
 **Leads to.** Ab initio molecular dynamics and the simulation of reactive and quantum systems; force-field parameterization from electronic structure; periodic electronic structure (Part 4, Chapter 23, planned), which shares the Ewald method.
 
-**Planned sections:** Ewald summation; Particle-mesh Ewald and PPPM; Reaction field and spherical truncation; Thermostats; Barostats; Radial distribution function and structure; Diffusion, mean-square displacement and velocity autocorrelation; Block averaging and statistical errors; Monte Carlo integration and importance sampling; The Metropolis algorithm and detailed balance; NPT and grand-canonical Monte Carlo; Lennard-Jones argon simulation; Water box simulation; Molecular simulation of nano and bio systems.
+**Planned sections:** none at present.

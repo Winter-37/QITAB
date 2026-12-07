@@ -107,7 +107,7 @@ D = \frac13\int_0^\infty\langle\mathbf v_i(t)\cdot\mathbf v_i(0)\rangle dt = \li
 \label{diffusion}
 $$
 
-averaged over all particles. In one dimension the factors become 1 and 2. Shear viscosity and thermal conductivity follow the same pattern with the off-diagonal pressure tensor and the heat flux, which are collective quantities and therefore much noisier. Practical evaluation in simulations, including periodic boundaries and unwrapped coordinates, belongs with the molecular-dynamics analysis tools (Part 7).
+averaged over all particles. In one dimension the factors become 1 and 2. Shear viscosity and thermal conductivity follow the same pattern with the off-diagonal pressure tensor and the heat flux, which are collective quantities and therefore much noisier. Practical evaluation in simulations, including periodic boundaries, unwrapped coordinates and finite-size corrections, is in [[diffusion-msd-and-velocity-autocorrelation]].
 
 ## The statistical error of a time average
 
@@ -118,7 +118,7 @@ $$
 \label{statineff}
 $$
 
-The run contains about $n/2\tau_{\rm int}$ independent samples, and $2\tau_{\rm int}$ is the **statistical inefficiency**. Treating the samples as independent underestimates the error by $\sqrt{2\tau_{\rm int}}$. Block averaging estimates the same quantity without computing $\rho_k$; it is developed with the molecular-dynamics analysis tools in Part 7.
+The run contains about $n/2\tau_{\rm int}$ independent samples, and $2\tau_{\rm int}$ is the **statistical inefficiency**. Treating the samples as independent underestimates the error by $\sqrt{2\tau_{\rm int}}$. Block averaging estimates the same quantity without computing $\rho_k$: [[block-averaging-and-statistical-errors]].
 
 ## Worked examples
 

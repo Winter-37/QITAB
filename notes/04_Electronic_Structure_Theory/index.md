@@ -26,7 +26,7 @@ Reading the chapters in order follows this chain of problems and fixes. Each met
 
 ## How it connects to the rest
 
-- **Built on:** Part 2 (above all Chapters 3, 5, 7 and 8) and Part 0, Chapter 1.
+- **Built on:** Part 2 (above all Chapters 3, 5, 7 and 8) and Part 0, Chapters 1 and 2.
 - **Leads to:** Part 6, where the same Hamiltonian is mapped to qubits and solved with VQE, SQD and DMET with quantum solvers. The paper notes of Part 8 summarize the literature behind Chapters 15, 17 and 19.
 
 ## How to read it

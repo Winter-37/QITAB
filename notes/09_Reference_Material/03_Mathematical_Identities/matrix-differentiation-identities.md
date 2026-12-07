@@ -12,7 +12,7 @@ order: 30
 date: 2026-11-17
 ---
 
-This is the lookup table. The derivations, with worked examples, are in [[matrix-calculus]] and [[eigenvalue-and-eigenvector-derivatives]] (Part 0, Chapter 2).
+This is the lookup table. The derivations, with worked examples, are in [[matrix-calculus]] and [[eigenvalue-and-eigenvector-derivatives]] (Part 0, Chapter 3).
 
 $\mathbf A(x)$ depends smoothly on a real parameter $x$ (a nuclear coordinate, a field strength), and $\mathbf A' = \mathrm d\mathbf A/\mathrm dx$. Analytic-gradient theory is built from these rules.
 

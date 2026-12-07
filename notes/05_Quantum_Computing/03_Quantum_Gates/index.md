@@ -31,7 +31,7 @@ A quantum computation is a sequence of gates, unitaries acting on one or two qub
 
 **Path.** [[single-qubit-gates-and-rotations]], [[controlled-operations]], [[universal-gate-sets]].
 
-**Needs.** Chapter 2 ([[qubits-and-the-bloch-sphere]], [[multi-qubit-states-and-bell-states]]). Rotations and SU(2) (Part 2, Chapter 6). Matrix exponentials (Part 0, Chapter 1).
+**Needs.** Chapter 2 ([[qubits-and-the-bloch-sphere]], [[multi-qubit-states-and-bell-states]]). Rotations and SU(2) (Part 2, Chapter 6). Matrix exponentials (Part 0, Chapter 2).
 
 **Leads to.** Chapter 4 (circuits, measurement, teleportation) and Chapter 5 (algorithms).
 

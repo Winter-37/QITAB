@@ -38,4 +38,4 @@ Electronic-structure theory (Part 4) is quantum mechanics applied to electrons i
 
 **Electronic-structure route.** Chapters 1–5, then 7 and 8, then Part 4. Return to Chapter 6 (rotation groups, Wigner–Eckart theorem, time reversal) when spin coupling and symmetry become important. Return to Chapter 11 for spectroscopy and response. Chapters 9 and 10 can be left for later.
 
-The mathematics these chapters need is collected in Part 0: linear algebra (Chapter 1), Fourier transforms and the delta function (Chapter 2), and special functions (Chapter 3).
+The mathematics these chapters need is collected in Part 0: linear algebra (Chapters 1 and 2), Fourier transforms and the delta function (Chapter 5), and special functions (Chapter 7).

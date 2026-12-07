@@ -38,7 +38,7 @@ The principle has a limit: a good energy does not guarantee a good wave function
 
 **Path.** [[variational-principle]], [[variation-method]], [[linear-variation-method]], [[upper-bounds-and-interlacing]], then the applications [[helium-ground-state-variational]] (effective nuclear charge), [[hydrogen-molecule-ion-variational]] (the one-electron bond) and [[hydrogen-molecule-heitler-london]] (the two-electron bond, singlet against triplet).
 
-**Needs.** Chapter 3 (expansion in eigenstates) and Chapter 5 (helium, exchange symmetry). The Hermitian eigenvalue problem (Part 0, Chapter 1: [[matrix-eigenvalue-problem|the matrix eigenvalue problem]]).
+**Needs.** Chapter 3 (expansion in eigenstates) and Chapter 5 (helium, exchange symmetry). The Hermitian eigenvalue problem (Part 0, Chapter 2: [[matrix-eigenvalue-problem|the matrix eigenvalue problem]]).
 
 **Leads to.** Chapter 8 (perturbation theory, the other general approximation). Part 4, Chapters 2–3 (determinants and Hartree–Fock) and Chapter 9 (CI).
 

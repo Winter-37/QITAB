@@ -13,7 +13,7 @@ The chapter ends by moving from single states to ensembles. A density operator $
 
 ## Why it matters
 
-- **This is the language of every later chapter.** Matrix representations, changes of basis, commutators and eigenvalue problems are how Hartree–Fock, CI and coupled cluster are written. The function-space ideas here map directly onto the finite-basis linear algebra of Part 0, Chapter 1.
+- **This is the language of every later chapter.** Matrix representations, changes of basis, commutators and eigenvalue problems are how Hartree–Fock, CI and coupled cluster are written. The function-space ideas here map directly onto the finite-basis linear algebra of Part 0, Chapters 1 and 2.
 - **Hermiticity is not optional.** Real expectation values require Hermitian operators. Hermitian operators bring real eigenvalues, orthogonal eigenvectors and completeness, which make basis expansions possible.
 - **Compatibility decides what can be known together.** Observables that commute share eigenstates. For incompatible ones the Robertson inequality bounds the product of uncertainties. Quantum numbers are labels from a set of commuting observables.
 - **Density operators are unavoidable.** A subsystem of an entangled state, a thermal ensemble, or a noisy qubit has no state vector. The density operator is the general description, and reduced density matrices are its many-electron form.

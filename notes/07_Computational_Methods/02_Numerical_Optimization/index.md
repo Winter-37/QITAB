@@ -47,7 +47,7 @@ The cost of an optimization is the number of energy and gradient evaluations, an
 10. [[inexact-newton-and-newton-cg]]
 11. [[choosing-an-unconstrained-optimizer]] (the synopsis)
 
-**Needs.** Part 0, Chapter 1 (eigenvalues, positive definiteness) and Chapter 1 of this part (Cholesky factorization, for the exact trust-region step). Gradients and Hessians of molecular energies are in Part 4, Chapter 15.
+**Needs.** Part 0, Chapter 2 (eigenvalues, positive definiteness) and Chapter 1 of this part (Cholesky factorization, for the exact trust-region step). Gradients and Hessians of molecular energies are in Part 4, Chapter 15.
 
 **Leads to.** Chapter 3 (iterative solvers: linear CG, Krylov methods, DIIS, Broyden's method for nonlinear equations). Molecular geometry optimization in Part 4, Chapter 17 ([[geometry-optimization]]). Second-order SCF and MCSCF in Part 4, Chapters 7 and 13. The classical optimizer of VQE in Part 6.
 
@@ -57,6 +57,6 @@ The cost of an optimization is the number of energy and gradient evaluations, an
 
 **Checkpoint.** Show that a Wolfe step guarantees $\mathbf y^{\mathsf T}\mathbf s>0$, and that the BFGS update then stays positive definite. Then explain why a transition-state search cannot use BFGS as it stands.
 
-**Source.** Nocedal and Wright, *Numerical Optimization* (first edition, 1999), Chapters 2-9, with Levine Sec. 15.10 for the molecular context. Every number is checked by `Claude outputs/part7_ch2_numerical_optimization.py`. Constrained optimization and Lagrange multipliers (N&W Chs. 12-18) belong to Part 0, Chapter 9. Finite-difference and automatic differentiation (N&W Ch. 7) belong to Chapter 6 of this part.
+**Source.** Nocedal and Wright, *Numerical Optimization* (first edition, 1999), Chapters 2-9, with Levine Sec. 15.10 for the molecular context. Every number is checked by `Claude outputs/part7_ch2_numerical_optimization.py`. Constrained optimization and Lagrange multipliers (N&W Chs. 12-18) belong to Part 0, Chapter 10. Finite-difference and automatic differentiation (N&W Ch. 7) belong to Chapter 6 of this part.
 
 **Planned sections:** Rational-function (RFO, P-RFO) and eigenvector-following steps; Saddle-point searches and Bofill-type updates; Internal coordinates for molecules (Wilson B matrix, redundant and translation–rotation internals); Derivative-free and noise-tolerant optimizers; Nonlinear least squares (Gauss–Newton, Levenberg–Marquardt).
