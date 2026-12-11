@@ -2,7 +2,7 @@ Almost every calculation in this notebook ends in a system of linear equations.
 
 ## What this chapter is about
 
-Once a basis is chosen, every operator becomes a matrix and every state a column of numbers. This chapter builds the first half of the linear algebra the rest of the notebook uses: vectors, linear equations and how to solve them, matrices and their algebra, vector spaces, orthogonality and determinants. The second half, eigenvalues and the matrix decompositions built on them, is [[matrix-eigenvalue-problem|Chapter 2]]. Both chapters follow the storyline of Strang's *Linear Algebra and Its Applications* and are written for a reader meeting the subject for the first time: every idea appears first on a small example worked by hand, then in general, then with its proof.
+Once a basis is chosen, every operator becomes a matrix and every state a column of numbers. This chapter builds the first half of the linear algebra the rest of the notebook uses: vectors, linear equations and how to solve them, matrices and their algebra, vector spaces, orthogonality and determinants. The second half, eigenvalues and the matrix decompositions built on them, is [[eigenvalues-and-eigenvectors|Chapter 2]]. Both chapters follow the storyline of Strang's *Linear Algebra and Its Applications* and are written for a reader meeting the subject for the first time: every idea appears first on a small example worked by hand, then in general, then with its proof.
 
 The chapter has four stages:
 
@@ -23,7 +23,7 @@ Linear equations are the working core of quantum chemistry:
 
 ## Where it is used later
 
-- The eigenvalue chapter ([[matrix-eigenvalue-problem|Chapter 2]]), which needs elimination, inverses, subspaces and determinants.
+- The eigenvalue chapter ([[eigenvalues-and-eigenvectors|Chapter 2]]), which needs elimination, inverses, subspaces and determinants.
 - [[basis-orthogonalization|Löwdin and canonical orthogonalization]] and the [[rhf|Roothaan equations]] in Part 4, Chapter 3.
 - [[slater-determinants|Slater determinants]] in Part 4, Chapter 2.
 - Coupled-perturbed and Z-vector equations ([[cphf-closed-shell]], [[z-vector-method]]) in Part 4, Chapter 15.

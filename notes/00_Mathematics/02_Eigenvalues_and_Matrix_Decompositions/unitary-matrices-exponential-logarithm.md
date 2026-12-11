@@ -6,10 +6,11 @@ status: in-progress
 kind: theory
 level: intermediate
 tags: [matrix-exponential, unitary-matrix, orthogonal-matrix, matrix-logarithm, anti-hermitian, exponential-parametrization, metric]
-prerequisites: [functions-of-matrices, matrices-and-determinants, baker-campbell-hausdorff]
+prerequisites: [functions-of-matrices, gram-schmidt-and-qr-factorization, baker-campbell-hausdorff]
 related: [orbital-rotations, nonorthogonal-second-quantization, change-of-basis, scf-second-order-and-stability, mcscf-second-order-optimization]
+key: unitary-exp
 order: 140
-date: 2026-11-04
+date: 2026-12-11
 ---
 
 ## Introduction
@@ -19,6 +20,15 @@ Many quantum-chemical methods optimize orbitals, searching for the best orthonor
 **The idea.** Every unitary matrix can be written as $\mathbf U=e^{\mathbf X}$ with $\mathbf X$ anti-Hermitian ($\mathbf X^\dagger=-\mathbf X$), and every such exponential is unitary. The elements of $\mathbf X$ can be chosen freely, so they make ideal optimization variables: any step in $\mathbf X$ keeps the orbitals orthonormal automatically. For real orbitals $\mathbf X$ is real and antisymmetric, like the generator of an ordinary rotation.
 
 **How this note gets there.** It states what a good parametrization needs, defines matrix exponentials, proves that unitary matrices are exponentials of anti-Hermitian ones, shows how to evaluate them, generalizes to transformations that preserve other metrics, and defines the matrix logarithm.
+
+## Warm-up: a rotation of two orbitals
+
+For two real orbitals, the only real antisymmetric generator is $\boldsymbol\kappa=\begin{bmatrix}0&-\theta\\\theta&0\end{bmatrix}=\theta\mathbf J$, and
+$$
+e^{\theta\mathbf J}=\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}
+\label{unitary-exp}
+$$
+([[functions-of-matrices]]). One unconstrained number $\theta$ gives every proper rotation of the pair, and the result is orthogonal for every $\theta$. For $\theta=0.1$: $\cos0.1=0.995004$ and $\sin0.1=0.099833$, so the orbitals mix by about 10 %. Conversely, the matrix logarithm of the rotation by $0.3$ returns the generator with $\theta=0.3$. In the complex case, the spin-$\tfrac12$ rotation $e^{-i\theta\boldsymbol\sigma_x/2}=\begin{bmatrix}\cos\frac\theta2&-i\sin\frac\theta2\\-i\sin\frac\theta2&\cos\frac\theta2\end{bmatrix}$ is unitary with determinant 1, an element of $SU(2)$. The rest of this note generalizes these two examples to $n\times n$ matrices.
 
 ## What a good parametrization of unitary matrices needs
 
@@ -111,6 +121,43 @@ The logarithm maps unitary matrices to anti-Hermitian ones. This is how one reco
 
     - For $\mathbf X$ with largest rotation angle 1.00, $\log\exp\mathbf X$ returns $\mathbf X$ to $10^{-15}$.
     - Scaled to largest angle 9.96, $\log\exp\mathbf X$ differs from $\mathbf X$ by 4.2. It is still anti-Hermitian, and its exponential is still the same $\mathbf U$ to $10^{-15}$: a different, equally valid generator.
+
+## Common mistakes
+
+!!! warning "Mistakes to avoid"
+
+    - **Using a Hermitian generator.** $e^{\mathbf X}$ is unitary for anti-Hermitian $\mathbf X$ ($\mathbf X^\dagger=-\mathbf X$); with Hermitian $\mathbf H$ one writes $e^{i\mathbf H}$.
+    - **Assuming $\log e^{\mathbf X}=\mathbf X$.** Only for small enough rotation angles; otherwise the logarithm returns a different, equally valid generator.
+    - **Treating the elements of $\mathbf U$ as independent variables.** They are constrained by $\mathbf U^\dagger\mathbf U=\mathbf 1$; the generator's elements are not.
+    - **Forgetting that real antisymmetric generators give only $\det=+1$.** Reflections ($\det=-1$) are not exponentials of real matrices.
+
+## Where it leads
+
+Orbital rotations and their second-order optimization use exactly this parametrization ([[orbital-rotations]], [[scf-second-order-and-stability]], [[mcscf-second-order-optimization]]). The BCH series for transformed operators is [[baker-campbell-hausdorff]].
+
+## Check yourself
+
+1. Show that $e^{\mathbf X}$ is unitary when $\mathbf X^\dagger=-\mathbf X$.
+2. Compute $\det e^{\theta\mathbf J}$ and explain it with $\det e^{\mathbf X}=e^{\operatorname{tr}\mathbf X}$.
+3. How many independent real parameters does a real orthogonal $n\times n$ matrix with $\det=1$ have? A unitary one?
+4. Why can $\operatorname{diag}(1,-1)$ not be written as $e^{\mathbf X}$ with $\mathbf X$ real?
+
+<details class="answers" markdown="1">
+<summary>Answers</summary>
+
+1. $(e^{\mathbf X})^\dagger e^{\mathbf X}=e^{\mathbf X^\dagger}e^{\mathbf X}=e^{-\mathbf X}e^{\mathbf X}=\mathbf 1$, since $-\mathbf X$ and $\mathbf X$ commute.
+2. $\cos^2\theta+\sin^2\theta=1=e^{\operatorname{tr}(\theta\mathbf J)}=e^0$.
+3. $n(n-1)/2$ (the independent entries of a real antisymmetric matrix); $n^2$ for unitary (an anti-Hermitian matrix has $n$ imaginary diagonal entries and $n(n-1)/2$ complex off-diagonal ones).
+4. $\det e^{\mathbf X}=e^{\operatorname{tr}\mathbf X}>0$ for real $\mathbf X$, but $\det\operatorname{diag}(1,-1)=-1$.
+
+</details>
+
+## Summary
+
+- $\mathbf U=e^{\mathbf X}$ with $\mathbf X$ anti-Hermitian: every unitary arises this way, every such exponential is unitary, and the parameters are free.
+- Real antisymmetric $\mathbf X$: rotations with $\det=+1$; $2\times2$ case $e^{\theta\mathbf J}$.
+- $\det e^{\mathbf X}=e^{\operatorname{tr}\mathbf X}$; traceless generators give special unitary matrices.
+- Metric-preserving transformations $e^{\mathbf X\mathbf S}$; the logarithm inverts the exponential near the identity only.
 
 ## Source
 

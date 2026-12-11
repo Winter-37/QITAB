@@ -47,25 +47,25 @@ Knowing which result is being used, and its conditions, is what makes those deri
 2. **Diagonalization.** $n$ independent eigenvectors give $\mathbf A=\mathbf S\boldsymbol\Lambda\mathbf S^{-1}$, so $\mathbf A^k=\mathbf S\boldsymbol\Lambda^k\mathbf S^{-1}$.
 3. **The Hermitian eigenvalue problem.** Eigenvalues are real and eigenvectors can be chosen orthonormal, so a single unitary diagonalizes the matrix.
 4. **Functions of matrices.** Diagonalize, apply $f$ to the eigenvalues, transform back: $f(\mathbf A)=\mathbf U f(\mathbf a)\mathbf U^\dagger$.
-5. **Which operators can be diagonalized.** Exactly the normal ones ($\mathbf A\mathbf A^\dagger=\mathbf A^\dagger\mathbf A$) by a unitary; the rest come as close as the Jordan form allows.
-6. **Positive definiteness.** Positive eigenvalues, positive pivots and positive energies $\mathbf x^{\mathsf T}\mathbf A\mathbf x>0$ are the same property.
+5. **Which operators can be diagonalized.** Exactly the normal ones ($\mathbf A\mathbf A^\dagger=\mathbf A^\dagger\mathbf A$) by a unitary; the rest come as close as the Jordan form allows. Powers $\mathbf A^k$ decide the fate of difference equations and Markov chains.
+6. **Positive definiteness.** Positive eigenvalues, positive pivots and positive energies $\mathbf x^{\mathsf T}\mathbf A\mathbf x>0$ are the same property; congruence keeps the signs (law of inertia) and reduces $\mathbf A\mathbf x=\lambda\mathbf M\mathbf x$ to an ordinary problem; the lowest eigenvalue minimises the Rayleigh quotient.
 7. **Every matrix has an SVD.** $\mathbf A=\mathbf U\boldsymbol\Sigma\mathbf V^\dagger$, with the polar decomposition and the pseudoinverse as consequences.
 8. **Unitary matrices as exponentials.** Every unitary matrix is $e^{\mathbf X}$ with $\mathbf X$ anti-Hermitian, and the commutator series give $e^{\mathbf A}\mathbf B e^{-\mathbf A}$.
 
 ## How to read it
 
-**Path.** Stage E: [[matrix-eigenvalue-problem]], [[functions-of-matrices]], [[spectral-decomposition-and-normal-operators]]. Stage F: [[polar-and-singular-value-decompositions]]. Stage G: [[baker-campbell-hausdorff]], [[unitary-matrices-exponential-logarithm]]. The planned sections below fill the gaps between these, in the order listed.
+**Path.** Stage E: [[eigenvalues-and-eigenvectors]], [[diagonalization-and-powers-of-a-matrix]], [[difference-equations-and-markov-matrices]], [[matrix-eigenvalue-problem]], [[functions-of-matrices]], [[spectral-decomposition-and-normal-operators]], [[similarity-and-the-jordan-form]]. Stage F: [[positive-definite-matrices]], [[congruence-law-of-inertia-and-generalized-eigenproblem]], [[polar-and-singular-value-decompositions]], [[pseudoinverse-and-the-svd-subspaces]], [[minimum-principles-and-the-rayleigh-quotient]]. Stage G: [[baker-campbell-hausdorff]], [[unitary-matrices-exponential-logarithm]], [[matrix-factorizations-summary]].
 
 **Needs.** Chapter 1: elimination and inverses, subspaces and independence, orthogonality, determinants and Dirac notation. Complex numbers ([[complex-numbers]], Chapter 6) for complex eigenvalues.
 
 **Leads to.** Part 2 (operators and observables), Part 4, Chapters 3, 5, 7 and 9, and the eigensolvers of Part 7, Chapters 1 and 3.
 
-**Core (first pass).** [[matrix-eigenvalue-problem]], [[functions-of-matrices]].
+**Core (first pass).** [[eigenvalues-and-eigenvectors]], [[diagonalization-and-powers-of-a-matrix]], [[matrix-eigenvalue-problem]], [[functions-of-matrices]], [[positive-definite-matrices]], [[congruence-law-of-inertia-and-generalized-eigenproblem]], [[polar-and-singular-value-decompositions]], [[minimum-principles-and-the-rayleigh-quotient]], [[matrix-factorizations-summary]].
 
-**Deep (second pass).** [[spectral-decomposition-and-normal-operators]], [[polar-and-singular-value-decompositions]], [[baker-campbell-hausdorff]], [[unitary-matrices-exponential-logarithm]].
+**Deep (second pass).** [[difference-equations-and-markov-matrices]], [[spectral-decomposition-and-normal-operators]], [[similarity-and-the-jordan-form]], [[pseudoinverse-and-the-svd-subspaces]], [[baker-campbell-hausdorff]], [[unitary-matrices-exponential-logarithm]].
 
-**Checkpoint.** Diagonalize a $2\times2$ Hermitian matrix by hand. Then build $\mathbf S^{-1/2}$ for a two-function overlap matrix.
+**Checkpoint.** Find the eigenvalues and eigenvectors of a non-symmetric $2\times2$ matrix, write it as $\mathbf S\boldsymbol\Lambda\mathbf S^{-1}$ and compute its tenth power. Diagonalize a $2\times2$ Hermitian matrix by hand. Then build $\mathbf S^{-1/2}$ for a two-function overlap matrix, solve $\mathbf F\mathbf c=E\mathbf S\mathbf c$ for the same pair, and check with the five tests that $\mathbf S$ is positive definite. Finally compute the SVD of a $2\times2$ matrix from $\mathbf A^{\mathsf T}\mathbf A$ and its pseudoinverse.
 
-**Source.** The new notes will follow Strang, *Linear Algebra and Its Applications* (4th ed., Thomson Brooks/Cole, 2006), Chapters 5-6 and Appendices B-C; the existing notes follow Szabo–Ostlund, Nielsen–Chuang, Jørgensen–Simons and Helgaker–Jørgensen–Olsen, as their Source sections say. The placement plan is `Claude outputs/strang-and-part0-beginner-plan.md`.
+**Source.** The new notes follow Strang, *Linear Algebra and Its Applications* (4th ed., Thomson Brooks/Cole, 2006), Chapters 5-6 and Appendices B-C; the existing notes follow Szabo–Ostlund, Nielsen–Chuang, Jørgensen–Simons and Helgaker–Jørgensen–Olsen, as their Source sections say. The placement plan is `Claude outputs/strang-and-part0-beginner-plan.md`.
 
-**Planned sections:** Eigenvalues and eigenvectors; Diagonalization and powers of a matrix; Difference equations and Markov matrices; Similarity and the Jordan form; Positive definite matrices; Congruence, the law of inertia and the generalized eigenproblem; Pseudoinverse and the SVD subspaces; Minimum principles and the Rayleigh quotient; Matrix factorizations summary.
+**Planned sections:** none; all 15 sections are written.

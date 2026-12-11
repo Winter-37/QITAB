@@ -6,10 +6,10 @@ status: in-progress
 kind: derivation
 level: intermediate
 tags: [bch, baker-campbell-hausdorff, hadamard-lemma, commutator, nested-commutators, similarity-transformation, operator-algebra]
-prerequisites: [functions-of-matrices, matrices-and-determinants]
+prerequisites: [functions-of-matrices, diagonalization-and-powers-of-a-matrix]
 related: [orbital-rotations, mcscf-second-order-optimization, coupled-cluster-second-quantization, second-quantized-operators, spin-tensor-operators]
 order: 130
-date: 2026-11-03
+date: 2026-12-11
 ---
 
 ## Introduction
@@ -31,6 +31,21 @@ Three results in second-quantized quantum chemistry rest on one tool:
 In each case an exponential of an operator acts by conjugation, and the result is a series of nested commutators. This note collects the algebra in one place.
 
 Notation: $[A,B] = AB - BA$, $[A,B]_+ = AB + BA$. The nested commutators are $[A,B]_0 = B$ and $[A,B]_n = [A,[A,B]_{n-1}]$.
+
+## Warm-up: commutators of $2\times2$ matrices
+
+Before operators in second quantization, the same algebra on small matrices.
+
+**A commutator.** For the Pauli matrices $\boldsymbol\sigma_x=\begin{bmatrix}0&1\\1&0\end{bmatrix}$, $\boldsymbol\sigma_y=\begin{bmatrix}0&-i\\i&0\end{bmatrix}$, $\boldsymbol\sigma_z=\begin{bmatrix}1&0\\0&-1\end{bmatrix}$:
+$$
+[\boldsymbol\sigma_x,\boldsymbol\sigma_y]=\begin{bmatrix}2i&0\\0&-2i\end{bmatrix}=2i\boldsymbol\sigma_z,\qquad[\boldsymbol\sigma_x,\boldsymbol\sigma_y]_+=\mathbf 0 .
+$$
+
+**A series that stops.** Take $\mathbf N=\begin{bmatrix}0&1\\0&0\end{bmatrix}$ ($\mathbf N^2=\mathbf 0$) and $\mathbf B=\boldsymbol\sigma_z$. Then $[\mathbf N,\mathbf B]=\begin{bmatrix}0&-2\\0&0\end{bmatrix}=-2\mathbf N$ and $[\mathbf N,[\mathbf N,\mathbf B]]=-2[\mathbf N,\mathbf N]=\mathbf 0$, so the nested-commutator series derived below has only two terms:
+$$
+e^{t\mathbf N}\boldsymbol\sigma_ze^{-t\mathbf N}=\boldsymbol\sigma_z+t[\mathbf N,\boldsymbol\sigma_z]=\begin{bmatrix}1&-2t\\0&-1\end{bmatrix},
+$$
+which agrees with multiplying out $e^{t\mathbf N}=\mathbf I+t\mathbf N$ directly. Coupled-cluster theory relies on the same kind of termination (after four nested commutators).
 
 ## Product rules
 
@@ -164,6 +179,45 @@ for n in range(1, 30):
 Z = logm(expm(A) @ expm(B)).real                # BCH
 z3 = A + B + comm(A, B) / 2 + (comm(A, comm(A, B)) - comm(B, comm(A, B))) / 12
 ```
+
+## Common mistakes
+
+!!! warning "Mistakes to avoid"
+
+    - **Using $e^{A+B}=e^Ae^B$ for non-commuting operators.** The correction starts with $\tfrac12[A,B]$.
+    - **Mixing the order of the commutator.** $e^{A}Be^{-A}=B+[A,B]+\dots$, while $e^{-A}Be^{A}=B+[B,A]+\dots=B-[A,B]+\dots$.
+    - **Dropping the $1/n!$.** The $n$th nested commutator carries $1/n!$.
+    - **Assuming every series terminates.** It does when a nested commutator vanishes (nilpotent structure, as in coupled cluster); for orbital rotations it does not, and the series is summed into a matrix exponential.
+
+## Where it leads
+
+Exponentials of anti-Hermitian generators parametrize unitary orbital rotations ([[unitary-matrices-exponential-logarithm]], [[orbital-rotations]]); the terminating BCH series is the working form of coupled cluster ([[coupled-cluster-second-quantization]]).
+
+## Check yourself
+
+1. Verify $[\boldsymbol\sigma_y,\boldsymbol\sigma_z]=2i\boldsymbol\sigma_x$.
+2. Show the Jacobi identity $[A,[B,C]]+[B,[C,A]]+[C,[A,B]]=0$ by expanding.
+3. For $\mathbf N=\begin{bmatrix}0&1\\0&0\end{bmatrix}$ and $\mathbf M=\mathbf N^{\mathsf T}$, compute $[\mathbf N,\mathbf M]$.
+4. If $[A,B]$ commutes with both $A$ and $B$, show that $e^Ae^B=e^{A+B+\frac12[A,B]}$ from the BCH series.
+5. Compute $e^{t\mathbf N}\mathbf N^{\mathsf T}e^{-t\mathbf N}$ with the nested-commutator series.
+
+<details class="answers" markdown="1">
+<summary>Answers</summary>
+
+1. $\boldsymbol\sigma_y\boldsymbol\sigma_z=\begin{bmatrix}0&i\\i&0\end{bmatrix}$, $\boldsymbol\sigma_z\boldsymbol\sigma_y=\begin{bmatrix}0&-i\\-i&0\end{bmatrix}$; difference $2i\boldsymbol\sigma_x$.
+2. Each of the 12 products $ABC$, $ACB$, ... appears twice with opposite signs.
+3. $\mathbf N\mathbf M-\mathbf M\mathbf N=\operatorname{diag}(1,0)-\operatorname{diag}(0,1)=\boldsymbol\sigma_z$.
+4. All nested commutators of order $\ge3$ in the BCH series vanish, leaving $A+B+\tfrac12[A,B]$.
+5. $[\mathbf N,\mathbf N^{\mathsf T}]=\boldsymbol\sigma_z$, $[\mathbf N,\boldsymbol\sigma_z]=-2\mathbf N$, $[\mathbf N,-2\mathbf N]=\mathbf 0$: the result is $\mathbf N^{\mathsf T}+t\boldsymbol\sigma_z-t^2\mathbf N=\begin{bmatrix}t&-t^2\\1&-t\end{bmatrix}$.
+
+</details>
+
+## Summary
+
+- $[A,B]=AB-BA$; product rules $[A,BC]=[A,B]C+B[A,C]$ and their anticommutator analogues.
+- Hadamard series: $e^ABe^{-A}=\sum_n\frac1{n!}[A,B]_n$.
+- BCH: $\log(e^Ae^B)=A+B+\tfrac12[A,B]+\tfrac1{12}([A,[A,B]]-[B,[A,B]])+\cdots$.
+- Series terminate when a nested commutator vanishes (coupled cluster); otherwise they sum to matrix exponentials (orbital rotations).
 
 ## Source
 
